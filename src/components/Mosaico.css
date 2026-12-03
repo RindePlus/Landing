@@ -1,0 +1,120 @@
+/* Mosaico de herramientas (Mosaico.jsx), a lo Google: cabecera centrada y
+   tarjetas sin borde con un fondo apenas teñido (cada una su tono), la
+   pieza de la plataforma arriba y el texto centrado debajo. Al pasar el
+   mouse la pieza sube un poco. */
+.rp-mosaico {
+  width: min(100% - 2 * var(--page-gutter, 24px), 76rem);
+  margin-inline: auto;
+  padding-block: var(--space-800);
+}
+
+.rp-mosaico__head {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-200);
+  max-width: 44rem;
+  margin: 0 auto var(--space-600);
+  text-align: center;
+}
+
+.rp-mosaico__titulo {
+  margin: 0;
+  color: var(--gh-fg);
+  font-size: var(--text-4xl);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.rp-mosaico__bajada {
+  margin: 0;
+  color: var(--gh-fg-muted);
+  font-size: var(--text-lg);
+  line-height: var(--leading-lg);
+  text-wrap: pretty;
+}
+
+.rp-mosaico__grilla {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-200);
+}
+
+.rp-mosaico__tarjeta {
+  display: grid;
+  grid-template-rows: 1fr auto auto auto;
+  justify-items: center;
+  gap: var(--space-100);
+  padding: var(--space-400) var(--space-400) var(--space-300);
+  border-radius: calc(var(--gh-radius-card) + 8px);
+  background: var(--tono-bg);
+  color: var(--gh-fg);
+  text-align: center;
+  transition: background var(--dur-base) var(--ease-fluid);
+}
+
+.rp-mosaico__tarjeta--alta { grid-row: span 2; }
+
+/* Tonos: apenas teñidos en claro, más oscuros en oscuro. */
+.rp-mosaico__tarjeta--azul { --tono-bg: #e8f0fe; --tono-hover: #dde8fd; }
+.rp-mosaico__tarjeta--verde { --tono-bg: #e6f4ea; --tono-hover: #dbefe1; }
+.rp-mosaico__tarjeta--rosa { --tono-bg: #fce8e6; --tono-hover: #fadcd9; }
+.rp-mosaico__tarjeta--amarillo { --tono-bg: #fef7e0; --tono-hover: #fdf0c8; }
+.rp-mosaico__tarjeta--violeta { --tono-bg: #f3e8fd; --tono-hover: #ecdcfc; }
+
+[data-rp-theme='dark'] .rp-mosaico__tarjeta--azul { --tono-bg: #15233b; --tono-hover: #1a2b48; }
+[data-rp-theme='dark'] .rp-mosaico__tarjeta--verde { --tono-bg: #13291c; --tono-hover: #173222; }
+[data-rp-theme='dark'] .rp-mosaico__tarjeta--rosa { --tono-bg: #2e1a1c; --tono-hover: #382022; }
+[data-rp-theme='dark'] .rp-mosaico__tarjeta--amarillo { --tono-bg: #2b2513; --tono-hover: #342d17; }
+[data-rp-theme='dark'] .rp-mosaico__tarjeta--violeta { --tono-bg: #251a33; --tono-hover: #2d203e; }
+
+.rp-mosaico__tarjeta:hover { background: var(--tono-hover); }
+
+.rp-mosaico__pieza {
+  align-self: center;
+  width: 100%;
+  max-width: 24rem;
+  margin-bottom: var(--space-200);
+  transition: transform var(--dur-base) var(--ease-fluid);
+}
+
+.rp-mosaico__tarjeta:hover .rp-mosaico__pieza { transform: translateY(-4px); }
+
+.rp-mosaico__rotulo {
+  margin: 0;
+  color: var(--gh-fg);
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.rp-mosaico__texto {
+  max-width: 26rem;
+  margin: 0;
+  color: var(--gh-fg);
+  font-size: var(--text-lg);
+  line-height: var(--leading-lg);
+  text-wrap: balance;
+}
+
+.rp-mosaico__flecha {
+  width: 20px;
+  height: 20px;
+  color: var(--gh-accent);
+  transition: transform var(--dur-fast) var(--ease-fluid);
+}
+
+.rp-mosaico__tarjeta:hover .rp-mosaico__flecha { transform: translate(2px, -2px); }
+
+@media (max-width: 1100px) {
+  .rp-mosaico__grilla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 700px) {
+  .rp-mosaico__grilla { grid-template-columns: 1fr; }
+  .rp-mosaico__tarjeta--alta { grid-row: auto; }
+  .rp-mosaico__tarjeta { padding: var(--space-300) var(--space-200) var(--space-200); }
+  .rp-mosaico__titulo { font-size: var(--text-3xl); }
+}

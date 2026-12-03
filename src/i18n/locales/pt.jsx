@@ -1,6 +1,7 @@
 import { LuShare } from 'react-icons/lu';
 import paginasBase from './paginas.pt';
 import producto from './producto.pt';
+import piezas from './ui.pt';
 import { APP_URL } from '../../data/links';
 
 const paginas = { ...paginasBase, ...producto };
@@ -17,6 +18,8 @@ const APP = (
 // manejo, 'campaña' → safra. Tom neutro, sem perguntas nos títulos.
 
 const pt = {
+  // Piezas de la plataforma y mosaico de la home (ui.*.js).
+  ...piezas,
   // Sobre nós e Educação (./paginas.pt.js); IA, Ferramentas, Uso e
   // Novidades (./producto.pt.js).
   paginas,
@@ -71,6 +74,7 @@ const pt = {
     secciones: {
       impacto: 'Impacto',
       funcionalidades: 'Plataforma',
+      herramientas: 'Ferramentas',
       beneficios: 'Vantagens',
       instalar: 'App',
       contacto: 'Contato',

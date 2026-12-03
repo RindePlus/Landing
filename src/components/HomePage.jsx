@@ -3,6 +3,7 @@ import { FaAndroid, FaApple, FaChevronLeft, FaChevronRight, FaWhatsapp } from 'r
 import { PiArrowDownBold } from 'react-icons/pi';
 import Reveal from './Reveal';
 import LoteMap from './LoteMap';
+import { Alertas, FichaLote, Fertilizacion, Tablero } from './PlataformaUI';
 import { CampoInstalar } from './LotesMosaic';
 import { whatsappUrl } from '../data/social';
 import { urlDe } from '../data/imagen';
@@ -68,11 +69,22 @@ const HeroSection = () => {
   );
 };
 
-// "Por qué Rinde Plus": un punto por vez, cada uno sobre su foto de campo
-// (Wikimedia Commons, CC BY-SA; créditos al pie del footer). Avanza solo
-// con la sección en pantalla y la pestaña visible; con reduced-motion no
-// avanza solo. Flechas, barras, teclado y deslizar para moverse.
-const SLIDE_MS = 15000;
+// "Por qué Rinde Plus", a lo carrusel de Google: a la izquierda los cuatro
+// puntos en lista (el activo abierto, con su barra de avance); a la
+// derecha su foto de campo (Wikimedia Commons, CC BY-SA; créditos en el
+// footer) con un acercamiento lento y, encima, la pieza de la plataforma
+// que lo muestra. Avanza solo con la sección en pantalla y la pestaña
+// visible; con reduced-motion no avanza solo. Lista, flechas, teclado y
+// deslizar sobre la foto para moverse.
+const SLIDE_MS = 12000;
+
+// La pieza de la plataforma de cada punto (PlataformaUI.jsx).
+const PIEZAS = {
+  lote: FichaLote,
+  detalle: Tablero,
+  cuando: (p) => <Alertas {...p} cuantas={2} />,
+  independiente: Fertilizacion,
+};
 
 const BenefitsSection = () => {
   const t = useI18n().dict.benefits;
@@ -124,72 +136,75 @@ const BenefitsSection = () => {
   return (
     <section
       ref={ref}
-      className="rp-home__section rp-home__section--field"
+      className="rp-porque"
       id="beneficios"
-      onTouchStart={onTouchStart}
-      onTouchEnd={onTouchEnd}
+      aria-labelledby="porque-titulo"
     >
-      <div className="rp-fieldbg" aria-hidden="true">
-        {BENEFIT_PHOTOS.map((photo, i) => (
-          <img
-            key={photo.id}
-            className={`rp-fieldbg__img${i === active ? ' is-active' : ''}`}
-            src={urlDe(photo.src)}
-            srcSet={`${urlDe(photo.srcSm)} ${photo.w}w, ${urlDe(photo.src)} 1920w`}
-            sizes="100vw"
-            style={{ objectPosition: photo.pos }}
-            alt=""
-            loading="lazy"
-            decoding="async"
-          />
-        ))}
-      </div>
+      <h2 className="rp-porque__titulo" id="porque-titulo">{t.aria}</h2>
 
-      <div
-        className="rp-benefit-slider"
-        role="region"
-        aria-roledescription={t.roledesc}
-        aria-label={t.aria}
-        onKeyDown={onKeyDown}
-      >
-        {/* Rótulo de la sección: sin él, quien llega bajando no sabe qué es. */}
-        <h2 className="rp-benefit-slider__rotulo">{t.aria}</h2>
-        <ol className="rp-benefit-slider__stage">
-          {t.items.map((b, i) => (
-            <li
-              key={BENEFIT_PHOTOS[i].id}
-              className={`rp-benefit-slider__slide${i === active ? ' is-active' : ''}`}
-              aria-hidden={i !== active}
-              inert={i !== active}
-              aria-roledescription={t.slideRoledesc}
-              aria-label={t.slideLabel(i + 1, n)}
-            >
-              <h3 className="rp-benefit-slider__title">{b.title}</h3>
-              <p className="rp-benefit-slider__lead">{b.copy}</p>
-              <p className="rp-benefit-slider__detail">{b.detail}</p>
-            </li>
-          ))}
+      <div className="rp-porque__caja" onKeyDown={onKeyDown}>
+        {/* Los cuatro puntos en una lista: el activo se abre con su texto
+            y la barra que marca cuánto falta para el siguiente. */}
+        <ol className="rp-porque__lista">
+          {t.items.map((b, i) => {
+            const activo = i === active;
+            return (
+              <li key={BENEFIT_PHOTOS[i].id} className={`rp-porque__punto${activo ? ' is-active' : ''}`}>
+                <button
+                  type="button"
+                  className="rp-porque__boton"
+                  aria-expanded={activo}
+                  aria-controls={`porque-${BENEFIT_PHOTOS[i].id}`}
+                  onClick={() => go(i)}
+                >
+                  <span className="rp-porque__num">{i + 1}</span>
+                  {b.title}
+                </button>
+                <div className="rp-porque__texto" id={`porque-${BENEFIT_PHOTOS[i].id}`} inert={!activo}>
+                  <div>
+                    <p className="rp-porque__lead">{b.copy}</p>
+                    <p className="rp-porque__detalle">{b.detail}</p>
+                  </div>
+                </div>
+                <span className={`rp-porque__barra${running ? ' is-running' : ''}`} style={{ '--rp-slide-ms': `${SLIDE_MS}ms` }} aria-hidden="true" />
+              </li>
+            );
+          })}
         </ol>
 
-        <div className={`rp-fieldbg__nav${running ? ' is-running' : ''}`}>
-          <button type="button" className="rp-fieldbg__arrow" aria-label={t.prev} onClick={() => go(active - 1)}>
-            <FaChevronLeft aria-hidden="true" />
-          </button>
-          {t.items.map((b, i) => (
-            <button
-              key={BENEFIT_PHOTOS[i].id}
-              type="button"
-              className={`rp-fieldbg__dot${i === active ? ' is-active' : ''}`}
-              aria-label={t.dotLabel(i + 1, b.title)}
-              aria-current={i === active ? 'true' : undefined}
-              onClick={() => go(i)}
-            >
-              <span className="rp-fieldbg__bar" style={{ '--rp-slide-ms': `${SLIDE_MS}ms` }} />
-            </button>
+        {/* La foto del punto, con un acercamiento lento, y encima la pieza
+            de la plataforma que le corresponde (se arma al cambiar). */}
+        <div className="rp-porque__media" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+          {BENEFIT_PHOTOS.map((photo, i) => (
+            <img
+              key={photo.id}
+              className={`rp-porque__foto${i === active ? ' is-active' : ''}`}
+              src={urlDe(photo.src)}
+              srcSet={`${urlDe(photo.srcSm)} ${photo.w}w, ${urlDe(photo.src)} 1920w`}
+              sizes="(min-width: 900px) 55vw, 100vw"
+              style={{ objectPosition: photo.pos }}
+              alt=""
+              loading="lazy"
+              decoding="async"
+            />
           ))}
-          <button type="button" className="rp-fieldbg__arrow" aria-label={t.next} onClick={() => go(active + 1)}>
-            <FaChevronRight aria-hidden="true" />
-          </button>
+          {BENEFIT_PHOTOS.map((photo, i) => {
+            const Pieza = PIEZAS[photo.id];
+            const activo = i === active && visible;
+            return (
+              <div key={`${photo.id}-${activo ? active : 'x'}`} className={`rp-porque__pieza rp-porque__pieza--${photo.id}${i === active ? ' is-active' : ''}`}>
+                <Pieza activa={activo} />
+              </div>
+            );
+          })}
+          <div className="rp-porque__flechas">
+            <button type="button" aria-label={t.prev} onClick={() => go(active - 1)}>
+              <FaChevronLeft aria-hidden="true" />
+            </button>
+            <button type="button" aria-label={t.next} onClick={() => go(active + 1)}>
+              <FaChevronRight aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </div>
     </section>

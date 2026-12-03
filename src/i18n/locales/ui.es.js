@@ -1,0 +1,102 @@
+// Textos de las piezas de la plataforma que se ven en la landing
+// (PlataformaUI.jsx) y del mosaico de herramientas de la home. Las piezas
+// copian cómo se ve Rinde Plus (rótulos, estados, formato del aviso de
+// WhatsApp); los datos son de ejemplo.
+export default {
+  ui: {
+    ventana: 'cloud.rindeplus.com',
+    // La tarjeta de la plataforma donde se ve cada momento de «Qué hace».
+    momentos: { planificar: 'Ambientes y ensayos', preparar: 'Herbicidas', fertilizar: 'Curvas de Respuesta', acompanar: 'Clima de la campaña', cerrar: 'Brechas de rendimiento' },
+    agua: {
+      titulo: 'Balance hídrico',
+      etiqueta: 'Agua útil',
+      estado: 'Alerta',
+      ambientes: 'Agua útil por ambiente',
+      zonas: [
+        { nombre: 'Alto', valor: 62, nivel: 'ok' },
+        { nombre: 'Medio', valor: 48, nivel: 'alerta' },
+        { nombre: 'Bajo', valor: 31, nivel: 'critico' },
+      ],
+      pie: 'Faltan 12 días para el inicio del Período Crítico',
+    },
+    alertas: {
+      titulo: 'Alertas',
+      accion: 'Acción recomendada:',
+      items: [
+        { nivel: 'critico', rotulo: 'Crítico', titulo: 'Estrés hídrico severo', lote: 'Lote 14 · La Esperanza', texto: 'evaluar el riego en el ambiente bajo.', seccion: 'Balance hídrico' },
+        { nivel: 'alerta', rotulo: 'Alerta', titulo: 'Período crítico próximo', lote: 'Lote 9 · San Carlos', texto: 'revisar el agua útil antes de la floración.', seccion: 'Ciclo' },
+        { nivel: 'info', rotulo: 'Info', titulo: 'Riesgo de carry-over', lote: 'Lote 3 · Santa Rosa', texto: 'Atrazina, próximo cultivo maíz.', seccion: 'Herbicidas' },
+      ],
+    },
+    whatsapp: {
+      contacto: 'Rinde Plus',
+      hora: '7:02',
+      saludo: 'Hola 👋 Te compartimos el estado actual de tus lotes:',
+      campo: 'En *San Carlos*:',
+      lineas: [
+        'Se esperan 42,5 mm en 14 días',
+        'Temperatura máxima: 33 °C el 12/11',
+        'DPV alto: del 10/11 al 12/11',
+      ],
+      cierre: 'Tenés alertas de estrés hídrico y carry-over en 3 lotes. ¿Querés saber más?',
+      boton: 'Ver detalle',
+      // La respuesta: quien recibe toca el botón y llega el detalle.
+      respuesta: 'Ver detalle',
+      detalle: {
+        titulo: '*Alertas por lote*',
+        lote: '_Lote 14_ · La Esperanza (Soja)',
+        lineas: [
+        'Estrés hídrico: agua útil 31 % (umbral 50 %)',
+        'Riesgo de carry-over: Atrazina, próximo cultivo maíz',
+        ],
+        hora: '7:03',
+      },
+    },
+    mapa: {
+      titulo: 'Mapas del lote',
+      capa: 'NDVI',
+      fecha: '28 nov',
+      escala: ['Absoluta', 'Relativa'],
+      bajo: 'Bajo',
+      alto: 'Alto',
+    },
+    fert: {
+      titulo: 'Análisis económico de la fertilización',
+      resumen: 'Resumen del lote',
+      filas: [
+        { rotulo: 'Respuesta estimada', valor: '0,8 tn/ha' },
+        { rotulo: 'Ingreso extra', valor: 'USD 152/ha' },
+        { rotulo: 'Gasto', valor: 'USD 96/ha' },
+      ],
+      ganancia: { rotulo: 'Ganancia estimada', valor: 'USD 56/ha' },
+    },
+    lote: {
+      nombre: 'Lote 14',
+      detalle: 'La Esperanza · Soja · 86 ha',
+      ambiente: 'Ambiente alto',
+      rinde: '4.200 kg/ha potencial',
+    },
+    tablero: {
+      titulo: 'Lotes',
+      resumen: '12 lotes · 3 con alertas',
+      filas: [
+        { lote: 'Lote 14', cultivo: 'Soja', nivel: 'critico', agua: 31 },
+        { lote: 'Lote 9', cultivo: 'Maíz', nivel: 'alerta', agua: 48 },
+        { lote: 'Lote 3', cultivo: 'Soja', nivel: 'ok', agua: 66 },
+        { lote: 'Lote 7', cultivo: 'Girasol', nivel: 'ok', agua: 71 },
+      ],
+    },
+  },
+  mosaico: {
+    titulo: 'Todo el lote, en un solo lugar',
+    bajada: 'Clima, suelo, mapas y margen cruzados para cada lote. Así se ven algunas de las herramientas.',
+    cta: 'Ver todas las herramientas',
+    tarjetas: {
+      agua: { rotulo: 'Balance hídrico', texto: 'El agua útil de cada lote y de cada ambiente, con el umbral de su etapa.' },
+      whatsapp: { rotulo: 'Aviso por WhatsApp', texto: 'Un resumen diario de los lotes, que se puede responder para pedir el detalle.' },
+      alertas: { rotulo: 'Alertas', texto: 'Qué lote necesita atención hoy y qué conviene hacer.' },
+      mapa: { rotulo: 'Mapas del lote', texto: 'Índices satelitales y ambientes en una misma vista.' },
+      fert: { rotulo: 'Análisis económico', texto: 'Si la dosis se paga, con los precios cargados en el lote.' },
+    },
+  },
+};

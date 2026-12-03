@@ -1,6 +1,7 @@
 import { LuShare } from 'react-icons/lu';
 import paginasBase from './paginas.es';
 import producto from './producto.es';
+import piezas from './ui.es';
 import { APP_URL } from '../../data/links';
 
 // Nosotros y Educación (./paginas.es.js); IA, Herramientas, Uso y
@@ -20,6 +21,8 @@ const APP = (
 // títulos. Solo se cuenta lo que la plataforma hace hoy.
 
 const es = {
+  // Piezas de la plataforma y mosaico de la home (ui.*.js).
+  ...piezas,
   // Nosotros y Educación (./paginas.es.js).
   paginas,
 
@@ -74,6 +77,7 @@ const es = {
     secciones: {
       impacto: 'Impacto',
       funcionalidades: 'Plataforma',
+      herramientas: 'Herramientas',
       beneficios: 'Ventajas',
       instalar: 'App',
       contacto: 'Contacto',

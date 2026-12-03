@@ -1,6 +1,7 @@
 import { LuShare } from 'react-icons/lu';
 import paginasBase from './paginas.en';
 import producto from './producto.en';
+import piezas from './ui.en';
 import { APP_URL } from '../../data/links';
 
 const paginas = { ...paginasBase, ...producto };
@@ -17,6 +18,8 @@ const APP = (
 // season. No questions in headings.
 
 const en = {
+  // Piezas de la plataforma y mosaico de la home (ui.*.js).
+  ...piezas,
   // About and Learn (./paginas.en.js); AI, Tools, Using the platform and
   // What's new (./producto.en.js).
   paginas,
@@ -71,6 +74,7 @@ const en = {
     secciones: {
       impacto: 'Impact',
       funcionalidades: 'Platform',
+      herramientas: 'Tools',
       beneficios: 'Benefits',
       instalar: 'App',
       contacto: 'Contact',

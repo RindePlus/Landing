@@ -9,6 +9,7 @@ import {
 import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 import { useIntersectionObserver } from '../hooks/useIntersectionObserver';
 import { conIdioma, useI18n } from '../i18n/I18nContext';
+import { Ventana } from './PlataformaUI';
 import './Functionalities.css';
 
 /* ── Mini chart SVGs ──
@@ -198,7 +199,9 @@ const num = (i) => String(i + 1).padStart(2, '0');
 
 const FunctionalityPanel = ({ item, index, activo }) => {
   const { Chart, palette } = item;
-  const text = useI18n().dict.fx.panels[item.id];
+  const { dict } = useI18n();
+  const text = dict.fx.panels[item.id];
+  const ventanas = dict.ui.momentos;
 
   return (
     <div
@@ -225,8 +228,11 @@ const FunctionalityPanel = ({ item, index, activo }) => {
             <li key={b}>{b}</li>
           ))}
         </ul>
+        {/* El gráfico, dentro de la tarjeta de la plataforma donde se ve. */}
         <div className="rp-fx__visual">
-          <Chart />
+          <Ventana titulo={ventanas[item.id]} legible className="rp-fx__ventana">
+            <Chart />
+          </Ventana>
         </div>
       </div>
     </div>
@@ -322,7 +328,7 @@ const Functionalities = () => {
   }, [active]);
 
   return (
-    <section id="funcionalidades" className="rp-fx-section">
+    <section id="funcionalidades" className={`rp-fx-section rp-fx-section--${FUNCTIONALITIES[active].palette}`}>
       <div ref={headRef} className={`rp-fx__head ${headVisible ? 'is-visible' : ''}`}>
         <h2 className="rp-fx__title">{t.title}</h2>
         <p className="rp-fx__subtitle">{t.subtitle}</p>

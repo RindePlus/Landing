@@ -604,3 +604,34 @@
   font-weight: 500;
 }
 
+
+/* ============================================================
+   A lo carrusel de Google: la sección toma un tono apenas teñido del
+   momento elegido (cambia despacio al pasar de uno a otro), el texto va
+   directo sobre el fondo y el gráfico dentro de la ventana de la
+   plataforma (PlataformaUI), con el nombre de la tarjeta donde aparece.
+   ============================================================ */
+.rp-fx-section {
+  --fx-tono: #eef3fc;
+  background: var(--fx-tono);
+  transition: background 0.8s ease;
+}
+
+.rp-fx-section--green { --fx-tono: #edf4ea; }
+.rp-fx-section--amber { --fx-tono: #faf5e4; }
+.rp-fx-section--teal { --fx-tono: #e8f3f3; }
+
+[data-rp-theme="dark"] .rp-fx-section { --fx-tono: #111a2b; }
+[data-rp-theme="dark"] .rp-fx-section--green { --fx-tono: #121f17; }
+[data-rp-theme="dark"] .rp-fx-section--amber { --fx-tono: #1f1b10; }
+[data-rp-theme="dark"] .rp-fx-section--teal { --fx-tono: #0f1f22; }
+
+.rp-fx__panels {
+  padding-inline: 0;
+  background: none;
+  backdrop-filter: none;
+}
+
+.rp-fx__ventana { width: 100%; max-width: 32rem; }
+.rp-fx__ventana .rp-ui-ventana__cuerpo { padding: 14px 18px 18px; }
+.rp-fx__ventana .rp-fx__chart { max-width: none; }

@@ -117,7 +117,7 @@ const hreflang = noindex
         var r = el.getBoundingClientRect();
         window.scrollTo({ top: window.scrollY + r.top + r.height * dato.proporcion, behavior: 'instant' });
         var alto = window.innerHeight;
-        document.querySelectorAll('.rp-reveal').forEach(function (n) {
+        document.querySelectorAll('.rp-reveal, .rp-reveal-hijos').forEach(function (n) {
           if (n.closest('astro-island')) return; // las islas se animan solas
           var b = n.getBoundingClientRect();
           if (b.top < alto && b.bottom > -alto * 0.1) n.classList.add('rp-is-visible');
@@ -142,7 +142,7 @@ const hreflang = noindex
           },
           { threshold: 0.15 },
         );
-        document.querySelectorAll('.rp-reveal:not(.rp-is-visible)').forEach((el) => {
+        document.querySelectorAll('.rp-reveal:not(.rp-is-visible), .rp-reveal-hijos:not(.rp-is-visible)').forEach((el) => {
           if (!el.closest('astro-island')) observer.observe(el);
         });
       }

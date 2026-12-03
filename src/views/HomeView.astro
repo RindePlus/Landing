@@ -11,13 +11,14 @@ import ImpactSection from '../components/ImpactSection.jsx';
 import Functionalities from '../components/Functionalities.jsx';
 import { Destacados } from '../components/Destacados.jsx';
 import SubNav from '../components/SubNav.jsx';
+import { Mosaico } from '../components/Mosaico.jsx';
 import { DICTIONARIES } from '../i18n/I18nContext.jsx';
 import { idiomaDe } from '../i18n/config';
 
 const lang = idiomaDe(Astro.currentLocale) as keyof typeof DICTIONARIES;
 // Atajos de la barra de secciones, en el orden de la página.
 const { secciones } = DICTIONARIES[lang].header;
-const atajos = (['impacto', 'funcionalidades', 'beneficios', 'instalar', 'contacto'] as const).map((id) => ({ id, label: secciones[id] }));
+const atajos = (['impacto', 'funcionalidades', 'herramientas', 'beneficios', 'instalar', 'contacto'] as const).map((id) => ({ id, label: secciones[id] }));
 ---
 
 <BaseLayout>
@@ -88,6 +89,8 @@ const atajos = (['impacto', 'funcionalidades', 'beneficios', 'instalar', 'contac
        del menú, la página cambia de alto en el medio y se llega a otro lado
        (y "Por qué Rinde Plus" queda fuera de pantalla sin activarse). -->
   <Functionalities client:load lang={lang} />
+  <!-- Mosaico de herramientas, con piezas de la plataforma. -->
+  <Mosaico lang={lang} />
   <Benefits client:visible lang={lang} />
   <InstallApp lang={lang} />
   <!-- El contacto cierra todas las páginas. -->
