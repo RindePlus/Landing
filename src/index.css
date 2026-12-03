@@ -1,12 +1,13 @@
-/* Fuentes alojadas en el sitio (public/fonts/, licencia OFL), las mismas de
-   la landing de VigIA: Inter para títulos, IBM Plex Sans para el texto y
-   Chivo Mono para cifras. Variables (un archivo cubre todos los pesos) y sólo con los juegos
+/* Fuentes alojadas en el sitio (public/fonts/, licencia OFL): Inter para
+   títulos y texto, la misma de la Plataforma (v2), y Chivo Mono para las
+   cifras. Variables (un archivo cubre todos los pesos) y sólo con los juegos
    latin y latin-ext. El navegador baja cada archivo sólo si la página usa
-   algún carácter de su rango; IBM Plex Sans e Inter latin se precargan en
-   BaseLayout.astro. */
+   algún carácter de su rango; Inter latin se precarga en BaseLayout.astro.
+   (IBM Plex Sans queda en public/fonts sólo para scripts/og/generar.py.) */
 /* Aileron, la fuente del manual de marca (licencia CC0, en public/fonts).
-   Derecha en títulos y botones; la itálica del manual (la del logo) sólo en
-   los títulos grandes que la piden con font-style: italic. */
+   Como en la Plataforma, sólo su itálica (la del logo) y sólo en los títulos
+   grandes de marca (--font-marca con font-style: italic): «Hablemos de tus
+   lotes», «Somos Rinde Plus». */
 @font-face {
   font-family: 'Aileron';
   font-style: normal;
@@ -56,22 +57,6 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: 'IBM Plex Sans';
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url('/fonts/ibm-plex-sans-latin-ext.woff2') format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-@font-face {
-  font-family: 'IBM Plex Sans';
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url('/fonts/ibm-plex-sans-latin.woff2') format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
   font-family: 'Chivo Mono';
   font-style: normal;
   font-weight: 400 500;
@@ -95,28 +80,31 @@
   --bg-main: var(--gh-canvas);
   --radius-md: var(--gh-radius-card);
 
-  --font-heading: 'Aileron', 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --font-body: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  /* Inter en todo, como la Plataforma (v2). */
+  --font-heading: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-marca: 'Aileron', 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-data: 'Chivo Mono', ui-monospace, 'SFMono-Regular', monospace;
 
   /* ============================================================
-     Paleta (la de VigIA, con la marca de Rinde Plus): fondo piedra,
-     tinta azul casi negra y la marca en azul y amarillo, los colores
-     del logo. Los nombres --gh-* quedan por compatibilidad.
+     Paleta: los neutros de la Plataforma (v2, gris pizarra frío, estética
+     GitHub: frontend/src/app/v2-theme.css en el repo RindePlus) con la
+     marca de la landing en azul y amarillo, los colores del logo. Los
+     nombres --gh-* quedan por compatibilidad.
      ============================================================ */
-  --gh-canvas: #f3f2ee;
-  --gh-surface: #fbfaf8;
-  --gh-surface-2: #e9e7e1;
+  --gh-canvas: #f6f8fa;
+  --gh-surface: #ffffff;
+  --gh-surface-2: #eef2f6;
   /* Tarjetas de vidrio (Qué hace, la app, Hablemos): casi blancas, con
      desenfoque y sin borde, para que no se pierdan sobre el fondo. */
   --rp-vidrio: color-mix(in srgb, #ffffff 78%, transparent);
-  --gh-border: #d8d5cd;
-  --gh-border-muted: #e4e1da;
-  --gh-border-strong: #b1ada3;
-  --gh-fg: #161b24;
-  /* Grises firmes (8:1 y 6,2:1 sobre el fondo): se leen también al sol. */
-  --gh-fg-muted: #424956;
-  --gh-fg-subtle: #525a68;
+  --gh-border: #e2e8f0;
+  --gh-border-muted: #edf1f5;
+  --gh-border-strong: #cbd5e1;
+  --gh-fg: #0f172a;
+  /* Grises firmes (7,2:1 y 4,9:1 sobre el fondo): se leen también al sol. */
+  --gh-fg-muted: #475569;
+  --gh-fg-subtle: #5b6779;
   /* Acento de interacción (enlaces, foco, hover): el azul del logo, un
      punto más oscuro para que pase AA como texto chico. */
   --gh-accent: #1a56cc;
@@ -125,7 +113,7 @@
   --gh-accent-fg: #fbfaf8;
   /* Botón principal: tinta sobre papel, como en VigIA. */
   --gh-accent-emphasis: var(--gh-fg);
-  --gh-accent-emphasis-hover: #2b3342;
+  --gh-accent-emphasis-hover: #1e293b;
   /* Colores con significado agronómico (no son de marca). */
   --gh-detail-green: #3b6e25;       /* cultivo a salvo, grano */
   --gh-detail-green-soft: #e3ecdc;
@@ -136,9 +124,12 @@
      control anidado con padding va con este radio menos el padding. */
   --gh-radius-btn: 10px;
   --gh-radius-card: 12px;
-  --gh-shadow-sm: 0 1px 0 rgba(22, 27, 36, 0.04);
-  --gh-shadow-card: 0 1px 3px rgba(22, 27, 36, 0.1), 0 1px 2px rgba(22, 27, 36, 0.05);
-  --gh-shadow-overlay: 0 8px 24px rgba(22, 27, 36, 0.12);
+  /* Como en la Plataforma: lo que está sobre la página no lleva sombra, se
+     separa con el borde; sólo lo que flota (menús, paneles del header,
+     la barra de secciones) usa la sombra de overlay (--shadow-float). */
+  --gh-shadow-sm: none;
+  --gh-shadow-card: none;
+  --gh-shadow-overlay: 0 8px 24px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.06);
 
   /* ============================================================
      Marca Rinde Plus
@@ -160,8 +151,8 @@
   --rp-on-marino-muted: rgb(255 255 255 / 0.85);
   --rp-on-marino-subtle: rgb(255 255 255 / 0.8);
   --rp-on-marino-accent: var(--rp-amarillo);
-  --rp-on-marino-line: rgba(236, 232, 223, 0.18);
-  --rp-on-marino-line-strong: rgba(236, 232, 223, 0.34);
+  --rp-on-marino-line: rgba(255, 255, 255, 0.18);
+  --rp-on-marino-line-strong: rgba(255, 255, 255, 0.34);
   /* Otros colores con significado: agua y carbono en el suelo. */
   --rp-agua: #2a6f73;
   --rp-carbono: #7a4b26;
@@ -232,33 +223,34 @@
 /* Modo oscuro: BaseLayout.astro fija data-rp-theme en <html> antes del primer
    paint (sin flash) y useRpTheme lo actualiza al usar el toggle. */
 [data-rp-theme="dark"] {
-  --gh-canvas: #181818;
-  --gh-surface: #1f1f1f;
-  --gh-surface-2: #272727;
-  --rp-vidrio: color-mix(in srgb, #2a2a2a 80%, transparent);
-  --gh-border: #313131;
-  --gh-border-muted: #272727;
-  --gh-border-strong: #6b675f;
-  --gh-fg: #ece8df;
-  --gh-fg-muted: #aaa69c;
-  --gh-fg-subtle: #97938a;
+  /* El oscuro de la Plataforma (GitHub dark). */
+  --gh-canvas: #0d1117;
+  --gh-surface: #161b22;
+  --gh-surface-2: #21262d;
+  --rp-vidrio: color-mix(in srgb, #161b22 82%, transparent);
+  --gh-border: #30363d;
+  --gh-border-muted: #21262d;
+  --gh-border-strong: #3d444d;
+  --gh-fg: #e6edf3;
+  --gh-fg-muted: #9ea7b3;
+  --gh-fg-subtle: #8b949e;
   --gh-accent: #8fb0ef;
   --gh-accent-hover: #a9c3f4;
-  --gh-accent-soft: #1a2233;
+  --gh-accent-soft: #172440;
   --gh-accent-fg: #131209;
   --gh-accent-emphasis: var(--gh-fg);
-  --gh-accent-emphasis-hover: #d6d1c6;
+  --gh-accent-emphasis-hover: #c9d1d9;
   --gh-detail-green: #93c46b;
   --gh-detail-green-soft: #1d2a16;
   --gh-detail-yellow-strong: #e0a84a;
   --gh-danger: #ff8a7a;
-  --gh-shadow-sm: 0 0 0 1px rgba(0, 0, 0, 0.2);
-  --gh-shadow-card: 0 1px 3px rgba(0, 0, 0, 0.5);
-  --gh-shadow-overlay: 0 8px 24px rgba(0, 0, 0, 0.7);
+  --gh-shadow-sm: none;
+  --gh-shadow-card: none;
+  --gh-shadow-overlay: 0 10px 28px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.35);
 
   /* En oscuro el marino como texto pasa a blanco cálido; como fondo, el
      azul del logo apagado: se separa del negro de la página sin encandilar. */
-  --rp-marino: #ece8df;
+  --rp-marino: #e6edf3;
   --rp-marino-bg: #1b3674;
   --rp-azul: #5890f0;
   --rp-agua: #6fbfbf;
@@ -429,12 +421,4 @@ img {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-}
-
-/* Prueba de Aileron: el espaciado negativo de los títulos estaba pensado
-   para Inter; con Aileron junta las palabras. Si se vuelve a Inter, borrar
-   este bloque junto con los @font-face de Aileron. */
-h1, h2, h3, h4 {
-  letter-spacing: -0.01em !important;
-  word-spacing: 0.08em;
 }

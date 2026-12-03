@@ -210,7 +210,7 @@
    una grilla con tres azules (más oscuro, más dosis) en vez de un lavado
    celeste parejo. Se cargan de a columnas, como pasadas. */
 .rp-esc__celdas-fondo { fill: #ffffff; opacity: 0; }
-[data-rp-theme='dark'] .rp-esc__celdas-fondo { fill: #1f1f1f; }
+[data-rp-theme='dark'] .rp-esc__celdas-fondo { fill: #161b22; }
 
 .rp-lote[data-escena='fertilizar'] .rp-esc__celdas-fondo {
   animation: rp-esc-celdas-fondo 6s ease-out 0.2s both;
@@ -419,12 +419,12 @@
 }
 
 /* ---- Oscuro: los blancos de las escenas, más suaves ---- */
-[data-rp-theme='dark'] .rp-esc__ambiente { fill: #ece8df; }
+[data-rp-theme='dark'] .rp-esc__ambiente { fill: #e6edf3; }
 [data-rp-theme='dark'] .rp-esc__borde,
 [data-rp-theme='dark'] .rp-esc__muestra-anillo,
 [data-rp-theme='dark'] .rp-esc__vaho,
 [data-rp-theme='dark'] .rp-esc__gota,
-[data-rp-theme='dark'] .rp-lote__rafaga { stroke: #ece8df; }
+[data-rp-theme='dark'] .rp-lote__rafaga { stroke: #e6edf3; }
 
 @media (prefers-reduced-motion: reduce) {
   .rp-esc,

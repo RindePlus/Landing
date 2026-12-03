@@ -9,9 +9,16 @@ import Clientes from '../components/TrustedCompanies.jsx';
 import { CampoHero } from '../components/LotesMosaic.jsx';
 import ImpactSection from '../components/ImpactSection.jsx';
 import Functionalities from '../components/Functionalities.jsx';
+import { Destacados } from '../components/Destacados.jsx';
+import SubNav from '../components/SubNav.jsx';
+import { Mosaico } from '../components/Mosaico.jsx';
+import { DICTIONARIES } from '../i18n/I18nContext.jsx';
 import { idiomaDe } from '../i18n/config';
 
-const lang = idiomaDe(Astro.currentLocale);
+const lang = idiomaDe(Astro.currentLocale) as keyof typeof DICTIONARIES;
+// Atajos de la barra de secciones, en el orden de la página.
+const { secciones } = DICTIONARIES[lang].header;
+const atajos = (['impacto', 'funcionalidades', 'herramientas', 'beneficios', 'instalar', 'contacto'] as const).map((id) => ({ id, label: secciones[id] }));
 ---
 
 <BaseLayout>
@@ -69,6 +76,9 @@ const lang = idiomaDe(Astro.currentLocale);
       }
     })();
   </script>
+  <!-- Lo que hoy se quiere dar a conocer (hoy, Rinde Plus en tu IA).
+       Estático, sin JS. -->
+  <Destacados lang={lang} />
   <!-- client:load por lo mismo que Functionalities (abajo): al hidratarse,
        Impacto fija su alto (--alto-impacto, el de la tabla más alta) y crece.
        Si pasa en medio de un salto del menú, Contacto queda más abajo. -->
@@ -79,9 +89,14 @@ const lang = idiomaDe(Astro.currentLocale);
        del menú, la página cambia de alto en el medio y se llega a otro lado
        (y "Por qué Rinde Plus" queda fuera de pantalla sin activarse). -->
   <Functionalities client:load lang={lang} />
+  <!-- Mosaico de herramientas, con piezas de la plataforma. -->
+  <Mosaico lang={lang} />
   <Benefits client:visible lang={lang} />
-  <CtaFinal lang={lang} />
   <InstallApp lang={lang} />
+  <!-- El contacto cierra todas las páginas. -->
+  <CtaFinal lang={lang} />
+  <!-- Barra de secciones: aparece al dejar atrás el hero. -->
+  <SubNav client:idle lang={lang} items={atajos} />
 </BaseLayout>
 
 <!-- Escenas del lote del hero (doc/ANIMACION_LOTE.md). -->

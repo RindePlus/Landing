@@ -1,0 +1,63 @@
+---
+// Páginas de Producto y Recursos (Rinde Plus en tu IA, Herramientas, Uso
+// de la plataforma, Novedades), iguales en los tres idiomas: cada página de
+// src/pages la usa con su `pagina`. Estáticas salvo la barra de secciones
+// (SubNav, isla). Terminan en «Hablemos de tus lotes», como Nosotros y
+// Educación.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { IaPage, HerramientasPage, GuiaPage, NovedadesPage } from '../components/ProductoPages.jsx';
+import SubNav from '../components/SubNav.jsx';
+import { CtaFinal } from '../components/HomePage.jsx';
+import { DICTIONARIES } from '../i18n/I18nContext.jsx';
+import { GUIA_PATH, HERRAMIENTAS_PATH, IA_PATH, NOVEDADES_PATH, idiomaDe } from '../i18n/config';
+
+interface Props {
+  pagina: 'ia' | 'herramientas' | 'guia' | 'novedades';
+}
+
+const { pagina } = Astro.props;
+const lang = idiomaDe(Astro.currentLocale) as keyof typeof DICTIONARIES;
+const textos = DICTIONARIES[lang].paginas;
+const t = textos[pagina];
+
+const PATHS = { ia: IA_PATH, herramientas: HERRAMIENTAS_PATH, guia: GUIA_PATH, novedades: NOVEDADES_PATH };
+const VISTAS = { ia: IaPage, herramientas: HerramientasPage, guia: GuiaPage, novedades: NovedadesPage };
+const Vista = VISTAS[pagina];
+
+// Atajos de la barra de secciones: las secciones de la página (en
+// Herramientas, sus grupos). Novedades es una sola lista: sin barra.
+const atajos =
+  pagina === 'herramientas'
+    ? textos.herramientas.grupos.map((g) => ({ id: g.id, label: g.titulo }))
+    : pagina === 'novedades'
+      ? []
+      : Object.entries(textos[pagina].secciones).map(([id, label]) => ({ id, label }));
+---
+
+<BaseLayout title={t.meta.title} description={t.meta.description} paths={PATHS[pagina]}>
+  <Vista lang={lang} />
+  <CtaFinal lang={lang} />
+  {atajos.length > 0 && <SubNav client:idle lang={lang} items={atajos} />}
+</BaseLayout>
+
+{pagina === 'ia' && (
+  <script>
+    // Copiar la dirección del conector (botón data-copiar de
+    // ProductoPages.jsx): cambia la palabra un momento para confirmar.
+    document.querySelectorAll<HTMLButtonElement>('[data-copiar]').forEach((boton) => {
+      const etiqueta = boton.querySelector('span');
+      const original = etiqueta?.textContent ?? '';
+      boton.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(boton.dataset.copiar ?? '');
+          if (etiqueta) etiqueta.textContent = boton.dataset.copiado ?? original;
+          window.setTimeout(() => {
+            if (etiqueta) etiqueta.textContent = original;
+          }, 1800);
+        } catch {
+          // Sin permiso de portapapeles: la dirección queda a la vista para copiarla a mano.
+        }
+      });
+    });
+  </script>
+)}

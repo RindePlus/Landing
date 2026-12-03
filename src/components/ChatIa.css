@@ -1,0 +1,95 @@
+/* Conversación de ejemplo con la IA (ChatIa.jsx), como un chat cualquiera:
+   la pregunta en una burbuja gris a la derecha, la respuesta como texto
+   corrido (sin burbuja), la consulta a Rinde Plus como una línea plegada y
+   chica, y la caja para responder abajo. Con los tokens de la página. */
+.rp-chat {
+  display: grid;
+  gap: var(--space-300);
+  width: 100%;
+  padding: var(--space-300);
+  border: 1px solid var(--gh-border);
+  border-radius: var(--gh-radius-card);
+  background: var(--gh-surface);
+  color: var(--gh-fg);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  text-align: left;
+}
+
+.rp-chat p,
+.rp-chat ul { margin: 0; }
+
+.rp-chat__hilo { display: grid; gap: var(--space-200); }
+
+.rp-chat__usuario {
+  justify-self: end;
+  max-width: 82%;
+  padding: var(--space-75) var(--space-200);
+  border-radius: 18px;
+  background: var(--gh-surface-2);
+  color: var(--gh-fg);
+}
+
+.rp-chat__ia { display: grid; gap: var(--space-75); }
+
+.rp-chat__ia ul {
+  display: grid;
+  gap: 2px;
+  padding-left: 1.2em;
+}
+
+.rp-chat__ia li::marker { color: var(--gh-fg-subtle); }
+.rp-chat__ia strong { font-weight: 600; }
+
+/* La consulta a Rinde Plus, plegada: así la muestran los chats cuando la
+   IA usa un conector. */
+.rp-chat__herramienta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-50);
+  justify-self: start;
+  color: var(--gh-fg-subtle);
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
+}
+
+.rp-chat__herramienta img { width: 13px; height: auto; }
+.rp-chat__herramienta svg { width: 12px; height: 12px; }
+
+/* Caja para responder. */
+.rp-chat__caja {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-100);
+  padding: var(--space-75) var(--space-75) var(--space-75) var(--space-200);
+  border: 1px solid var(--gh-border);
+  border-radius: 20px;
+  background: var(--gh-canvas);
+  color: var(--gh-fg-subtle);
+}
+
+.rp-chat__enviar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--gh-fg);
+  color: var(--gh-surface);
+}
+
+.rp-chat__enviar svg { width: 14px; height: 14px; }
+
+/* Versión chica: la del panel Producto del header. */
+.rp-chat--compacto {
+  gap: var(--space-100);
+  padding: var(--space-200);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+.rp-chat--compacto .rp-chat__hilo { gap: var(--space-100); }
+.rp-chat--compacto .rp-chat__usuario { max-width: 90%; padding: 6px var(--space-100); border-radius: 14px; }

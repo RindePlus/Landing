@@ -53,3 +53,32 @@ export const EDUCACION_PATH = {
 
 // Idioma de la página a partir de Astro.currentLocale.
 export const idiomaDe = (locale) => (LOCALES.includes(locale) ? locale : DEFAULT_LOCALE);
+
+// Páginas del menú Producto y Recursos (header), con el slug traducido.
+export const IA_PATH = {
+  es: '/ia/',
+  en: '/en/ai/',
+  pt: '/pt/ia/',
+};
+
+export const HERRAMIENTAS_PATH = {
+  es: '/herramientas/',
+  en: '/en/tools/',
+  pt: '/pt/ferramentas/',
+};
+
+export const GUIA_PATH = {
+  es: '/guia/',
+  en: '/en/guide/',
+  pt: '/pt/guia/',
+};
+
+// Novedades: en pausa. La página no se publica (no hay archivo en
+// src/pages) ni aparece en el header, pero quedan el componente
+// (NovedadesPage en ProductoPages.jsx) y sus textos para retomarla: basta
+// con volver a crear src/pages/novedades/index.astro y sus traducciones.
+export const NOVEDADES_PATH = {
+  es: '/novedades/',
+  en: '/en/whats-new/',
+  pt: '/pt/novidades/',
+};

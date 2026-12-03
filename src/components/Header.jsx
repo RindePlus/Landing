@@ -1,29 +1,102 @@
-import { useState, useRef, useEffect, useMemo } from 'react';
+import { useState, useRef, useEffect, useLayoutEffect, useCallback } from 'react';
 import { LuLogIn } from 'react-icons/lu';
-import { PiSun, PiMoon, PiCaretDown, PiCheck, PiWhatsappLogo } from 'react-icons/pi';
+import {
+  PiSun,
+  PiMoon,
+  PiCaretDown,
+  PiCheck,
+  PiWhatsappLogo,
+  PiArrowRight,
+  PiCalendarCheck,
+  PiSquaresFour,
+  PiSparkle,
+  PiChartLineUp,
+  PiBookOpenText,
+  PiGraduationCap,
+  PiDeviceMobile,
+  PiUsersThree,
+  PiStar,
+  PiCopy,
+  PiEnvelopeSimple,
+  PiInstagramLogo,
+  PiMapPin,
+  PiBooks,
+} from 'react-icons/pi';
 import rindeplusLogo from '../assets/rindeplus-logo-light.webp';
 import rindeplusLogoDark from '../assets/rindeplus-logo-dark.webp';
 import { LOGIN_URL } from '../data/links';
-import { whatsappUrl } from '../data/social';
+import { ADDRESS, EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL, MAPS_URL, whatsappUrl } from '../data/social';
 import { urlDe } from '../data/imagen';
 import { useRpTheme } from '../hooks/useRpTheme';
 import { conIdioma, useI18n } from '../i18n/I18nContext';
-import { EDUCACION_PATH, HOME_PATH, LOCALES, LOCALE_LABELS, NOSOTROS_PATH } from '../i18n/config';
+import {
+  EDUCACION_PATH,
+  GUIA_PATH,
+  HERRAMIENTAS_PATH,
+  HOME_PATH,
+  IA_PATH,
+  LOCALES,
+  LOCALE_LABELS,
+  NOSOTROS_PATH,
+} from '../i18n/config';
+import { ChatIa } from './ChatIa';
+import { irA } from '../scripts/irA';
 import './Header.css';
 
-// Header con la estética de la landing de VigIA: menú a la izquierda, logo
-// al centro y acciones a la derecha. Arriba de todo es transparente; al
-// bajar toma un fondo translúcido con una línea fina, se oculta al seguir
+// Header: Producto ▾ y Recursos ▾ (paneles a lo Notion) y Nosotros a la
+// izquierda, el logo al centro, Contacto y las acciones a la derecha. Las
+// secciones de cada página no van acá sino en la barra de secciones
+// (SubNav.jsx), que aparece al bajar: así se suman páginas sin que el
+// header se quede sin lugar. Arriba de todo es vidrio; se oculta al seguir
 // bajando y vuelve al subir un tramo sostenido (no con un toque sin querer).
 const HIDE_DISTANCE = 120;
 const SHOW_DISTANCE = 120;
 const TOP_ZONE = 160;
+// Paneles: se abren al apoyar el mouse un instante y se cierran al salir,
+// con un margen para cruzar del botón al panel sin que se cierre.
+const ABRIR_MS = 90;
+const CERRAR_MS = 180;
+// Con un panel abierto, pasar por encima del otro menú no lo cambia en el
+// acto: hay que quedarse un momento. Así se puede bajar en diagonal hasta
+// el panel cruzando el otro botón.
+const CAMBIAR_MS = 220;
+// Un giro de la rueda del mouse hacia arriba trae el header de vuelta (un
+// solo evento grande y aislado). En un pad los eventos son chicos y
+// seguidos: ahí sigue mandando SHOW_DISTANCE.
+const GIRO_RUEDA_MIN = 50;
+const PAUSA_RUEDA_MS = 150;
+
+// Adónde lleva cada entrada de los menús, y su ícono (sólo en el drawer
+// del celular). `seccion`: una sección de la home (se arma con el prefijo
+// `inicio`); `ruta`: una página. Cada destino aparece una sola vez.
+const DESTINOS = {
+  campania: { seccion: 'funcionalidades', icono: PiCalendarCheck },
+  herramientas: { ruta: HERRAMIENTAS_PATH, icono: PiSquaresFour },
+  ia: { ruta: IA_PATH, icono: PiSparkle },
+  impacto: { seccion: 'impacto', icono: PiChartLineUp },
+  guia: { ruta: GUIA_PATH, icono: PiBookOpenText },
+  educacion: { ruta: EDUCACION_PATH, icono: PiGraduationCap },
+  instalar: { seccion: 'instalar', icono: PiDeviceMobile },
+  beneficios: { seccion: 'beneficios', icono: PiStar },
+  nosotros: { ruta: NOSOTROS_PATH, icono: PiUsersThree },
+};
+
+const Icono = ({ clave }) => {
+  const I = DESTINOS[clave].icono;
+  return <I aria-hidden="true" />;
+};
+
+// Qué menú se marca en cada página.
+const MENU_DE_PAGINA = {
+  producto: [IA_PATH],
+  herramientas: [HERRAMIENTAS_PATH],
+  recursos: [GUIA_PATH, EDUCACION_PATH],
+};
 
 // Selector de idioma: cada opción es un enlace a esta misma página en el
-// otro idioma (la home o la política de privacidad).
-// Antes de salir guarda la sección visible y cuánto se había leído de ella;
-// BaseLayout la recupera en la página nueva, así el cambio no lleva arriba
-// de todo.
+// otro idioma. Antes de salir guarda la sección visible y cuánto se había
+// leído de ella; BaseLayout la recupera en la página nueva, así el cambio
+// no lleva arriba de todo.
 const guardarPosicion = (destino) => {
   const secciones = [...document.querySelectorAll('section[id], footer[id]')];
   let actual = null;
@@ -45,52 +118,118 @@ const guardarPosicion = (destino) => {
 
 // `rutas`: la página actual en cada idioma (el selector lleva ahí).
 // `inicio`: prefijo de los enlaces a secciones; vacío en la home, la home
-// del idioma en las demás páginas (la política de privacidad).
+// del idioma en las demás páginas.
 const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
   const { locale, dict } = useI18n();
   const t = dict.header;
   const { theme, toggleTheme } = useRpTheme();
-  // Sin «Inicio»: el logo del centro ya lleva arriba de todo.
-  // Educación y Nosotros son páginas (`href` propio): se marcan cuando se
-  // está en ellas. Las demás son secciones de la home.
-  const menuItems = useMemo(
-    () => [
-      { label: t.nav.impact, id: 'impacto' },
-      { label: t.nav.campaign, id: 'funcionalidades' },
-      { label: t.nav.why, id: 'beneficios' },
-      { label: t.nav.learn, page: 'educacion', href: EDUCACION_PATH[locale], actual: rutas[locale] === EDUCACION_PATH[locale] },
-      { label: t.nav.about, page: 'nosotros', href: NOSOTROS_PATH[locale], actual: rutas[locale] === NOSOTROS_PATH[locale] },
-      { label: t.nav.contact, id: 'contacto' },
-    ],
-    [t, locale, rutas],
-  );
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isHidden, setIsHidden] = useState(false);
-  // Scroll que hace el menú al ir a una sección: el header queda visible,
-  // vaya hacia abajo o hacia arriba (se acaba de usar el menú; el subrayado
-  // confirma dónde se llegó). Vuelve a esconderse si después se baja a mano.
-  const navegando = useRef(false);
-  const finNavegar = useRef(0);
   const [isScrolled, setIsScrolled] = useState(false);
   // Sobre las bandas oscuras ([data-fondo-oscuro], el footer) el fondo
   // translúcido pasa a casi opaco, para que se lean logo y menú.
   const [sobreOscuro, setSobreOscuro] = useState(false);
-  // Sección en la que está parado el usuario: se marca debajo del enlace.
-  const [activeId, setActiveId] = useState(null);
   const [isLangOpen, setIsLangOpen] = useState(false);
+  // Panel abierto en escritorio: 'producto', 'herramientas', 'recursos',
+  // 'contacto' o null.
+  const [panel, setPanel] = useState(null);
   const headerRef = useRef(null);
   const langRef = useRef(null);
+  const temporizador = useRef(0);
+  // Scroll que hace la página sola o un enlace del header: no muestra ni
+  // oculta el header.
+  const navegando = useRef(false);
+  const finNavegar = useRef(0);
 
-  // Cierra el drawer de celular al tocar fuera del header.
+  const aqui = rutas[locale];
+  const enPagina = (paths) => paths.some((p) => p[locale] === aqui);
+
+  const href = (clave) => {
+    const d = DESTINOS[clave];
+    return d.ruta ? d.ruta[locale] : `${inicio}#${d.seccion}`;
+  };
+
+  // ---- Paneles ----
+  const programar = useCallback((fn, ms) => {
+    window.clearTimeout(temporizador.current);
+    temporizador.current = window.setTimeout(fn, ms);
+  }, []);
+  const cerrarPanel = useCallback(() => {
+    window.clearTimeout(temporizador.current);
+    setPanel(null);
+  }, []);
+  useEffect(() => () => window.clearTimeout(temporizador.current), []);
+
+  // Mouse: abre al apoyarse. Con el otro panel abierto, cambia sólo si el
+  // mouse se queda en el botón (CAMBIAR_MS), no al cruzarlo de pasada.
+  const alEntrar = (nombre) => (event) => {
+    if (event.pointerType !== 'mouse') return;
+    if (panel === nombre) {
+      window.clearTimeout(temporizador.current);
+      return;
+    }
+    programar(() => setPanel(nombre), panel ? CAMBIAR_MS : ABRIR_MS);
+  };
+  const alSalir = (event) => {
+    if (event.pointerType !== 'mouse') return;
+    programar(() => setPanel(null), CERRAR_MS);
+  };
+  const alQuedarse = () => window.clearTimeout(temporizador.current);
+
+  // El panel se abre debajo de su menú, alineado a la izquierda con él. Si
+  // no entra a la derecha (Contacto), se corre hacia la izquierda.
+  const panelRef = useRef(null);
+  const [posPanel, setPosPanel] = useState(12);
+  useLayoutEffect(() => {
+    if (!panel) return undefined;
+    const ubicar = () => {
+      const boton = document.getElementById(`header-btn-${panel}`);
+      const caja = panelRef.current;
+      if (!boton || !caja) return;
+      const b = boton.getBoundingClientRect();
+      const margen = 12;
+      const x = Math.max(margen, Math.min(b.left - 8, window.innerWidth - caja.offsetWidth - margen));
+      setPosPanel(x);
+    };
+    ubicar();
+    window.addEventListener('resize', ubicar);
+    return () => window.removeEventListener('resize', ubicar);
+  }, [panel]);
+
+  // Escape y click fuera cierran el panel; Escape devuelve el foco al botón.
+  useEffect(() => {
+    if (!panel) return undefined;
+    const handleKey = (event) => {
+      if (event.key !== 'Escape') return;
+      document.getElementById(`header-btn-${panel}`)?.focus();
+      cerrarPanel();
+    };
+    const handlePointerDown = (event) => {
+      if (headerRef.current && !headerRef.current.contains(event.target)) cerrarPanel();
+    };
+    document.addEventListener('keydown', handleKey);
+    document.addEventListener('pointerdown', handlePointerDown);
+    return () => {
+      document.removeEventListener('keydown', handleKey);
+      document.removeEventListener('pointerdown', handlePointerDown);
+    };
+  }, [panel, cerrarPanel]);
+
+  // Cierra el drawer de celular al tocar fuera del header o con Escape.
   useEffect(() => {
     if (!isMenuOpen) return undefined;
     const handlePointerDown = (event) => {
-      if (headerRef.current && !headerRef.current.contains(event.target)) {
-        setIsMenuOpen(false);
-      }
+      if (headerRef.current && !headerRef.current.contains(event.target)) setIsMenuOpen(false);
+    };
+    const handleKey = (event) => {
+      if (event.key === 'Escape') setIsMenuOpen(false);
     };
     document.addEventListener('pointerdown', handlePointerDown);
-    return () => document.removeEventListener('pointerdown', handlePointerDown);
+    document.addEventListener('keydown', handleKey);
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('keydown', handleKey);
+    };
   }, [isMenuOpen]);
 
   // Cierra el selector de idioma al tocar fuera o con Escape.
@@ -110,37 +249,26 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
     };
   }, [isLangOpen]);
 
-  // Ocultar al bajar / mostrar al subir, fondo al bajar, sección activa y
-  // alto del header (--alto-header, para scroll-margin-top en index.css).
-  // Tanto para ocultarse como para volver exige un recorrido sostenido en
-  // esa dirección: un scroll corto sin querer no lo mueve.
+  // La barra de secciones (SubNav) se acomoda según el header esté a la
+  // vista o no: se avisa con una clase en <html>.
+  useEffect(() => {
+    document.documentElement.classList.toggle('rp-header-oculto', isHidden && !isMenuOpen);
+  }, [isHidden, isMenuOpen]);
+
+  // Ocultar al bajar / mostrar al subir, fondo al bajar y alto del header
+  // (--alto-header, para scroll-margin-top y la barra de secciones). Tanto
+  // para ocultarse como para volver exige un recorrido sostenido en esa
+  // dirección: un scroll corto sin querer no lo mueve.
   useEffect(() => {
     let lastY = window.scrollY;
-    let anchorY = lastY; // donde empezó el tramo actual en una misma dirección
+    let anchorY = lastY;
     let direction = 0;
     let ticking = false;
-
-    const secciones = menuItems
-      .filter((item) => item.id)
-      .map((item) => ({ id: item.id, el: document.getElementById(item.id) }))
-      .filter((s) => s.el);
-
-    // Activa: la sección del menú que cruza el 35 % de la ventana (si se
-    // superponen, la de más abajo, que es la que va entrando). En las que no
-    // están en el menú (contacto, app, footer) no se marca ninguna.
-    const seccionActiva = () => {
-      const linea = window.innerHeight * 0.35;
-      const activa = secciones.findLast((s) => {
-        const r = s.el.getBoundingClientRect();
-        return r.top <= linea && r.bottom > linea;
-      });
-      return activa ? activa.id : null;
-    };
 
     const update = () => {
       const y = window.scrollY;
       setIsScrolled(y > 8);
-      const alto = headerRef.current?.offsetHeight ?? 80;
+      const alto = headerRef.current?.offsetHeight ?? 64;
       document.documentElement.style.setProperty('--alto-header', `${alto}px`);
       setSobreOscuro(
         [...document.querySelectorAll('[data-fondo-oscuro]')].some((el) => {
@@ -148,11 +276,8 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
           return r.top < alto && r.bottom > 0;
         }),
       );
-      setActiveId(seccionActiva());
 
       if (navegando.current) {
-        // El tramo se mide de nuevo desde donde termine el viaje; termina
-        // cuando el scroll se queda quieto un momento.
         direction = 0;
         anchorY = y;
         lastY = y;
@@ -172,6 +297,7 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
         setIsHidden(false);
       } else if (direction > 0 && travelled >= HIDE_DISTANCE) {
         setIsHidden(true);
+        setPanel(null);
       } else if (direction < 0 && travelled >= SHOW_DISTANCE) {
         setIsHidden(false);
       }
@@ -185,29 +311,52 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
       window.requestAnimationFrame(update);
     };
 
-    // Scroll que hace la página sola (rp:scroll-propio; por ejemplo Impacto
-    // al cerrar su tabla fuera de la vista): como el del menú, no muestra
-    // ni oculta el header.
+    // Scroll que hace la página sola (rp:scroll-propio: Impacto al cerrar su
+    // tabla, la barra de secciones al ir a una): no muestra ni oculta el
+    // header.
     const scrollPropio = () => {
       navegando.current = true;
       window.clearTimeout(finNavegar.current);
       finNavegar.current = window.setTimeout(() => { navegando.current = false; }, 300);
     };
 
+    // Un giro de rueda hacia arriba, grande y después de una pausa (un
+    // mouse, no un pad), trae el header de vuelta sin esperar el tramo.
+    let ultimaRueda = 0;
+    const handleWheel = (event) => {
+      const ahora = event.timeStamp;
+      const aislado = ahora - ultimaRueda > PAUSA_RUEDA_MS;
+      ultimaRueda = ahora;
+      if (event.deltaY >= 0 || !aislado || navegando.current) return;
+      const giro = event.deltaMode !== 0 || Math.abs(event.deltaY) >= GIRO_RUEDA_MIN;
+      if (!giro || window.scrollY < TOP_ZONE) return;
+      direction = -1;
+      anchorY = window.scrollY;
+      setIsHidden(false);
+    };
+
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('resize', handleScroll, { passive: true });
+    // Al ir a una sección (src/scripts/irA.js) el header queda a la vista.
+    const mostrar = () => {
+      direction = 0;
+      anchorY = window.scrollY;
+      setIsHidden(false);
+    };
     window.addEventListener('rp:scroll-propio', scrollPropio);
-    update(); // estado correcto si la página carga ya scrolleada
+    window.addEventListener('rp:mostrar-header', mostrar);
+    window.addEventListener('wheel', handleWheel, { passive: true });
+    update();
     return () => {
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleScroll);
       window.removeEventListener('rp:scroll-propio', scrollPropio);
+      window.removeEventListener('rp:mostrar-header', mostrar);
+      window.removeEventListener('wheel', handleWheel);
       window.clearTimeout(finNavegar.current);
     };
-  }, [menuItems]);
+  }, []);
 
-  // Elegir un idioma (menú de escritorio o fila del drawer): si es el
-  // actual no navega; si no, guarda dónde se estaba leyendo.
   const elegirIdioma = (event, code) => {
     setIsLangOpen(false);
     setIsMenuOpen(false);
@@ -218,73 +367,328 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
     guardarPosicion(rutas[code]);
   };
 
-  const irASeccion = (event, item) => {
+  // Enlace del header a una sección: cierra menús y, si la sección está en
+  // esta misma página (Contacto: las páginas internas terminan en
+  // «Hablemos de tus lotes»), baja ahí sin recargar.
+  const irASeccion = (event, seccion) => {
     setIsMenuOpen(false);
-    setIsHidden(false);
-    navegando.current = true;
-    // Si ya estaba ahí y no hay scroll, se suelta igual.
-    window.clearTimeout(finNavegar.current);
-    finNavegar.current = window.setTimeout(() => { navegando.current = false; }, 1000);
-    // Fuera de la home, si la sección está en esta misma página (Contacto:
-    // Nosotros y Educación terminan en «Hablemos de tus lotes») se baja
-    // ahí en lugar de ir a la home.
-    const destino = inicio && item?.id ? document.getElementById(item.id) : null;
-    if (destino) {
-      event.preventDefault();
-      destino.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      window.history.replaceState(null, '', `#${item.id}`);
+    cerrarPanel();
+    if (!seccion) return;
+    const destino = document.getElementById(seccion);
+    if (!destino) return;
+    event.preventDefault();
+    window.history.replaceState(null, '', `#${seccion}`);
+    // Un cuadro después: el cajón del celular ya se cerró y soltó el
+    // scroll. El lugar, igual que desde cualquier lado (src/scripts/irA.js).
+    window.requestAnimationFrame(() => window.requestAnimationFrame(() => irA(destino)));
+  };
+
+  const enlace = (clave, className, contenido) => {
+    const d = DESTINOS[clave];
+    const actual = d.ruta && d.ruta[locale] === aqui;
+    return (
+      <a
+        key={clave}
+        href={href(clave)}
+        className={className}
+        aria-current={actual ? 'page' : undefined}
+        onClick={(event) => irASeccion(event, d.seccion)}
+      >
+        {contenido}
+      </a>
+    );
+  };
+
+  const tp = t.paneles.producto;
+  const tr = t.paneles.recursos;
+  const tc = t.paneles.contacto;
+  const grupos = dict.paginas.herramientas.grupos;
+  const guia = dict.paginas.guia;
+  const educacion = dict.paginas.educacion;
+  // Educación se ordena por momento de la campaña: cada uno lleva a su
+  // primer concepto.
+  const momentos = educacion.momentos
+    .map((m) => ({ ...m, primero: educacion.lecciones.find((l) => l.momento === m.id) }))
+    .filter((m) => m.primero);
+
+  // Cabecera de un panel o de una columna: el enlace a la página, bien
+  // visible (con flecha), para que se note que lleva ahí.
+  const cabecera = (href, texto) => (
+    <a className="header-panel__ir" href={href} onClick={cerrarPanel}>
+      {texto}
+      <PiArrowRight aria-hidden="true" />
+    </a>
+  );
+  // Renglón con título y, si hay, una línea que lo explica.
+  const fila = (href, titulo, texto, key = href) => (
+    <a key={key} className="header-panel__fila" href={href} onClick={cerrarPanel}>
+      <span className="header-panel__fila-titulo">{titulo}</span>
+      {texto && <span className="header-panel__fila-texto">{texto}</span>}
+    </a>
+  );
+
+  // Copiar el mail: mucha gente no toca el enlace sino que copia la
+  // dirección. El texto también se puede seleccionar a mano.
+  const [mailCopiado, setMailCopiado] = useState(false);
+  const copiarMail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setMailCopiado(true);
+      window.setTimeout(() => setMailCopiado(false), 1600);
+    } catch {
+      // Sin portapapeles: queda el texto para seleccionar.
     }
   };
 
-  // Una sola marca a la vez: la página (Educación, Nosotros) se marca
-  // mientras no haya una sección del menú a la vista; al llegar a una
-  // (Contacto, al pie de la página) se marca sólo esa.
-  const estaActivo = (item) => (item.page ? item.actual && !activeId : item.id === activeId);
-  const ariaActual = (item) => {
-    if (item.page) return item.actual ? 'page' : undefined;
-    return item.id === activeId ? 'location' : undefined;
-  };
+  const disparador = (nombre, label, clase = '') => (
+    <button
+      type="button"
+      id={`header-btn-${nombre}`}
+      className={`menu-item menu-item--menu ${clase} ${MENU_DE_PAGINA[nombre] && enPagina(MENU_DE_PAGINA[nombre]) ? 'menu-item--active' : ''}`}
+      aria-expanded={panel === nombre}
+      aria-controls={`header-panel-${nombre}`}
+      onClick={() => setPanel((p) => (p === nombre ? null : nombre))}
+      onPointerEnter={alEntrar(nombre)}
+      onPointerLeave={alSalir}
+    >
+      {label}
+      <PiCaretDown className="menu-item__caret" aria-hidden="true" />
+    </button>
+  );
+
+  const nosotrosActual = NOSOTROS_PATH[locale] === aqui;
 
   return (
     <header
       ref={headerRef}
-      className={`header ${isMenuOpen ? 'header--menu-open' : ''} ${isHidden && !isMenuOpen ? 'header--hidden' : ''} ${isScrolled ? 'header--scrolled' : ''} ${sobreOscuro ? 'header--sobre-oscuro' : ''}`}
+      className={`header ${isMenuOpen ? 'header--menu-open' : ''} ${isHidden && !isMenuOpen ? 'header--hidden' : ''} ${isScrolled ? 'header--scrolled' : ''} ${sobreOscuro ? 'header--sobre-oscuro' : ''} ${panel ? 'header--panel' : ''}`}
     >
       <div className="header-content">
-        <a href={`${inicio}#top`} className="header-logo" aria-label={t.logoAlt} onClick={() => setIsMenuOpen(false)}>
+        <a href={`${inicio}#top`} className="header-logo" aria-label={t.logoAlt} onClick={() => { setIsMenuOpen(false); cerrarPanel(); }}>
           {/* Las dos versiones del logo: el CSS muestra la del tema activo
               (data-rp-theme), así no parpadea antes de hidratar. */}
           <img src={urlDe(rindeplusLogo)} alt={t.logoAlt} width="344" height="121" fetchPriority="high" className="logo-image logo-image--light" />
           <img src={urlDe(rindeplusLogoDark)} alt="" aria-hidden="true" width="344" height="121" fetchPriority="high" className="logo-image logo-image--dark" />
         </a>
 
-        <nav className={`header-nav ${isMenuOpen ? 'header-nav--open' : ''}`} id="header-menu">
-          {/* En escritorio las páginas (Educación, Nosotros) no van acá
-              sino a la derecha, junto a las acciones (.header-paginas): así
-              los dos lados pesan parecido y el logo queda centrado. En el
-              drawer van todas juntas, en este orden. */}
-          {menuItems.map((item) => (
-            <a
-              key={item.id ?? item.page}
-              href={item.href ?? `${inicio}#${item.id}`}
-              className={`menu-item ${item.page ? 'menu-item--pagina' : ''} ${estaActivo(item) ? 'menu-item--active' : ''}`}
-              aria-current={ariaActual(item)}
-              onClick={(event) => irASeccion(event, item)}
-            >
-              {item.label}
-            </a>
-          ))}
-
-          {/* Sólo en el drawer (celular y tablet): instalar la plataforma
-              como app, una fila más. En escritorio no va: ocupa lugar junto
-              al logo. */}
-          <a className="menu-item header-nav__install" href={`${inicio}#instalar`} onClick={irASeccion}>
-            {t.nav.install}
+        {/* Escritorio: los dos menús y Nosotros. */}
+        <nav className="header-menus" aria-label={[t.nav.producto, t.nav.herramientas, t.nav.recursos].join(', ')}>
+          {disparador('producto', t.nav.producto)}
+          {disparador('herramientas', t.nav.herramientas)}
+          {disparador('recursos', t.nav.recursos)}
+          <a
+            href={NOSOTROS_PATH[locale]}
+            className={`menu-item ${nosotrosActual ? 'menu-item--active' : ''}`}
+            aria-current={nosotrosActual ? 'page' : undefined}
+          >
+            {t.nav.about}
           </a>
+        </nav>
+
+        {/* Paneles de escritorio: uno solo a la vista, debajo de su menú.
+            Crecen a lo ancho, no a lo alto. */}
+        <div
+          ref={panelRef}
+          className={`header-panel ${panel ? 'header-panel--abierto' : ''}`}
+          style={{ '--panel-x': `${posPanel}px` }}
+          onPointerEnter={(e) => e.pointerType === 'mouse' && alQuedarse()}
+          onPointerLeave={alSalir}
+        >
+          {/* Producto: qué es Rinde Plus. A la izquierda, la página
+              principal y sus partes en el orden en que aparecen; a la
+              derecha, lo importante del momento (hoy, la IA). */}
+          <div
+            id="header-panel-producto"
+            className="header-panel__contenido header-panel__contenido--producto"
+            hidden={panel !== 'producto'}
+          >
+            <div className="header-panel__columna">
+              {cabecera(`${HOME_PATH[locale]}#top`, tp.inicio.titulo)}
+              {['impacto', 'campania', 'beneficios'].map((clave) =>
+                enlace(
+                  clave,
+                  'header-panel__fila',
+                  <>
+                    <span className="header-panel__fila-titulo">{tp.inicio.items[clave].titulo}</span>
+                    <span className="header-panel__fila-texto">{tp.inicio.items[clave].texto}</span>
+                  </>,
+                ),
+              )}
+            </div>
+            {enlace(
+              'ia',
+              'header-panel__destacado',
+              <>
+                <span className="header-panel__destacado-titulo">{tp.ia.titulo}</span>
+                <span className="header-panel__destacado-texto">{tp.ia.texto}</span>
+                <span className="header-panel__destacado-visual" aria-hidden="true">
+                  <ChatIa compacto />
+                </span>
+                <span className="header-panel__pie">
+                  {tp.ia.cta}
+                  <PiArrowRight aria-hidden="true" />
+                </span>
+              </>,
+            )}
+          </div>
+
+          {/* Herramientas: arriba, a la página; debajo, un renglón por grupo
+              con lo que junta. Ordena, no enumera cada herramienta. */}
+          <div
+            id="header-panel-herramientas"
+            className="header-panel__contenido header-panel__contenido--herramientas"
+            hidden={panel !== 'herramientas'}
+          >
+            <div className="header-panel__arriba">{cabecera(HERRAMIENTAS_PATH[locale], t.paneles.herramientas.ver)}</div>
+            {grupos.map((g) => fila(`${HERRAMIENTAS_PATH[locale]}#${g.id}`, g.titulo, g.resumen))}
+          </div>
+
+          {/* Recursos: una columna por página, con la página arriba y sus
+              partes debajo (Educación, por momento de la campaña). */}
+          <div
+            id="header-panel-recursos"
+            className="header-panel__contenido header-panel__contenido--recursos"
+            hidden={panel !== 'recursos'}
+          >
+            <div className="header-panel__columna">
+              {cabecera(GUIA_PATH[locale], tr.guia.titulo)}
+              {['pasos', 'ayuda'].map((id) => fila(`${GUIA_PATH[locale]}#${id}`, guia.secciones[id]))}
+              {enlace('instalar', 'header-panel__fila', <span className="header-panel__fila-titulo">{tr.guia.instalar}</span>)}
+            </div>
+            <div className="header-panel__columna">
+              {cabecera(EDUCACION_PATH[locale], tr.educacion.titulo)}
+              {momentos.map((m) => fila(`${EDUCACION_PATH[locale]}#${m.primero.id}`, m.nombre, null, m.id))}
+              {/* Las fuentes no son un momento más: van al pie de la
+                  columna, separadas y con su ícono. */}
+              <a className="header-panel__pie" href={`${EDUCACION_PATH[locale]}#fuentes`} onClick={cerrarPanel}>
+                <PiBooks aria-hidden="true" />
+                {educacion.fuentes.corto}
+              </a>
+            </div>
+          </div>
+
+          {/* Contacto: los canales a mano, sin salir de la página (el panel
+              «Hablemos de tus lotes» sigue al final de cada página). El mail
+              se puede seleccionar y copiar. */}
+          <div
+            id="header-panel-contacto"
+            className="header-panel__contenido header-panel__contenido--contacto"
+            hidden={panel !== 'contacto'}
+          >
+            <p className="header-panel__contacto-titulo">{dict.cta.title}</p>
+            <p className="header-panel__contacto-texto">{dict.cta.hint}</p>
+            <a
+              className="header-panel__whatsapp"
+              href={whatsappUrl(dict.whatsapp.message)}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={cerrarPanel}
+            >
+              <PiWhatsappLogo aria-hidden="true" />
+              {dict.whatsapp.cta}
+            </a>
+            <ul className="header-panel__canales">
+              <li className="header-panel__mail">
+                <a href={`mailto:${EMAIL}`} className="header-panel__mail-icono" aria-label={tc.escribir} title={tc.escribir}>
+                  <PiEnvelopeSimple aria-hidden="true" />
+                </a>
+                <span className="header-panel__mail-texto">{EMAIL}</span>
+                <button
+                  type="button"
+                  className={`header-panel__copiar ${mailCopiado ? 'header-panel__copiar--ok' : ''}`}
+                  onClick={copiarMail}
+                  aria-label={mailCopiado ? tc.copiado : tc.copiar}
+                  title={tc.copiar}
+                >
+                  {mailCopiado ? <PiCheck aria-hidden="true" /> : <PiCopy aria-hidden="true" />}
+                  <span aria-live="polite">{mailCopiado ? tc.copiado : ''}</span>
+                </button>
+              </li>
+              <li>
+                <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
+                  <PiInstagramLogo aria-hidden="true" />
+                  <span>{INSTAGRAM_HANDLE}</span>
+                </a>
+              </li>
+              <li>
+                <a href={MAPS_URL} target="_blank" rel="noopener noreferrer">
+                  <PiMapPin aria-hidden="true" />
+                  <span>
+                    {tc.oficina} · {ADDRESS.split(',').slice(0, 2).join(',')}
+                  </span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Celular y tablet: todo el menú en un drawer, con los mismos
+            grupos que los paneles. */}
+        <nav className={`header-nav ${isMenuOpen ? 'header-nav--open' : ''}`} id="header-menu" aria-label={t.openMenu}>
+          <p className="header-nav__grupo">{t.nav.producto}</p>
+          {enlace(
+            'ia',
+            'menu-item menu-item--drawer',
+            <>
+              <Icono clave="ia" />
+              <span>{tp.ia.titulo}</span>
+            </>,
+          )}
+          {['impacto', 'campania', 'beneficios'].map((clave) =>
+            enlace(
+              clave,
+              'menu-item menu-item--drawer',
+              <>
+                <Icono clave={clave} />
+                <span>{tp.inicio.items[clave].titulo}</span>
+              </>,
+            ),
+          )}
+          <p className="header-nav__grupo">{t.nav.herramientas}</p>
+          {enlace(
+            'herramientas',
+            'menu-item menu-item--drawer',
+            <>
+              <Icono clave="herramientas" />
+              <span>{t.paneles.herramientas.ver}</span>
+            </>,
+          )}
+          <p className="header-nav__grupo">{t.nav.recursos}</p>
+          {enlace(
+            'guia',
+            'menu-item menu-item--drawer',
+            <>
+              <Icono clave="guia" />
+              <span>{tr.guia.titulo}</span>
+            </>,
+          )}
+          {enlace(
+            'instalar',
+            'menu-item menu-item--drawer',
+            <>
+              <Icono clave="instalar" />
+              <span>{tr.guia.instalar}</span>
+            </>,
+          )}
+          {enlace(
+            'educacion',
+            'menu-item menu-item--drawer',
+            <>
+              <Icono clave="educacion" />
+              <span>{tr.educacion.titulo}</span>
+            </>,
+          )}
+          {enlace(
+            'nosotros',
+            'menu-item menu-item--drawer menu-item--suelto',
+            <>
+              <Icono clave="nosotros" />
+              <span>{t.nav.about}</span>
+            </>,
+          )}
 
           {/* En el drawer, una sola fila: el tema como switch a la
-              izquierda y el idioma a la derecha (los tres a la vista, el
-              actual marcado). */}
+              izquierda y el idioma a la derecha. */}
           <div className="header-nav__theme">
             <button
               type="button"
@@ -320,8 +724,6 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
             </span>
           </div>
 
-          {/* En celular y tablet, WhatsApp va al pie del menú, con su
-              palabra. */}
           <a
             className="header-nav__whatsapp"
             href={whatsappUrl(dict.whatsapp.message)}
@@ -335,20 +737,7 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
         </nav>
 
         <div className="header-actions">
-          <div className="header-paginas">
-            {menuItems
-              .filter((item) => item.page)
-              .map((item) => (
-                <a
-                  key={item.page}
-                  href={item.href}
-                  className={`menu-item ${estaActivo(item) ? 'menu-item--active' : ''}`}
-                  aria-current={ariaActual(item)}
-                >
-                  {item.label}
-                </a>
-              ))}
-          </div>
+          {disparador('contacto', t.nav.contact, 'header-contacto')}
           <button
             type="button"
             className="header-theme-toggle"
@@ -359,8 +748,6 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
             {theme === 'dark' ? <PiSun /> : <PiMoon />}
           </button>
 
-          {/* Selector de idioma: "ES" con una flecha chica; abre un menú
-              debajo. Lleva a la home en el otro idioma. */}
           <div className="header-lang" ref={langRef}>
             <button
               type="button"
@@ -395,16 +782,12 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
             </ul>
           </div>
 
-          {/* Ingresar: botón azul con la palabra y la flecha de entrar; en
-              celular y tablet, sólo la flecha. */}
           <a className="header-login" href={LOGIN_URL} aria-label={t.loginLong} title={t.loginLong}>
             <span className="header-login__texto">{t.login}</span>
             <LuLogIn aria-hidden="true" />
           </a>
         </div>
 
-        {/* Fuera de .header-actions: en celular va a la izquierda del logo
-            centrado (ver Header.css). */}
         <button
           type="button"
           className={`hamburger-button ${isMenuOpen ? 'open' : ''}`}

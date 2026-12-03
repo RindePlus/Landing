@@ -55,7 +55,6 @@ Orden: las cinco escenas salen mezcladas al azar y no se repiten hasta que pasar
 | Textos de las notificaciones | `src/i18n/locales/{es,en,pt}.jsx`, clave `hero.avisos` |
 | Forma del lote y su lugar en el mosaico | `src/components/LotesMosaic.jsx` (`LOTE_HERO`) |
 | Mapa de ambientes (manchas, los tres ambientes y en qué nivel cae cada punto) | `src/data/loteMapa.js` |
-| Página de prueba con todas las escenas | `src/pages/animaciones.astro` (`/animaciones`) |
 
 ### Cómo cambiar algo
 
@@ -68,14 +67,11 @@ Orden: las cinco escenas salen mezcladas al azar y no se repiten hasta que pasar
   3. su notificación: el id en `AVISOS` de `LoteMap.jsx` y el texto en los tres diccionarios;
   4. en `LoteMap.css`, su selector en la envolvente y en `rp-esc-aviso`, y las animaciones de sus elementos;
   5. una fila en la tabla de este documento, con de dónde sale la respuesta en «Qué hace»;
-  6. su tarjeta en `src/pages/animaciones.astro`.
 - **Sacar una escena**: lo mismo al revés; que no quede su texto huérfano en los diccionarios.
 
 ### Cómo verla sin esperar
 
-En **`/animaciones`** (por ejemplo http://localhost:4321/animaciones) están todas las escenas a la vez, en bucle, con qué representa cada una, el texto de su notificación en los tres idiomas y de dónde sale en «Qué hace». No está enlazada desde el sitio y tiene `noindex`. Si se agrega o cambia una escena, actualizar también su tarjeta ahí.
-
-Para verla en el hero, en la consola del navegador, con el hero a la vista:
+En el hero, en la consola del navegador, con el hero a la vista:
 
 ```js
 const f = document.querySelector('.rp-lote');

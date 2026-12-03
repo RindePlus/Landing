@@ -1,6 +1,6 @@
 import { PiEnvelopeSimple, PiInstagramLogo, PiWhatsappLogo, PiMapPin } from 'react-icons/pi';
 import rindeplusLogoDark from '../assets/rindeplus-logo-dark.webp';
-import { INSTAGRAM_URL, whatsappUrl } from '../data/social';
+import { ADDRESS, EMAIL, INSTAGRAM_URL, MAPS_URL, whatsappUrl } from '../data/social';
 import { PRIVACY_PATH } from '../i18n/config';
 import { urlDe } from '../data/imagen';
 import { FOTOS } from '../data/fotos';
@@ -15,9 +15,6 @@ import './Footer.css';
 // el mapa); abajo, el copyright y los créditos de las fotos,
 // alineados a los mismos bordes. Estático (sin JS propio): los enlaces de
 // WhatsApp van directo a WhatsApp.
-const EMAIL = 'inforindeplus@gmail.com';
-const ADDRESS = 'Concejal Lorusso 762, Alta Gracia, Córdoba, Argentina';
-const MAPS_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADDRESS)}`;
 
 const Footer = () => {
   const { locale, dict } = useI18n();

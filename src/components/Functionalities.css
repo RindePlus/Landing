@@ -604,3 +604,58 @@
   font-weight: 500;
 }
 
+
+/* ============================================================
+   A lo carrusel de Google: la sección toma un tono apenas teñido del
+   momento elegido (cambia despacio al pasar de uno a otro), el texto va
+   directo sobre el fondo y el gráfico dentro de la ventana de la
+   plataforma (PlataformaUI), con el nombre de la tarjeta donde aparece.
+   ============================================================ */
+.rp-fx-section {
+  --fx-tono: #eef3fc;
+  background: var(--fx-tono);
+  transition: background 0.8s ease;
+}
+
+.rp-fx-section--green { --fx-tono: #edf4ea; }
+.rp-fx-section--amber { --fx-tono: #faf5e4; }
+.rp-fx-section--teal { --fx-tono: #e8f3f3; }
+
+[data-rp-theme="dark"] .rp-fx-section { --fx-tono: #111a2b; }
+[data-rp-theme="dark"] .rp-fx-section--green { --fx-tono: #121f17; }
+[data-rp-theme="dark"] .rp-fx-section--amber { --fx-tono: #1f1b10; }
+[data-rp-theme="dark"] .rp-fx-section--teal { --fx-tono: #0f1f22; }
+
+.rp-fx__panels {
+  padding-inline: 0;
+  background: none;
+  backdrop-filter: none;
+}
+
+.rp-fx__ventana { width: 100%; max-width: 32rem; }
+.rp-fx__ventana .rp-ui-ventana__cuerpo { padding: 14px 18px 18px; }
+.rp-fx__ventana .rp-fx__chart { max-width: none; }
+
+/* Escritorio y tablet: el título, la descripción y las viñetas van juntos
+   en la columna izquierda, centrados a la altura de la ventana del
+   gráfico (las filas 1fr de arriba y abajo los centran), sin el hueco que
+   dejaba el título a todo el ancho. */
+@media (min-width: 768px) {
+  .rp-fx__panels { grid-template-rows: auto; padding-block: clamp(16px, 2vw, 28px); }
+
+  .rp-fx__panel {
+    grid-row: 1;
+    grid-column: 1;
+    grid-template-rows: 1fr auto auto auto 1fr;
+    align-content: stretch;
+  }
+
+  .rp-fx__name { grid-column: 1; grid-row: 2; }
+  .rp-fx__desc { grid-column: 1; grid-row: 3; }
+  .rp-fx__panel .rp-fx__bullets { grid-column: 1; grid-row: 4; margin-top: 24px; }
+
+  .rp-fx__visual { grid-column: 2; grid-row: 1 / -1; align-self: center; }
+  .rp-fx__head { padding-bottom: 8px; }
+}
+
+.rp-fx__ventana { max-width: 29rem; }

@@ -1,0 +1,742 @@
+/* ============================================================
+   Páginas de Producto y Recursos (ProductoPages.jsx): Rinde Plus en tu
+   IA, Herramientas, Uso de la plataforma y Novedades.
+   El lenguaje de la Plataforma: superficie con borde de 1 px, 12 px de
+   radio, sin sombra; un clic se insinúa cambiando el borde. Rótulos,
+   títulos y bajadas comparten las clases de InnerPages.css.
+   ============================================================ */
+
+.rp-pr-apertura,
+.rp-pr-bloque {
+  max-width: calc(var(--ancho-tarjetas) + 2 * var(--page-gutter));
+  margin: 0 auto;
+  padding-inline: var(--page-gutter);
+}
+
+/* ---- Apertura ---- */
+.rp-pr-apertura {
+  padding-top: calc(var(--header-reserva) + var(--space-800));
+  padding-bottom: var(--space-700);
+}
+
+.rp-pr-apertura--visual {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: var(--space-700);
+}
+
+.rp-pr-apertura__texto { max-width: 44rem; }
+
+.rp-pr-apertura__titulo {
+  margin: 0 0 var(--space-200);
+  font-size: var(--text-5xl);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.rp-pr-apertura__lead {
+  margin: 0;
+  color: var(--gh-fg-muted);
+  font-size: var(--text-xl);
+  line-height: var(--leading-xl);
+}
+
+.rp-pr-apertura__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-100);
+  margin-top: var(--space-400);
+}
+
+@media (max-width: 900px) {
+  .rp-pr-apertura { padding-top: calc(var(--header-reserva) + var(--space-500)); padding-bottom: var(--space-500); }
+  .rp-pr-apertura--visual { grid-template-columns: 1fr; gap: var(--space-500); }
+  .rp-pr-apertura__titulo { font-size: var(--text-4xl); line-height: var(--leading-4xl); }
+  .rp-pr-apertura__lead { font-size: var(--text-lg); line-height: var(--leading-lg); }
+}
+
+/* ---- Bloques ---- */
+.rp-pr-bloque { padding-block: var(--space-700); }
+.rp-pr-bloque + .rp-pr-bloque { border-top: 1px solid var(--gh-border-muted); }
+
+.rp-pr-encabezado { margin-bottom: var(--space-500); }
+
+/* ---- Tarjetas ---- */
+.rp-pr-tarjeta {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--space-100);
+  height: 100%;
+  padding: var(--space-300);
+  border: 1px solid var(--gh-border);
+  border-radius: var(--gh-radius-card);
+  background: var(--gh-surface);
+  color: var(--gh-fg);
+}
+
+.rp-pr-tarjeta--enlace { transition: border-color var(--dur-fast) var(--ease-fluid); }
+.rp-pr-tarjeta--enlace:hover { border-color: var(--gh-border-strong); }
+.rp-pr-tarjeta--grande { padding: var(--space-500); gap: var(--space-200); }
+
+.rp-pr-tarjeta__titulo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-100);
+  margin: 0;
+  color: var(--gh-fg);
+  font-size: var(--text-lg);
+  line-height: var(--leading-lg);
+  letter-spacing: -0.01em;
+}
+
+/* El ícono va en el renglón del título, sin recuadro (como en Nosotros). */
+.rp-pr-tarjeta__titulo svg { flex-shrink: 0; width: 20px; height: 20px; color: var(--gh-accent); }
+.rp-pr-tarjeta--grande .rp-pr-tarjeta__titulo svg { width: 26px; height: 26px; }
+
+.rp-pr-tarjeta--grande .rp-pr-tarjeta__titulo { font-size: var(--text-2xl); line-height: var(--leading-2xl); }
+
+.rp-pr-tarjeta__texto,
+.rp-pr-tarjeta__nota {
+  margin: 0;
+  color: var(--gh-fg-muted);
+  font-size: var(--text-base);
+  line-height: var(--leading-base);
+}
+
+.rp-pr-tarjeta__nota { font-size: var(--text-sm); line-height: var(--leading-sm); }
+
+.rp-pr-grilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr));
+  gap: var(--space-200);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rp-pr-lista {
+  display: grid;
+  gap: var(--space-100);
+  margin: var(--space-100) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rp-pr-lista li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-75);
+  color: var(--gh-fg);
+  font-size: var(--text-base);
+  line-height: var(--leading-base);
+}
+
+.rp-pr-lista svg { width: 16px; height: 16px; margin-top: 4px; color: var(--gh-accent); }
+
+.rp-pr-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 var(--space-100);
+  border: 1px solid var(--gh-border);
+  border-radius: 999px;
+  background: var(--gh-surface);
+  color: var(--gh-fg);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+/* ---- IA: qué es ---- */
+.rp-pr-que {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: var(--space-600);
+}
+
+.rp-pr-que__texto { display: grid; gap: var(--space-200); }
+
+.rp-pr-que__texto p {
+  margin: 0;
+  color: var(--gh-fg-muted);
+  font-size: var(--text-lg);
+  line-height: var(--leading-lg);
+}
+
+.rp-pr-que__texto .rp-pr-que__clientes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-75);
+  font-size: var(--text-sm);
+}
+
+/* ---- IA: ejemplos ----
+   Tarjetas iguales y teñidas, a lo mosaico: la pregunta grande arriba y,
+   abajo, chico, lo que la IA consulta en Rinde Plus. */
+.rp-pr-ejemplos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-200);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rp-pr-ejemplo {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: var(--space-300);
+  min-height: 11rem;
+  padding: var(--space-300);
+  border-radius: calc(var(--gh-radius-card) + 8px);
+  background: var(--tono-bg);
+}
+
+.rp-pr-ejemplo__pregunta {
+  margin: 0;
+  color: var(--gh-fg);
+  font-size: var(--text-xl);
+  line-height: var(--leading-xl);
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+
+.rp-pr-ejemplo__usa {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: var(--space-75);
+  margin: 0;
+  padding: 4px var(--space-100);
+  border-radius: 999px;
+  background: var(--gh-surface);
+  color: var(--gh-fg-muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+}
+
+.rp-pr-ejemplo__usa .rp-logo-r { height: 13px; }
+
+@media (max-width: 1000px) { .rp-pr-ejemplos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .rp-pr-ejemplos { grid-template-columns: 1fr; } .rp-pr-ejemplo { min-height: 0; } }
+
+/* ---- IA: seguridad ----
+   Renglón por renglón dentro de una tarjeta, como «Nuestros compromisos». */
+.rp-pr-filas {
+  margin: 0;
+  padding: var(--space-75) var(--space-400);
+  border: 1px solid var(--gh-border);
+  border-radius: var(--gh-radius-card);
+  background: var(--gh-surface);
+  list-style: none;
+}
+
+.rp-pr-filas li { display: grid; gap: var(--space-50); padding: var(--space-300) 0; }
+.rp-pr-filas li + li { border-top: 1px solid var(--gh-border-muted); }
+
+@media (min-width: 900px) {
+  .rp-pr-filas li {
+    grid-template-columns: 20rem minmax(0, 1fr);
+    gap: var(--space-400);
+    align-items: baseline;
+  }
+}
+
+.rp-pr-filas h3 {
+  margin: 0;
+  font-size: var(--text-xl);
+  line-height: var(--leading-xl);
+  letter-spacing: -0.015em;
+}
+
+.rp-pr-filas p {
+  margin: 0;
+  color: var(--gh-fg-muted);
+  font-size: var(--text-base);
+  line-height: var(--leading-base);
+  text-wrap: pretty;
+}
+
+/* ---- IA: qué puede hacer ----
+   Lo más importante de la página: dos bloques grandes y teñidos. */
+.rp-pr-puede {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-200);
+}
+
+.rp-pr-puede__bloque {
+  display: grid;
+  align-content: start;
+  gap: var(--space-100);
+  padding: clamp(28px, 3.5vw, 48px);
+  border-radius: calc(var(--gh-radius-card) + 12px);
+  background: var(--tono-bg);
+}
+
+.rp-pr-puede__titulo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-size: var(--text-3xl);
+  line-height: var(--leading-3xl);
+  letter-spacing: -0.03em;
+}
+
+.rp-pr-puede__titulo svg { flex-shrink: 0; width: 30px; height: 30px; color: var(--gh-accent); }
+
+.rp-pr-puede__nota {
+  margin: 0 0 var(--space-200);
+  color: var(--gh-fg-muted);
+  font-size: var(--text-base);
+  line-height: var(--leading-base);
+}
+
+.rp-pr-puede__lista { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+
+.rp-pr-puede__lista li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-100);
+  padding: 12px var(--space-200);
+  border-radius: var(--gh-radius-card);
+  background: var(--gh-surface);
+  color: var(--gh-fg);
+  font-size: var(--text-lg);
+  line-height: var(--leading-lg);
+}
+
+.rp-pr-puede__lista svg { width: 18px; height: 18px; margin-top: 0.3em; color: var(--gh-accent); }
+
+/* ---- Pasos numerados (IA: conectar; Uso de la plataforma) ---- */
+.rp-pr-pasos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-200);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rp-pr-paso {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--space-75);
+  padding: var(--space-300);
+  border: 1px solid var(--gh-border);
+  border-radius: var(--gh-radius-card);
+  background: var(--gh-surface);
+}
+
+.rp-pr-paso__num {
+  color: var(--gh-accent);
+  font-family: var(--font-data);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.rp-pr-paso__titulo {
+  margin: 0;
+  color: var(--gh-fg);
+  font-size: var(--text-lg);
+  line-height: var(--leading-lg);
+}
+
+.rp-pr-paso__texto {
+  margin: 0;
+  color: var(--gh-fg-muted);
+  font-size: var(--text-base);
+  line-height: var(--leading-base);
+}
+
+/* ---- Uso de la plataforma: el recorrido de los primeros pasos ----
+   Dos columnas: el título fijo a la izquierda y los pasos a la derecha,
+   unidos por una línea vertical. El número va grande, en un círculo: el
+   primero lleno (por ahí se empieza), el resto en azul suave. */
+.rp-pr-recorrido {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: var(--space-700);
+  align-items: start;
+}
+
+.rp-pr-recorrido__lado {
+  position: sticky;
+  top: calc(var(--alto-header, 72px) + 80px);
+  display: grid;
+  justify-items: start;
+  gap: var(--space-200);
+}
+
+.rp-pr-recorrido__lado .rp-ab-h2 { margin: 0; }
+
+.rp-pr-recorrido__bajada {
+  max-width: 26rem;
+  margin: 0;
+  color: var(--gh-fg-muted);
+  font-size: var(--text-lg);
+  line-height: var(--leading-lg);
+}
+
+.rp-pr-recorrido__lista {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rp-pr-recorrido__paso {
+  position: relative;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: var(--space-300);
+  padding-bottom: var(--space-300);
+}
+
+/* La línea que une un número con el siguiente. */
+.rp-pr-recorrido__paso:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 52px;
+  bottom: 4px;
+  left: 23px;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--gh-border);
+}
+
+.rp-pr-recorrido__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--gh-accent-soft);
+  color: var(--gh-accent);
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: 700;
+}
+
+.rp-pr-recorrido__paso:first-child .rp-pr-recorrido__num { background: var(--gh-accent); color: #ffffff; }
+
+.rp-pr-recorrido__cuerpo {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-75);
+  padding: var(--space-200) var(--space-300);
+  border: 1px solid var(--gh-border);
+  border-radius: var(--gh-radius-card);
+  background: var(--gh-surface);
+}
+
+.rp-pr-recorrido__titulo {
+  margin: 0;
+  color: var(--gh-fg);
+  font-size: var(--text-xl);
+  line-height: var(--leading-xl);
+  letter-spacing: -0.015em;
+}
+
+.rp-pr-recorrido__texto {
+  margin: 0;
+  color: var(--gh-fg-muted);
+  font-size: var(--text-base);
+  line-height: var(--leading-base);
+  text-wrap: pretty;
+}
+
+@media (max-width: 900px) {
+  .rp-pr-recorrido { grid-template-columns: 1fr; gap: var(--space-400); }
+  .rp-pr-recorrido__lado { position: static; }
+  .rp-pr-recorrido__paso { grid-template-columns: 40px minmax(0, 1fr); gap: var(--space-200); }
+  .rp-pr-recorrido__num { width: 40px; height: 40px; font-size: var(--text-lg); }
+  .rp-pr-recorrido__paso:not(:last-child)::before { top: 44px; left: 19px; }
+  .rp-pr-recorrido__cuerpo { padding: var(--space-200); }
+}
+
+.rp-pr-url {
+  display: flex;
+  align-items: center;
+  gap: var(--space-75);
+  width: 100%;
+  margin-top: var(--space-100);
+  padding: 4px 4px 4px var(--space-100);
+  border: 1px solid var(--gh-border);
+  border-radius: var(--gh-radius-btn);
+  background: var(--gh-canvas);
+}
+
+.rp-pr-url code {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--gh-fg);
+  font-family: var(--font-data);
+  font-size: var(--text-sm);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.rp-pr-url__copiar {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-50);
+  height: 30px;
+  padding: 0 var(--space-100);
+  /* Anidado a 4px del borde: el radio del control menos 4px. */
+  border-radius: calc(var(--gh-radius-btn) - 4px);
+  background: #1a56cc;
+  color: #ffffff;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  transition: background var(--dur-fast) var(--ease-fluid);
+}
+
+.rp-pr-url__copiar:hover { background: #1749b0; }
+.rp-pr-url__copiar svg { width: 16px; height: 16px; }
+
+.rp-pr-conectar { display: grid; gap: var(--space-200); }
+
+.rp-pr-clientes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-300);
+  padding: var(--space-300);
+  border-radius: var(--gh-radius-card);
+  background: var(--gh-surface-2);
+}
+
+.rp-pr-cliente__nombre {
+  margin: 0 0 var(--space-50);
+  color: var(--gh-fg);
+  font-size: var(--text-base);
+  line-height: var(--leading-base);
+}
+
+.rp-pr-cliente__texto {
+  margin: 0;
+  color: var(--gh-fg-muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+}
+
+/* «Con la IA que prefieras»: no son sólo esos tres asistentes. Ocupa todo
+   el ancho, en tarjeta, para que no se lea como una opción más. */
+.rp-pr-cliente--mas {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: var(--space-50);
+  padding: var(--space-200) var(--space-300);
+  border: 1px solid var(--gh-border);
+  border-radius: var(--gh-radius-card);
+  background: var(--gh-surface);
+}
+
+.rp-pr-cliente--mas .rp-pr-cliente__nombre {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-50);
+  margin: 0;
+}
+
+.rp-pr-cliente--mas .rp-pr-cliente__nombre svg { width: 20px; height: 20px; color: var(--gh-accent); }
+
+.rp-pr-chip--mas {
+  border-style: dashed;
+  background: transparent;
+  color: var(--gh-fg-muted);
+  font-weight: 500;
+}
+
+.rp-pr-clientes__nota {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-75);
+  margin: 0;
+  padding-top: var(--space-200);
+  border-top: 1px solid var(--gh-border);
+  color: var(--gh-fg-muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+}
+
+.rp-pr-clientes__nota svg { flex-shrink: 0; width: 18px; height: 18px; color: var(--gh-accent); }
+
+/* ---- Herramientas ----
+   Cada grupo es un bloque apenas teñido (los tonos del mosaico de la
+   home): a la izquierda el título, el resumen y la pieza de la plataforma;
+   a la derecha sus herramientas, en tarjetas blancas sin borde. */
+.rp-pr-tono--azul { --tono-bg: #e8f0fe; }
+.rp-pr-tono--amarillo { --tono-bg: #fef7e0; }
+.rp-pr-tono--verde { --tono-bg: #e6f4ea; }
+.rp-pr-tono--naranja { --tono-bg: #fdeedf; }
+.rp-pr-tono--tierra { --tono-bg: #f3ede3; }
+.rp-pr-tono--celeste { --tono-bg: #e4f4f8; }
+
+[data-rp-theme='dark'] .rp-pr-tono--azul { --tono-bg: #15233b; }
+[data-rp-theme='dark'] .rp-pr-tono--amarillo { --tono-bg: #2b2513; }
+[data-rp-theme='dark'] .rp-pr-tono--verde { --tono-bg: #13291c; }
+[data-rp-theme='dark'] .rp-pr-tono--naranja { --tono-bg: #2e2015; }
+[data-rp-theme='dark'] .rp-pr-tono--tierra { --tono-bg: #29241c; }
+[data-rp-theme='dark'] .rp-pr-tono--celeste { --tono-bg: #122a30; }
+
+/* Los grupos, uno debajo del otro, sin la línea entre bloques. */
+.rp-pr-grupo { padding-block: 12px; }
+.rp-pr-grupo + .rp-pr-grupo { border-top: 0; }
+/* El último grupo, con aire antes de la banda de contacto. */
+.rp-pr-grupo:not(:has(+ .rp-pr-grupo)) { padding-bottom: var(--space-800); }
+
+.rp-pr-grupo__caja {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: var(--space-500);
+  align-items: center;
+  padding: clamp(24px, 3.5vw, 48px);
+  border-radius: calc(var(--gh-radius-card) + 12px);
+  background: var(--tono-bg);
+}
+
+.rp-pr-grupo__titulo {
+  margin: 0 0 var(--space-100);
+  font-size: var(--text-3xl);
+  line-height: var(--leading-3xl);
+  letter-spacing: -0.03em;
+}
+
+.rp-pr-grupo__resumen {
+  margin: 0 0 var(--space-400);
+  color: var(--gh-fg-muted);
+  font-size: var(--text-lg);
+  line-height: var(--leading-lg);
+}
+
+.rp-pr-grupo__pieza { max-width: 26rem; }
+
+.rp-pr-grupo__lista {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rp-pr-grupo__lista .rp-pr-tarjeta { border-color: transparent; }
+.rp-pr-grupo__lista .rp-pr-tarjeta--enlace:hover { border-color: var(--gh-accent); }
+
+@media (max-width: 1000px) {
+  .rp-pr-grupo__caja { grid-template-columns: 1fr; }
+  .rp-pr-grupo__pieza { max-width: 30rem; }
+}
+
+@media (max-width: 600px) {
+  .rp-pr-grupo__lista { grid-template-columns: 1fr; }
+  .rp-pr-grupo__caja { padding: var(--space-300) var(--space-200); }
+}
+
+/* ---- Uso de la plataforma ---- */
+.rp-pr-dos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-200);
+}
+
+.rp-pr-dos .rp-boton { margin-top: var(--space-100); }
+
+/* ---- Novedades: una línea de tiempo con la fecha a la izquierda ---- */
+.rp-pr-novedades {
+  display: grid;
+  max-width: 52rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rp-pr-novedad {
+  display: grid;
+  grid-template-columns: 10rem 1fr;
+  gap: var(--space-400);
+  padding-block: var(--space-400);
+  border-top: 1px solid var(--gh-border);
+}
+
+.rp-pr-novedad:first-child { border-top: 0; padding-top: 0; }
+
+.rp-pr-novedad__fecha {
+  padding-top: 2px;
+  color: var(--gh-fg-subtle);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+}
+
+.rp-pr-novedad__cuerpo { display: grid; justify-items: start; gap: var(--space-75); }
+
+.rp-pr-novedad__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-100);
+  margin: 0;
+  color: var(--gh-fg-muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+}
+
+.rp-pr-tipo {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 var(--space-75);
+  border-radius: 999px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+/* Como las píldoras de la Plataforma: fondo suave y texto del mismo tono. */
+.rp-pr-tipo--nuevo { background: var(--gh-accent-soft); color: var(--gh-accent); }
+.rp-pr-tipo--mejora { background: var(--gh-detail-green-soft); color: var(--gh-detail-green); }
+
+.rp-pr-novedad__titulo {
+  margin: 0;
+  color: var(--gh-fg);
+  font-size: var(--text-xl);
+  line-height: var(--leading-xl);
+  letter-spacing: -0.01em;
+}
+
+.rp-pr-novedad__texto {
+  margin: 0;
+  color: var(--gh-fg-muted);
+  font-size: var(--text-base);
+  line-height: var(--leading-base);
+}
+
+/* ---- Angostas ---- */
+@media (max-width: 900px) {
+  .rp-pr-bloque { padding-block: var(--space-500); }
+  .rp-pr-que,
+  .rp-pr-puede,
+  .rp-pr-pasos,
+  .rp-pr-clientes,
+  .rp-pr-dos { grid-template-columns: 1fr; }
+  .rp-pr-que { gap: var(--space-200); }
+  .rp-pr-tarjeta--grande { padding: var(--space-300); }
+  .rp-pr-novedad { grid-template-columns: 1fr; gap: var(--space-75); }
+}
+
+@media (min-width: 901px) and (max-width: 1100px) {
+  .rp-pr-pasos:not(.rp-pr-pasos--3) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+
+/* La apertura con el aviso de WhatsApp al costado: más angosto. */
+.rp-pr-apertura__visual .rp-ui-wa { max-width: 24rem; margin-inline: auto; }

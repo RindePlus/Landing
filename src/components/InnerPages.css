@@ -118,10 +118,12 @@
   margin: 0 0 var(--space-200);
   color: var(--rp-azul);
   /* La itálica de la marca, como el «Rinde Plus» del logo. */
+  font-family: var(--font-marca);
   font-style: italic;
   font-size: var(--text-5xl);
   line-height: 1;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.01em;
+  word-spacing: 0.08em;
 }
 
 .rp-ab-empresa__lead {
@@ -320,7 +322,7 @@
 }
 
 .rp-marca--1 { background: var(--rp-azul); color: #ffffff; }
-.rp-marca--2 { background: var(--rp-amarillo); color: #161b24; }
+.rp-marca--2 { background: var(--rp-amarillo); color: #0f172a; }
 .rp-marca--3 { background: var(--gh-detail-green); color: #ffffff; }
 [data-rp-theme='dark'] .rp-marca--3 { color: #131209; }
 
@@ -588,28 +590,17 @@
   padding-bottom: var(--space-600);
 }
 
-/* En escritorio el título, la bajada y las nueve tarjetas entran en la
-   primera pantalla, con el contenido al medio. */
-@media (min-width: 900px) {
-  .rp-ed-intro {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: 100svh;
-    padding-top: calc(var(--header-reserva) + var(--space-300));
-    padding-bottom: var(--space-300);
-  }
-}
-
 .rp-ed-intro__texto { max-width: 52rem; }
 
 .rp-ed-intro__titulo {
   margin: 0 0 var(--space-200);
   color: var(--rp-azul);
+  font-family: var(--font-marca);
   font-style: italic; /* la itálica de la marca */
   font-size: var(--text-4xl);
   line-height: 1.08;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.01em;
+  word-spacing: 0.08em;
   text-wrap: balance;
 }
 
@@ -625,14 +616,20 @@
   line-height: var(--leading-lg);
 }
 
-/* Índice: los nueve conceptos en tarjetas, en orden de campaña. Cada una
-   lleva el momento (con el punto de su color) y, al pie, la sección de
-   Rinde Plus donde aparece. */
-.rp-indice { margin-top: var(--space-400); }
+/* Índice: los nueve conceptos como lista de enlaces dentro de una tarjeta
+   (no son pasos: sin números ni colores). Cada uno con la sección de Rinde
+   Plus donde aparece, debajo y chico. */
+.rp-indice {
+  margin-top: var(--space-500);
+  padding: var(--space-100);
+  border: 1px solid var(--gh-border);
+  border-radius: var(--gh-radius-card);
+  background: var(--gh-surface);
+}
 
 .rp-indice__lista {
   display: grid;
-  gap: var(--space-100) var(--space-200);
+  gap: 2px var(--space-100);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -646,63 +643,24 @@
   .rp-indice__lista { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
-/* El tono de cada momento: suelo, agua, fertilizante, cultivo, cosecha. */
-.rp-momento--planificar { --momento: var(--rp-carbono); }
-.rp-momento--preparar { --momento: var(--rp-agua); }
-.rp-momento--fertilizar { --momento: var(--rp-azul); }
-.rp-momento--acompanar { --momento: var(--gh-detail-green); }
-.rp-momento--cerrar { --momento: var(--gh-detail-yellow-strong); }
-
 .rp-indice__item a {
   display: grid;
-  gap: var(--space-50);
+  gap: 2px;
   height: 100%;
   padding: var(--space-100) var(--space-200);
-  border-radius: var(--gh-radius-card);
-  background: var(--gh-surface);
-  box-shadow: var(--gh-shadow-card);
+  border-radius: var(--gh-radius-btn);
   color: var(--gh-fg);
-  transition:
-    transform var(--dur-fast) var(--ease-fluid),
-    box-shadow var(--dur-fast) var(--ease-fluid);
+  transition: background var(--dur-fast) var(--ease-fluid);
 }
 
-.rp-indice__item a:hover { transform: translateY(-2px); box-shadow: var(--gh-shadow-overlay); }
-.rp-indice__item a:active { transform: translateY(0); }
+.rp-indice__item a:hover { background: var(--gh-surface-2); }
 .rp-indice__item a:focus-visible { outline: 2px solid var(--gh-accent); outline-offset: 2px; }
-
-.rp-indice__cabeza {
-  display: flex;
-  align-items: center;
-  gap: var(--space-100);
-  color: var(--gh-fg-subtle);
-  font-size: var(--text-xs);
-  line-height: var(--leading-xs);
-  font-weight: 600;
-}
-
-.rp-indice__num {
-  color: var(--gh-fg-subtle);
-  font-family: var(--font-data);
-  font-weight: 500;
-}
-
-.rp-indice__momento { display: inline-flex; align-items: center; gap: var(--space-50); }
-
-.rp-indice__momento::before {
-  content: '';
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--momento);
-}
 
 .rp-indice__termino {
   font-family: var(--font-heading);
-  font-size: var(--text-lg);
-  line-height: var(--leading-lg);
+  font-size: var(--text-base);
+  line-height: var(--leading-base);
   font-weight: 600;
-  text-wrap: balance;
 }
 
 .rp-indice__item a:hover .rp-indice__termino { color: var(--gh-accent); }
@@ -715,6 +673,8 @@
   font-size: var(--text-sm);
   line-height: var(--leading-sm);
 }
+
+.rp-indice__donde .rp-logo-r { height: 12px; }
 
 /* La R del logo, chica: marca lo que aparece en la plataforma. */
 .rp-logo-r { flex: none; display: block; width: auto; height: 16px; }
@@ -753,13 +713,6 @@
   font-size: var(--text-sm);
   line-height: var(--leading-sm);
   font-weight: 600;
-}
-
-.rp-ficha__num {
-  color: var(--gh-accent);
-  font-family: var(--font-data);
-  font-size: var(--text-sm);
-  font-weight: 500;
 }
 
 .rp-ficha__titulo {
@@ -1214,3 +1167,43 @@
 .rp-liebig__reiniciar:active:not(:disabled) { transform: translateY(1px); }
 .rp-liebig__reiniciar:disabled { opacity: 0.4; cursor: default; }
 
+
+/* ============================================================
+   Toques del mosaico de la home (fondos apenas teñidos, sin sombra):
+   el dibujo de cada lección de Educación, con el tono de su momento, el mismo de «Qué hace» en la home.
+   ============================================================ */
+
+.rp-ficha__visual { --ficha-tono: #eef3fc; box-shadow: none; background: var(--ficha-tono); }
+.rp-ficha--m-preparar .rp-ficha__visual { --ficha-tono: #edf4ea; }
+.rp-ficha--m-fertilizar .rp-ficha__visual { --ficha-tono: #faf5e4; }
+.rp-ficha--m-acompanar .rp-ficha__visual { --ficha-tono: #e8f3f3; }
+
+[data-rp-theme='dark'] .rp-ficha__visual { --ficha-tono: #111a2b; }
+[data-rp-theme='dark'] .rp-ficha--m-preparar .rp-ficha__visual { --ficha-tono: #121f17; }
+[data-rp-theme='dark'] .rp-ficha--m-fertilizar .rp-ficha__visual { --ficha-tono: #1f1b10; }
+[data-rp-theme='dark'] .rp-ficha--m-acompanar .rp-ficha__visual { --ficha-tono: #0f1f22; }
+
+/* La ley del mínimo (para tocar) sigue en blanco con su borde azul. */
+.rp-ficha--demo .rp-ficha__visual { background: var(--gh-surface); }
+
+/* Nosotros: el panel azul de la apertura, con el logo completo a la
+   derecha (la versión clara, con el «Rinde Plus» en blanco). */
+.rp-ab-empresa__panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  align-items: center;
+  gap: var(--space-600);
+  padding: clamp(32px, 5vw, 72px);
+  border-radius: calc(var(--gh-radius-card) + 16px);
+  background: var(--rp-marino-bg);
+}
+
+.rp-ab-empresa__panel .rp-ab-empresa__titulo { color: #ffffff; }
+.rp-ab-empresa__panel .rp-ab-empresa__lead { color: rgba(255, 255, 255, 0.82); }
+.rp-ab-empresa__logo { justify-self: end; width: 100%; max-width: 22rem; height: auto; }
+
+@media (max-width: 899px) {
+  .rp-ab-empresa__panel { grid-template-columns: 1fr; gap: var(--space-400); }
+  /* En el celular el logo ya está en el header, justo arriba. */
+  .rp-ab-empresa__logo { display: none; }
+}

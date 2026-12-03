@@ -231,6 +231,12 @@
 
 .rp-home__hero-btn--whatsapp:hover { background: var(--rp-whatsapp-hover); }
 
+/* Los botones del hero, con los de las demás secciones (.rp-boton):
+   el principal azul (hablar con el equipo, con el ícono de WhatsApp) y el
+   secundario claro con borde, que baja a «Qué hace». Un poco más altos. */
+.rp-home__hero-cta { height: 48px; }
+.rp-home__hero-cta--bajar:hover svg { transform: translateY(3px); }
+
 /* Tiny marquee of domain labels under CTAs */
 .rp-home__hero-marquee {
   display: flex;
@@ -312,12 +318,14 @@
 }
 
 .rp-home__cta-title {
-  font-family: var(--font-heading);
+  font-family: var(--font-marca);
   font-style: italic; /* la itálica de la marca */
   font-size: clamp(2rem, 4.4vw, 3.25rem);
   font-weight: 600;
   line-height: 1.08;
-  letter-spacing: -0.03em;
+  /* Aileron: el espaciado negativo de Inter le junta las palabras. */
+  letter-spacing: -0.01em;
+  word-spacing: 0.08em;
   color: #ffffff;
   margin: 0 0 var(--space-200);
   text-wrap: balance;
@@ -375,6 +383,20 @@
 .rp-reveal--delay-2.rp-is-visible { transition-delay: 160ms; }
 .rp-reveal--delay-3.rp-is-visible { transition-delay: 240ms; }
 .rp-reveal--delay-4.rp-is-visible { transition-delay: 320ms; }
+
+/* Escalonado: los hijos directos de .rp-reveal-hijos entran de a uno
+   (cada uno lleva --i, su orden). El contenedor no se mueve; sus piezas sí,
+   desde un poco más abajo y apenas más chicas, así se «integran» al bajar. */
+.rp-reveal-on .rp-reveal-hijos > * {
+  opacity: 0;
+  transform: translateY(24px) scale(0.98);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+
+.rp-reveal-hijos.rp-is-visible > * { opacity: 1; transform: none; }
 
 /* Lower-home zone: snappier, more professional entrances (only here). */
 .rp-home__cta .rp-reveal {
@@ -630,257 +652,203 @@
 [data-rp-theme="dark"] .rp-mosaic__lote { opacity: 0.24; }
 [data-rp-theme="dark"] .rp-mosaic__row { stroke: #000000; stroke-opacity: 0.25; }
 
-/* "Por qué Rinde Plus" a sangre sobre fotos de campo (FieldCarousel).
-   Las fotos son oscuras en los dos temas, así que el texto va claro
-   siempre. */
-.rp-home__section--field {
-  max-width: none;
-  padding: clamp(80px, 10vw, 136px) 24px;
-  /* Sin margen abajo: sigue la banda azul de «Hablemos de tus lotes»,
-     pegada, sin franja del fondo en el medio. */
-  overflow: hidden;
-  isolation: isolate;
-  background: #0f1612;
-  color-scheme: dark;
-  /* El gesto horizontal es para pasar de foto (BenefitsSection). */
-  touch-action: pan-y;
+/* ============================================================
+   "Por qué Rinde Plus" (BenefitsSection), a lo carrusel de Google: una
+   banda apenas teñida de azul; a la izquierda la lista de puntos (el
+   activo abierto, con su barra de avance) y a la derecha la foto en un
+   marco redondeado, con un acercamiento lento y la pieza de la plataforma
+   flotando encima.
+   ============================================================ */
+.rp-porque {
+  padding: clamp(64px, 8vw, 112px) var(--page-gutter);
+  background: #eef3fc;
 }
 
-/* Beneficios: título de la sección, punto y barra de puntos en un solo
-   bloque, centrado en el alto de la banda (ver .rp-benefit-slider). */
-#beneficios.rp-home__section--field { padding-block: clamp(56px, 7vw, 96px); }
+[data-rp-theme='dark'] .rp-porque { background: #111a2b; }
 
-.rp-home__section--field > :not(.rp-fieldbg) { position: relative; z-index: 1; }
-
-.rp-fieldbg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.rp-fieldbg__img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  object-fit: cover;
-  opacity: 0;
-  transform: scale(1.02);
-  /* Las fotos son de campo al atardecer o nublado: un poco más de luz. */
-  filter: brightness(1.12) saturate(1.06);
-  transition: opacity 1.6s ease, transform 15.6s linear;
-}
-
-.rp-fieldbg__img.is-active {
-  opacity: 1;
-  transform: scale(1.08);
-}
-
-.rp-fieldbg::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 58% 46% at 50% 50%, rgba(8, 12, 10, 0.52) 0%, rgba(8, 12, 10, 0.32) 60%, rgba(8, 12, 10, 0) 100%),
-    linear-gradient(180deg, rgba(8, 12, 10, 0.1) 0%, rgba(8, 12, 10, 0) 45%, rgba(8, 12, 10, 0.24) 100%);
-}
-
-/* Celular: el texto ocupa casi todo el ancho; el velo, también. */
-@media (max-width: 767px) {
-  .rp-fieldbg::after {
-    background:
-      radial-gradient(ellipse 95% 40% at 50% 50%, rgba(8, 12, 10, 0.58) 0%, rgba(8, 12, 10, 0.38) 60%, rgba(8, 12, 10, 0) 100%),
-      linear-gradient(180deg, rgba(8, 12, 10, 0.1) 0%, rgba(8, 12, 10, 0) 45%, rgba(8, 12, 10, 0.24) 100%);
-  }
-}
-
-/* Velo más liviano: oscuro sólo detrás del texto, para que la foto se vea
-   en los bordes; la sombra del texto lo sostiene sobre las zonas claras. */
-.rp-benefit-slider__title,
-.rp-benefit-slider__lead,
-.rp-benefit-slider__detail {
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45), 0 2px 24px rgba(0, 0, 0, 0.55);
-}
-
-
-/* Un punto por vez: todos en la misma celda de grilla, así la altura es
-   la del más largo y no salta al cambiar. */
-.rp-home__section--field {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: var(--alto-banda);
-}
-
-.rp-benefit-slider {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  max-width: 51.25rem;
-  margin: 0 auto;
-}
-
-.rp-benefit-slider__rotulo {
-  /* Título de la sección, del tamaño del de las otras secciones y más
-     grande que el de cada punto: manda él. */
-  margin: 0;
-  color: #ffffff;
-  font-family: var(--font-heading);
-  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
-  font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: -0.03em;
+.rp-porque__titulo {
+  max-width: 76rem;
+  margin: 0 auto var(--space-500);
+  color: var(--gh-fg);
+  font-size: var(--text-4xl);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
   text-align: center;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
 }
 
-.rp-benefit-slider__stage {
-  list-style: none;
-  margin: 0;
-  padding: clamp(28px, 3.5vw, 40px) 0;
+.rp-porque__caja {
   display: grid;
-  align-content: center;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: var(--space-600);
+  align-items: center;
+  max-width: 76rem;
+  margin-inline: auto;
 }
 
-.rp-benefit-slider__slide {
-  grid-area: 1 / 1;
-  align-self: center; /* los puntos más cortos, centrados en el alto del más largo */
-  text-align: center;
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+/* ---- Lista ---- */
+.rp-porque__lista { display: grid; gap: var(--space-50); margin: 0; padding: 0; list-style: none; }
+
+.rp-porque__punto {
+  position: relative;
+  padding: var(--space-100) 0 var(--space-200);
+  border-bottom: 1px solid color-mix(in srgb, var(--gh-fg) 10%, transparent);
 }
 
-.rp-benefit-slider__slide.is-active {
-  opacity: 1;
-  transform: none;
-  transition-delay: 0.15s;
-}
-
-.rp-benefit-slider__title {
+.rp-porque__boton {
+  display: flex;
+  align-items: center;
+  gap: var(--space-200);
+  width: 100%;
+  padding: var(--space-100) 0;
+  border: 0;
+  background: none;
+  color: var(--gh-fg-muted);
+  font: inherit;
   font-family: var(--font-heading);
-  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  font-size: var(--text-xl);
+  line-height: var(--leading-xl);
   font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  color: #ffffff;
-  margin: 0 0 14px;
-  text-wrap: balance;
+  letter-spacing: -0.015em;
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--dur-fast) var(--ease-fluid);
 }
 
-.rp-benefit-slider__lead {
-  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
-  line-height: 1.5;
-  color: rgba(255, 255, 255, 0.92);
-  max-width: 40rem;
-  margin: 0 auto 16px;
-  text-wrap: balance;
+.rp-porque__boton:hover,
+.rp-porque__punto.is-active .rp-porque__boton { color: var(--gh-fg); }
+
+.rp-porque__boton:focus-visible { outline: 2px solid var(--gh-accent); outline-offset: 4px; border-radius: 4px; }
+
+.rp-porque__num {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--gh-fg) 8%, transparent);
+  color: var(--gh-fg-muted);
+  font-size: var(--text-sm);
+  transition: background var(--dur-base) var(--ease-fluid), color var(--dur-base) var(--ease-fluid);
 }
 
-.rp-benefit-slider__detail {
-  font-size: clamp(0.95rem, 1.15vw, 1.05rem);
-  line-height: 1.65;
-  color: rgba(255, 255, 255, 0.86);
-  max-width: 36rem;
-  margin: 0 auto;
+.rp-porque__punto.is-active .rp-porque__num { background: var(--gh-accent); color: #ffffff; }
+
+/* En oscuro el acento es celeste claro: el número va oscuro encima. */
+[data-rp-theme='dark'] .rp-porque__punto.is-active .rp-porque__num { color: #0d1117; }
+
+/* El texto se abre con grid-template-rows 0fr → 1fr (sin medir alturas). */
+.rp-porque__texto {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--dur-slow, 0.45s) var(--ease-fluid),
+    opacity var(--dur-base) var(--ease-fluid);
+}
+
+.rp-porque__texto > div { min-height: 0; overflow: hidden; padding-left: calc(32px + var(--space-200)); }
+.rp-porque__punto.is-active .rp-porque__texto { grid-template-rows: 1fr; opacity: 1; }
+
+.rp-porque__lead {
+  margin: var(--space-75) 0 var(--space-100);
+  color: var(--gh-fg);
+  font-size: var(--text-lg);
+  line-height: var(--leading-lg);
   text-wrap: pretty;
 }
 
-/* Controles: las flechas a los costados y una barra por punto, sin fondo.
-   Todas del mismo ancho; la del punto activo se llena de blanco con el
-   tiempo, y cualquiera se puede tocar para ir a ese punto. Al pie de
-   la sección, a la misma distancia del borde que el rótulo arriba. */
-.rp-fieldbg__nav {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  width: fit-content;
-  margin: 0 auto;
-  /* Sin fondo: una sombra corta las separa de las zonas claras de la foto. */
-  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.55));
+.rp-porque__detalle {
+  margin: 0;
+  color: var(--gh-fg-muted);
+  font-size: var(--text-base);
+  line-height: var(--leading-base);
+  text-wrap: pretty;
 }
 
-.rp-fieldbg__arrow {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: #ffffff;
-  cursor: pointer;
-  transition: background 0.2s ease, transform 0.2s ease;
-}
-
-.rp-fieldbg__arrow:hover { background: rgba(255, 255, 255, 0.14); }
-.rp-fieldbg__arrow:active { transform: scale(0.94); }
-
-.rp-fieldbg__arrow svg { width: 12px; height: 12px; }
-
-.rp-fieldbg__dot {
-  display: flex;
-  align-items: center;
-  width: 48px;
-  height: 38px;
-  padding: 0;
-  background: none;
-  border: 0;
-  cursor: pointer;
-}
-
-.rp-fieldbg__bar {
-  position: relative;
-  flex: 1;
-  height: 3px;
-  border-radius: 3px;
-  background: rgba(255, 255, 255, 0.35);
-  overflow: hidden;
-  transition: background 0.2s ease;
-}
-
-.rp-fieldbg__dot:hover .rp-fieldbg__bar { background: rgba(255, 255, 255, 0.55); }
-
-.rp-fieldbg__bar::after {
-  content: '';
+/* Barra de avance: la línea de abajo del punto activo se llena. */
+.rp-porque__barra {
   position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: #ffffff;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 2px;
+  background: var(--gh-accent);
   transform: scaleX(0);
   transform-origin: left;
 }
 
-/* activo: lleno si está en pausa; se llena con el tiempo si avanza solo */
-.rp-fieldbg__dot.is-active .rp-fieldbg__bar::after { transform: scaleX(1); }
-
-.rp-fieldbg__nav.is-running .rp-fieldbg__dot.is-active .rp-fieldbg__bar::after {
-  animation: rp-fieldbg-fill var(--rp-slide-ms) linear forwards;
+.rp-porque__punto.is-active .rp-porque__barra.is-running {
+  animation: rp-porque-barra var(--rp-slide-ms) linear forwards;
 }
 
-.rp-fieldbg__arrow:focus-visible,
-.rp-fieldbg__dot:focus-visible {
-  outline: 2px solid var(--rp-amarillo);
-  outline-offset: 2px;
-  border-radius: 999px;
-}
+.rp-porque__punto.is-active .rp-porque__barra:not(.is-running) { transform: scaleX(1); opacity: 0.35; }
 
-@keyframes rp-fieldbg-fill {
+@keyframes rp-porque-barra {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
 }
 
-@media (max-width: 640px) {
-  .rp-fieldbg__dot { width: 36px; }
+/* ---- Foto y pieza ---- */
+.rp-porque__media {
+  position: relative;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #0f1612;
+  isolation: isolate;
+  touch-action: pan-y;
+}
+
+.rp-porque__foto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.02);
+  transition: opacity 0.9s ease;
+}
+
+/* Acercamiento lento mientras el punto está activo (a lo video). */
+.rp-porque__foto.is-active {
+  opacity: 1;
+  animation: rp-porque-zoom 14s ease-out forwards;
+}
+
+@keyframes rp-porque-zoom {
+  from { transform: scale(1.02); }
+  to { transform: scale(1.12); }
+}
+
+.rp-porque__pieza {
+  position: absolute;
+  left: var(--space-300);
+  bottom: var(--space-300);
+  z-index: 1;
+  width: min(23rem, calc(100% - 2 * var(--space-300)));
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.5s ease, transform 0.6s var(--ease-fluid);
+  pointer-events: none;
+}
+
+.rp-porque__pieza.is-active { opacity: 1; transform: none; transition-delay: 0.25s; }
+.rp-porque__pieza--lote { width: auto; }
+
+
+@media (max-width: 900px) {
+  .rp-porque__caja { grid-template-columns: 1fr; gap: var(--space-400); }
+  .rp-porque__media { order: -1; aspect-ratio: 4 / 3; }
+  .rp-porque__titulo { font-size: var(--text-3xl); margin-bottom: var(--space-300); }
+  .rp-porque__pieza { left: var(--space-200); bottom: var(--space-200); width: calc(100% - 2 * var(--space-200)); transform-origin: bottom left; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rp-fieldbg__img { transition: opacity 0.3s ease; transform: none; }
-  .rp-fieldbg__img.is-active { transform: none; }
-  .rp-benefit-slider__slide { transform: none; transition: opacity 0.3s ease; }
+  .rp-porque__foto.is-active { animation: none; }
+  .rp-porque__texto { transition: none; }
 }
 
 /* ============================================================

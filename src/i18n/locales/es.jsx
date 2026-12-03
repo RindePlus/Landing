@@ -1,6 +1,12 @@
 import { LuShare } from 'react-icons/lu';
-import paginas from './paginas.es';
+import paginasBase from './paginas.es';
+import producto from './producto.es';
+import piezas from './ui.es';
 import { APP_URL } from '../../data/links';
+
+// Nosotros y Educación (./paginas.es.js); IA, Herramientas, Uso y
+// Novedades (./producto.es.js).
+const paginas = { ...paginasBase, ...producto };
 
 // Enlace a la plataforma en los pasos de instalación: se toca y se abre.
 const APP = (
@@ -15,6 +21,8 @@ const APP = (
 // títulos. Solo se cuenta lo que la plataforma hace hoy.
 
 const es = {
+  // Piezas de la plataforma y mosaico de la home (ui.*.js).
+  ...piezas,
   // Nosotros y Educación (./paginas.es.js).
   paginas,
 
@@ -32,13 +40,47 @@ const es = {
   header: {
     openMenu: 'Abrir menú',
     nav: {
-      impact: 'Impacto',
-      campaign: 'Plataforma',
-      why: 'Ventajas',
-      learn: 'Educación',
+      producto: 'Producto',
+      herramientas: 'Herramientas',
+      recursos: 'Recursos',
       about: 'Nosotros',
       contact: 'Contacto',
-      install: 'Cómo instalar la app',
+    },
+    // Paneles de los menús del header (Header.jsx). Cada entrada lleva a un
+    // lugar distinto y ninguna se repite. Producto: qué es Rinde Plus (la IA
+    // y lo que está en la página principal, con ese rótulo). Herramientas:
+    // los grupos con todas sus herramientas. Recursos: las páginas para
+    // aprender y partes de ellas. Contacto: los canales, sin salir de la
+    // página.
+    paneles: {
+      producto: {
+        // Va a la izquierda, en el orden de la página principal.
+        inicio: {
+          titulo: 'Página principal',
+          items: {
+            impacto: { titulo: 'Impacto', texto: 'Hectáreas, grano y carbono de la última campaña.' },
+            campania: { titulo: 'Cómo acompaña la campaña', texto: 'Del plan al cierre, en cinco momentos.' },
+            beneficios: { titulo: 'Por qué Rinde Plus', texto: 'El lote y no el promedio, con recomendaciones independientes.' },
+          },
+        },
+        ia: { titulo: 'Rinde Plus en tu IA', texto: 'Tus lotes en Claude, ChatGPT y Gemini, con un conector MCP.', cta: 'Ver cómo funciona' },
+      },
+      herramientas: { ver: 'Todas las herramientas' },
+      recursos: {
+        guia: { titulo: 'Uso de la plataforma', instalar: 'La app en el celular' },
+        educacion: { titulo: 'Educación' },
+      },
+      contacto: { oficina: 'Oficina', copiar: 'Copiar el mail', copiado: 'Copiado', escribir: 'Escribir un mail' },
+    },
+    // Barra de secciones (SubNav.jsx): aparece al bajar de la apertura.
+    subnav: 'Secciones de esta página',
+    secciones: {
+      impacto: 'Impacto',
+      funcionalidades: 'Plataforma',
+      herramientas: 'Herramientas',
+      beneficios: 'Ventajas',
+      instalar: 'App',
+      contacto: 'Contacto',
     },
     themeDark: 'Modo oscuro',
     themeLight: 'Modo claro',
@@ -49,6 +91,43 @@ const es = {
     loginLong: 'Ingresar a la plataforma',
     language: 'Idioma',
     logoAlt: 'Rinde Plus',
+  },
+
+  // Destacados de la home: lo que queremos que conozca quien lee (no «lo
+  // nuevo»: se lee en cualquier momento). Hoy es uno, la conexión con la
+  // IA; para sumar otro se agrega un elemento a `items` (y su dibujo en
+  // Destacados.jsx, o ninguno). El primero va grande debajo del hero.
+  destacados: {
+    titulo: 'Destacados',
+    items: [
+      {
+        id: 'ia',
+        pagina: 'ia',
+        kicker: 'Rinde Plus en tu IA',
+        titulo: 'Tus lotes, en la conversación con tu IA',
+        texto:
+          'Con el conector MCP de Rinde Plus, la IA que ya se usa a diario consulta las alertas, el clima y las campañas de cada lote, y con permiso carga lluvias, aplicaciones o monitoreos. Siempre con los datos de la cuenta, nunca con promedios de internet.',
+        puntos: ['Claude, ChatGPT y Gemini', 'Consulta y carga, con confirmación', 'Ingreso con la cuenta de Rinde Plus'],
+        cta: 'Ver cómo funciona',
+        visual: 'chat',
+      },
+    ],
+  },
+
+  // Conversación de ejemplo (dibujo del destacado, del panel Producto y de
+  // la página de la IA): como se ve un chat cualquiera, sin marca.
+  chatIa: {
+    aria: 'Ejemplo de conversación con una IA conectada a Rinde Plus',
+    pregunta: '¿Qué lotes tienen alerta de estrés hídrico esta semana?',
+    herramienta: 'Consultó Rinde Plus',
+    respuesta: 'Dos lotes de La Esperanza están en alerta:',
+    lotes: [
+      { nombre: 'Lote 14 (soja)', texto: 'agua útil en 48 %, debajo del umbral de la etapa.' },
+      { nombre: 'Lote 9 (maíz)', texto: '55 %, cerca del umbral.' },
+    ],
+    cierre: 'El pronóstico no trae lluvia hasta el jueves. ¿Cargo el riego del Lote 14?',
+    composer: 'Responder…',
+    enviar: 'Enviar',
   },
 
   hero: {
@@ -62,7 +141,7 @@ const es = {
       </>
     ),
     ctaTalk: 'Hablemos de tus lotes',
-    ctaCampaign: 'Ver funcionalidades',
+    ctaCampaign: 'Ver la plataforma',
     mapAria: 'Lote dibujado con su mapa de vigor por ambientes, surcos de siembra y curvas de nivel',
     // Notificaciones de las escenas del lote del hero (doc/ANIMACION_LOTE.md):
     // una por momento de la campaña; Acompañar tiene una por clima.
