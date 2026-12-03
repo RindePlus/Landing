@@ -48,16 +48,21 @@ const pt = {
     // partes delas. Contato: os canais, sem sair da página.
     paneles: {
       producto: {
+        // Va a la izquierda, en el orden de la página principal.
         inicio: {
-          titulo: 'Na página inicial',
-          items: { campania: 'Como acompanha a safra', impacto: 'Impacto da última safra', beneficios: 'Por que Rinde Plus' },
+          titulo: 'Página inicial',
+          items: {
+            impacto: { titulo: 'Impacto', texto: 'Hectares, grão e carbono da última safra.' },
+            campania: { titulo: 'Como acompanha a safra', texto: 'Do planejamento ao fechamento, em cinco momentos.' },
+            beneficios: { titulo: 'Por que Rinde Plus', texto: 'O talhão e não a média, com recomendações independentes.' },
+          },
         },
         ia: { titulo: 'Rinde Plus na sua IA', texto: 'Seus talhões no Claude, ChatGPT e Gemini, com um conector MCP.', cta: 'Ver como funciona' },
       },
-      herramientas: { ver: 'Ver todas as ferramentas' },
+      herramientas: { ver: 'Todas as ferramentas' },
       recursos: {
         guia: { titulo: 'Uso da plataforma', instalar: 'O app no celular' },
-        educacion: { titulo: 'Educação', ver: 'Os nove conceitos' },
+        educacion: { titulo: 'Educação' },
       },
       contacto: { oficina: 'Escritório', copiar: 'Copiar o e-mail', copiado: 'Copiado', escribir: 'Escrever um e-mail' },
     },

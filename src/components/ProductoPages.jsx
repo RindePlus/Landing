@@ -293,20 +293,32 @@ const GuiaSection = () => {
         </a>
       </Apertura>
 
-      <section className="rp-pr-bloque" id="pasos" aria-labelledby="pasos-titulo">
-        <Encabezado id="pasos-titulo" titulo={t.pasosTitulo} />
-        <ol className="rp-pr-pasos">
+      {/* Primeros pasos como un recorrido: a la izquierda (fija al
+          bajar) el título y la entrada a la plataforma; a la derecha, los
+          seis pasos unidos por una línea, con el número grande. */}
+      <section className="rp-pr-bloque rp-pr-recorrido" id="pasos" aria-labelledby="pasos-titulo">
+        <div className="rp-pr-recorrido__lado rp-reveal">
+          <h2 className="rp-ab-h2" id="pasos-titulo">{t.pasosTitulo}</h2>
+          <p className="rp-pr-recorrido__bajada">{t.pasosBajada}</p>
+          <a className="rp-boton rp-boton--secundario" href={LOGIN_URL}>
+            {t.tutoriales.ingresar}
+            <PiArrowRight aria-hidden="true" />
+          </a>
+        </div>
+        <ol className="rp-pr-recorrido__lista">
           {t.pasos.map((p, i) => (
-            <li key={p.titulo} className="rp-pr-paso rp-reveal">
-              <span className="rp-pr-paso__num">{num(i)}</span>
-              <h3 className="rp-pr-paso__titulo">{p.titulo}</h3>
-              <p className="rp-pr-paso__texto">{p.texto}</p>
-              {p.enlace && (
-                <a className="rp-destacado__mas" href={enlaceDe(p.enlace)}>
-                  {p.enlace === 'ia' ? dict.paginas.ia.kicker : dict.header.paneles.producto.inicio.items.instalar}
-                  <PiArrowRight aria-hidden="true" />
-                </a>
-              )}
+            <li key={p.titulo} className="rp-pr-recorrido__paso rp-reveal">
+              <span className="rp-pr-recorrido__num" aria-hidden="true">{i + 1}</span>
+              <div className="rp-pr-recorrido__cuerpo">
+                <h3 className="rp-pr-recorrido__titulo">{p.titulo}</h3>
+                <p className="rp-pr-recorrido__texto">{p.texto}</p>
+                {p.enlace && (
+                  <a className="rp-destacado__mas" href={enlaceDe(p.enlace)}>
+                    {p.enlace === 'ia' ? dict.paginas.ia.kicker : dict.header.paneles.recursos.guia.instalar}
+                    <PiArrowRight aria-hidden="true" />
+                  </a>
+                )}
+              </div>
             </li>
           ))}
         </ol>

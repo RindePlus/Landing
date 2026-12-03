@@ -112,6 +112,7 @@ const producto = {
       {
         id: 'clima-agua',
         titulo: 'Weather and water',
+        resumen: 'Rain, temperature, available water and irrigation for each field.', // en el menú Herramientas del header
         items: [
           { icono: 'clima', titulo: 'Season weather', texto: 'Rain, temperature and humidity at the field’s location, with the forecast for the coming days.' },
           { icono: 'agua', titulo: 'Water balance', texto: 'Plant available water in the profile, day by day and by zone, with the source of each value.' },
@@ -122,6 +123,7 @@ const producto = {
       {
         id: 'suelo',
         titulo: 'Soil',
+        resumen: 'Analyses, connected labs, amendments and carry-over.', // en el menú Herramientas del header
         items: [
           { icono: 'suelo', titulo: 'Soil tests', texto: 'Chemistry, texture, available water, compaction and bulk density, interpreted with the ranges of the lab’s method.' },
           { icono: 'laboratorio', titulo: 'Connected labs', texto: 'The lab loads its results straight into the account’s spreadsheet, with a record of every change.' },
@@ -132,6 +134,7 @@ const producto = {
       {
         id: 'cultivo',
         titulo: 'Crop and crop health',
+        resumen: 'Zones, maps, scouting and adverse events.', // en el menú Herramientas del header
         items: [
           { icono: 'ambientes', titulo: 'Zones and trials', texto: 'The field split into management zones, with each grower’s trial strips.' },
           { icono: 'satelite', titulo: 'Maps and imagery', texto: 'Sentinel-2 satellite indices and the field’s maps in a single view.' },
@@ -143,6 +146,7 @@ const producto = {
       {
         id: 'nutricion-margen',
         titulo: 'Nutrition and margin',
+        resumen: 'Rates, response curves, yield gaps and margin.', // en el menú Herramientas del header
         items: [
           { icono: 'dosis', titulo: 'Fertilization', texto: 'The economic optimum rate by zone, with the field’s prices.' },
           { icono: 'curva', titulo: 'Response curves', texto: 'How much yield each pound of nutrient returns, with trials from the grower’s own farm.' },
@@ -153,6 +157,7 @@ const producto = {
       {
         id: 'avisos',
         titulo: 'Alerts and reports',
+        resumen: 'WhatsApp alerts, PDF reports and AI.', // en el menú Herramientas del header
         items: [
           { icono: 'alerta', titulo: 'Alerts', texto: 'Water, heat, disease and crop injury alerts, with their severity and the field’s zones.' },
           { icono: 'whatsapp', titulo: 'WhatsApp assistant', texto: 'A daily notice you can reply to, and logging of rain, irrigation and scouting from the chat.' },
@@ -178,6 +183,7 @@ const producto = {
       ayuda: 'Help',
     },
     pasosTitulo: 'Getting started',
+    pasosBajada: 'Six steps, from the first upload to the first alert.',
     pasos: [
       { titulo: 'Sign in', texto: 'At cloud.rindeplus.com, with the user created by the account administrator. On a phone it installs as an app.', enlace: 'instalar' },
       { titulo: 'Load farms and fields', texto: 'Companies, farms, fields and seasons from the admin panel, one by one or with bulk boundary upload.' },

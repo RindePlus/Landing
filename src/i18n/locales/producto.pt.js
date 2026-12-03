@@ -113,6 +113,7 @@ const producto = {
       {
         id: 'clima-agua',
         titulo: 'Clima e água',
+        resumen: 'Chuva, temperatura, água útil e irrigação de cada talhão.', // en el menú Herramientas del header
         items: [
           { icono: 'clima', titulo: 'Clima da safra', texto: 'Chuva, temperatura e umidade na localização do talhão, com a previsão dos próximos dias.' },
           { icono: 'agua', titulo: 'Balanço hídrico', texto: 'A água disponível no perfil, dia a dia e por ambiente, com a origem de cada valor.' },
@@ -123,6 +124,7 @@ const producto = {
       {
         id: 'suelo',
         titulo: 'Solo',
+        resumen: 'Análises, laboratórios, corretivos e carry-over.', // en el menú Herramientas del header
         items: [
           { icono: 'suelo', titulo: 'Análise de solo', texto: 'Química, textura, água disponível, compactação e densidade, interpretadas com as faixas do método do laboratório.' },
           { icono: 'laboratorio', titulo: 'Laboratórios conectados', texto: 'O laboratório cadastra suas análises direto na planilha da conta, com registro de cada alteração.' },
@@ -133,6 +135,7 @@ const producto = {
       {
         id: 'cultivo',
         titulo: 'Cultura e sanidade',
+        resumen: 'Ambientes, mapas, monitoramento e adversidades.', // en el menú Herramientas del header
         items: [
           { icono: 'ambientes', titulo: 'Ambientes e ensaios', texto: 'O talhão dividido em ambientes, com as faixas de ensaio de cada produtor.' },
           { icono: 'satelite', titulo: 'Mapas e imagens', texto: 'Índices de satélite Sentinel-2 e os mapas do talhão numa mesma tela.' },
@@ -144,6 +147,7 @@ const producto = {
       {
         id: 'nutricion-margen',
         titulo: 'Nutrição e margem',
+        resumen: 'Doses, curvas de resposta, lacunas e margem.', // en el menú Herramientas del header
         items: [
           { icono: 'dosis', titulo: 'Adubação', texto: 'A dose de máxima eficiência econômica por ambiente, com os preços do talhão.' },
           { icono: 'curva', titulo: 'Curvas de resposta', texto: 'Quanto rende cada quilo de nutriente, com os ensaios do próprio campo.' },
@@ -154,6 +158,7 @@ const producto = {
       {
         id: 'avisos',
         titulo: 'Alertas e relatórios',
+        resumen: 'Alertas por WhatsApp, relatórios em PDF e IA.', // en el menú Herramientas del header
         items: [
           { icono: 'alerta', titulo: 'Alertas', texto: 'Hídricos, de calor, de doenças e de fitotoxicidade, com sua severidade e as zonas do talhão.' },
           { icono: 'whatsapp', titulo: 'Assistente pelo WhatsApp', texto: 'Um aviso diário que pode ser respondido, e o registro de chuvas, irrigações e monitoramentos pelo chat.' },
@@ -179,6 +184,7 @@ const producto = {
       ayuda: 'Ajuda',
     },
     pasosTitulo: 'Primeiros passos',
+    pasosBajada: 'Seis passos, do primeiro cadastro ao primeiro alerta.',
     pasos: [
       { titulo: 'Entrar', texto: 'Em cloud.rindeplus.com, com o usuário criado pelo administrador da conta. No celular, instala-se como um app.', enlace: 'instalar' },
       { titulo: 'Cadastrar fazendas e talhões', texto: 'Empresas, fazendas, talhões e safras pelo painel de administração, um por um ou com o cadastro em massa de contornos.' },

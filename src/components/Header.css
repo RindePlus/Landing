@@ -470,28 +470,48 @@ img.logo-image:hover {
   .header-panel__contenido { display: grid; gap: var(--space-300); }
   .header-panel__contenido[hidden] { display: none; }
 
-  /* Todos con el mismo formato: columnas con un rótulo chico y renglones.
-     Producto suma la tarjeta de la IA a la izquierda. */
-  .header-panel__contenido--producto { grid-template-columns: 19rem 14rem; }
-  .header-panel__contenido--herramientas { grid-template-columns: repeat(5, 11.5rem); gap: var(--space-200); }
+  /* Todos con el mismo formato: arriba el enlace a la página (con
+     flecha) y debajo renglones con título y una línea. Producto suma a la
+     derecha lo importante del momento (hoy, la IA). */
+  .header-panel__contenido--producto { grid-template-columns: 17rem 19rem; }
+  .header-panel__contenido--herramientas { grid-template-columns: repeat(5, 11rem); gap: var(--space-50) var(--space-100); }
   .header-panel__contenido--recursos { grid-template-columns: 14rem 14rem; }
-  .header-panel__contenido--contacto { width: 21rem; gap: var(--space-100); }
 
-  .header-panel__columna { display: grid; align-content: start; gap: 2px; }
+  /* Herramientas: la cabecera ocupa todo el ancho, arriba. */
+  .header-panel__arriba { grid-column: 1 / -1; }
 
-  .header-panel__rotulo {
-    margin: 0 0 var(--space-50);
-    padding: 0 var(--space-100);
-    color: var(--gh-fg-subtle);
-    font-size: var(--text-xs);
-    line-height: var(--leading-xs);
-    font-weight: 500;
+  /* Cabecera: el enlace a la página del panel o de la columna. Más grande
+     que los renglones y con flecha, para que se lea como un botón. */
+  .header-panel__ir {
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    gap: var(--space-75);
+    margin-bottom: var(--space-50);
+    padding: var(--space-75) var(--space-100);
+    border-radius: var(--gh-radius-btn);
+    color: var(--gh-fg);
+    font-family: var(--font-heading);
+    font-size: var(--text-base);
+    line-height: var(--leading-base);
+    font-weight: 600;
+    transition: background var(--dur-fast) var(--ease-fluid), color var(--dur-fast) var(--ease-fluid);
   }
 
-  .header-panel__rotulo--enlace:hover { color: var(--gh-accent); }
+  .header-panel__ir svg {
+    width: 16px;
+    height: 16px;
+    color: var(--gh-accent);
+    transition: transform var(--dur-fast) var(--ease-fluid);
+  }
 
-  .header-panel__simple {
+  .header-panel__ir:hover { background: var(--gh-surface-2); color: var(--gh-accent); }
+  .header-panel__ir:hover svg { transform: translateX(3px); }
+
+  /* Renglón: título que se lee como enlace y, debajo, una línea chica. */
+  .header-panel__fila {
     display: grid;
+    align-content: start;
     gap: 2px;
     padding: var(--space-75) var(--space-100);
     border-radius: var(--gh-radius-btn);
@@ -499,22 +519,25 @@ img.logo-image:hover {
     transition: background var(--dur-fast) var(--ease-fluid);
   }
 
-  .header-panel__simple:hover,
-  .header-panel__simple[aria-current='page'] { background: var(--gh-surface-2); }
+  .header-panel__fila:hover,
+  .header-panel__fila[aria-current='page'] { background: var(--gh-surface-2); }
 
-  .header-panel__simple {
+  .header-panel__fila-titulo {
     font-size: var(--text-sm);
     line-height: var(--leading-sm);
-    font-weight: 500;
+    font-weight: 600;
   }
 
-  /* «Ver todas las herramientas», a todo el ancho y separado por una línea. */
-  .header-panel__fin {
-    grid-column: 1 / -1;
-    margin-top: calc(-1 * var(--space-100));
-    padding-top: var(--space-50);
-    border-top: 1px solid var(--gh-border-muted);
+  .header-panel__fila:hover .header-panel__fila-titulo { color: var(--gh-accent); }
+
+  .header-panel__fila-texto {
+    color: var(--gh-fg-muted);
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
   }
+  .header-panel__contenido--contacto { width: 21rem; gap: var(--space-100); }
+
+  .header-panel__columna { display: grid; align-content: start; gap: 2px; }
 
   .header-panel__pie {
     display: inline-flex;
@@ -667,7 +690,7 @@ img.logo-image:hover {
 
 /* Paneles en escritorio angosto: Herramientas pasa a tres columnas. */
 @media (min-width: 1024px) and (max-width: 1240px) {
-  .header-panel__contenido--herramientas { grid-template-columns: repeat(3, 12rem); }
+  .header-panel__contenido--herramientas { grid-template-columns: repeat(3, 13rem); }
 }
 
 /* Escritorio angosto: el menú se apreta un poco para no tocar el logo. */

@@ -51,16 +51,21 @@ const es = {
     // página.
     paneles: {
       producto: {
+        // Va a la izquierda, en el orden de la página principal.
         inicio: {
-          titulo: 'En la página principal',
-          items: { campania: 'Cómo acompaña la campaña', impacto: 'Impacto de la última campaña', beneficios: 'Por qué Rinde Plus' },
+          titulo: 'Página principal',
+          items: {
+            impacto: { titulo: 'Impacto', texto: 'Hectáreas, grano y carbono de la última campaña.' },
+            campania: { titulo: 'Cómo acompaña la campaña', texto: 'Del plan al cierre, en cinco momentos.' },
+            beneficios: { titulo: 'Por qué Rinde Plus', texto: 'El lote y no el promedio, con recomendaciones independientes.' },
+          },
         },
         ia: { titulo: 'Rinde Plus en tu IA', texto: 'Tus lotes en Claude, ChatGPT y Gemini, con un conector MCP.', cta: 'Ver cómo funciona' },
       },
-      herramientas: { ver: 'Ver todas las herramientas' },
+      herramientas: { ver: 'Todas las herramientas' },
       recursos: {
         guia: { titulo: 'Uso de la plataforma', instalar: 'La app en el celular' },
-        educacion: { titulo: 'Educación', ver: 'Los nueve conceptos' },
+        educacion: { titulo: 'Educación' },
       },
       contacto: { oficina: 'Oficina', copiar: 'Copiar el mail', copiado: 'Copiado', escribir: 'Escribir un mail' },
     },

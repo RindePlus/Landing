@@ -48,16 +48,21 @@ const en = {
     // channels, without leaving the page.
     paneles: {
       producto: {
+        // Va a la izquierda, en el orden de la página principal.
         inicio: {
-          titulo: 'On the home page',
-          items: { campania: 'How it follows the season', impacto: 'Impact of the latest season', beneficios: 'Why Rinde Plus' },
+          titulo: 'Home page',
+          items: {
+            impacto: { titulo: 'Impact', texto: 'Hectares, grain and carbon from the latest season.' },
+            campania: { titulo: 'How it follows the season', texto: 'From plan to close, in five moments.' },
+            beneficios: { titulo: 'Why Rinde Plus', texto: 'The field, not the average, with independent recommendations.' },
+          },
         },
         ia: { titulo: 'Rinde Plus in your AI', texto: 'Your fields in Claude, ChatGPT and Gemini, with an MCP connector.', cta: 'See how it works' },
       },
-      herramientas: { ver: 'See all tools' },
+      herramientas: { ver: 'All tools' },
       recursos: {
         guia: { titulo: 'Using the platform', instalar: 'The app on your phone' },
-        educacion: { titulo: 'Learn', ver: 'All nine concepts' },
+        educacion: { titulo: 'Learn' },
       },
       contacto: { oficina: 'Office', copiar: 'Copy the email', copiado: 'Copied', escribir: 'Write an email' },
     },

@@ -299,6 +299,113 @@
   line-height: var(--leading-base);
 }
 
+/* ---- Uso de la plataforma: el recorrido de los primeros pasos ----
+   Dos columnas: el título fijo a la izquierda y los pasos a la derecha,
+   unidos por una línea vertical. El número va grande, en un círculo: el
+   primero lleno (por ahí se empieza), el resto en azul suave. */
+.rp-pr-recorrido {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: var(--space-700);
+  align-items: start;
+}
+
+.rp-pr-recorrido__lado {
+  position: sticky;
+  top: calc(var(--alto-header, 72px) + 80px);
+  display: grid;
+  justify-items: start;
+  gap: var(--space-200);
+}
+
+.rp-pr-recorrido__lado .rp-ab-h2 { margin: 0; }
+
+.rp-pr-recorrido__bajada {
+  max-width: 26rem;
+  margin: 0;
+  color: var(--gh-fg-muted);
+  font-size: var(--text-lg);
+  line-height: var(--leading-lg);
+}
+
+.rp-pr-recorrido__lista {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rp-pr-recorrido__paso {
+  position: relative;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: var(--space-300);
+  padding-bottom: var(--space-300);
+}
+
+/* La línea que une un número con el siguiente. */
+.rp-pr-recorrido__paso:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 52px;
+  bottom: 4px;
+  left: 23px;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--gh-border);
+}
+
+.rp-pr-recorrido__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--gh-accent-soft);
+  color: var(--gh-accent);
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: 700;
+}
+
+.rp-pr-recorrido__paso:first-child .rp-pr-recorrido__num { background: var(--gh-accent); color: #ffffff; }
+
+.rp-pr-recorrido__cuerpo {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-75);
+  padding: var(--space-200) var(--space-300);
+  border: 1px solid var(--gh-border);
+  border-radius: var(--gh-radius-card);
+  background: var(--gh-surface);
+}
+
+.rp-pr-recorrido__titulo {
+  margin: 0;
+  color: var(--gh-fg);
+  font-size: var(--text-xl);
+  line-height: var(--leading-xl);
+  letter-spacing: -0.015em;
+}
+
+.rp-pr-recorrido__texto {
+  margin: 0;
+  color: var(--gh-fg-muted);
+  font-size: var(--text-base);
+  line-height: var(--leading-base);
+  text-wrap: pretty;
+}
+
+@media (max-width: 900px) {
+  .rp-pr-recorrido { grid-template-columns: 1fr; gap: var(--space-400); }
+  .rp-pr-recorrido__lado { position: static; }
+  .rp-pr-recorrido__paso { grid-template-columns: 40px minmax(0, 1fr); gap: var(--space-200); }
+  .rp-pr-recorrido__num { width: 40px; height: 40px; font-size: var(--text-lg); }
+  .rp-pr-recorrido__paso:not(:last-child)::before { top: 44px; left: 19px; }
+  .rp-pr-recorrido__cuerpo { padding: var(--space-200); }
+}
+
 .rp-pr-url {
   display: flex;
   align-items: center;

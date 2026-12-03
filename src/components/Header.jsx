@@ -396,27 +396,26 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
   const tc = t.paneles.contacto;
   const grupos = dict.paginas.herramientas.grupos;
   const guia = dict.paginas.guia;
-  const conceptos = dict.paginas.educacion.lecciones.slice(0, 5);
+  const educacion = dict.paginas.educacion;
+  // Educación se ordena por momento de la campaña: cada uno lleva a su
+  // primer concepto.
+  const momentos = educacion.momentos
+    .map((m) => ({ ...m, primero: educacion.lecciones.find((l) => l.momento === m.id) }))
+    .filter((m) => m.primero);
 
-  // Columna de un panel: el rótulo (enlace, si la columna es una página) y
-  // sus renglones.
-  const rotulo = (texto, href) =>
-    href ? (
-      <a className="header-panel__rotulo header-panel__rotulo--enlace" href={href} onClick={cerrarPanel}>
-        {texto}
-      </a>
-    ) : (
-      <p className="header-panel__rotulo">{texto}</p>
-    );
-  const renglon = (href, texto) => (
-    <a key={href} className="header-panel__simple" href={href} onClick={cerrarPanel}>
-      {texto}
-    </a>
-  );
-  const verMas = (href, texto) => (
-    <a className="header-panel__pie" href={href} onClick={cerrarPanel}>
+  // Cabecera de un panel o de una columna: el enlace a la página, bien
+  // visible (con flecha), para que se note que lleva ahí.
+  const cabecera = (href, texto) => (
+    <a className="header-panel__ir" href={href} onClick={cerrarPanel}>
       {texto}
       <PiArrowRight aria-hidden="true" />
+    </a>
+  );
+  // Renglón con título y, si hay, una línea que lo explica.
+  const fila = (href, titulo, texto, key = href) => (
+    <a key={key} className="header-panel__fila" href={href} onClick={cerrarPanel}>
+      <span className="header-panel__fila-titulo">{titulo}</span>
+      {texto && <span className="header-panel__fila-texto">{texto}</span>}
     </a>
   );
 
@@ -487,13 +486,27 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
           onPointerEnter={(e) => e.pointerType === 'mouse' && alQuedarse()}
           onPointerLeave={alSalir}
         >
-          {/* Producto: qué es Rinde Plus. La IA y lo que está en la página
-              principal (con ese rótulo, para que se sepa que no abre otra). */}
+          {/* Producto: qué es Rinde Plus. A la izquierda, la página
+              principal y sus partes en el orden en que aparecen; a la
+              derecha, lo importante del momento (hoy, la IA). */}
           <div
             id="header-panel-producto"
             className="header-panel__contenido header-panel__contenido--producto"
             hidden={panel !== 'producto'}
           >
+            <div className="header-panel__columna">
+              {cabecera(`${HOME_PATH[locale]}#top`, tp.inicio.titulo)}
+              {['impacto', 'campania', 'beneficios'].map((clave) =>
+                enlace(
+                  clave,
+                  'header-panel__fila',
+                  <>
+                    <span className="header-panel__fila-titulo">{tp.inicio.items[clave].titulo}</span>
+                    <span className="header-panel__fila-texto">{tp.inicio.items[clave].texto}</span>
+                  </>,
+                ),
+              )}
+            </div>
             {enlace(
               'ia',
               'header-panel__destacado',
@@ -509,54 +522,34 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
                 </span>
               </>,
             )}
-            <div className="header-panel__columna">
-              {rotulo(tp.inicio.titulo)}
-              {['campania', 'impacto', 'beneficios'].map((clave) =>
-                enlace(clave, 'header-panel__simple', tp.inicio.items[clave]),
-              )}
-            </div>
           </div>
 
-          {/* Herramientas: una columna por grupo, con todas sus
-              herramientas. Cada una lleva a su grupo en la página. */}
+          {/* Herramientas: arriba, a la página; debajo, un renglón por grupo
+              con lo que junta. Ordena, no enumera cada herramienta. */}
           <div
             id="header-panel-herramientas"
             className="header-panel__contenido header-panel__contenido--herramientas"
             hidden={panel !== 'herramientas'}
           >
-            {grupos.map((g) => {
-              const href = `${HERRAMIENTAS_PATH[locale]}#${g.id}`;
-              return (
-                <div key={g.id} className="header-panel__columna">
-                  {rotulo(g.titulo, href)}
-                  {g.items.map((h) => (
-                    <a key={h.titulo} className="header-panel__simple" href={href} onClick={cerrarPanel}>
-                      {h.titulo}
-                    </a>
-                  ))}
-                </div>
-              );
-            })}
-            <div className="header-panel__fin">{verMas(HERRAMIENTAS_PATH[locale], t.paneles.herramientas.ver)}</div>
+            <div className="header-panel__arriba">{cabecera(HERRAMIENTAS_PATH[locale], t.paneles.herramientas.ver)}</div>
+            {grupos.map((g) => fila(`${HERRAMIENTAS_PATH[locale]}#${g.id}`, g.titulo, g.resumen))}
           </div>
 
-          {/* Recursos: las páginas para aprender, con el mismo formato que
-              los otros paneles: el rótulo lleva a la página y los renglones
-              a sus partes. */}
+          {/* Recursos: una columna por página, con la página arriba y sus
+              partes debajo (Educación, por momento de la campaña). */}
           <div
             id="header-panel-recursos"
             className="header-panel__contenido header-panel__contenido--recursos"
             hidden={panel !== 'recursos'}
           >
             <div className="header-panel__columna">
-              {rotulo(tr.guia.titulo, GUIA_PATH[locale])}
-              {['pasos', 'tutoriales', 'ayuda'].map((id) => renglon(`${GUIA_PATH[locale]}#${id}`, guia.secciones[id]))}
-              {enlace('instalar', 'header-panel__simple', tr.guia.instalar)}
+              {cabecera(GUIA_PATH[locale], tr.guia.titulo)}
+              {['pasos', 'tutoriales', 'ayuda'].map((id) => fila(`${GUIA_PATH[locale]}#${id}`, guia.secciones[id]))}
+              {enlace('instalar', 'header-panel__fila', <span className="header-panel__fila-titulo">{tr.guia.instalar}</span>)}
             </div>
             <div className="header-panel__columna">
-              {rotulo(tr.educacion.titulo, EDUCACION_PATH[locale])}
-              {conceptos.map((l) => renglon(`${EDUCACION_PATH[locale]}#${l.id}`, l.termino))}
-              {verMas(EDUCACION_PATH[locale], tr.educacion.ver)}
+              {cabecera(EDUCACION_PATH[locale], tr.educacion.titulo)}
+              {momentos.map((m) => fila(`${EDUCACION_PATH[locale]}#${m.primero.id}`, m.nombre, null, m.id))}
             </div>
           </div>
 
@@ -627,13 +620,13 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
               <span>{tp.ia.titulo}</span>
             </>,
           )}
-          {['campania', 'impacto', 'beneficios'].map((clave) =>
+          {['impacto', 'campania', 'beneficios'].map((clave) =>
             enlace(
               clave,
               'menu-item menu-item--drawer',
               <>
                 <Icono clave={clave} />
-                <span>{tp.inicio.items[clave]}</span>
+                <span>{tp.inicio.items[clave].titulo}</span>
               </>,
             ),
           )}

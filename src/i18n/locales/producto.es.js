@@ -115,6 +115,7 @@ const producto = {
       {
         id: 'clima-agua',
         titulo: 'Clima y agua',
+        resumen: 'Lluvia, temperatura, agua útil y riego de cada lote.', // en el menú Herramientas del header
         items: [
           { icono: 'clima', titulo: 'Clima de la campaña', texto: 'Lluvia, temperatura y humedad en la ubicación del lote, con el pronóstico de los próximos días.' },
           { icono: 'agua', titulo: 'Balance hídrico', texto: 'El agua útil del perfil, día por día y por ambiente, con el origen de cada valor.' },
@@ -125,6 +126,7 @@ const producto = {
       {
         id: 'suelo',
         titulo: 'Suelo',
+        resumen: 'Análisis, laboratorios, enmiendas y carry-over.', // en el menú Herramientas del header
         items: [
           { icono: 'suelo', titulo: 'Análisis de suelo', texto: 'Química, textura, agua útil, compactación y densidad, interpretados con los rangos del método del laboratorio.' },
           { icono: 'laboratorio', titulo: 'Laboratorios conectados', texto: 'El laboratorio carga sus análisis directo en la planilla de la cuenta, con registro de cada cambio.' },
@@ -135,6 +137,7 @@ const producto = {
       {
         id: 'cultivo',
         titulo: 'Cultivo y sanidad',
+        resumen: 'Ambientes, mapas, monitoreo y adversidades.', // en el menú Herramientas del header
         items: [
           { icono: 'ambientes', titulo: 'Ambientes y ensayos', texto: 'El lote dividido en ambientes, con las franjas de ensayo de cada productor.' },
           { icono: 'satelite', titulo: 'Mapas e imágenes', texto: 'Índices satelitales Sentinel-2 y los mapas del lote en una misma vista.' },
@@ -146,6 +149,7 @@ const producto = {
       {
         id: 'nutricion-margen',
         titulo: 'Nutrición y margen',
+        resumen: 'Dosis, curvas de respuesta, brechas y margen.', // en el menú Herramientas del header
         items: [
           { icono: 'dosis', titulo: 'Fertilización', texto: 'La dosis óptima económica por ambiente, con los precios del lote.' },
           { icono: 'curva', titulo: 'Curvas de respuesta', texto: 'Cuánto rinde cada kilo de nutriente, con los ensayos del propio campo.' },
@@ -156,6 +160,7 @@ const producto = {
       {
         id: 'avisos',
         titulo: 'Avisos e informes',
+        resumen: 'Alertas por WhatsApp, informes en PDF y la IA.', // en el menú Herramientas del header
         items: [
           { icono: 'alerta', titulo: 'Alertas', texto: 'Hídricas, de calor, de enfermedades y de fitotoxicidad, con su severidad y las zonas del lote.' },
           { icono: 'whatsapp', titulo: 'Asistente por WhatsApp', texto: 'Un aviso diario que se puede responder, y la carga de lluvias, riegos y monitoreos desde el chat.' },
@@ -181,6 +186,7 @@ const producto = {
       ayuda: 'Ayuda',
     },
     pasosTitulo: 'Primeros pasos',
+    pasosBajada: 'Seis pasos, de la primera carga al primer aviso.',
     pasos: [
       { titulo: 'Ingresar', texto: 'En cloud.rindeplus.com, con el usuario que crea el administrador de la cuenta. En el celular se instala como una app.', enlace: 'instalar' },
       { titulo: 'Cargar campos y lotes', texto: 'Empresas, campos, lotes y campañas desde el panel de administración, uno por uno o con la carga masiva de contornos.' },
