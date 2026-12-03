@@ -4,7 +4,8 @@ import { GUIA_PATH, HERRAMIENTAS_PATH, IA_PATH, NOVEDADES_PATH } from '../i18n/c
 import { ChatIa } from './ChatIa';
 import './Destacados.css';
 
-// Destacados de la home: lo que hoy se quiere dar a conocer (dict.destacados).
+// Destacados de la home: lo que queremos que conozca quien lee
+// (dict.destacados). No es «lo nuevo»: se lee en cualquier momento.
 // Pensado para crecer: el primero va grande, con su dibujo; los que sigan,
 // en tarjetas más chicas debajo. Para sumar uno se agrega a `items` en los
 // diccionarios; `visual` elige el dibujo de VISUALES (o ninguno).
@@ -26,12 +27,11 @@ const DestacadosSection = () => {
   const Visual = VISUALES[principal.visual];
 
   return (
-    <section className="rp-destacados" id="destacados" aria-labelledby="destacados-titulo">
-      <p className="rp-destacados__rotulo" id="destacados-titulo">{t.titulo}</p>
+    <section className="rp-destacados" id="destacados" aria-label={t.titulo}>
 
       <article className="rp-destacado rp-destacado--principal rp-reveal">
         <div className="rp-destacado__texto">
-          {principal.etiqueta && <span className="rp-etiqueta-nuevo">{principal.etiqueta}</span>}
+          {principal.kicker && <p className="rp-destacado__kicker">{principal.kicker}</p>}
           <h2 className="rp-destacado__titulo">{principal.titulo}</h2>
           <p className="rp-destacado__bajada">{principal.texto}</p>
           {principal.puntos && (
@@ -60,7 +60,7 @@ const DestacadosSection = () => {
         <div className="rp-destacados__resto">
           {resto.map((item) => (
             <a key={item.id} className="rp-destacado rp-destacado--chico rp-reveal" href={hrefDe(item, locale)}>
-              {item.etiqueta && <span className="rp-etiqueta-nuevo">{item.etiqueta}</span>}
+              {item.kicker && <p className="rp-destacado__kicker">{item.kicker}</p>}
               <h3 className="rp-destacado__titulo">{item.titulo}</h3>
               <p className="rp-destacado__bajada">{item.texto}</p>
               <span className="rp-destacado__mas">
@@ -75,22 +75,4 @@ const DestacadosSection = () => {
   );
 };
 
-// Aviso arriba del título del hero: el primer destacado con `anuncio`.
-const AnuncioSection = () => {
-  const { locale, dict } = useI18n();
-  const item = dict.destacados.items.find((d) => d.anuncio);
-  if (!item) return null;
-  return (
-    <a className="rp-anuncio rp-fade-in rp-d-1" href={hrefDe(item, locale)}>
-      {item.etiqueta && <span className="rp-etiqueta-nuevo">{item.etiqueta}</span>}
-      <span className="rp-anuncio__texto">{item.anuncio}</span>
-      <PiArrowRight aria-hidden="true" />
-    </a>
-  );
-};
-
 export const Destacados = conIdioma(DestacadosSection);
-export const Anuncio = conIdioma(AnuncioSection);
-// Sin envoltorio, para usarlo dentro de otra isla o componente que ya
-// tiene el idioma (el hero).
-export { AnuncioSection as AnuncioInterno };

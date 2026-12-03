@@ -68,7 +68,6 @@ const pt = {
         },
       },
     },
-    nuevo: 'Novo',
     // Barra de seções (SubNav.jsx): aparece ao rolar além da abertura.
     subnav: 'Seções desta página',
     secciones: {
@@ -89,16 +88,17 @@ const pt = {
     logoAlt: 'Rinde Plus',
   },
 
-  // Destaques da home: o que hoje se quer divulgar. O primeiro com
-  // `anuncio` aparece também como aviso acima do título do hero.
+  // Destaques da home: o que queremos que quem lê conheça (não «novidades»:
+  // pode ser lido a qualquer momento). Hoje é um, a conexão com a IA; para
+  // somar outro, adiciona-se um elemento a `items` (e seu desenho em
+  // Destacados.jsx, ou nenhum). O primeiro fica grande abaixo do hero.
   destacados: {
-    titulo: 'Novidades na Rinde Plus',
+    titulo: 'Destaques',
     items: [
       {
         id: 'ia',
         pagina: 'ia',
-        etiqueta: 'Novo',
-        anuncio: 'A Rinde Plus já funciona dentro do Claude, ChatGPT e Gemini',
+        kicker: 'Rinde Plus na sua IA',
         titulo: 'Seus talhões, na conversa com a sua IA',
         texto:
           'Com o conector MCP da Rinde Plus, a IA que já se usa no dia a dia consulta os alertas, o clima e as safras de cada talhão e, com permissão, registra chuvas, aplicações ou monitoramentos. Sempre com os dados da conta, nunca com médias da internet.',
@@ -109,17 +109,20 @@ const pt = {
     ],
   },
 
-  // Conversa de exemplo (ilustração do destaque e da página da IA).
+  // Conversa de exemplo (desenho do destaque, do painel Produto e da
+  // página da IA): como fica qualquer chat, sem marca.
   chatIa: {
     aria: 'Exemplo de conversa com uma IA conectada à Rinde Plus',
     pregunta: 'Quais talhões têm alerta de estresse hídrico esta semana?',
-    herramienta: 'Rinde Plus · alertas_de_mis_lotes',
+    herramienta: 'Consultou a Rinde Plus',
     respuesta: 'Dois talhões da La Esperanza estão em alerta:',
     lotes: [
-      { nombre: 'Talhão 14 · soja', dato: 'Água disponível 48 %', nivel: 'alerta' },
-      { nombre: 'Talhão 9 · milho', dato: 'Água disponível 55 %', nivel: 'aviso' },
+      { nombre: 'Talhão 14 (soja)', texto: 'água disponível em 48 %, abaixo do limite da fase.' },
+      { nombre: 'Talhão 9 (milho)', texto: '55 %, perto do limite.' },
     ],
     cierre: 'A previsão não traz chuva até quinta-feira. Registro a irrigação do Talhão 14?',
+    composer: 'Responder…',
+    enviar: 'Enviar',
   },
 
   hero: {

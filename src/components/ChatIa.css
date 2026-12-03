@@ -1,11 +1,10 @@
-/* Conversación de ejemplo con la IA (ChatIa.jsx): una ventana de chat
-   sobria, con los tokens de la página. La pregunta va a la derecha, como
-   en cualquier chat; la herramienta de Rinde Plus, como una línea chica con
-   la R del logo; la respuesta, con los lotes y su nivel de alerta (ámbar y
-   rojo: los colores con significado de la página). */
+/* Conversación de ejemplo con la IA (ChatIa.jsx), como un chat cualquiera:
+   la pregunta en una burbuja gris a la derecha, la respuesta como texto
+   corrido (sin burbuja), la consulta a Rinde Plus como una línea plegada y
+   chica, y la caja para responder abajo. Con los tokens de la página. */
 .rp-chat {
   display: grid;
-  gap: var(--space-100);
+  gap: var(--space-300);
   width: 100%;
   padding: var(--space-300);
   border: 1px solid var(--gh-border);
@@ -14,88 +13,83 @@
   color: var(--gh-fg);
   font-family: var(--font-body);
   font-size: var(--text-sm);
-  line-height: var(--leading-sm);
+  line-height: 1.55;
   text-align: left;
 }
 
-.rp-chat p { margin: 0; }
+.rp-chat p,
+.rp-chat ul { margin: 0; }
 
-.rp-chat__pregunta {
+.rp-chat__hilo { display: grid; gap: var(--space-200); }
+
+.rp-chat__usuario {
   justify-self: end;
-  max-width: 85%;
-  padding: var(--space-75) var(--space-100);
-  border-radius: var(--gh-radius-card) var(--gh-radius-card) 4px var(--gh-radius-card);
+  max-width: 82%;
+  padding: var(--space-75) var(--space-200);
+  border-radius: 18px;
   background: var(--gh-surface-2);
   color: var(--gh-fg);
 }
 
+.rp-chat__ia { display: grid; gap: var(--space-75); }
+
+.rp-chat__ia ul {
+  display: grid;
+  gap: 2px;
+  padding-left: 1.2em;
+}
+
+.rp-chat__ia li::marker { color: var(--gh-fg-subtle); }
+.rp-chat__ia strong { font-weight: 600; }
+
+/* La consulta a Rinde Plus, plegada: así la muestran los chats cuando la
+   IA usa un conector. */
 .rp-chat__herramienta {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-75);
+  gap: var(--space-50);
   justify-self: start;
-  padding: 2px var(--space-75);
-  border: 1px solid var(--gh-border);
-  border-radius: 999px;
-  color: var(--gh-fg-muted);
-  font-family: var(--font-data);
+  color: var(--gh-fg-subtle);
   font-size: var(--text-xs);
   line-height: var(--leading-xs);
-  letter-spacing: -0.02em;
 }
 
-.rp-chat__herramienta img { width: 14px; height: auto; }
+.rp-chat__herramienta img { width: 13px; height: auto; }
+.rp-chat__herramienta svg { width: 12px; height: 12px; }
 
-.rp-chat__respuesta {
-  display: grid;
-  gap: var(--space-75);
-  color: var(--gh-fg-muted);
-}
-
-.rp-chat__lotes {
-  display: grid;
-  gap: var(--space-50);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.rp-chat__lote {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
+/* Caja para responder. */
+.rp-chat__caja {
+  display: flex;
   align-items: center;
-  gap: var(--space-75);
-  padding: var(--space-75) var(--space-100);
+  justify-content: space-between;
+  gap: var(--space-100);
+  padding: var(--space-75) var(--space-75) var(--space-75) var(--space-200);
   border: 1px solid var(--gh-border);
-  border-radius: calc(var(--gh-radius-card) - 4px);
+  border-radius: 20px;
   background: var(--gh-canvas);
+  color: var(--gh-fg-subtle);
 }
 
-.rp-chat__punto {
-  width: 8px;
-  height: 8px;
+.rp-chat__enviar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
-  background: var(--gh-detail-yellow-strong);
+  background: var(--gh-fg);
+  color: var(--gh-surface);
 }
 
-.rp-chat__lote--alerta .rp-chat__punto { background: var(--gh-danger); }
-
-.rp-chat__lote-nombre { color: var(--gh-fg); font-weight: 600; }
-
-.rp-chat__lote-dato {
-  color: var(--gh-fg-muted);
-  font-family: var(--font-data);
-  font-size: var(--text-xs);
-  letter-spacing: -0.02em;
-}
+.rp-chat__enviar svg { width: 14px; height: 14px; }
 
 /* Versión chica: la del panel Producto del header. */
 .rp-chat--compacto {
-  gap: var(--space-75);
-  padding: var(--space-100);
+  gap: var(--space-100);
+  padding: var(--space-200);
   font-size: var(--text-xs);
-  line-height: var(--leading-xs);
+  line-height: 1.5;
 }
 
-.rp-chat--compacto .rp-chat__pregunta { max-width: 92%; padding: 6px var(--space-75); }
-.rp-chat--compacto .rp-chat__lote { padding: 6px var(--space-75); }
+.rp-chat--compacto .rp-chat__hilo { gap: var(--space-100); }
+.rp-chat--compacto .rp-chat__usuario { max-width: 90%; padding: 6px var(--space-100); border-radius: 14px; }

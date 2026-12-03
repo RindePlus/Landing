@@ -1,4 +1,4 @@
-/* Destacados de la home y aviso del hero (Destacados.jsx). Tarjetas como
+/* Destacados de la home (Destacados.jsx). Tarjetas como
    las de la Plataforma: superficie, borde de 1 px, 12 px de radio, sin
    sombra; al pasar el mouse cambia el borde, no se levantan. */
 
@@ -8,12 +8,12 @@
   padding: var(--space-800) var(--page-gutter);
 }
 
-.rp-destacados__rotulo {
-  margin: 0 0 var(--space-200);
-  color: var(--gh-fg-subtle);
-  font-size: var(--text-sm);
-  line-height: var(--leading-sm);
-  font-weight: 500;
+.rp-destacado__kicker {
+  margin: 0;
+  color: var(--gh-accent);
+  font-size: var(--text-base);
+  line-height: var(--leading-base);
+  font-weight: 600;
 }
 
 .rp-destacado {
@@ -149,31 +149,3 @@
 }
 
 .rp-boton--secundario:hover { border-color: var(--gh-border-strong); }
-
-/* ---- Aviso del hero: una píldora arriba del título ---- */
-.rp-anuncio {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-100);
-  max-width: 100%;
-  margin-bottom: var(--space-300);
-  padding: 4px var(--space-100) 4px 4px;
-  border: 1px solid var(--gh-border);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--gh-surface) 85%, transparent);
-  backdrop-filter: blur(12px);
-  color: var(--gh-fg);
-  font-size: var(--text-sm);
-  line-height: var(--leading-sm);
-  font-weight: 500;
-  transition: border-color var(--dur-fast) var(--ease-fluid);
-}
-
-.rp-anuncio:hover { border-color: var(--gh-border-strong); }
-.rp-anuncio__texto { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.rp-anuncio svg { flex-shrink: 0; width: 16px; height: 16px; color: var(--gh-accent); transition: transform var(--dur-fast) var(--ease-fluid); }
-.rp-anuncio:hover svg { transform: translateX(3px); }
-
-@media (max-width: 680px) {
-  .rp-anuncio__texto { white-space: normal; }
-}

@@ -422,19 +422,3 @@ img {
     scroll-behavior: auto !important;
   }
 }
-
-/* Etiqueta «Nuevo»: el amarillo de la marca como fondo (nunca como texto
-   sobre el claro), con tinta encima. */
-.rp-etiqueta-nuevo {
-  display: inline-flex;
-  align-items: center;
-  height: 20px;
-  padding: 0 var(--space-75);
-  border-radius: 999px;
-  background: var(--rp-amarillo);
-  color: #0f172a;
-  font-family: var(--font-body);
-  font-size: var(--text-xs);
-  line-height: 1;
-  font-weight: 600;
-}

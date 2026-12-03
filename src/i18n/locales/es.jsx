@@ -70,7 +70,6 @@ const es = {
         },
       },
     },
-    nuevo: 'Nuevo',
     // Barra de secciones (SubNav.jsx): aparece al bajar de la apertura.
     subnav: 'Secciones de esta página',
     secciones: {
@@ -91,18 +90,17 @@ const es = {
     logoAlt: 'Rinde Plus',
   },
 
-  // Destacados de la home: lo que hoy se quiere dar a conocer. Hoy es uno
-  // (la conexión con la IA); para sumar otro se agrega un elemento a
-  // `items` (y su dibujo en Destacados.jsx, o ninguno). El primero con
-  // `anuncio` sale además como aviso arriba del título del hero.
+  // Destacados de la home: lo que queremos que conozca quien lee (no «lo
+  // nuevo»: se lee en cualquier momento). Hoy es uno, la conexión con la
+  // IA; para sumar otro se agrega un elemento a `items` (y su dibujo en
+  // Destacados.jsx, o ninguno). El primero va grande debajo del hero.
   destacados: {
-    titulo: 'Lo nuevo en Rinde Plus',
+    titulo: 'Destacados',
     items: [
       {
         id: 'ia',
         pagina: 'ia',
-        etiqueta: 'Nuevo',
-        anuncio: 'Rinde Plus ya funciona dentro de Claude, ChatGPT y Gemini',
+        kicker: 'Rinde Plus en tu IA',
         titulo: 'Tus lotes, en la conversación con tu IA',
         texto:
           'Con el conector MCP de Rinde Plus, la IA que ya se usa a diario consulta las alertas, el clima y las campañas de cada lote, y con permiso carga lluvias, aplicaciones o monitoreos. Siempre con los datos de la cuenta, nunca con promedios de internet.',
@@ -113,17 +111,20 @@ const es = {
     ],
   },
 
-  // Conversación de ejemplo (dibujo del destacado y de la página de la IA).
+  // Conversación de ejemplo (dibujo del destacado, del panel Producto y de
+  // la página de la IA): como se ve un chat cualquiera, sin marca.
   chatIa: {
     aria: 'Ejemplo de conversación con una IA conectada a Rinde Plus',
     pregunta: '¿Qué lotes tienen alerta de estrés hídrico esta semana?',
-    herramienta: 'Rinde Plus · alertas_de_mis_lotes',
+    herramienta: 'Consultó Rinde Plus',
     respuesta: 'Dos lotes de La Esperanza están en alerta:',
     lotes: [
-      { nombre: 'Lote 14 · soja', dato: 'Agua útil 48 %', nivel: 'alerta' },
-      { nombre: 'Lote 9 · maíz', dato: 'Agua útil 55 %', nivel: 'aviso' },
+      { nombre: 'Lote 14 (soja)', texto: 'agua útil en 48 %, debajo del umbral de la etapa.' },
+      { nombre: 'Lote 9 (maíz)', texto: '55 %, cerca del umbral.' },
     ],
     cierre: 'El pronóstico no trae lluvia hasta el jueves. ¿Cargo el riego del Lote 14?',
+    composer: 'Responder…',
+    enviar: 'Enviar',
   },
 
   hero: {

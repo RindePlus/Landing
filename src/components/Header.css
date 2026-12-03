@@ -421,14 +421,16 @@ img.logo-image:hover {
   .header-contacto::after { right: var(--space-200); }
 
   /* ---- Paneles (a lo Notion) ----
-     Uno solo a la vista, centrado debajo del header y con el ancho de la
-     página. Flota sobre el contenido: es lo único con sombra, como en la
-     Plataforma (--shadow-float). */
+     Uno solo a la vista, debajo de su menú y alineado a la izquierda con
+     él (Header.jsx calcula --panel-x y --panel-flecha); una flechita apunta
+     al título. Al pasar de Producto a Recursos se desliza de costado. Flota
+     sobre el contenido: es lo único con sombra, como en la Plataforma
+     (--shadow-float). */
   .header-panel {
     display: block;
-    position: absolute;
-    top: calc(100% + var(--space-75));
-    left: 50%;
+    position: fixed;
+    top: calc(var(--alto-header, 64px) + 6px);
+    left: 0;
     width: min(52rem, calc(100vw - 2 * var(--page-gutter)));
     padding: var(--space-200);
     border: 1px solid var(--gh-border);
@@ -437,11 +439,27 @@ img.logo-image:hover {
     box-shadow: var(--gh-shadow-overlay);
     opacity: 0;
     visibility: hidden;
-    transform: translate(-50%, -6px);
+    transform: translate(var(--panel-x, 12px), -6px);
     transition:
       opacity var(--dur-fast) var(--ease-fluid),
       transform var(--dur-fast) var(--ease-fluid),
       visibility 0s linear var(--dur-fast);
+  }
+
+  /* La flechita, del color y el borde del panel, sobre el título. */
+  .header-panel::after {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: calc(var(--panel-flecha, 40px) - 6px);
+    width: 11px;
+    height: 11px;
+    border-top: 1px solid var(--gh-border);
+    border-left: 1px solid var(--gh-border);
+    border-top-left-radius: 2px;
+    background: var(--gh-surface);
+    transform: rotate(45deg);
+    transition: left var(--dur-base) var(--ease-fluid);
   }
 
   /* Puente invisible entre el header y el panel: el mouse lo cruza sin
@@ -452,16 +470,16 @@ img.logo-image:hover {
     left: 0;
     right: 0;
     bottom: 100%;
-    height: calc(var(--space-75) + 12px);
+    height: 18px;
   }
 
   .header-panel--abierto {
     opacity: 1;
     visibility: visible;
-    transform: translate(-50%, 0);
+    transform: translate(var(--panel-x, 12px), 0);
     transition:
       opacity var(--dur-fast) var(--ease-fluid),
-      transform var(--dur-fast) var(--ease-fluid);
+      transform var(--dur-base) var(--ease-fluid);
   }
 
   .header-panel__contenido { display: grid; gap: var(--space-200); }
@@ -715,7 +733,6 @@ img.logo-image:hover {
   }
 
   .menu-item--drawer svg { width: 20px; height: 20px; color: var(--gh-accent); flex-shrink: 0; }
-  .menu-item--drawer .rp-etiqueta-nuevo { margin-left: auto; }
 
   .menu-item {
     width: 100%;

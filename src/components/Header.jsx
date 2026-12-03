@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useCallback } from 'react';
+import { useState, useRef, useEffect, useLayoutEffect, useCallback } from 'react';
 import { LuLogIn } from 'react-icons/lu';
 import {
   PiSun,
@@ -51,6 +51,15 @@ const TOP_ZONE = 160;
 // con un margen para cruzar del botón al panel sin que se cierre.
 const ABRIR_MS = 90;
 const CERRAR_MS = 180;
+// Con un panel abierto, pasar por encima del otro menú no lo cambia en el
+// acto: hay que quedarse un momento. Así se puede bajar en diagonal hasta
+// el panel cruzando el otro botón.
+const CAMBIAR_MS = 220;
+// Un giro de la rueda del mouse hacia arriba trae el header de vuelta (un
+// solo evento grande y aislado). En un pad los eventos son chicos y
+// seguidos: ahí sigue mandando SHOW_DISTANCE.
+const GIRO_RUEDA_MIN = 50;
+const PAUSA_RUEDA_MS = 150;
 
 // Adónde lleva cada entrada de los paneles, y su ícono. `seccion`: una
 // sección de la home (se arma con el prefijo `inicio`); `ruta`: una página.
@@ -143,22 +152,42 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
   }, []);
   useEffect(() => () => window.clearTimeout(temporizador.current), []);
 
-  // Mouse: abre al apoyarse. Con el panel ya abierto, pasar al otro botón
-  // cambia de panel en el acto (como en Notion).
+  // Mouse: abre al apoyarse. Con el otro panel abierto, cambia sólo si el
+  // mouse se queda en el botón (CAMBIAR_MS), no al cruzarlo de pasada.
   const alEntrar = (nombre) => (event) => {
     if (event.pointerType !== 'mouse') return;
-    if (panel) {
+    if (panel === nombre) {
       window.clearTimeout(temporizador.current);
-      setPanel(nombre);
-    } else {
-      programar(() => setPanel(nombre), ABRIR_MS);
+      return;
     }
+    programar(() => setPanel(nombre), panel ? CAMBIAR_MS : ABRIR_MS);
   };
   const alSalir = (event) => {
     if (event.pointerType !== 'mouse') return;
     programar(() => setPanel(null), CERRAR_MS);
   };
   const alQuedarse = () => window.clearTimeout(temporizador.current);
+
+  // El panel se abre debajo de su menú, alineado a la izquierda con él, y
+  // una flechita apunta al título del que sale. Si no entra a la derecha,
+  // se corre hacia la izquierda (la flecha sigue apuntando al botón).
+  const panelRef = useRef(null);
+  const [posPanel, setPosPanel] = useState({ x: 0, flecha: 40 });
+  useLayoutEffect(() => {
+    if (!panel) return undefined;
+    const ubicar = () => {
+      const boton = document.getElementById(`header-btn-${panel}`);
+      const caja = panelRef.current;
+      if (!boton || !caja) return;
+      const b = boton.getBoundingClientRect();
+      const margen = 12;
+      const x = Math.max(margen, Math.min(b.left - 8, window.innerWidth - caja.offsetWidth - margen));
+      setPosPanel({ x, flecha: b.left + b.width / 2 - x });
+    };
+    ubicar();
+    window.addEventListener('resize', ubicar);
+    return () => window.removeEventListener('resize', ubicar);
+  }, [panel]);
 
   // Escape y click fuera cierran el panel; Escape devuelve el foco al botón.
   useEffect(() => {
@@ -284,14 +313,31 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
       finNavegar.current = window.setTimeout(() => { navegando.current = false; }, 300);
     };
 
+    // Un giro de rueda hacia arriba, grande y después de una pausa (un
+    // mouse, no un pad), trae el header de vuelta sin esperar el tramo.
+    let ultimaRueda = 0;
+    const handleWheel = (event) => {
+      const ahora = event.timeStamp;
+      const aislado = ahora - ultimaRueda > PAUSA_RUEDA_MS;
+      ultimaRueda = ahora;
+      if (event.deltaY >= 0 || !aislado || navegando.current) return;
+      const giro = event.deltaMode !== 0 || Math.abs(event.deltaY) >= GIRO_RUEDA_MIN;
+      if (!giro || window.scrollY < TOP_ZONE) return;
+      direction = -1;
+      anchorY = window.scrollY;
+      setIsHidden(false);
+    };
+
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('resize', handleScroll, { passive: true });
     window.addEventListener('rp:scroll-propio', scrollPropio);
+    window.addEventListener('wheel', handleWheel, { passive: true });
     update();
     return () => {
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleScroll);
       window.removeEventListener('rp:scroll-propio', scrollPropio);
+      window.removeEventListener('wheel', handleWheel);
       window.clearTimeout(finNavegar.current);
     };
   }, []);
@@ -403,7 +449,9 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
 
         {/* Paneles de escritorio: uno solo a la vista, debajo del header. */}
         <div
+          ref={panelRef}
           className={`header-panel ${panel ? 'header-panel--abierto' : ''}`}
+          style={{ '--panel-x': `${posPanel.x}px`, '--panel-flecha': `${posPanel.flecha}px` }}
           onPointerEnter={(e) => e.pointerType === 'mouse' && alQuedarse()}
           onPointerLeave={alSalir}
         >
@@ -428,9 +476,6 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
               'ia',
               'header-panel__destacado',
               <>
-                <span className="header-panel__destacado-cabeza">
-                  <span className="rp-etiqueta-nuevo">{t.nuevo}</span>
-                </span>
                 <span className="header-panel__destacado-titulo">{tp.items.ia.titulo}</span>
                 <span className="header-panel__destacado-texto">{tp.items.ia.texto}</span>
                 <span className="header-panel__destacado-visual" aria-hidden="true">
@@ -479,7 +524,6 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
               <>
                 <Icono clave={clave} />
                 <span>{tp.items[clave].titulo}</span>
-                {clave === 'ia' && <span className="rp-etiqueta-nuevo">{t.nuevo}</span>}
               </>,
             ),
           )}

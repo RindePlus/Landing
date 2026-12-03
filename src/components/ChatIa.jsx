@@ -1,13 +1,15 @@
+import { PiArrowUpBold, PiCaretRight } from 'react-icons/pi';
 import { useI18n } from '../i18n/I18nContext';
 import { urlDe } from '../data/imagen';
 import rindeplusR from '../assets/rindeplus-r.webp';
 import './ChatIa.css';
 
-// Conversación de ejemplo con una IA conectada a Rinde Plus por MCP: la
-// pregunta, la herramienta de Rinde Plus que la IA usa y la respuesta con
-// los datos del lote. Dibujo estático (sin JS), con los textos de
-// dict.chatIa. `compacto`: la versión chica del panel del header (sólo la
-// pregunta, la herramienta y el primer lote).
+// Conversación de ejemplo con una IA conectada a Rinde Plus por MCP, como
+// se ve un chat cualquiera (sin la marca de ninguno): la pregunta en una
+// burbuja a la derecha, la línea plegada de la consulta a Rinde Plus, la
+// respuesta como texto corrido y la caja para responder abajo. Dibujo
+// estático (sin JS), con los textos de dict.chatIa. `compacto`: la versión
+// chica del panel Producto del header (sin la caja y con un solo lote).
 export const ChatIa = ({ compacto = false }) => {
   const t = useI18n().dict.chatIa;
   const lotes = compacto ? t.lotes.slice(0, 1) : t.lotes;
@@ -17,24 +19,33 @@ export const ChatIa = ({ compacto = false }) => {
       role={compacto ? undefined : 'img'}
       aria-label={compacto ? undefined : t.aria}
     >
-      <p className="rp-chat__pregunta">{t.pregunta}</p>
-      <p className="rp-chat__herramienta">
-        <img src={urlDe(rindeplusR)} alt="" width="14" height="13" />
-        <span>{t.herramienta}</span>
-      </p>
-      <div className="rp-chat__respuesta">
-        {!compacto && <p>{t.respuesta}</p>}
-        <ul className="rp-chat__lotes">
-          {lotes.map((l) => (
-            <li key={l.nombre} className={`rp-chat__lote rp-chat__lote--${l.nivel}`}>
-              <span className="rp-chat__punto" />
-              <span className="rp-chat__lote-nombre">{l.nombre}</span>
-              <span className="rp-chat__lote-dato">{l.dato}</span>
-            </li>
-          ))}
-        </ul>
-        {!compacto && <p>{t.cierre}</p>}
+      <div className="rp-chat__hilo">
+        <p className="rp-chat__usuario">{t.pregunta}</p>
+        <div className="rp-chat__ia">
+          <p className="rp-chat__herramienta">
+            <img src={urlDe(rindeplusR)} alt="" width="14" height="13" />
+            <span>{t.herramienta}</span>
+            <PiCaretRight aria-hidden="true" />
+          </p>
+          <p>{t.respuesta}</p>
+          <ul>
+            {lotes.map((l) => (
+              <li key={l.nombre}>
+                <strong>{l.nombre}</strong>: {l.texto}
+              </li>
+            ))}
+          </ul>
+          {!compacto && <p>{t.cierre}</p>}
+        </div>
       </div>
+      {!compacto && (
+        <div className="rp-chat__caja" aria-hidden="true">
+          <span>{t.composer}</span>
+          <span className="rp-chat__enviar" title={t.enviar}>
+            <PiArrowUpBold />
+          </span>
+        </div>
+      )}
     </div>
   );
 };

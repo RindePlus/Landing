@@ -68,7 +68,6 @@ const en = {
         },
       },
     },
-    nuevo: 'New',
     // Section bar (SubNav.jsx): shows up after scrolling past the hero.
     subnav: 'Sections on this page',
     secciones: {
@@ -89,16 +88,17 @@ const en = {
     logoAlt: 'Rinde Plus',
   },
 
-  // Home highlights: what we want to announce today. The first one with
-  // `anuncio` also shows as a notice above the hero title.
+  // Home highlights: what we want readers to know about (not "what's new":
+  // it can be read at any time). Today there is one, the AI connection; to
+  // add another, add an element to `items` (and its illustration in
+  // Destacados.jsx, or none). The first one goes large below the hero.
   destacados: {
-    titulo: 'New in Rinde Plus',
+    titulo: 'Highlights',
     items: [
       {
         id: 'ia',
         pagina: 'ia',
-        etiqueta: 'New',
-        anuncio: 'Rinde Plus now works inside Claude, ChatGPT and Gemini',
+        kicker: 'Rinde Plus in your AI',
         titulo: 'Your fields, in the conversation with your AI',
         texto:
           'With the Rinde Plus MCP connector, the AI you already use every day checks each field’s alerts, weather and seasons, and with permission logs rain, applications or scouting. Always with the account’s data, never with internet averages.',
@@ -109,17 +109,20 @@ const en = {
     ],
   },
 
-  // Sample conversation (highlight illustration and AI page).
+  // Sample conversation (highlight, Product panel and AI page illustration):
+  // how any chat looks, unbranded.
   chatIa: {
     aria: 'Sample conversation with an AI connected to Rinde Plus',
     pregunta: 'Which fields have a water stress alert this week?',
-    herramienta: 'Rinde Plus · alertas_de_mis_lotes',
+    herramienta: 'Checked Rinde Plus',
     respuesta: 'Two fields at La Esperanza are on alert:',
     lotes: [
-      { nombre: 'Field 14 · soybean', dato: 'Available water 48%', nivel: 'alerta' },
-      { nombre: 'Field 9 · corn', dato: 'Available water 55%', nivel: 'aviso' },
+      { nombre: 'Field 14 (soybean)', texto: 'available water at 48%, below the stage threshold.' },
+      { nombre: 'Field 9 (corn)', texto: '55%, close to the threshold.' },
     ],
     cierre: 'The forecast shows no rain until Thursday. Should I log irrigation for Field 14?',
+    composer: 'Reply…',
+    enviar: 'Send',
   },
 
   hero: {
