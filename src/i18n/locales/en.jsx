@@ -138,7 +138,7 @@ const en = {
       </>
     ),
     ctaTalk: "Let's talk about your fields",
-    ctaCampaign: 'See features',
+    ctaCampaign: 'See the platform',
     mapAria: 'A field drawn with its vigor map by management zone, crop rows and contour lines',
     // Hero field scene notifications (doc/ANIMACION_LOTE.md).
     avisos: {

@@ -4,6 +4,10 @@ import {
   PiInfoFill,
   PiCaretRight,
   PiCheckCircleFill,
+  PiSunFill,
+  PiCloudSunFill,
+  PiCloudRainFill,
+  PiCloudFill,
 } from 'react-icons/pi';
 import { useId } from 'react';
 import { useI18n } from '../i18n/I18nContext';
@@ -289,6 +293,53 @@ export const Fertilizacion = ({ activa, sinVentana }) => {
   );
   if (sinVentana) return <div className={`rp-ui ${activa ? 'is-on' : ''}`} aria-hidden="true">{cuerpo}</div>;
   return <Ventana titulo={t.titulo} activa={activa}>{cuerpo}</Ventana>;
+};
+
+/* ---- Análisis de suelo: cada valor con su interpretación (el semáforo
+   de la plataforma). ---- */
+
+export const AnalisisSuelo = ({ activa }) => {
+  const t = useI18n().dict.ui.suelo;
+  return (
+    <Ventana titulo={t.titulo} activa={activa}>
+      <div className="rp-ui-suelo">
+        <p className="rp-ui-rotulo rp-ui-a" style={a(0.05)}>{t.muestra}</p>
+        {t.filas.map((f, i) => (
+          <div key={f.rotulo} className="rp-ui-suelo__fila rp-ui-a" style={a(0.15 + i * 0.12)}>
+            <span>{f.rotulo}</span>
+            <strong>{f.valor}</strong>
+            <span className={`rp-ui-suelo__estado rp-ui-suelo__estado--${f.nivel}`}>{f.estado}</span>
+          </div>
+        ))}
+      </div>
+    </Ventana>
+  );
+};
+
+/* ---- Clima: el pronóstico de seis días del lote, como la tarjeta de la
+   plataforma (día, cielo, máxima/mínima y la lluvia esperada). ---- */
+
+const CIELO = { sol: PiSunFill, 'nubes-sol': PiCloudSunFill, lluvia: PiCloudRainFill, nubes: PiCloudFill };
+
+export const Clima = ({ activa }) => {
+  const t = useI18n().dict.ui.clima;
+  return (
+    <Ventana titulo={t.titulo} activa={activa}>
+      <div className="rp-ui-clima">
+        {t.dias.map((d, i) => {
+          const Icono = CIELO[d.cielo];
+          return (
+            <div key={d.dia} className={`rp-ui-clima__dia rp-ui-a${i === 0 ? ' is-hoy' : ''}`} style={a(0.1 + i * 0.08)}>
+              <span className="rp-ui-clima__nombre">{d.dia}</span>
+              <Icono className={`rp-ui-clima__cielo rp-ui-clima__cielo--${d.cielo}`} />
+              <span className="rp-ui-clima__temp"><b>{d.max}°</b> {d.min}°</span>
+              <span className={`rp-ui-clima__mm${d.mm ? '' : ' is-cero'}`}>{d.mm} mm</span>
+            </div>
+          );
+        })}
+      </div>
+    </Ventana>
+  );
 };
 
 /* ---- Tablero: la lista de lotes con su estado ---- */

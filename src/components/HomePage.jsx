@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { FaAndroid, FaApple, FaChevronLeft, FaChevronRight, FaWhatsapp } from 'react-icons/fa';
+import { FaAndroid, FaApple, FaWhatsapp } from 'react-icons/fa';
 import { PiArrowDownBold } from 'react-icons/pi';
 import Reveal from './Reveal';
 import LoteMap from './LoteMap';
@@ -50,12 +50,12 @@ const HeroSection = () => {
             href={whatsappUrl(dict.whatsapp.message)}
             target="_blank"
             rel="noopener noreferrer"
-            className="rp-home__hero-btn rp-home__hero-btn--primary rp-home__hero-btn--whatsapp"
+            className="rp-boton rp-boton--primario rp-home__hero-cta"
           >
             <FaWhatsapp aria-hidden="true" />
             {t.ctaTalk}
           </a>
-          <a href="#funcionalidades" className="rp-home__hero-btn rp-home__hero-btn--ghost">
+          <a href="#funcionalidades" className="rp-boton rp-boton--secundario rp-home__hero-cta rp-home__hero-cta--bajar">
             {t.ctaCampaign}
             <PiArrowDownBold aria-hidden="true" />
           </a>
@@ -74,8 +74,8 @@ const HeroSection = () => {
 // derecha su foto de campo (Wikimedia Commons, CC BY-SA; créditos en el
 // footer) con un acercamiento lento y, encima, la pieza de la plataforma
 // que lo muestra. Avanza solo con la sección en pantalla y la pestaña
-// visible; con reduced-motion no avanza solo. Lista, flechas, teclado y
-// deslizar sobre la foto para moverse.
+// visible; con reduced-motion no avanza solo. Lista, teclado y deslizar
+// sobre la foto para moverse (sin flechas: la lista ya es el índice).
 const SLIDE_MS = 12000;
 
 // La pieza de la plataforma de cada punto (PlataformaUI.jsx).
@@ -197,14 +197,6 @@ const BenefitsSection = () => {
               </div>
             );
           })}
-          <div className="rp-porque__flechas">
-            <button type="button" aria-label={t.prev} onClick={() => go(active - 1)}>
-              <FaChevronLeft aria-hidden="true" />
-            </button>
-            <button type="button" aria-label={t.next} onClick={() => go(active + 1)}>
-              <FaChevronRight aria-hidden="true" />
-            </button>
-          </div>
         </div>
       </div>
     </section>

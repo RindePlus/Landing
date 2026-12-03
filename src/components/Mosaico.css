@@ -53,7 +53,10 @@
   transition: background var(--dur-base) var(--ease-fluid);
 }
 
-.rp-mosaico__tarjeta--alta { grid-row: span 2; }
+/* Cada columna apila sus tarjetas y las estira hasta el alto de la más
+   alta: la pieza queda centrada en el aire que sobra. */
+.rp-mosaico__col { display: flex; flex-direction: column; gap: var(--space-200); }
+.rp-mosaico__col > .rp-mosaico__tarjeta { flex: 1 1 auto; }
 
 /* Tonos: apenas teñidos en claro, más oscuros en oscuro. */
 .rp-mosaico__tarjeta--azul { --tono-bg: #e8f0fe; --tono-hover: #dde8fd; }
@@ -61,12 +64,14 @@
 .rp-mosaico__tarjeta--rosa { --tono-bg: #fce8e6; --tono-hover: #fadcd9; }
 .rp-mosaico__tarjeta--amarillo { --tono-bg: #fef7e0; --tono-hover: #fdf0c8; }
 .rp-mosaico__tarjeta--violeta { --tono-bg: #f3e8fd; --tono-hover: #ecdcfc; }
+.rp-mosaico__tarjeta--celeste { --tono-bg: #e4f4f8; --tono-hover: #d6eef4; }
 
 [data-rp-theme='dark'] .rp-mosaico__tarjeta--azul { --tono-bg: #15233b; --tono-hover: #1a2b48; }
 [data-rp-theme='dark'] .rp-mosaico__tarjeta--verde { --tono-bg: #13291c; --tono-hover: #173222; }
 [data-rp-theme='dark'] .rp-mosaico__tarjeta--rosa { --tono-bg: #2e1a1c; --tono-hover: #382022; }
 [data-rp-theme='dark'] .rp-mosaico__tarjeta--amarillo { --tono-bg: #2b2513; --tono-hover: #342d17; }
 [data-rp-theme='dark'] .rp-mosaico__tarjeta--violeta { --tono-bg: #251a33; --tono-hover: #2d203e; }
+[data-rp-theme='dark'] .rp-mosaico__tarjeta--celeste { --tono-bg: #122a30; --tono-hover: #16323a; }
 
 .rp-mosaico__tarjeta:hover { background: var(--tono-hover); }
 
@@ -108,13 +113,19 @@
 
 .rp-mosaico__tarjeta:hover .rp-mosaico__flecha { transform: translate(2px, -2px); }
 
+/* Tablet: las columnas se deshacen en una grilla de dos; WhatsApp ocupa
+   dos filas y el análisis económico cierra a todo el ancho. */
 @media (max-width: 1100px) {
   .rp-mosaico__grilla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rp-mosaico__col { display: contents; }
+  .rp-mosaico__tarjeta--alta { grid-row: span 2; }
+  .rp-mosaico__tarjeta--ancha { grid-column: 1 / -1; }
 }
 
 @media (max-width: 700px) {
   .rp-mosaico__grilla { grid-template-columns: 1fr; }
   .rp-mosaico__tarjeta--alta { grid-row: auto; }
+  .rp-mosaico__tarjeta--ancha { grid-column: auto; }
   .rp-mosaico__tarjeta { padding: var(--space-300) var(--space-200) var(--space-200); }
   .rp-mosaico__titulo { font-size: var(--text-3xl); }
 }

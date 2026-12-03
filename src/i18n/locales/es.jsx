@@ -141,7 +141,7 @@ const es = {
       </>
     ),
     ctaTalk: 'Hablemos de tus lotes',
-    ctaCampaign: 'Ver funcionalidades',
+    ctaCampaign: 'Ver la plataforma',
     mapAria: 'Lote dibujado con su mapa de vigor por ambientes, surcos de siembra y curvas de nivel',
     // Notificaciones de las escenas del lote del hero (doc/ANIMACION_LOTE.md):
     // una por momento de la campaña; Acompañar tiene una por clima.

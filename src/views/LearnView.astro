@@ -24,7 +24,7 @@ const atajos = [...lecciones.map((l) => ({ id: l.id, label: l.termino })), { id:
     {lecciones.map((l, i) => (
       <article
         id={l.id}
-        class:list={['rp-ficha', 'rp-reveal', { 'rp-ficha--demo': l.demo, 'rp-ficha--invertida': !l.demo && i % 2 === 1 }]}
+        class:list={['rp-ficha', `rp-ficha--m-${l.momento}`, 'rp-reveal', { 'rp-ficha--demo': l.demo, 'rp-ficha--invertida': !l.demo && i % 2 === 1 }]}
         aria-labelledby={`${l.id}-titulo`}
       >
         <LeccionTexto lang={lang} i={i} />

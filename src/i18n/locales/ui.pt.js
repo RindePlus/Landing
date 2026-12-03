@@ -59,6 +59,28 @@ export default {
       bajo: 'Baixo',
       alto: 'Alto',
     },
+    suelo: {
+      titulo: 'Análise de solo',
+      muestra: 'Talhão 14 · 0–20 cm',
+      filas: [
+        { rotulo: 'Matéria orgânica', valor: '2,8 %', nivel: 'alerta', estado: 'Médio' },
+        { rotulo: 'Fósforo (Bray)', valor: '9 ppm', nivel: 'critico', estado: 'Baixo' },
+        { rotulo: 'pH', valor: '6,1', nivel: 'ok', estado: 'Adequado' },
+        { rotulo: 'Nitratos', valor: '14 ppm', nivel: 'alerta', estado: 'Médio' },
+      ],
+    },
+    clima: {
+      titulo: 'Clima',
+      lluvia: 'Chuva',
+      dias: [
+        { dia: 'Hoje', cielo: 'sol', max: 31, min: 17, mm: 0 },
+        { dia: 'Qui', cielo: 'nubes-sol', max: 29, min: 16, mm: 0 },
+        { dia: 'Sex', cielo: 'lluvia', max: 24, min: 15, mm: 18 },
+        { dia: 'Sáb', cielo: 'lluvia', max: 22, min: 13, mm: 12 },
+        { dia: 'Dom', cielo: 'nubes', max: 25, min: 12, mm: 0 },
+        { dia: 'Seg', cielo: 'sol', max: 28, min: 14, mm: 0 },
+      ],
+    },
     fert: {
       titulo: 'Análise econômica da adubação',
       resumen: 'Resumo do talhão',
@@ -95,6 +117,7 @@ export default {
       whatsapp: { rotulo: 'Aviso por WhatsApp', texto: 'Um resumo diário dos talhões, que pode ser respondido para pedir o detalhe.' },
       alertas: { rotulo: 'Alertas', texto: 'Qual talhão precisa de atenção hoje e o que convém fazer.' },
       mapa: { rotulo: 'Mapas do talhão', texto: 'Índices de satélite e ambientes na mesma visão.' },
+      clima: { rotulo: 'Clima', texto: 'Chuva, temperatura e previsão na localização do talhão.' },
       fert: { rotulo: 'Análise econômica', texto: 'Se a dose se paga, com os preços cadastrados no talhão.' },
     },
   },

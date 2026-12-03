@@ -138,7 +138,7 @@ const pt = {
       </>
     ),
     ctaTalk: 'Vamos falar dos seus talhões',
-    ctaCampaign: 'Ver funcionalidades',
+    ctaCampaign: 'Ver a plataforma',
     mapAria: 'Talhão desenhado com seu mapa de vigor por ambiente, linhas de plantio e curvas de nível',
     // Notificações das cenas do talhão do hero (doc/ANIMACION_LOTE.md).
     avisos: {

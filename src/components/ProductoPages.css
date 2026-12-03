@@ -488,12 +488,75 @@
 
 .rp-pr-clientes__nota svg { flex-shrink: 0; width: 18px; height: 18px; color: var(--gh-accent); }
 
-/* ---- Herramientas ---- */
+/* ---- Herramientas ----
+   Cada grupo es un bloque apenas teñido (los tonos del mosaico de la
+   home): a la izquierda el título, el resumen y la pieza de la plataforma;
+   a la derecha sus herramientas, en tarjetas blancas sin borde. */
+.rp-pr-tono--azul { --tono-bg: #e8f0fe; }
+.rp-pr-tono--amarillo { --tono-bg: #fef7e0; }
+.rp-pr-tono--verde { --tono-bg: #e6f4ea; }
+.rp-pr-tono--violeta { --tono-bg: #f3e8fd; }
+.rp-pr-tono--rosa { --tono-bg: #fce8e6; }
+.rp-pr-tono--celeste { --tono-bg: #e4f4f8; }
+
+[data-rp-theme='dark'] .rp-pr-tono--azul { --tono-bg: #15233b; }
+[data-rp-theme='dark'] .rp-pr-tono--amarillo { --tono-bg: #2b2513; }
+[data-rp-theme='dark'] .rp-pr-tono--verde { --tono-bg: #13291c; }
+[data-rp-theme='dark'] .rp-pr-tono--violeta { --tono-bg: #251a33; }
+[data-rp-theme='dark'] .rp-pr-tono--rosa { --tono-bg: #2e1a1c; }
+[data-rp-theme='dark'] .rp-pr-tono--celeste { --tono-bg: #122a30; }
+
+/* Los grupos, uno debajo del otro, sin la línea entre bloques. */
+.rp-pr-grupo { padding-block: var(--space-100); }
+.rp-pr-grupo + .rp-pr-grupo { border-top: 0; }
+.rp-pr-grupo:last-of-type { padding-bottom: var(--space-700); }
+
+.rp-pr-grupo__caja {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: var(--space-500);
+  align-items: center;
+  padding: clamp(24px, 3.5vw, 48px);
+  border-radius: calc(var(--gh-radius-card) + 12px);
+  background: var(--tono-bg);
+}
+
 .rp-pr-grupo__titulo {
-  margin: 0 0 var(--space-300);
+  margin: 0 0 var(--space-100);
   font-size: var(--text-3xl);
   line-height: var(--leading-3xl);
   letter-spacing: -0.03em;
+}
+
+.rp-pr-grupo__resumen {
+  margin: 0 0 var(--space-400);
+  color: var(--gh-fg-muted);
+  font-size: var(--text-lg);
+  line-height: var(--leading-lg);
+}
+
+.rp-pr-grupo__pieza { max-width: 26rem; }
+
+.rp-pr-grupo__lista {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rp-pr-grupo__lista .rp-pr-tarjeta { border-color: transparent; }
+.rp-pr-grupo__lista .rp-pr-tarjeta--enlace:hover { border-color: var(--gh-accent); }
+
+@media (max-width: 1000px) {
+  .rp-pr-grupo__caja { grid-template-columns: 1fr; }
+  .rp-pr-grupo__pieza { max-width: 30rem; }
+}
+
+@media (max-width: 600px) {
+  .rp-pr-grupo__lista { grid-template-columns: 1fr; }
+  .rp-pr-grupo__caja { padding: var(--space-300) var(--space-200); }
 }
 
 /* ---- Uso de la plataforma ---- */
@@ -588,3 +651,10 @@
 @media (min-width: 901px) and (max-width: 1100px) {
   .rp-pr-pasos:not(.rp-pr-pasos--3) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Tarjetas teñidas (Uso de la plataforma: tutoriales y ayuda): el tono
+   del mosaico, sin borde. */
+.rp-pr-tarjeta--tenida { border-color: transparent; background: var(--tono-bg); }
+
+/* La apertura con el aviso de WhatsApp al costado: más angosto. */
+.rp-pr-apertura__visual .rp-ui-wa { max-width: 24rem; margin-inline: auto; }

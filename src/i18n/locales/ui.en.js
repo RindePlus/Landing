@@ -59,6 +59,28 @@ export default {
       bajo: 'Low',
       alto: 'High',
     },
+    suelo: {
+      titulo: 'Soil analysis',
+      muestra: 'Field 14 · 0–20 cm',
+      filas: [
+        { rotulo: 'Organic matter', valor: '2.8 %', nivel: 'alerta', estado: 'Medium' },
+        { rotulo: 'Phosphorus (Bray)', valor: '9 ppm', nivel: 'critico', estado: 'Low' },
+        { rotulo: 'pH', valor: '6.1', nivel: 'ok', estado: 'Adequate' },
+        { rotulo: 'Nitrates', valor: '14 ppm', nivel: 'alerta', estado: 'Medium' },
+      ],
+    },
+    clima: {
+      titulo: 'Weather',
+      lluvia: 'Rain',
+      dias: [
+        { dia: 'Today', cielo: 'sol', max: 31, min: 17, mm: 0 },
+        { dia: 'Thu', cielo: 'nubes-sol', max: 29, min: 16, mm: 0 },
+        { dia: 'Fri', cielo: 'lluvia', max: 24, min: 15, mm: 18 },
+        { dia: 'Sat', cielo: 'lluvia', max: 22, min: 13, mm: 12 },
+        { dia: 'Sun', cielo: 'nubes', max: 25, min: 12, mm: 0 },
+        { dia: 'Mon', cielo: 'sol', max: 28, min: 14, mm: 0 },
+      ],
+    },
     fert: {
       titulo: 'Fertilization economics',
       resumen: 'Field summary',
@@ -95,6 +117,7 @@ export default {
       whatsapp: { rotulo: 'WhatsApp alert', texto: 'A daily summary of the fields, which can be answered to ask for details.' },
       alertas: { rotulo: 'Alerts', texto: 'Which field needs attention today and what to do.' },
       mapa: { rotulo: 'Field maps', texto: 'Satellite indices and zones in the same view.' },
+      clima: { rotulo: 'Weather', texto: 'Rain, temperature and forecast at the field location.' },
       fert: { rotulo: 'Economic analysis', texto: 'Whether the rate pays off, with the prices loaded for the field.' },
     },
   },

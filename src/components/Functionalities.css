@@ -635,3 +635,27 @@
 .rp-fx__ventana { width: 100%; max-width: 32rem; }
 .rp-fx__ventana .rp-ui-ventana__cuerpo { padding: 14px 18px 18px; }
 .rp-fx__ventana .rp-fx__chart { max-width: none; }
+
+/* Escritorio y tablet: el título, la descripción y las viñetas van juntos
+   en la columna izquierda, centrados a la altura de la ventana del
+   gráfico (las filas 1fr de arriba y abajo los centran), sin el hueco que
+   dejaba el título a todo el ancho. */
+@media (min-width: 768px) {
+  .rp-fx__panels { grid-template-rows: auto; padding-block: clamp(16px, 2vw, 28px); }
+
+  .rp-fx__panel {
+    grid-row: 1;
+    grid-column: 1;
+    grid-template-rows: 1fr auto auto auto 1fr;
+    align-content: stretch;
+  }
+
+  .rp-fx__name { grid-column: 1; grid-row: 2; }
+  .rp-fx__desc { grid-column: 1; grid-row: 3; }
+  .rp-fx__panel .rp-fx__bullets { grid-column: 1; grid-row: 4; margin-top: 24px; }
+
+  .rp-fx__visual { grid-column: 2; grid-row: 1 / -1; align-self: center; }
+  .rp-fx__head { padding-bottom: 8px; }
+}
+
+.rp-fx__ventana { max-width: 29rem; }

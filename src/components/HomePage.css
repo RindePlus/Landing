@@ -231,6 +231,12 @@
 
 .rp-home__hero-btn--whatsapp:hover { background: var(--rp-whatsapp-hover); }
 
+/* Los botones del hero, con los de las demás secciones (.rp-boton):
+   el principal azul (hablar con el equipo, con el ícono de WhatsApp) y el
+   secundario claro con borde, que baja a «Qué hace». Un poco más altos. */
+.rp-home__hero-cta { height: 48px; }
+.rp-home__hero-cta--bajar:hover svg { transform: translateY(3px); }
+
 /* Tiny marquee of domain labels under CTAs */
 .rp-home__hero-marquee {
   display: flex;
@@ -829,33 +835,6 @@
 .rp-porque__pieza.is-active { opacity: 1; transform: none; transition-delay: 0.25s; }
 .rp-porque__pieza--lote { width: auto; }
 
-.rp-porque__flechas {
-  position: absolute;
-  top: var(--space-200);
-  right: var(--space-200);
-  z-index: 2;
-  display: flex;
-  gap: var(--space-75);
-}
-
-.rp-porque__flechas button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border: 0;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.9);
-  color: #0f172a;
-  cursor: pointer;
-  transition: background var(--dur-fast) var(--ease-fluid), transform var(--dur-fast) var(--ease-fluid);
-}
-
-.rp-porque__flechas button:hover { background: #ffffff; }
-.rp-porque__flechas button:active { transform: scale(0.94); }
-.rp-porque__flechas button:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
-.rp-porque__flechas svg { width: 12px; height: 12px; }
 
 @media (max-width: 900px) {
   .rp-porque__caja { grid-template-columns: 1fr; gap: var(--space-400); }

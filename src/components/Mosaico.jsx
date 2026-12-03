@@ -1,20 +1,30 @@
 import { PiArrowUpRight, PiArrowRight } from 'react-icons/pi';
 import { conIdioma, useI18n } from '../i18n/I18nContext';
 import { HERRAMIENTAS_PATH } from '../i18n/config';
-import { AguaUtil, Alertas, AvisoWhatsApp, MapaNdvi, Fertilizacion } from './PlataformaUI';
+import { AguaUtil, Alertas, AvisoWhatsApp, Clima, MapaNdvi, Fertilizacion } from './PlataformaUI';
 import './Mosaico.css';
 
 // Mosaico de herramientas de la home, a lo Google: tarjetas con fondos de
 // color apenas teñidos, cada una con una pieza de la plataforma arriba y,
-// debajo, el rótulo y una línea. El aviso de WhatsApp ocupa dos filas.
+// debajo, el rótulo y una línea.
 // Cada tarjeta lleva a su grupo en la página de Herramientas. Estático: las
 // piezas se arman cuando la tarjeta aparece (.rp-reveal de BaseLayout).
-const TARJETAS = [
-  { id: 'agua', grupo: 'clima-agua', tono: 'azul', Pieza: AguaUtil },
-  { id: 'whatsapp', grupo: 'avisos', tono: 'verde', Pieza: (p) => <AvisoWhatsApp {...p} completo />, alta: true },
-  { id: 'alertas', grupo: 'avisos', tono: 'rosa', Pieza: (p) => <Alertas {...p} cuantas={2} /> },
-  { id: 'mapa', grupo: 'cultivo', tono: 'amarillo', Pieza: MapaNdvi },
-  { id: 'fert', grupo: 'nutricion-margen', tono: 'violeta', Pieza: Fertilizacion },
+// En escritorio, tres columnas fijas: en la del medio el aviso de WhatsApp
+// (alto, con la conversación entera) y debajo el clima, chico; así ninguna
+// columna queda con hueco.
+const COLUMNAS = [
+  [
+    { id: 'agua', grupo: 'clima-agua', tono: 'azul', Pieza: AguaUtil },
+    { id: 'mapa', grupo: 'cultivo', tono: 'amarillo', Pieza: MapaNdvi },
+  ],
+  [
+    { id: 'whatsapp', grupo: 'avisos', tono: 'verde', Pieza: (p) => <AvisoWhatsApp {...p} completo />, alta: true },
+    { id: 'clima', grupo: 'clima-agua', tono: 'celeste', Pieza: Clima },
+  ],
+  [
+    { id: 'alertas', grupo: 'avisos', tono: 'rosa', Pieza: (p) => <Alertas {...p} cuantas={2} /> },
+    { id: 'fert', grupo: 'nutricion-margen', tono: 'violeta', Pieza: Fertilizacion, ancha: true },
+  ],
 ];
 
 const MosaicoSection = () => {
@@ -32,25 +42,33 @@ const MosaicoSection = () => {
       </header>
 
       <div className="rp-mosaico__grilla">
-        {TARJETAS.map((tarjeta, i) => {
-          const { id, grupo, tono, alta } = tarjeta;
-          const Pieza = tarjeta.Pieza;
-          const c = t.tarjetas[id];
-          return (
-            <a
-              key={id}
-              href={`${HERRAMIENTAS_PATH[locale]}#${grupo}`}
-              className={`rp-mosaico__tarjeta rp-mosaico__tarjeta--${tono} ${alta ? 'rp-mosaico__tarjeta--alta' : ''} rp-reveal rp-reveal--delay-${(i % 3) + 1}`}
-            >
-              <div className="rp-mosaico__pieza">
-                <Pieza />
-              </div>
-              <p className="rp-mosaico__rotulo">{c.rotulo}</p>
-              <p className="rp-mosaico__texto">{c.texto}</p>
-              <PiArrowUpRight className="rp-mosaico__flecha" aria-hidden="true" />
-            </a>
-          );
-        })}
+        {COLUMNAS.map((columna, col) => (
+          <div key={columna[0].id} className="rp-mosaico__col">
+            {columna.map((tarjeta, fila) => {
+              const { id, grupo, tono, alta, ancha } = tarjeta;
+              const Pieza = tarjeta.Pieza;
+              const c = t.tarjetas[id];
+              const clases = [
+                'rp-mosaico__tarjeta',
+                `rp-mosaico__tarjeta--${tono}`,
+                alta && 'rp-mosaico__tarjeta--alta',
+                ancha && 'rp-mosaico__tarjeta--ancha',
+                'rp-reveal',
+                `rp-reveal--delay-${col + fila + 1}`,
+              ].filter(Boolean).join(' ');
+              return (
+                <a key={id} href={`${HERRAMIENTAS_PATH[locale]}#${grupo}`} className={clases}>
+                  <div className="rp-mosaico__pieza">
+                    <Pieza />
+                  </div>
+                  <p className="rp-mosaico__rotulo">{c.rotulo}</p>
+                  <p className="rp-mosaico__texto">{c.texto}</p>
+                  <PiArrowUpRight className="rp-mosaico__flecha" aria-hidden="true" />
+                </a>
+              );
+            })}
+          </div>
+        ))}
       </div>
     </section>
   );

@@ -60,6 +60,28 @@ export default {
       bajo: 'Bajo',
       alto: 'Alto',
     },
+    suelo: {
+      titulo: 'Análisis de suelo',
+      muestra: 'Lote 14 · 0–20 cm',
+      filas: [
+        { rotulo: 'Materia orgánica', valor: '2,8 %', nivel: 'alerta', estado: 'Medio' },
+        { rotulo: 'Fósforo (Bray)', valor: '9 ppm', nivel: 'critico', estado: 'Bajo' },
+        { rotulo: 'pH', valor: '6,1', nivel: 'ok', estado: 'Adecuado' },
+        { rotulo: 'Nitratos', valor: '14 ppm', nivel: 'alerta', estado: 'Medio' },
+      ],
+    },
+    clima: {
+      titulo: 'Clima',
+      lluvia: 'Lluvia',
+      dias: [
+        { dia: 'Hoy', cielo: 'sol', max: 31, min: 17, mm: 0 },
+        { dia: 'Jue', cielo: 'nubes-sol', max: 29, min: 16, mm: 0 },
+        { dia: 'Vie', cielo: 'lluvia', max: 24, min: 15, mm: 18 },
+        { dia: 'Sáb', cielo: 'lluvia', max: 22, min: 13, mm: 12 },
+        { dia: 'Dom', cielo: 'nubes', max: 25, min: 12, mm: 0 },
+        { dia: 'Lun', cielo: 'sol', max: 28, min: 14, mm: 0 },
+      ],
+    },
     fert: {
       titulo: 'Análisis económico de la fertilización',
       resumen: 'Resumen del lote',
@@ -96,6 +118,7 @@ export default {
       whatsapp: { rotulo: 'Aviso por WhatsApp', texto: 'Un resumen diario de los lotes, que se puede responder para pedir el detalle.' },
       alertas: { rotulo: 'Alertas', texto: 'Qué lote necesita atención hoy y qué conviene hacer.' },
       mapa: { rotulo: 'Mapas del lote', texto: 'Índices satelitales y ambientes en una misma vista.' },
+      clima: { rotulo: 'Clima', texto: 'Lluvia, temperatura y pronóstico en la ubicación del lote.' },
       fert: { rotulo: 'Análisis económico', texto: 'Si la dosis se paga, con los precios cargados en el lote.' },
     },
   },

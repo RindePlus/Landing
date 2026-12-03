@@ -489,3 +489,62 @@
 @media (prefers-reduced-motion: reduce) {
   .rp-ui * { animation: none !important; }
 }
+
+/* ---- Clima ---- */
+.rp-ui-clima { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+
+.rp-ui-clima__dia {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 8px 2px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.rp-ui-clima__dia.is-hoy { background: var(--ui-info-bg); }
+.rp-ui-clima__nombre { color: var(--ui-muted); font-weight: 600; }
+.rp-ui-clima__dia.is-hoy .rp-ui-clima__nombre { color: var(--ui-info); }
+.rp-ui-clima__cielo { width: 20px; height: 20px; }
+.rp-ui-clima__cielo--sol { color: #f59e0b; }
+.rp-ui-clima__cielo--nubes-sol { color: #f8b84e; }
+.rp-ui-clima__cielo--lluvia { color: #3b82f6; }
+.rp-ui-clima__cielo--nubes { color: #94a3b8; }
+.rp-ui-clima__temp { color: var(--ui-muted); white-space: nowrap; }
+.rp-ui-clima__temp b { color: var(--ui-texto); }
+.rp-ui-clima__mm { color: var(--ui-info); font-weight: 600; white-space: nowrap; }
+.rp-ui-clima__mm.is-cero { color: var(--ui-muted); font-weight: 400; }
+
+/* ---- Análisis de suelo ---- */
+.rp-ui-suelo { display: grid; gap: 6px; }
+
+.rp-ui-suelo__fila {
+  display: grid;
+  grid-template-columns: 1fr auto 5.5rem;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--ui-sup-2);
+  font-size: 12px;
+}
+
+.rp-ui-suelo__fila > span:first-child { color: var(--ui-muted); }
+.rp-ui-suelo__fila strong { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.rp-ui-suelo__estado {
+  justify-self: end;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.rp-ui-suelo__estado--critico { background: var(--ui-critico-bg); color: #b91c1c; }
+.rp-ui-suelo__estado--alerta { background: var(--ui-alerta-bg); color: #b45309; }
+.rp-ui-suelo__estado--ok { background: var(--ui-ok-bg); color: #15803d; }
+
+[data-rp-theme='dark'] .rp-ui-suelo__estado--critico { color: #fca5a5; }
+[data-rp-theme='dark'] .rp-ui-suelo__estado--alerta { color: #fcd34d; }
+[data-rp-theme='dark'] .rp-ui-suelo__estado--ok { color: #86efac; }

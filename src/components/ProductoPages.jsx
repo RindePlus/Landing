@@ -35,6 +35,7 @@ import { whatsappUrl } from '../data/social';
 import { urlDe } from '../data/imagen';
 import rindeplusR from '../assets/rindeplus-r.webp';
 import { ChatIa } from './ChatIa';
+import { AguaUtil, AnalisisSuelo, AvisoWhatsApp, Fertilizacion, MapaNdvi, Tablero } from './PlataformaUI';
 import './Destacados.css';
 import './InnerPages.css';
 import './ProductoPages.css';
@@ -232,46 +233,70 @@ const ICONOS_HERRAMIENTAS = {
   ia: PiSparkle,
 };
 
+// Cada grupo, a lo mosaico de la home: un bloque apenas teñido con el
+// título, el resumen y la pieza de la plataforma que lo muestra a la
+// izquierda, y sus herramientas en tarjetas blancas a la derecha.
+const GRUPOS_HERRAMIENTAS = {
+  'clima-agua': { tono: 'azul', Pieza: AguaUtil },
+  suelo: { tono: 'amarillo', Pieza: AnalisisSuelo },
+  cultivo: { tono: 'verde', Pieza: MapaNdvi },
+  'nutricion-margen': { tono: 'violeta', Pieza: Fertilizacion },
+  avisos: { tono: 'rosa', Pieza: AvisoWhatsApp },
+};
+
 const HerramientasSection = () => {
   const { locale, dict } = useI18n();
   const t = dict.paginas.herramientas;
   return (
     <>
-      <Apertura t={t} />
-      {t.grupos.map((g) => (
-        <section key={g.id} className="rp-pr-bloque rp-pr-grupo" id={g.id} aria-labelledby={`${g.id}-titulo`}>
-          <h2 className="rp-pr-grupo__titulo" id={`${g.id}-titulo`}>{g.titulo}</h2>
-          <ul className="rp-pr-grilla">
-            {g.items.map((h) => {
-              const Icono = ICONOS_HERRAMIENTAS[h.icono] ?? PiTrendUp;
-              const contenido = (
-                <>
-                  <h3 className="rp-pr-tarjeta__titulo">
-                    <Icono aria-hidden="true" />
-                    {h.titulo}
-                  </h3>
-                  <p className="rp-pr-tarjeta__texto">{h.texto}</p>
-                  {h.pagina && (
-                    <span className="rp-destacado__mas">
-                      {t.verMas}
-                      <PiArrowRight aria-hidden="true" />
-                    </span>
-                  )}
-                </>
-              );
-              return (
-                <li key={h.titulo} className="rp-reveal">
-                  {h.pagina ? (
-                    <a className="rp-pr-tarjeta rp-pr-tarjeta--enlace" href={PAGINAS[h.pagina][locale]}>{contenido}</a>
-                  ) : (
-                    <div className="rp-pr-tarjeta">{contenido}</div>
-                  )}
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-      ))}
+      <Apertura t={t} visual={<Tablero activa />} />
+      {t.grupos.map((g) => {
+        const { tono, Pieza } = GRUPOS_HERRAMIENTAS[g.id] ?? { tono: 'azul', Pieza: null };
+        return (
+          <section key={g.id} className="rp-pr-bloque rp-pr-grupo" id={g.id} aria-labelledby={`${g.id}-titulo`}>
+            <div className={`rp-pr-grupo__caja rp-pr-tono--${tono} rp-reveal`}>
+              <div className="rp-pr-grupo__lado">
+                <h2 className="rp-pr-grupo__titulo" id={`${g.id}-titulo`}>{g.titulo}</h2>
+                <p className="rp-pr-grupo__resumen">{g.resumen}</p>
+                {Pieza && (
+                  <div className="rp-pr-grupo__pieza">
+                    <Pieza />
+                  </div>
+                )}
+              </div>
+              <ul className="rp-pr-grupo__lista rp-reveal-hijos">
+                {g.items.map((h, i) => {
+                  const Icono = ICONOS_HERRAMIENTAS[h.icono] ?? PiTrendUp;
+                  const contenido = (
+                    <>
+                      <h3 className="rp-pr-tarjeta__titulo">
+                        <Icono aria-hidden="true" />
+                        {h.titulo}
+                      </h3>
+                      <p className="rp-pr-tarjeta__texto">{h.texto}</p>
+                      {h.pagina && (
+                        <span className="rp-destacado__mas">
+                          {t.verMas}
+                          <PiArrowRight aria-hidden="true" />
+                        </span>
+                      )}
+                    </>
+                  );
+                  return (
+                    <li key={h.titulo} style={{ '--i': i }}>
+                      {h.pagina ? (
+                        <a className="rp-pr-tarjeta rp-pr-tarjeta--enlace" href={PAGINAS[h.pagina][locale]}>{contenido}</a>
+                      ) : (
+                        <div className="rp-pr-tarjeta">{contenido}</div>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </section>
+        );
+      })}
     </>
   );
 };
@@ -286,7 +311,7 @@ const GuiaSection = () => {
   const enlaceDe = (clave) => (clave === 'instalar' ? `${HOME_PATH[locale]}#instalar` : PAGINAS[clave]?.[locale]);
   return (
     <>
-      <Apertura t={t}>
+      <Apertura t={t} visual={<AvisoWhatsApp activa />}>
         <a className="rp-boton rp-boton--primario" href={LOGIN_URL}>
           {t.tutoriales.ingresar}
           <PiArrowRight aria-hidden="true" />
@@ -325,7 +350,7 @@ const GuiaSection = () => {
       </section>
 
       <section className="rp-pr-bloque rp-pr-dos" aria-label={`${t.secciones.tutoriales}, ${t.secciones.ayuda}`}>
-        <article className="rp-pr-tarjeta rp-pr-tarjeta--grande rp-reveal" id="tutoriales">
+        <article className="rp-pr-tarjeta rp-pr-tarjeta--grande rp-pr-tarjeta--tenida rp-pr-tono--azul rp-reveal" id="tutoriales">
           <h2 className="rp-pr-tarjeta__titulo">
             <PiPlayCircle aria-hidden="true" />
             {t.tutoriales.titulo}
@@ -336,7 +361,7 @@ const GuiaSection = () => {
             <PiArrowRight aria-hidden="true" />
           </a>
         </article>
-        <article className="rp-pr-tarjeta rp-pr-tarjeta--grande rp-reveal" id="ayuda">
+        <article className="rp-pr-tarjeta rp-pr-tarjeta--grande rp-pr-tarjeta--tenida rp-pr-tono--verde rp-reveal" id="ayuda">
           <h2 className="rp-pr-tarjeta__titulo">
             <PiWhatsappLogo aria-hidden="true" />
             {t.ayuda.titulo}

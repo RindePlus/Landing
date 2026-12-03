@@ -1167,3 +1167,30 @@
 .rp-liebig__reiniciar:active:not(:disabled) { transform: translateY(1px); }
 .rp-liebig__reiniciar:disabled { opacity: 0.4; cursor: default; }
 
+
+/* ============================================================
+   Toques del mosaico de la home (fondos apenas teñidos, sin sombra):
+   los tres bloques de Nosotros y el dibujo de cada lección de Educación,
+   éste con el tono de su momento, el mismo de «Qué hace» en la home.
+   ============================================================ */
+.rp-somos__bloque { box-shadow: none; }
+.rp-somos__bloque:nth-child(1) { background: #e8f0fe; }
+.rp-somos__bloque:nth-child(2) { background: #e6f4ea; }
+.rp-somos__bloque:nth-child(3) { background: #fef7e0; }
+
+[data-rp-theme='dark'] .rp-somos__bloque:nth-child(1) { background: #15233b; }
+[data-rp-theme='dark'] .rp-somos__bloque:nth-child(2) { background: #13291c; }
+[data-rp-theme='dark'] .rp-somos__bloque:nth-child(3) { background: #2b2513; }
+
+.rp-ficha__visual { --ficha-tono: #eef3fc; box-shadow: none; background: var(--ficha-tono); }
+.rp-ficha--m-preparar .rp-ficha__visual { --ficha-tono: #edf4ea; }
+.rp-ficha--m-fertilizar .rp-ficha__visual { --ficha-tono: #faf5e4; }
+.rp-ficha--m-acompanar .rp-ficha__visual { --ficha-tono: #e8f3f3; }
+
+[data-rp-theme='dark'] .rp-ficha__visual { --ficha-tono: #111a2b; }
+[data-rp-theme='dark'] .rp-ficha--m-preparar .rp-ficha__visual { --ficha-tono: #121f17; }
+[data-rp-theme='dark'] .rp-ficha--m-fertilizar .rp-ficha__visual { --ficha-tono: #1f1b10; }
+[data-rp-theme='dark'] .rp-ficha--m-acompanar .rp-ficha__visual { --ficha-tono: #0f1f22; }
+
+/* La ley del mínimo (para tocar) sigue en blanco con su borde azul. */
+.rp-ficha--demo .rp-ficha__visual { background: var(--gh-surface); }
