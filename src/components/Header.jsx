@@ -20,6 +20,7 @@ import {
   PiEnvelopeSimple,
   PiInstagramLogo,
   PiMapPin,
+  PiBooks,
 } from 'react-icons/pi';
 import rindeplusLogo from '../assets/rindeplus-logo-light.webp';
 import rindeplusLogoDark from '../assets/rindeplus-logo-dark.webp';
@@ -544,12 +545,18 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
           >
             <div className="header-panel__columna">
               {cabecera(GUIA_PATH[locale], tr.guia.titulo)}
-              {['pasos', 'tutoriales', 'ayuda'].map((id) => fila(`${GUIA_PATH[locale]}#${id}`, guia.secciones[id]))}
+              {['pasos', 'ayuda'].map((id) => fila(`${GUIA_PATH[locale]}#${id}`, guia.secciones[id]))}
               {enlace('instalar', 'header-panel__fila', <span className="header-panel__fila-titulo">{tr.guia.instalar}</span>)}
             </div>
             <div className="header-panel__columna">
               {cabecera(EDUCACION_PATH[locale], tr.educacion.titulo)}
               {momentos.map((m) => fila(`${EDUCACION_PATH[locale]}#${m.primero.id}`, m.nombre, null, m.id))}
+              {/* Las fuentes no son un momento más: van al pie de la
+                  columna, separadas y con su ícono. */}
+              <a className="header-panel__pie" href={`${EDUCACION_PATH[locale]}#fuentes`} onClick={cerrarPanel}>
+                <PiBooks aria-hidden="true" />
+                {educacion.fuentes.corto}
+              </a>
             </div>
           </div>
 

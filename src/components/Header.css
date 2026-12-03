@@ -536,6 +536,25 @@ img.logo-image:hover {
     font-size: var(--text-xs);
     line-height: var(--leading-xs);
   }
+  /* Pie de una columna (Educación: las fuentes): separado por una línea,
+     más chico y con ícono, para que no se lea como un renglón más. */
+  .header-panel__pie {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-75);
+    margin-top: var(--space-100);
+    padding: 12px var(--space-100) var(--space-50);
+    border-top: 1px solid var(--gh-border-muted);
+    color: var(--gh-fg-muted);
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+    font-weight: 500;
+    transition: color var(--dur-fast) var(--ease-fluid);
+  }
+
+  .header-panel__pie:hover { color: var(--gh-accent); }
+  .header-panel__pie svg { flex-shrink: 0; width: 16px; height: 16px; }
+
   .header-panel__contenido--contacto { width: 21rem; gap: var(--space-100); }
 
   .header-panel__columna { display: grid; align-content: start; gap: 2px; }
