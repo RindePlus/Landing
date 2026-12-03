@@ -1,6 +1,9 @@
 import { LuShare } from 'react-icons/lu';
-import paginas from './paginas.pt';
+import paginasBase from './paginas.pt';
+import producto from './producto.pt';
 import { APP_URL } from '../../data/links';
+
+const paginas = { ...paginasBase, ...producto };
 
 // Enlace a la plataforma en los pasos de instalación: se toca y se abre.
 const APP = (
@@ -14,7 +17,8 @@ const APP = (
 // manejo, 'campaña' → safra. Tom neutro, sem perguntas nos títulos.
 
 const pt = {
-  // Nosotros y Educación (./paginas.pt.js).
+  // Sobre nós e Educação (./paginas.pt.js); IA, Ferramentas, Uso e
+  // Novidades (./producto.pt.js).
   paginas,
 
   meta: {
@@ -31,13 +35,48 @@ const pt = {
   header: {
     openMenu: 'Abrir menu',
     nav: {
-      impact: 'Impacto',
-      campaign: 'Plataforma',
-      why: 'Vantagens',
-      learn: 'Educação',
+      producto: 'Produto',
+      recursos: 'Recursos',
       about: 'Sobre nós',
       contact: 'Contato',
-      install: 'Como instalar o app',
+    },
+    // Painéis dos menus Produto e Recursos (Header.jsx). Para onde leva
+    // cada item fica em Header.jsx (DESTINOS); aqui só o texto.
+    paneles: {
+      producto: {
+        titulo: 'A plataforma',
+        pie: 'Ver os cinco momentos da safra',
+        items: {
+          campania: { titulo: 'O que faz', texto: 'Acompanha cada talhão do planejamento ao fechamento da safra.' },
+          herramientas: { titulo: 'Ferramentas', texto: 'Clima, água, solo, nutrição, sanidade e margem, talhão por talhão.' },
+          ia: { titulo: 'Rinde Plus na sua IA', texto: 'Seus talhões no Claude, ChatGPT e Gemini, com um conector MCP.' },
+          impacto: { titulo: 'Impacto', texto: 'Hectares, grão e carbono da última safra.' },
+        },
+      },
+      recursos: {
+        grupos: [
+          { titulo: 'Aprender', items: ['guia', 'educacion', 'instalar'] },
+          { titulo: 'Descobrir', items: ['novedades', 'ia', 'nosotros'] },
+        ],
+        items: {
+          guia: { titulo: 'Uso da plataforma', texto: 'Primeiros passos e tutoriais.' },
+          educacion: { titulo: 'Educação', texto: 'Os conceitos agronômicos por trás de cada número.' },
+          instalar: { titulo: 'Instalar o app', texto: 'No celular, pelo navegador.' },
+          novedades: { titulo: 'Novidades', texto: 'O que a plataforma incorporou por último.' },
+          ia: { titulo: 'Rinde Plus na sua IA', texto: 'Conectar Claude, ChatGPT ou Gemini.' },
+          nosotros: { titulo: 'Sobre nós', texto: 'Quem somos e como trabalhamos.' },
+        },
+      },
+    },
+    nuevo: 'Novo',
+    // Barra de seções (SubNav.jsx): aparece ao rolar além da abertura.
+    subnav: 'Seções desta página',
+    secciones: {
+      impacto: 'Impacto',
+      funcionalidades: 'Plataforma',
+      beneficios: 'Vantagens',
+      instalar: 'App',
+      contacto: 'Contato',
     },
     themeDark: 'Modo escuro',
     themeLight: 'Modo claro',
@@ -48,6 +87,39 @@ const pt = {
     loginLong: 'Entrar na plataforma',
     language: 'Idioma',
     logoAlt: 'Rinde Plus',
+  },
+
+  // Destaques da home: o que hoje se quer divulgar. O primeiro com
+  // `anuncio` aparece também como aviso acima do título do hero.
+  destacados: {
+    titulo: 'Novidades na Rinde Plus',
+    items: [
+      {
+        id: 'ia',
+        pagina: 'ia',
+        etiqueta: 'Novo',
+        anuncio: 'A Rinde Plus já funciona dentro do Claude, ChatGPT e Gemini',
+        titulo: 'Seus talhões, na conversa com a sua IA',
+        texto:
+          'Com o conector MCP da Rinde Plus, a IA que já se usa no dia a dia consulta os alertas, o clima e as safras de cada talhão e, com permissão, registra chuvas, aplicações ou monitoramentos. Sempre com os dados da conta, nunca com médias da internet.',
+        puntos: ['Claude, ChatGPT e Gemini', 'Consulta e registra, com confirmação', 'Acesso com a conta da Rinde Plus'],
+        cta: 'Ver como funciona',
+        visual: 'chat',
+      },
+    ],
+  },
+
+  // Conversa de exemplo (ilustração do destaque e da página da IA).
+  chatIa: {
+    aria: 'Exemplo de conversa com uma IA conectada à Rinde Plus',
+    pregunta: 'Quais talhões têm alerta de estresse hídrico esta semana?',
+    herramienta: 'Rinde Plus · alertas_de_mis_lotes',
+    respuesta: 'Dois talhões da La Esperanza estão em alerta:',
+    lotes: [
+      { nombre: 'Talhão 14 · soja', dato: 'Água disponível 48 %', nivel: 'alerta' },
+      { nombre: 'Talhão 9 · milho', dato: 'Água disponível 55 %', nivel: 'aviso' },
+    ],
+    cierre: 'A previsão não traz chuva até quinta-feira. Registro a irrigação do Talhão 14?',
   },
 
   hero: {

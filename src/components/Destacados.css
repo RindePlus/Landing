@@ -1,0 +1,179 @@
+/* Destacados de la home y aviso del hero (Destacados.jsx). Tarjetas como
+   las de la Plataforma: superficie, borde de 1 px, 12 px de radio, sin
+   sombra; al pasar el mouse cambia el borde, no se levantan. */
+
+.rp-destacados {
+  max-width: calc(var(--ancho-tarjetas) + 2 * var(--page-gutter));
+  margin: 0 auto;
+  padding: var(--space-800) var(--page-gutter);
+}
+
+.rp-destacados__rotulo {
+  margin: 0 0 var(--space-200);
+  color: var(--gh-fg-subtle);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  font-weight: 500;
+}
+
+.rp-destacado {
+  border: 1px solid var(--gh-border);
+  border-radius: var(--gh-radius-card);
+  background: var(--gh-surface);
+  color: var(--gh-fg);
+}
+
+.rp-destacado--principal {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: var(--space-600);
+  padding: var(--space-600);
+}
+
+.rp-destacado__texto {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-200);
+}
+
+.rp-destacado__titulo {
+  margin: 0;
+  color: var(--rp-marino);
+  font-size: var(--text-4xl);
+  line-height: var(--leading-4xl);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.rp-destacado__bajada {
+  max-width: 36rem;
+  margin: 0;
+  color: var(--gh-fg-muted);
+  font-size: var(--text-lg);
+  line-height: var(--leading-lg);
+}
+
+.rp-destacado__puntos {
+  display: grid;
+  gap: var(--space-75);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--gh-fg);
+  font-size: var(--text-base);
+  line-height: var(--leading-base);
+}
+
+.rp-destacado__puntos li { display: flex; align-items: center; gap: var(--space-75); }
+.rp-destacado__puntos svg { flex-shrink: 0; width: 16px; height: 16px; color: var(--gh-accent); }
+
+/* El dibujo: la ventana de chat sobre el fondo de la página. */
+.rp-destacado__visual {
+  padding: var(--space-300);
+  border-radius: calc(var(--gh-radius-card) - 2px);
+  background: var(--gh-canvas);
+}
+
+.rp-destacados__resto {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--space-200);
+  margin-top: var(--space-200);
+}
+
+.rp-destacado--chico {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--space-100);
+  padding: var(--space-300);
+  transition: border-color var(--dur-fast) var(--ease-fluid);
+}
+
+.rp-destacado--chico:hover { border-color: var(--gh-border-strong); }
+.rp-destacado--chico .rp-destacado__titulo { font-size: var(--text-xl); line-height: var(--leading-xl); }
+.rp-destacado--chico .rp-destacado__bajada { font-size: var(--text-base); line-height: var(--leading-base); }
+
+.rp-destacado__mas {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-50);
+  color: var(--gh-accent);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .rp-destacados { padding-block: var(--space-600); }
+  .rp-destacado--principal {
+    grid-template-columns: 1fr;
+    gap: var(--space-400);
+    padding: var(--space-300);
+  }
+  .rp-destacado__titulo { font-size: var(--text-3xl); line-height: var(--leading-3xl); }
+  .rp-destacado__visual { padding: var(--space-200); }
+}
+
+/* ---- Botones de las páginas (la forma de .btn de la Plataforma) ---- */
+.rp-boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-75);
+  height: 44px;
+  padding: 0 var(--space-300);
+  border: 1px solid transparent;
+  border-radius: var(--gh-radius-btn);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    background var(--dur-fast) var(--ease-fluid),
+    border-color var(--dur-fast) var(--ease-fluid),
+    color var(--dur-fast) var(--ease-fluid);
+}
+
+.rp-boton svg { width: 18px; height: 18px; transition: transform var(--dur-fast) var(--ease-fluid); }
+.rp-boton:hover svg { transform: translateX(3px); }
+
+/* Primario: el azul de la marca, como Ingresar (igual en claro y oscuro). */
+.rp-boton--primario { background: #1a56cc; color: #ffffff; }
+.rp-boton--primario:hover { background: #1749b0; }
+
+.rp-boton--secundario {
+  border-color: var(--gh-border);
+  background: var(--gh-surface);
+  color: var(--gh-fg);
+}
+
+.rp-boton--secundario:hover { border-color: var(--gh-border-strong); }
+
+/* ---- Aviso del hero: una píldora arriba del título ---- */
+.rp-anuncio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-100);
+  max-width: 100%;
+  margin-bottom: var(--space-300);
+  padding: 4px var(--space-100) 4px 4px;
+  border: 1px solid var(--gh-border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--gh-surface) 85%, transparent);
+  backdrop-filter: blur(12px);
+  color: var(--gh-fg);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  font-weight: 500;
+  transition: border-color var(--dur-fast) var(--ease-fluid);
+}
+
+.rp-anuncio:hover { border-color: var(--gh-border-strong); }
+.rp-anuncio__texto { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rp-anuncio svg { flex-shrink: 0; width: 16px; height: 16px; color: var(--gh-accent); transition: transform var(--dur-fast) var(--ease-fluid); }
+.rp-anuncio:hover svg { transform: translateX(3px); }
+
+@media (max-width: 680px) {
+  .rp-anuncio__texto { white-space: normal; }
+}

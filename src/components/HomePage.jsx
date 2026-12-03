@@ -7,6 +7,7 @@ import { CampoInstalar } from './LotesMosaic';
 import { whatsappUrl } from '../data/social';
 import { urlDe } from '../data/imagen';
 import { conIdioma, useI18n } from '../i18n/I18nContext';
+import { AnuncioInterno } from './Destacados';
 import pampaAvion from '../assets/campo/pampa-avion.webp';
 import pampaAvionSm from '../assets/campo/pampa-avion-1100.webp';
 import sojaAtardecer from '../assets/campo/soja-atardecer.webp';
@@ -37,6 +38,8 @@ const HeroSection = () => {
   return (
     <div className="rp-home__hero-inner">
       <div className="rp-home__hero-text">
+        {/* Lo nuevo (el primer destacado con aviso), arriba del título. */}
+        <AnuncioInterno />
         <h1 className="rp-home__hero-title rp-rise rp-d-1">
           <span className="rp-home__hero-title-a">{t.titleA}</span>
           <span className="rp-home__hero-title-accent">{t.titleB}</span>

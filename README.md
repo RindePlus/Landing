@@ -1,6 +1,6 @@
 # Rinde Plus · Landing
 
-Landing de [rindeplus.com](https://rindeplus.com): una sola página (Astro + islas de React) que cuenta qué hace la plataforma de inteligencia agronómica Rinde Plus. El ingreso a la plataforma es el botón «Ingresar» del header, que lleva a `https://cloud.rindeplus.com/login`.
+Landing de [rindeplus.com](https://rindeplus.com) (Astro + islas de React): la home, Nosotros, Educación, Rinde Plus en tu IA, Herramientas, Uso de la plataforma y Novedades: cuenta qué hace la plataforma de inteligencia agronómica Rinde Plus. El ingreso a la plataforma es el botón «Ingresar» del header, que lleva a `https://cloud.rindeplus.com/login`.
 
 ## Desarrollo
 
@@ -30,12 +30,16 @@ Español (latam) en `/`, inglés (US) en `/en/` y portugués (BR) en `/pt/`: una
 src/
 ├── pages/                  # index.astro, en/, pt/ y 404.astro
 ├── views/HomeView.astro    # la home: qué secciones son estáticas y cuáles islas
+├── views/ProductoView.astro# IA, Herramientas, Uso y Novedades (una vista, cuatro páginas)
 ├── layouts/BaseLayout.astro# <head>, tema sin flash, header, footer, WhatsApp
 ├── components/
 │   ├── HomePage.jsx        # hero, beneficios, clientes, CTA, instalar app
 │   ├── ImpactSection.jsx   # indicadores y tablas por cultivo
 │   ├── Functionalities.jsx # los cinco momentos de la campaña
-│   ├── Header.jsx          # menú, tema, idioma, Ingresar
+│   ├── Header.jsx          # Producto ▾ / Recursos ▾ (paneles), tema, idioma, Ingresar
+│   ├── SubNav.jsx          # barra de secciones de cada página (aparece al bajar)
+│   ├── Destacados.jsx      # lo nuevo en la home (hoy, Rinde Plus en tu IA)
+│   ├── ProductoPages.jsx   # IA, Herramientas, Uso de la plataforma, Novedades
 │   ├── Footer.jsx
 │   └── ...
 ├── scripts/escenasLote.js  # qué escena del lote del hero corre y cuándo

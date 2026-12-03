@@ -1,0 +1,94 @@
+/* Barra de secciones (SubNav.jsx): píldora de vidrio centrada, debajo del
+   header. Flota sobre el contenido, así que lleva la sombra de overlay
+   (como los controles flotantes de la Plataforma: .v2-glass-liquid). Se
+   mueve sólo con transform y opacidad. */
+.rp-subnav {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  z-index: 990;
+  max-width: calc(100vw - 2 * var(--page-gutter));
+  padding: 4px;
+  border: 1px solid var(--gh-border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--gh-surface) 82%, transparent);
+  backdrop-filter: blur(24px) saturate(180%);
+  box-shadow: var(--gh-shadow-overlay), inset 0 1px 0 rgb(255 255 255 / 0.6);
+  opacity: 0;
+  visibility: hidden;
+  /* Debajo del header (su alto lo mide Header.jsx en --alto-header). */
+  transform: translate(-50%, calc(var(--alto-header, 64px) - 4px));
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity var(--dur-fast) var(--ease-fluid),
+    visibility 0s linear var(--dur-fast);
+}
+
+[data-rp-theme='dark'] .rp-subnav { box-shadow: var(--gh-shadow-overlay); }
+
+.rp-subnav--visible {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity var(--dur-fast) var(--ease-fluid);
+}
+
+/* Con el header oculto, la barra sube al borde de la pantalla. */
+.rp-header-oculto .rp-subnav { transform: translate(-50%, 0); }
+
+.rp-subnav__lista {
+  display: flex;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.rp-subnav__lista::-webkit-scrollbar { display: none; }
+
+.rp-subnav__item {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 var(--space-200);
+  border-radius: 999px;
+  color: var(--gh-fg-muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    background var(--dur-fast) var(--ease-fluid),
+    color var(--dur-fast) var(--ease-fluid);
+}
+
+.rp-subnav__item:hover { background: var(--gh-surface-2); color: var(--gh-fg); }
+
+.rp-subnav__item--activa,
+.rp-subnav__item--activa:hover {
+  background: var(--gh-accent-soft);
+  /* Sólo el color: sin cambiar el peso, los atajos no se corren. */
+  color: var(--gh-accent);
+}
+
+@media (max-width: 680px) {
+  .rp-subnav__item { height: 30px; padding: 0 var(--space-100); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rp-subnav,
+  .rp-subnav--visible { transition: none; }
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .rp-subnav { -webkit-backdrop-filter: blur(24px) saturate(180%); }
+}
+
+/* Con la barra en la página, las anclas dejan cada sección debajo del
+   header y de la barra, no tapada por ella. */
+html:has(.rp-subnav) section[id] {
+  scroll-margin-top: calc(var(--alto-header, 80px) + 60px);
+}

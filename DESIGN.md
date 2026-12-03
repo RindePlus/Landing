@@ -1,19 +1,19 @@
 ---
 name: Rinde Plus
-description: Landing agro técnica y sobria de inteligencia agronómica por lote, con la estética de la landing de VigIA y la marca de Rinde Plus.
+description: Landing agro técnica y sobria de inteligencia agronómica por lote, con los neutros, la tipografía y las formas de la Plataforma (v2) y la marca de Rinde Plus en azul y amarillo.
 colors:
-  canvas: "#f3f2ee"
-  surface: "#fbfaf8"
-  surface-2: "#e9e7e1"
-  border: "#d8d5cd"
-  border-muted: "#e4e1da"
-  border-strong: "#b1ada3"
-  ink: "#161b24"
-  ink-muted: "#424956"
-  ink-subtle: "#525a68"
-  marino: "#0f2747"
+  canvas: "#f6f8fa"
+  surface: "#ffffff"
+  surface-2: "#eef2f6"
+  border: "#e2e8f0"
+  border-muted: "#edf1f5"
+  border-strong: "#cbd5e1"
+  ink: "#0f172a"
+  ink-muted: "#475569"
+  ink-subtle: "#5b6779"
+  marino: "#0c2154"
   azul: "#1a62e2"
-  amarillo: "#f2cd00"
+  amarillo: "#e5bd13"
   accent: "#1a56cc"
   accent-soft: "#e2e8f4"
   campo: "#3b6e25"
@@ -26,17 +26,21 @@ colors:
   on-marino-fg: "#ece8df"
   on-marino-muted: "#b8c6e0"
   on-marino-subtle: "#9fb1d3"
-  dark-canvas: "#181818"
-  dark-surface: "#1f1f1f"
-  dark-ink: "#ece8df"
+  dark-canvas: "#0d1117"
+  dark-surface: "#161b22"
+  dark-ink: "#e6edf3"
   dark-marino-bg: "#0f1a2e"
 typography:
   display:
-    fontFamily: "IBM Plex Sans, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Inter, ui-sans-serif, system-ui, sans-serif"
     fontWeight: 600
     letterSpacing: "-0.03em"
+  brand:
+    fontFamily: "Aileron, Inter, sans-serif"
+    fontStyle: italic
+    fontWeight: 600
   body:
-    fontFamily: "IBM Plex Sans, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Inter, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: "1.5rem"
@@ -46,7 +50,7 @@ typography:
     letterSpacing: "-0.04em"
 rounded:
   sm: "6px"
-  btn: "8px"
+  btn: "10px"
   card: "12px"
   pill: "999px"
 spacing:
@@ -79,7 +83,7 @@ components:
 
 ## Overview
 
-La estética es la de la landing de VigIA BioEstrés (repo `VigIA-Landing`), con la marca de Rinde Plus: donde VigIA usa su verde bosque, acá va el **azul marino**, y los detalles de marca toman el **amarillo** del logo.
+La landing sigue a la **Plataforma** (repo `RindePlus`, tema v2: `frontend/src/app/v2-theme.css` y `docs/design/lenguaje-visual-v2.md`): sus neutros gris pizarra, Inter en todo, controles de 10 px y contenedores de 12 px, tarjetas con borde y sin sombra, sin degradés, y su modo oscuro tipo GitHub. Lo que la landing no toma es el verde de acción de la Plataforma: acá la marca es el **azul** del logo (con el **marino** en las bandas) y los detalles toman el **amarillo**.
 
 La página se lee como un buen informe agronómico: papel neutro, tinta oscura, datos precisos y color sólo donde significa algo. Es sobria y de densidad media. Se evitan los recursos de landing generada:
 - títulos con degradé;
@@ -99,24 +103,26 @@ La página se lee como un buen informe agronómico: papel neutro, tinta oscura, 
 - **Agua** (#2a6f73), **ámbar alerta** (#8a5300), **rojo pérdida** (#b3261e), **tierra** (#7a4b26, carbono en el suelo).
 - **WhatsApp** (#25d366) con texto oscuro (#0b2e13): el blanco no llega a 3:1.
 
-### Neutros
-- **Piedra** (#f3f2ee): fondo de la página. **Superficie** (#fbfaf8): tarjetas y paneles.
-- **Tinta** (#161b24): texto principal y botón principal. **Tinta suave** (#424956, 8:1) y **tenue** (#525a68, 6,2:1): se leen también al sol, en el celular.
-- **Sobre el marino:** texto #ece8df y secundarios teñidos de azul (#b8c6e0, #9fb1d3), no grises neutros.
-- **Oscuro:** fondos neutros #181818 / #1f1f1f y texto en blanco cálido #ece8df.
+### Neutros (los de la Plataforma)
+- **Fondo** (#f6f8fa) y **superficie** (#ffffff): tarjetas y paneles. Bordes #e2e8f0 (fuerte #cbd5e1).
+- **Tinta** (#0f172a): texto principal y botón principal. **Tinta suave** (#475569) y **tenue** (#5b6779): se leen también al sol, en el celular.
+- **Sobre el marino:** texto blanco y secundarios blancos translúcidos que pasan AA.
+- **Oscuro:** el de la Plataforma (GitHub dark): #0d1117 / #161b22, bordes #30363d, texto #e6edf3.
 
 ## Typography
 
-- **Títulos y texto:** IBM Plex Sans, títulos en 600. **Cifras:** Chivo Mono 500 (indicadores de Impacto), con el separador de miles en IBM Plex Sans (`.rp-impact__sep`) para que "110.000" no se lea "110 . 000".
-- **Carga:** alojadas en `public/fonts/` (`@font-face` en `index.css`), variables, sólo latin y latin-ext; IBM Plex Sans latin se precarga en `src/layouts/BaseLayout.astro`. Sin Google Fonts.
+- **Títulos y texto:** Inter, como la Plataforma; títulos en 600. **Marca:** Aileron itálica (`--font-marca`), sólo en los títulos grandes de marca («Hablemos de tus lotes», «Somos Rinde Plus»), como pide el manual. **Cifras:** Chivo Mono 500 (indicadores de Impacto), con el separador de miles en la fuente del texto (`.rp-impact__sep`) para que "110.000" no se lea "110 . 000".
+- **Carga:** alojadas en `public/fonts/` (`@font-face` en `index.css`), variables, sólo latin y latin-ext; Inter latin se precarga en `src/layouts/BaseLayout.astro`. Sin Google Fonts. IBM Plex Sans queda en `public/fonts/` sólo para `scripts/og/generar.py`.
 - **Escalas:** `--text-*` con su `--leading-*`, `--space-*` y `--ease-fluid` / `--dur-*`, las mismas de VigIA.
 
 ## Components
 
-- **Header:** logo a la izquierda, menú al centro, acciones a la derecha (tema, idioma, Ingresar). Transparente arriba de todo; al bajar, fondo translúcido con desenfoque y una línea fina. Se oculta al bajar un tramo sostenido (120 px) y vuelve con un gesto corto hacia arriba. La sección activa lleva una línea amarilla debajo. En celular: ☰ | logo centrado | idioma + ingresar, con el menú, el tema y el ingreso en un drawer.
-- **Botón principal:** tinta sobre papel (negro en claro, blanco cálido en oscuro), 8 px de radio.
+- **Header:** a la izquierda **Producto ▾**, **Recursos ▾** y Nosotros; el logo al centro; a la derecha Contacto, tema, idioma e Ingresar. Los menús abren paneles a lo Notion (`Header.jsx`, `DESTINOS`): Producto con una lista y una tarjeta destacada (hoy, Rinde Plus en tu IA); Recursos con dos columnas y la última novedad. Vidrio con una línea fina; se oculta al bajar un tramo sostenido (120 px) y vuelve al subir. El menú o la página actual lleva una línea debajo (azul en claro, amarillo en oscuro). En celular: ☰ | logo | ingresar, con los mismos grupos, el tema y el idioma en un drawer.
+- **Las secciones de cada página no van en el header** sino en la **barra de secciones** (`SubNav.jsx`, a lo Slack o Google): una píldora flotante que aparece al dejar atrás la apertura (`#top`), se acomoda debajo del header (o arriba de todo cuando se oculta) y marca la sección actual. Para sumar una página no hace falta tocar el header más que con una entrada en un panel.
+- **Destacados** (`Destacados.jsx`, `dict.destacados`): lo que hoy se quiere dar a conocer. El primero va grande debajo del hero, con su dibujo, y como aviso arriba del título; los que se sumen van en tarjetas chicas debajo.
+- **Botón principal:** el azul de la marca (como Ingresar) o tinta sobre papel; 10 px de radio, como `.btn` de la Plataforma.
 - **Footer:** banda marino, logo de la versión oscura (amarillo y azul claro se leen sobre el marino), redes en círculos con borde, cuatro datos de contacto con títulos chicos en mayúsculas e íconos amarillos, y el copyright en un renglón fino.
-- **Tarjetas:** superficie, borde de 1 px, 12 px de radio, sombra mínima.
+- **Tarjetas:** superficie, borde de 1 px, 12 px de radio, **sin sombra**; si se puede tocar, al pasar el mouse cambia el borde. Sólo lo que flota (paneles, menús, la barra de secciones) lleva sombra (`--gh-shadow-overlay`).
 
 ### Lote del hero (Signature Component)
 - **Qué es:** uno de los potreros del mosaico de fondo, resaltado con sus ambientes y alineado con el fondo (muchas hectáreas, una remarcada).
@@ -153,6 +159,7 @@ Se comparan las medidas antes y después, y se confirma que 1366 y 390 no cambia
 - **Do** verificar en celular (390 px) y escritorio, claro y oscuro, con `playwright-cli` (`npx -y @playwright/cli@0.1.22`).
 
 ### Don't:
-- **Don't** usar el verde bosque de VigIA ni azules de librería (#0969da y similares).
+- **Don't** usar el verde bosque de VigIA, el verde de acción de la Plataforma (#018c34) ni azules de librería (#0969da y similares).
+- **Don't** sumar enlaces sueltos al header: una página nueva va en un panel (Producto o Recursos) y sus secciones en la barra de secciones.
 - **Don't** usar degradés en el texto, pulsos ni animaciones infinitas.
 - **Don't** poner amarillo como texto sobre el fondo claro.

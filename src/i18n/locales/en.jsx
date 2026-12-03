@@ -1,6 +1,9 @@
 import { LuShare } from 'react-icons/lu';
-import paginas from './paginas.en';
+import paginasBase from './paginas.en';
+import producto from './producto.en';
 import { APP_URL } from '../../data/links';
+
+const paginas = { ...paginasBase, ...producto };
 
 // Enlace a la plataforma en los pasos de instalación: se toca y se abre.
 const APP = (
@@ -14,7 +17,8 @@ const APP = (
 // season. No questions in headings.
 
 const en = {
-  // Nosotros y Educación (./paginas.en.js).
+  // About and Learn (./paginas.en.js); AI, Tools, Using the platform and
+  // What's new (./producto.en.js).
   paginas,
 
   meta: {
@@ -31,13 +35,48 @@ const en = {
   header: {
     openMenu: 'Open menu',
     nav: {
-      impact: 'Impact',
-      campaign: 'Platform',
-      why: 'Benefits',
-      learn: 'Learn',
+      producto: 'Product',
+      recursos: 'Resources',
       about: 'About',
       contact: 'Contact',
-      install: 'How to install the app',
+    },
+    // Product and Resources menu panels (Header.jsx). Where each entry
+    // leads is set in Header.jsx (DESTINOS); only the text lives here.
+    paneles: {
+      producto: {
+        titulo: 'The platform',
+        pie: 'See the five moments of the season',
+        items: {
+          campania: { titulo: 'What it does', texto: 'Follows each field from the plan to the close of the season.' },
+          herramientas: { titulo: 'Tools', texto: 'Weather, water, soil, nutrition, crop health and margin, field by field.' },
+          ia: { titulo: 'Rinde Plus in your AI', texto: 'Your fields in Claude, ChatGPT and Gemini, with an MCP connector.' },
+          impacto: { titulo: 'Impact', texto: 'Hectares, grain and carbon from the latest season.' },
+        },
+      },
+      recursos: {
+        grupos: [
+          { titulo: 'Learn', items: ['guia', 'educacion', 'instalar'] },
+          { titulo: 'Discover', items: ['novedades', 'ia', 'nosotros'] },
+        ],
+        items: {
+          guia: { titulo: 'Using the platform', texto: 'Getting started and tutorials.' },
+          educacion: { titulo: 'Learn', texto: 'The agronomy concepts behind each number.' },
+          instalar: { titulo: 'Install the app', texto: 'On your phone, from the browser.' },
+          novedades: { titulo: 'What’s new', texto: 'The latest additions to the platform.' },
+          ia: { titulo: 'Rinde Plus in your AI', texto: 'Connect Claude, ChatGPT or Gemini.' },
+          nosotros: { titulo: 'About', texto: 'Who we are and how we work.' },
+        },
+      },
+    },
+    nuevo: 'New',
+    // Section bar (SubNav.jsx): shows up after scrolling past the hero.
+    subnav: 'Sections on this page',
+    secciones: {
+      impacto: 'Impact',
+      funcionalidades: 'Platform',
+      beneficios: 'Benefits',
+      instalar: 'App',
+      contacto: 'Contact',
     },
     themeDark: 'Dark mode',
     themeLight: 'Light mode',
@@ -48,6 +87,39 @@ const en = {
     loginLong: 'Log in to the platform',
     language: 'Language',
     logoAlt: 'Rinde Plus',
+  },
+
+  // Home highlights: what we want to announce today. The first one with
+  // `anuncio` also shows as a notice above the hero title.
+  destacados: {
+    titulo: 'New in Rinde Plus',
+    items: [
+      {
+        id: 'ia',
+        pagina: 'ia',
+        etiqueta: 'New',
+        anuncio: 'Rinde Plus now works inside Claude, ChatGPT and Gemini',
+        titulo: 'Your fields, in the conversation with your AI',
+        texto:
+          'With the Rinde Plus MCP connector, the AI you already use every day checks each field’s alerts, weather and seasons, and with permission logs rain, applications or scouting. Always with the account’s data, never with internet averages.',
+        puntos: ['Claude, ChatGPT and Gemini', 'Checks and logs, with confirmation', 'Sign in with your Rinde Plus account'],
+        cta: 'See how it works',
+        visual: 'chat',
+      },
+    ],
+  },
+
+  // Sample conversation (highlight illustration and AI page).
+  chatIa: {
+    aria: 'Sample conversation with an AI connected to Rinde Plus',
+    pregunta: 'Which fields have a water stress alert this week?',
+    herramienta: 'Rinde Plus · alertas_de_mis_lotes',
+    respuesta: 'Two fields at La Esperanza are on alert:',
+    lotes: [
+      { nombre: 'Field 14 · soybean', dato: 'Available water 48%', nivel: 'alerta' },
+      { nombre: 'Field 9 · corn', dato: 'Available water 55%', nivel: 'aviso' },
+    ],
+    cierre: 'The forecast shows no rain until Thursday. Should I log irrigation for Field 14?',
   },
 
   hero: {

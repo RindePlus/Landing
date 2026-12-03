@@ -1,0 +1,101 @@
+/* Conversación de ejemplo con la IA (ChatIa.jsx): una ventana de chat
+   sobria, con los tokens de la página. La pregunta va a la derecha, como
+   en cualquier chat; la herramienta de Rinde Plus, como una línea chica con
+   la R del logo; la respuesta, con los lotes y su nivel de alerta (ámbar y
+   rojo: los colores con significado de la página). */
+.rp-chat {
+  display: grid;
+  gap: var(--space-100);
+  width: 100%;
+  padding: var(--space-300);
+  border: 1px solid var(--gh-border);
+  border-radius: var(--gh-radius-card);
+  background: var(--gh-surface);
+  color: var(--gh-fg);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  text-align: left;
+}
+
+.rp-chat p { margin: 0; }
+
+.rp-chat__pregunta {
+  justify-self: end;
+  max-width: 85%;
+  padding: var(--space-75) var(--space-100);
+  border-radius: var(--gh-radius-card) var(--gh-radius-card) 4px var(--gh-radius-card);
+  background: var(--gh-surface-2);
+  color: var(--gh-fg);
+}
+
+.rp-chat__herramienta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-75);
+  justify-self: start;
+  padding: 2px var(--space-75);
+  border: 1px solid var(--gh-border);
+  border-radius: 999px;
+  color: var(--gh-fg-muted);
+  font-family: var(--font-data);
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
+  letter-spacing: -0.02em;
+}
+
+.rp-chat__herramienta img { width: 14px; height: auto; }
+
+.rp-chat__respuesta {
+  display: grid;
+  gap: var(--space-75);
+  color: var(--gh-fg-muted);
+}
+
+.rp-chat__lotes {
+  display: grid;
+  gap: var(--space-50);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rp-chat__lote {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-75);
+  padding: var(--space-75) var(--space-100);
+  border: 1px solid var(--gh-border);
+  border-radius: calc(var(--gh-radius-card) - 4px);
+  background: var(--gh-canvas);
+}
+
+.rp-chat__punto {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gh-detail-yellow-strong);
+}
+
+.rp-chat__lote--alerta .rp-chat__punto { background: var(--gh-danger); }
+
+.rp-chat__lote-nombre { color: var(--gh-fg); font-weight: 600; }
+
+.rp-chat__lote-dato {
+  color: var(--gh-fg-muted);
+  font-family: var(--font-data);
+  font-size: var(--text-xs);
+  letter-spacing: -0.02em;
+}
+
+/* Versión chica: la del panel Producto del header. */
+.rp-chat--compacto {
+  gap: var(--space-75);
+  padding: var(--space-100);
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
+}
+
+.rp-chat--compacto .rp-chat__pregunta { max-width: 92%; padding: 6px var(--space-75); }
+.rp-chat--compacto .rp-chat__lote { padding: 6px var(--space-75); }

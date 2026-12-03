@@ -53,3 +53,28 @@ export const EDUCACION_PATH = {
 
 // Idioma de la página a partir de Astro.currentLocale.
 export const idiomaDe = (locale) => (LOCALES.includes(locale) ? locale : DEFAULT_LOCALE);
+
+// Páginas del menú Producto y Recursos (header), con el slug traducido.
+export const IA_PATH = {
+  es: '/ia/',
+  en: '/en/ai/',
+  pt: '/pt/ia/',
+};
+
+export const HERRAMIENTAS_PATH = {
+  es: '/herramientas/',
+  en: '/en/tools/',
+  pt: '/pt/ferramentas/',
+};
+
+export const GUIA_PATH = {
+  es: '/guia/',
+  en: '/en/guide/',
+  pt: '/pt/guia/',
+};
+
+export const NOVEDADES_PATH = {
+  es: '/novedades/',
+  en: '/en/whats-new/',
+  pt: '/pt/novidades/',
+};

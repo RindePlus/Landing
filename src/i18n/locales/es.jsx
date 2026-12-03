@@ -1,6 +1,11 @@
 import { LuShare } from 'react-icons/lu';
-import paginas from './paginas.es';
+import paginasBase from './paginas.es';
+import producto from './producto.es';
 import { APP_URL } from '../../data/links';
+
+// Nosotros y Educación (./paginas.es.js); IA, Herramientas, Uso y
+// Novedades (./producto.es.js).
+const paginas = { ...paginasBase, ...producto };
 
 // Enlace a la plataforma en los pasos de instalación: se toca y se abre.
 const APP = (
@@ -32,13 +37,48 @@ const es = {
   header: {
     openMenu: 'Abrir menú',
     nav: {
-      impact: 'Impacto',
-      campaign: 'Plataforma',
-      why: 'Ventajas',
-      learn: 'Educación',
+      producto: 'Producto',
+      recursos: 'Recursos',
       about: 'Nosotros',
       contact: 'Contacto',
-      install: 'Cómo instalar la app',
+    },
+    // Paneles de los menús Producto y Recursos (Header.jsx). Cada entrada
+    // dice adónde lleva en Header.jsx (DESTINOS); acá sólo el texto.
+    paneles: {
+      producto: {
+        titulo: 'La plataforma',
+        pie: 'Ver los cinco momentos de la campaña',
+        items: {
+          campania: { titulo: 'Qué hace', texto: 'Acompaña cada lote del plan al cierre de la campaña.' },
+          herramientas: { titulo: 'Herramientas', texto: 'Clima, agua, suelo, nutrición, sanidad y margen, lote por lote.' },
+          ia: { titulo: 'Rinde Plus en tu IA', texto: 'Tus lotes en Claude, ChatGPT y Gemini, con un conector MCP.' },
+          impacto: { titulo: 'Impacto', texto: 'Hectáreas, grano y carbono de la última campaña.' },
+        },
+      },
+      recursos: {
+        grupos: [
+          { titulo: 'Aprender', items: ['guia', 'educacion', 'instalar'] },
+          { titulo: 'Descubrir', items: ['novedades', 'ia', 'nosotros'] },
+        ],
+        items: {
+          guia: { titulo: 'Uso de la plataforma', texto: 'Primeros pasos y tutoriales.' },
+          educacion: { titulo: 'Educación', texto: 'Los conceptos agronómicos detrás de cada número.' },
+          instalar: { titulo: 'Instalar la app', texto: 'En el celular, desde el navegador.' },
+          novedades: { titulo: 'Novedades', texto: 'Lo último que sumó la plataforma.' },
+          ia: { titulo: 'Rinde Plus en tu IA', texto: 'Conectar Claude, ChatGPT o Gemini.' },
+          nosotros: { titulo: 'Nosotros', texto: 'Quiénes somos y cómo trabajamos.' },
+        },
+      },
+    },
+    nuevo: 'Nuevo',
+    // Barra de secciones (SubNav.jsx): aparece al bajar de la apertura.
+    subnav: 'Secciones de esta página',
+    secciones: {
+      impacto: 'Impacto',
+      funcionalidades: 'Plataforma',
+      beneficios: 'Ventajas',
+      instalar: 'App',
+      contacto: 'Contacto',
     },
     themeDark: 'Modo oscuro',
     themeLight: 'Modo claro',
@@ -49,6 +89,41 @@ const es = {
     loginLong: 'Ingresar a la plataforma',
     language: 'Idioma',
     logoAlt: 'Rinde Plus',
+  },
+
+  // Destacados de la home: lo que hoy se quiere dar a conocer. Hoy es uno
+  // (la conexión con la IA); para sumar otro se agrega un elemento a
+  // `items` (y su dibujo en Destacados.jsx, o ninguno). El primero con
+  // `anuncio` sale además como aviso arriba del título del hero.
+  destacados: {
+    titulo: 'Lo nuevo en Rinde Plus',
+    items: [
+      {
+        id: 'ia',
+        pagina: 'ia',
+        etiqueta: 'Nuevo',
+        anuncio: 'Rinde Plus ya funciona dentro de Claude, ChatGPT y Gemini',
+        titulo: 'Tus lotes, en la conversación con tu IA',
+        texto:
+          'Con el conector MCP de Rinde Plus, la IA que ya se usa a diario consulta las alertas, el clima y las campañas de cada lote, y con permiso carga lluvias, aplicaciones o monitoreos. Siempre con los datos de la cuenta, nunca con promedios de internet.',
+        puntos: ['Claude, ChatGPT y Gemini', 'Consulta y carga, con confirmación', 'Ingreso con la cuenta de Rinde Plus'],
+        cta: 'Ver cómo funciona',
+        visual: 'chat',
+      },
+    ],
+  },
+
+  // Conversación de ejemplo (dibujo del destacado y de la página de la IA).
+  chatIa: {
+    aria: 'Ejemplo de conversación con una IA conectada a Rinde Plus',
+    pregunta: '¿Qué lotes tienen alerta de estrés hídrico esta semana?',
+    herramienta: 'Rinde Plus · alertas_de_mis_lotes',
+    respuesta: 'Dos lotes de La Esperanza están en alerta:',
+    lotes: [
+      { nombre: 'Lote 14 · soja', dato: 'Agua útil 48 %', nivel: 'alerta' },
+      { nombre: 'Lote 9 · maíz', dato: 'Agua útil 55 %', nivel: 'aviso' },
+    ],
+    cierre: 'El pronóstico no trae lluvia hasta el jueves. ¿Cargo el riego del Lote 14?',
   },
 
   hero: {

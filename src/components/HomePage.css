@@ -312,12 +312,14 @@
 }
 
 .rp-home__cta-title {
-  font-family: var(--font-heading);
+  font-family: var(--font-marca);
   font-style: italic; /* la itálica de la marca */
   font-size: clamp(2rem, 4.4vw, 3.25rem);
   font-weight: 600;
   line-height: 1.08;
-  letter-spacing: -0.03em;
+  /* Aileron: el espaciado negativo de Inter le junta las palabras. */
+  letter-spacing: -0.01em;
+  word-spacing: 0.08em;
   color: #ffffff;
   margin: 0 0 var(--space-200);
   text-wrap: balance;
