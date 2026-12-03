@@ -32,7 +32,7 @@ const producto = {
         'MCP (Model Context Protocol) es el estándar abierto con el que una IA se conecta con otras herramientas. Rinde Plus tiene su propio conector: una dirección que se agrega una vez en la IA que ya se usa.',
         'Desde ahí la IA deja de responder con promedios de internet y pasa a hablar del campo propio: qué lotes tienen alertas, cuánto llovió en cada uno, en qué etapa está el cultivo o qué riesgo de carry-over tiene un herbicida.',
       ],
-      clientes: 'Funciona con',
+      clientes: 'Funciona con la IA que prefieras:',
     },
     ejemplos: {
       titulo: 'Preguntas que ya se pueden hacer',
@@ -87,6 +87,8 @@ const producto = {
         { nombre: 'ChatGPT', texto: 'Con el modo desarrollador activado: Configuración → Aplicaciones y conectores → Crear.' },
         { nombre: 'Gemini', texto: 'En Gemini Enterprise o Gemini CLI, como servidor MCP remoto.' },
       ],
+      // Las tres de arriba no son las únicas: se suman más (en «Qué es» y en «Cómo conectarla»).
+      mas: { chip: 'y muchas más', titulo: 'Con la IA que prefieras', texto: 'No sólo Claude, ChatGPT y Gemini: Rinde Plus usa MCP, un estándar abierto, así que se conecta con cualquier asistente que lo admita. Y cada vez son más.' },
       tutoriales: 'En la plataforma, en Tutoriales, hay un video paso a paso para cada una.',
     },
     seguridad: {

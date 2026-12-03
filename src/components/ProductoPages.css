@@ -529,6 +529,34 @@
   line-height: var(--leading-sm);
 }
 
+/* «Con la IA que prefieras»: no son sólo esos tres asistentes. Ocupa todo
+   el ancho, en tarjeta, para que no se lea como una opción más. */
+.rp-pr-cliente--mas {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: var(--space-50);
+  padding: var(--space-200) var(--space-300);
+  border: 1px solid var(--gh-border);
+  border-radius: var(--gh-radius-card);
+  background: var(--gh-surface);
+}
+
+.rp-pr-cliente--mas .rp-pr-cliente__nombre {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-50);
+  margin: 0;
+}
+
+.rp-pr-cliente--mas .rp-pr-cliente__nombre svg { width: 20px; height: 20px; color: var(--gh-accent); }
+
+.rp-pr-chip--mas {
+  border-style: dashed;
+  background: transparent;
+  color: var(--gh-fg-muted);
+  font-weight: 500;
+}
+
 .rp-pr-clientes__nota {
   grid-column: 1 / -1;
   display: flex;

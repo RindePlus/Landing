@@ -27,6 +27,7 @@ import {
   PiTrendUp,
   PiWarning,
   PiWhatsappLogo,
+  PiPlusCircle,
 } from 'react-icons/pi';
 import { conIdioma, useI18n } from '../i18n/I18nContext';
 import { GUIA_PATH, HERRAMIENTAS_PATH, HOME_PATH, IA_PATH, NOVEDADES_PATH } from '../i18n/config';
@@ -104,6 +105,7 @@ const IaSection = () => {
             {t.conectar.clientes.map((c) => (
               <span key={c.nombre} className="rp-pr-chip">{c.nombre}</span>
             ))}
+            <span className="rp-pr-chip rp-pr-chip--mas">{t.conectar.mas.chip}</span>
           </p>
         </div>
       </section>
@@ -183,6 +185,14 @@ const IaSection = () => {
                 <p className="rp-pr-cliente__texto">{c.texto}</p>
               </div>
             ))}
+            {/* No son sólo estas tres: se van sumando más. */}
+            <div className="rp-pr-cliente rp-pr-cliente--mas">
+              <h3 className="rp-pr-cliente__nombre">
+                <PiPlusCircle aria-hidden="true" />
+                {t.conectar.mas.titulo}
+              </h3>
+              <p className="rp-pr-cliente__texto">{t.conectar.mas.texto}</p>
+            </div>
             <p className="rp-pr-clientes__nota">
               <PiPlayCircle aria-hidden="true" />
               {t.conectar.tutoriales}
