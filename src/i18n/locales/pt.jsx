@@ -36,29 +36,30 @@ const pt = {
     openMenu: 'Abrir menu',
     nav: {
       producto: 'Produto',
+      herramientas: 'Ferramentas',
       recursos: 'Recursos',
       about: 'Sobre nós',
       contact: 'Contato',
     },
     // Painéis dos menus do header (Header.jsx). Cada entrada leva a um lugar
-    // diferente e nenhuma se repete: Produto reúne as ferramentas (cada grupo
-    // à sua parte da página), o que está na página inicial (com esse
-    // rótulo) e a IA; Recursos, as duas páginas para aprender. Contato abre
-    // os canais sem sair da página.
+    // diferente e nenhuma se repete. Produto: o que é a Rinde Plus (a IA e o
+    // que está na página inicial, com esse rótulo). Ferramentas: os grupos
+    // com todas as suas ferramentas. Recursos: as páginas para aprender e
+    // partes delas. Contato: os canais, sem sair da página.
     paneles: {
       producto: {
-        herramientas: { titulo: 'Ferramentas', ver: 'Ver todas as ferramentas' },
         inicio: {
           titulo: 'Na página inicial',
-          items: { campania: 'Como acompanha a safra', impacto: 'Impacto da última safra', instalar: 'O app no celular' },
+          items: { campania: 'Como acompanha a safra', impacto: 'Impacto da última safra', beneficios: 'Por que Rinde Plus' },
         },
         ia: { titulo: 'Rinde Plus na sua IA', texto: 'Seus talhões no Claude, ChatGPT e Gemini, com um conector MCP.', cta: 'Ver como funciona' },
       },
+      herramientas: { ver: 'Ver todas as ferramentas' },
       recursos: {
-        guia: { titulo: 'Uso da plataforma', texto: 'Primeiros passos, tutoriais e ajuda.' },
-        educacion: { titulo: 'Educação', texto: 'Os conceitos agronômicos por trás de cada número.' },
+        guia: { titulo: 'Uso da plataforma', instalar: 'O app no celular' },
+        educacion: { titulo: 'Educação', ver: 'Os nove conceitos' },
       },
-      contacto: { oficina: 'Escritório' },
+      contacto: { oficina: 'Escritório', copiar: 'Copiar o e-mail', copiado: 'Copiado', escribir: 'Escrever um e-mail' },
     },
     // Barra de seções (SubNav.jsx): aparece ao rolar além da abertura.
     subnav: 'Seções desta página',

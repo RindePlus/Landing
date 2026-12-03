@@ -38,29 +38,31 @@ const es = {
     openMenu: 'Abrir menú',
     nav: {
       producto: 'Producto',
+      herramientas: 'Herramientas',
       recursos: 'Recursos',
       about: 'Nosotros',
       contact: 'Contacto',
     },
     // Paneles de los menús del header (Header.jsx). Cada entrada lleva a un
-    // lugar distinto y ninguna se repite: Producto junta las herramientas
-    // (cada grupo a su parte de la página), lo que está en la página
-    // principal (con ese rótulo) y la IA; Recursos, las dos páginas para
-    // aprender. Contacto abre los canales sin salir de la página.
+    // lugar distinto y ninguna se repite. Producto: qué es Rinde Plus (la IA
+    // y lo que está en la página principal, con ese rótulo). Herramientas:
+    // los grupos con todas sus herramientas. Recursos: las páginas para
+    // aprender y partes de ellas. Contacto: los canales, sin salir de la
+    // página.
     paneles: {
       producto: {
-        herramientas: { titulo: 'Herramientas', ver: 'Ver todas las herramientas' },
         inicio: {
           titulo: 'En la página principal',
-          items: { campania: 'Cómo acompaña la campaña', impacto: 'Impacto de la última campaña', instalar: 'La app en el celular' },
+          items: { campania: 'Cómo acompaña la campaña', impacto: 'Impacto de la última campaña', beneficios: 'Por qué Rinde Plus' },
         },
         ia: { titulo: 'Rinde Plus en tu IA', texto: 'Tus lotes en Claude, ChatGPT y Gemini, con un conector MCP.', cta: 'Ver cómo funciona' },
       },
+      herramientas: { ver: 'Ver todas las herramientas' },
       recursos: {
-        guia: { titulo: 'Uso de la plataforma', texto: 'Primeros pasos, tutoriales y ayuda.' },
-        educacion: { titulo: 'Educación', texto: 'Los conceptos agronómicos detrás de cada número.' },
+        guia: { titulo: 'Uso de la plataforma', instalar: 'La app en el celular' },
+        educacion: { titulo: 'Educación', ver: 'Los nueve conceptos' },
       },
-      contacto: { oficina: 'Oficina' },
+      contacto: { oficina: 'Oficina', copiar: 'Copiar el mail', copiado: 'Copiado', escribir: 'Escribir un mail' },
     },
     // Barra de secciones (SubNav.jsx): aparece al bajar de la apertura.
     subnav: 'Secciones de esta página',

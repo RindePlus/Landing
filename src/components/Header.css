@@ -470,8 +470,11 @@ img.logo-image:hover {
   .header-panel__contenido { display: grid; gap: var(--space-300); }
   .header-panel__contenido[hidden] { display: none; }
 
-  .header-panel__contenido--producto { grid-template-columns: 40rem 12rem 19rem; }
-  .header-panel__contenido--recursos { grid-template-columns: 19rem 19rem; gap: var(--space-200); }
+  /* Todos con el mismo formato: columnas con un rótulo chico y renglones.
+     Producto suma la tarjeta de la IA a la izquierda. */
+  .header-panel__contenido--producto { grid-template-columns: 19rem 14rem; }
+  .header-panel__contenido--herramientas { grid-template-columns: repeat(5, 11.5rem); gap: var(--space-200); }
+  .header-panel__contenido--recursos { grid-template-columns: 14rem 14rem; }
   .header-panel__contenido--contacto { width: 21rem; gap: var(--space-100); }
 
   .header-panel__columna { display: grid; align-content: start; gap: 2px; }
@@ -487,18 +490,6 @@ img.logo-image:hover {
 
   .header-panel__rotulo--enlace:hover { color: var(--gh-accent); }
 
-  /* Herramientas: los cinco grupos en tres columnas, cada uno con tres de
-     sus herramientas de muestra. */
-  .header-panel__grupos {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .header-panel__grupo,
   .header-panel__simple {
     display: grid;
     gap: 2px;
@@ -508,21 +499,8 @@ img.logo-image:hover {
     transition: background var(--dur-fast) var(--ease-fluid);
   }
 
-  .header-panel__grupo:hover,
   .header-panel__simple:hover,
   .header-panel__simple[aria-current='page'] { background: var(--gh-surface-2); }
-
-  .header-panel__grupo-titulo {
-    font-size: var(--text-sm);
-    line-height: var(--leading-sm);
-    font-weight: 600;
-  }
-
-  .header-panel__grupo-items {
-    color: var(--gh-fg-muted);
-    font-size: var(--text-xs);
-    line-height: var(--leading-xs);
-  }
 
   .header-panel__simple {
     font-size: var(--text-sm);
@@ -530,10 +508,12 @@ img.logo-image:hover {
     font-weight: 500;
   }
 
-  /* Lo de la página principal, separado por una línea fina. */
-  .header-panel__columna--inicio {
-    padding-left: var(--space-200);
-    border-left: 1px solid var(--gh-border-muted);
+  /* «Ver todas las herramientas», a todo el ancho y separado por una línea. */
+  .header-panel__fin {
+    grid-column: 1 / -1;
+    margin-top: calc(-1 * var(--space-100));
+    padding-top: var(--space-50);
+    border-top: 1px solid var(--gh-border-muted);
   }
 
   .header-panel__pie {
@@ -553,8 +533,7 @@ img.logo-image:hover {
   .header-panel__destacado:hover .header-panel__pie svg { transform: translateX(3px); }
 
   /* La IA: la tarjeta destacada, con su conversación de ejemplo. */
-  .header-panel__destacado,
-  .header-panel__tarjeta {
+  .header-panel__destacado {
     display: grid;
     align-content: start;
     gap: var(--space-75);
@@ -566,16 +545,11 @@ img.logo-image:hover {
   }
 
   .header-panel__destacado { background: var(--gh-accent-soft); }
-  .header-panel__tarjeta { background: var(--gh-canvas); }
-
-  .header-panel__destacado:hover,
-  .header-panel__tarjeta:hover,
-  .header-panel__tarjeta[aria-current='page'] { border-color: var(--gh-border-strong); }
+  .header-panel__destacado:hover { border-color: var(--gh-border-strong); }
 
   .header-panel__destacado .header-panel__pie { margin-top: 0; padding: 0; }
 
-  .header-panel__destacado-titulo,
-  .header-panel__tarjeta-titulo {
+  .header-panel__destacado-titulo {
     display: flex;
     align-items: center;
     gap: var(--space-75);
@@ -585,45 +559,13 @@ img.logo-image:hover {
     font-weight: 600;
   }
 
-  .header-panel__tarjeta-titulo svg { width: 18px; height: 18px; color: var(--gh-accent); }
-
-  .header-panel__destacado-texto,
-  .header-panel__tarjeta-texto {
+  .header-panel__destacado-texto {
     color: var(--gh-fg-muted);
     font-size: var(--text-sm);
     line-height: var(--leading-sm);
   }
 
   .header-panel__destacado-visual { margin-block: var(--space-50); }
-
-  /* Recursos: un adelanto de cada página (los primeros pasos, algunos
-     conceptos), como renglones chicos. */
-  .header-panel__adelanto {
-    display: grid;
-    gap: var(--space-50);
-    margin-top: var(--space-75);
-    padding-top: var(--space-100);
-    border-top: 1px solid var(--gh-border-muted);
-    color: var(--gh-fg-muted);
-    font-size: var(--text-xs);
-    line-height: var(--leading-xs);
-  }
-
-  .header-panel__adelanto > span { display: flex; align-items: center; gap: var(--space-75); }
-
-  .header-panel__adelanto-num {
-    color: var(--gh-accent);
-    font-family: var(--font-data);
-    font-weight: 500;
-  }
-
-  .header-panel__adelanto--terminos > span::before {
-    content: '';
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: var(--gh-fg-subtle);
-  }
 
   /* Contacto: WhatsApp primero, después los otros canales. */
   .header-panel__contacto-titulo {
@@ -681,19 +623,51 @@ img.logo-image:hover {
 
   .header-panel__canales a:hover { background: var(--gh-surface-2); }
   .header-panel__canales svg { flex-shrink: 0; width: 18px; height: 18px; color: var(--gh-accent); }
+
+  /* El mail: el texto se puede seleccionar (no es un enlace que se
+     arrastra); el sobre abre el correo y el botón lo copia. */
+  .header-panel__mail {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .header-panel__canales .header-panel__mail-icono { padding: var(--space-75) var(--space-100); }
+
+  .header-panel__mail-texto {
+    flex: 1;
+    min-width: 0;
+    color: var(--gh-fg);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    user-select: all;
+    cursor: text;
+  }
+
+  .header-panel__copiar {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-50);
+    height: 32px;
+    padding: 0 var(--space-100);
+    border: 0;
+    border-radius: var(--gh-radius-btn);
+    background: transparent;
+    color: var(--gh-fg-muted);
+    font: inherit;
+    font-size: var(--text-xs);
+    cursor: pointer;
+    transition: background var(--dur-fast) var(--ease-fluid), color var(--dur-fast) var(--ease-fluid);
+  }
+
+  .header-panel__copiar:hover { background: var(--gh-surface-2); color: var(--gh-fg); }
+  .header-panel__copiar svg { width: 16px; height: 16px; color: currentColor; }
+  .header-panel__copiar--ok { color: var(--gh-accent); }
 }
 
-/* Paneles en escritorio angosto: el de Producto pasa la columna de la
-   página principal debajo de las herramientas. */
-@media (min-width: 1024px) and (max-width: 1340px) {
-  .header-panel__contenido--producto { grid-template-columns: 34rem 18rem; }
-  .header-panel__grupos { grid-template-columns: 1fr 1fr; }
-  .header-panel__contenido--producto .header-panel__columna--inicio {
-    grid-column: 1;
-    padding-left: 0;
-    border-left: 0;
-  }
-  .header-panel__contenido--producto .header-panel__destacado { grid-column: 2; grid-row: 1 / span 2; }
+/* Paneles en escritorio angosto: Herramientas pasa a tres columnas. */
+@media (min-width: 1024px) and (max-width: 1240px) {
+  .header-panel__contenido--herramientas { grid-template-columns: repeat(3, 12rem); }
 }
 
 /* Escritorio angosto: el menú se apreta un poco para no tocar el logo. */

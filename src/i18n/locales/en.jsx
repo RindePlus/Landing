@@ -36,29 +36,30 @@ const en = {
     openMenu: 'Open menu',
     nav: {
       producto: 'Product',
+      herramientas: 'Tools',
       recursos: 'Resources',
       about: 'About',
       contact: 'Contact',
     },
     // Header menu panels (Header.jsx). Every entry goes somewhere different
-    // and none repeats: Product groups the tools (each group to its part of
-    // the page), what is on the home page (labeled as such) and the AI;
-    // Resources, the two pages to learn. Contact opens the channels without
-    // leaving the page.
+    // and none repeats. Product: what Rinde Plus is (the AI and what is on
+    // the home page, labeled as such). Tools: the groups with all their
+    // tools. Resources: the pages to learn and parts of them. Contact: the
+    // channels, without leaving the page.
     paneles: {
       producto: {
-        herramientas: { titulo: 'Tools', ver: 'See all tools' },
         inicio: {
           titulo: 'On the home page',
-          items: { campania: 'How it follows the season', impacto: 'Impact of the latest season', instalar: 'The app on your phone' },
+          items: { campania: 'How it follows the season', impacto: 'Impact of the latest season', beneficios: 'Why Rinde Plus' },
         },
         ia: { titulo: 'Rinde Plus in your AI', texto: 'Your fields in Claude, ChatGPT and Gemini, with an MCP connector.', cta: 'See how it works' },
       },
+      herramientas: { ver: 'See all tools' },
       recursos: {
-        guia: { titulo: 'Using the platform', texto: 'Getting started, tutorials and help.' },
-        educacion: { titulo: 'Learn', texto: 'The agronomy concepts behind each number.' },
+        guia: { titulo: 'Using the platform', instalar: 'The app on your phone' },
+        educacion: { titulo: 'Learn', ver: 'All nine concepts' },
       },
-      contacto: { oficina: 'Office' },
+      contacto: { oficina: 'Office', copiar: 'Copy the email', copiado: 'Copied', escribir: 'Write an email' },
     },
     // Section bar (SubNav.jsx): shows up after scrolling past the hero.
     subnav: 'Sections on this page',

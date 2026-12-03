@@ -15,6 +15,8 @@ import {
   PiGraduationCap,
   PiDeviceMobile,
   PiUsersThree,
+  PiStar,
+  PiCopy,
   PiEnvelopeSimple,
   PiInstagramLogo,
   PiMapPin,
@@ -73,6 +75,7 @@ const DESTINOS = {
   guia: { ruta: GUIA_PATH, icono: PiBookOpenText },
   educacion: { ruta: EDUCACION_PATH, icono: PiGraduationCap },
   instalar: { seccion: 'instalar', icono: PiDeviceMobile },
+  beneficios: { seccion: 'beneficios', icono: PiStar },
   nosotros: { ruta: NOSOTROS_PATH, icono: PiUsersThree },
 };
 
@@ -83,7 +86,8 @@ const Icono = ({ clave }) => {
 
 // Qué menú se marca en cada página.
 const MENU_DE_PAGINA = {
-  producto: [HERRAMIENTAS_PATH, IA_PATH],
+  producto: [IA_PATH],
+  herramientas: [HERRAMIENTAS_PATH],
   recursos: [GUIA_PATH, EDUCACION_PATH],
 };
 
@@ -124,7 +128,8 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
   // translúcido pasa a casi opaco, para que se lean logo y menú.
   const [sobreOscuro, setSobreOscuro] = useState(false);
   const [isLangOpen, setIsLangOpen] = useState(false);
-  // Panel abierto en escritorio: 'producto', 'recursos', 'contacto' o null.
+  // Panel abierto en escritorio: 'producto', 'herramientas', 'recursos',
+  // 'contacto' o null.
   const [panel, setPanel] = useState(null);
   const headerRef = useRef(null);
   const langRef = useRef(null);
@@ -388,9 +393,45 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
 
   const tp = t.paneles.producto;
   const tr = t.paneles.recursos;
+  const tc = t.paneles.contacto;
   const grupos = dict.paginas.herramientas.grupos;
-  const pasosGuia = dict.paginas.guia.pasos.slice(0, 4);
-  const conceptos = dict.paginas.educacion.lecciones.slice(0, 4);
+  const guia = dict.paginas.guia;
+  const conceptos = dict.paginas.educacion.lecciones.slice(0, 5);
+
+  // Columna de un panel: el rótulo (enlace, si la columna es una página) y
+  // sus renglones.
+  const rotulo = (texto, href) =>
+    href ? (
+      <a className="header-panel__rotulo header-panel__rotulo--enlace" href={href} onClick={cerrarPanel}>
+        {texto}
+      </a>
+    ) : (
+      <p className="header-panel__rotulo">{texto}</p>
+    );
+  const renglon = (href, texto) => (
+    <a key={href} className="header-panel__simple" href={href} onClick={cerrarPanel}>
+      {texto}
+    </a>
+  );
+  const verMas = (href, texto) => (
+    <a className="header-panel__pie" href={href} onClick={cerrarPanel}>
+      {texto}
+      <PiArrowRight aria-hidden="true" />
+    </a>
+  );
+
+  // Copiar el mail: mucha gente no toca el enlace sino que copia la
+  // dirección. El texto también se puede seleccionar a mano.
+  const [mailCopiado, setMailCopiado] = useState(false);
+  const copiarMail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setMailCopiado(true);
+      window.setTimeout(() => setMailCopiado(false), 1600);
+    } catch {
+      // Sin portapapeles: queda el texto para seleccionar.
+    }
+  };
 
   const disparador = (nombre, label, clase = '') => (
     <button
@@ -424,8 +465,9 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
         </a>
 
         {/* Escritorio: los dos menús y Nosotros. */}
-        <nav className="header-menus" aria-label={t.nav.producto + ', ' + t.nav.recursos}>
+        <nav className="header-menus" aria-label={[t.nav.producto, t.nav.herramientas, t.nav.recursos].join(', ')}>
           {disparador('producto', t.nav.producto)}
+          {disparador('herramientas', t.nav.herramientas)}
           {disparador('recursos', t.nav.recursos)}
           <a
             href={NOSOTROS_PATH[locale]}
@@ -445,42 +487,13 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
           onPointerEnter={(e) => e.pointerType === 'mouse' && alQuedarse()}
           onPointerLeave={alSalir}
         >
-          {/* Producto: las herramientas por grupo (cada uno a su parte de
-              la página), lo que está en la página principal y la IA. */}
+          {/* Producto: qué es Rinde Plus. La IA y lo que está en la página
+              principal (con ese rótulo, para que se sepa que no abre otra). */}
           <div
             id="header-panel-producto"
             className="header-panel__contenido header-panel__contenido--producto"
             hidden={panel !== 'producto'}
           >
-            <div className="header-panel__columna">
-              <a className="header-panel__rotulo header-panel__rotulo--enlace" href={HERRAMIENTAS_PATH[locale]} onClick={cerrarPanel}>
-                {tp.herramientas.titulo}
-              </a>
-              <ul className="header-panel__grupos">
-                {grupos.map((g) => (
-                  <li key={g.id}>
-                    <a className="header-panel__grupo" href={`${HERRAMIENTAS_PATH[locale]}#${g.id}`} onClick={cerrarPanel}>
-                      <span className="header-panel__grupo-titulo">{g.titulo}</span>
-                      <span className="header-panel__grupo-items">
-                        {g.items.slice(0, 3).map((h) => h.titulo).join(' · ')}
-                      </span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-              <a className="header-panel__pie" href={HERRAMIENTAS_PATH[locale]} onClick={cerrarPanel}>
-                {tp.herramientas.ver}
-                <PiArrowRight aria-hidden="true" />
-              </a>
-            </div>
-
-            <div className="header-panel__columna header-panel__columna--inicio">
-              <p className="header-panel__rotulo">{tp.inicio.titulo}</p>
-              {['campania', 'impacto', 'instalar'].map((clave) =>
-                enlace(clave, 'header-panel__simple', tp.inicio.items[clave]),
-              )}
-            </div>
-
             {enlace(
               'ia',
               'header-panel__destacado',
@@ -496,54 +509,60 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
                 </span>
               </>,
             )}
+            <div className="header-panel__columna">
+              {rotulo(tp.inicio.titulo)}
+              {['campania', 'impacto', 'beneficios'].map((clave) =>
+                enlace(clave, 'header-panel__simple', tp.inicio.items[clave]),
+              )}
+            </div>
           </div>
 
-          {/* Recursos: las dos páginas para aprender, lado a lado, cada una
-              con un adelanto de lo que tiene. */}
+          {/* Herramientas: una columna por grupo, con todas sus
+              herramientas. Cada una lleva a su grupo en la página. */}
+          <div
+            id="header-panel-herramientas"
+            className="header-panel__contenido header-panel__contenido--herramientas"
+            hidden={panel !== 'herramientas'}
+          >
+            {grupos.map((g) => {
+              const href = `${HERRAMIENTAS_PATH[locale]}#${g.id}`;
+              return (
+                <div key={g.id} className="header-panel__columna">
+                  {rotulo(g.titulo, href)}
+                  {g.items.map((h) => (
+                    <a key={h.titulo} className="header-panel__simple" href={href} onClick={cerrarPanel}>
+                      {h.titulo}
+                    </a>
+                  ))}
+                </div>
+              );
+            })}
+            <div className="header-panel__fin">{verMas(HERRAMIENTAS_PATH[locale], t.paneles.herramientas.ver)}</div>
+          </div>
+
+          {/* Recursos: las páginas para aprender, con el mismo formato que
+              los otros paneles: el rótulo lleva a la página y los renglones
+              a sus partes. */}
           <div
             id="header-panel-recursos"
             className="header-panel__contenido header-panel__contenido--recursos"
             hidden={panel !== 'recursos'}
           >
-            {enlace(
-              'guia',
-              'header-panel__tarjeta',
-              <>
-                <span className="header-panel__tarjeta-titulo">
-                  <PiBookOpenText aria-hidden="true" />
-                  {tr.guia.titulo}
-                </span>
-                <span className="header-panel__tarjeta-texto">{tr.guia.texto}</span>
-                <span className="header-panel__adelanto">
-                  {pasosGuia.map((p, i) => (
-                    <span key={p.titulo}>
-                      <span className="header-panel__adelanto-num">{i + 1}</span>
-                      {p.titulo}
-                    </span>
-                  ))}
-                </span>
-              </>,
-            )}
-            {enlace(
-              'educacion',
-              'header-panel__tarjeta',
-              <>
-                <span className="header-panel__tarjeta-titulo">
-                  <PiGraduationCap aria-hidden="true" />
-                  {tr.educacion.titulo}
-                </span>
-                <span className="header-panel__tarjeta-texto">{tr.educacion.texto}</span>
-                <span className="header-panel__adelanto header-panel__adelanto--terminos">
-                  {conceptos.map((l) => (
-                    <span key={l.id}>{l.termino}</span>
-                  ))}
-                </span>
-              </>,
-            )}
+            <div className="header-panel__columna">
+              {rotulo(tr.guia.titulo, GUIA_PATH[locale])}
+              {['pasos', 'tutoriales', 'ayuda'].map((id) => renglon(`${GUIA_PATH[locale]}#${id}`, guia.secciones[id]))}
+              {enlace('instalar', 'header-panel__simple', tr.guia.instalar)}
+            </div>
+            <div className="header-panel__columna">
+              {rotulo(tr.educacion.titulo, EDUCACION_PATH[locale])}
+              {conceptos.map((l) => renglon(`${EDUCACION_PATH[locale]}#${l.id}`, l.termino))}
+              {verMas(EDUCACION_PATH[locale], tr.educacion.ver)}
+            </div>
           </div>
 
           {/* Contacto: los canales a mano, sin salir de la página (el panel
-              «Hablemos de tus lotes» sigue al final de cada página). */}
+              «Hablemos de tus lotes» sigue al final de cada página). El mail
+              se puede seleccionar y copiar. */}
           <div
             id="header-panel-contacto"
             className="header-panel__contenido header-panel__contenido--contacto"
@@ -562,11 +581,21 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
               {dict.whatsapp.cta}
             </a>
             <ul className="header-panel__canales">
-              <li>
-                <a href={`mailto:${EMAIL}`}>
+              <li className="header-panel__mail">
+                <a href={`mailto:${EMAIL}`} className="header-panel__mail-icono" aria-label={tc.escribir} title={tc.escribir}>
                   <PiEnvelopeSimple aria-hidden="true" />
-                  <span>{EMAIL}</span>
                 </a>
+                <span className="header-panel__mail-texto">{EMAIL}</span>
+                <button
+                  type="button"
+                  className={`header-panel__copiar ${mailCopiado ? 'header-panel__copiar--ok' : ''}`}
+                  onClick={copiarMail}
+                  aria-label={mailCopiado ? tc.copiado : tc.copiar}
+                  title={tc.copiar}
+                >
+                  {mailCopiado ? <PiCheck aria-hidden="true" /> : <PiCopy aria-hidden="true" />}
+                  <span aria-live="polite">{mailCopiado ? tc.copiado : ''}</span>
+                </button>
               </li>
               <li>
                 <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
@@ -578,7 +607,7 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
                 <a href={MAPS_URL} target="_blank" rel="noopener noreferrer">
                   <PiMapPin aria-hidden="true" />
                   <span>
-                    {t.paneles.contacto.oficina} · {ADDRESS.split(',').slice(0, 2).join(',')}
+                    {tc.oficina} · {ADDRESS.split(',').slice(0, 2).join(',')}
                   </span>
                 </a>
               </li>
@@ -591,14 +620,6 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
         <nav className={`header-nav ${isMenuOpen ? 'header-nav--open' : ''}`} id="header-menu" aria-label={t.openMenu}>
           <p className="header-nav__grupo">{t.nav.producto}</p>
           {enlace(
-            'herramientas',
-            'menu-item menu-item--drawer',
-            <>
-              <Icono clave="herramientas" />
-              <span>{tp.herramientas.titulo}</span>
-            </>,
-          )}
-          {enlace(
             'ia',
             'menu-item menu-item--drawer',
             <>
@@ -606,7 +627,7 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
               <span>{tp.ia.titulo}</span>
             </>,
           )}
-          {['campania', 'impacto', 'instalar'].map((clave) =>
+          {['campania', 'impacto', 'beneficios'].map((clave) =>
             enlace(
               clave,
               'menu-item menu-item--drawer',
@@ -616,16 +637,39 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
               </>,
             ),
           )}
+          <p className="header-nav__grupo">{t.nav.herramientas}</p>
+          {enlace(
+            'herramientas',
+            'menu-item menu-item--drawer',
+            <>
+              <Icono clave="herramientas" />
+              <span>{t.paneles.herramientas.ver}</span>
+            </>,
+          )}
           <p className="header-nav__grupo">{t.nav.recursos}</p>
-          {['guia', 'educacion'].map((clave) =>
-            enlace(
-              clave,
-              'menu-item menu-item--drawer',
-              <>
-                <Icono clave={clave} />
-                <span>{tr[clave].titulo}</span>
-              </>,
-            ),
+          {enlace(
+            'guia',
+            'menu-item menu-item--drawer',
+            <>
+              <Icono clave="guia" />
+              <span>{tr.guia.titulo}</span>
+            </>,
+          )}
+          {enlace(
+            'instalar',
+            'menu-item menu-item--drawer',
+            <>
+              <Icono clave="instalar" />
+              <span>{tr.guia.instalar}</span>
+            </>,
+          )}
+          {enlace(
+            'educacion',
+            'menu-item menu-item--drawer',
+            <>
+              <Icono clave="educacion" />
+              <span>{tr.educacion.titulo}</span>
+            </>,
           )}
           {enlace(
             'nosotros',
