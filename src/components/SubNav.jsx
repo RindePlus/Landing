@@ -1,3 +1,4 @@
+import { irA } from '../scripts/irA';
 import { useEffect, useRef, useState } from 'react';
 import { conIdioma, useI18n } from '../i18n/I18nContext';
 import './SubNav.css';
@@ -63,9 +64,8 @@ const SubNav = ({ items }) => {
     const destino = document.getElementById(id);
     if (!destino) return;
     event.preventDefault();
-    // Scroll de la página: el header no lo toma como «bajar».
-    window.dispatchEvent(new Event('rp:scroll-propio'));
-    destino.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // El mismo lugar que desde el header (src/scripts/irA.js).
+    irA(destino);
     window.history.replaceState(null, '', `#${id}`);
   };
 

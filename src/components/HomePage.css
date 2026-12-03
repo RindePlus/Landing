@@ -735,6 +735,9 @@
 
 .rp-porque__punto.is-active .rp-porque__num { background: var(--gh-accent); color: #ffffff; }
 
+/* En oscuro el acento es celeste claro: el número va oscuro encima. */
+[data-rp-theme='dark'] .rp-porque__punto.is-active .rp-porque__num { color: #0d1117; }
+
 /* El texto se abre con grid-template-rows 0fr → 1fr (sin medir alturas). */
 .rp-porque__texto {
   display: grid;

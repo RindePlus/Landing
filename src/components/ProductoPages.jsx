@@ -256,7 +256,7 @@ const HerramientasSection = () => {
         const { tono, Pieza } = GRUPOS_HERRAMIENTAS[g.id] ?? { tono: 'azul', Pieza: null };
         return (
           <section key={g.id} className="rp-pr-bloque rp-pr-grupo" id={g.id} aria-labelledby={`${g.id}-titulo`}>
-            <div className={`rp-pr-grupo__caja rp-pr-tono--${tono} rp-reveal`}>
+            <div className={`rp-pr-grupo__caja rp-pr-tono--${tono} rp-reveal`} data-ancla>
               <div className="rp-pr-grupo__lado">
                 <h2 className="rp-pr-grupo__titulo" id={`${g.id}-titulo`}>{g.titulo}</h2>
                 <p className="rp-pr-grupo__resumen">{g.resumen}</p>

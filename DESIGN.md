@@ -131,6 +131,7 @@ La página se lee como un buen informe agronómico: papel neutro, tinta oscura, 
 - **Tonos por todo el sitio:** los mismos tonos suaves del mosaico tiñen los grupos de Herramientas (cada uno con su pieza de la plataforma al costado), las preguntas y los dos bloques de «Qué puede hacer» en Rinde Plus en tu IA (todos del mismo azul suave) y el dibujo de cada lección de Educación (con el tono de su momento, el de «Qué hace»).
 - **Tarjetas sueltas de un solo color:** fuera del mosaico y de Herramientas, las tarjetas que van juntas no mezclan tonos: son blancas (Nosotros, Uso de la plataforma) o todas del azul suave de la marca (IA).
 - **Nosotros:** la apertura es un panel en el azul de la marca, con el logo completo grande a la derecha.
+- **Saltos a una sección:** todos pasan por `src/scripts/irA.js` (menús del header, cajón del celular, barra de secciones, llegada con #ancla, atrás/adelante): el header queda a la vista y el título de la sección (o su rótulo, o un `[data-ancla]`) a 32 px debajo de la barra. No usar `scrollIntoView` ni depender de `scroll-margin` para esto.
 - **Botones:** los del hero usan los mismos `.rp-boton` que el resto (principal azul, secundario claro con borde); sin el verde de WhatsApp.
 - **Carruseles sin flechas sobre la imagen:** en «Por qué Rinde Plus» la lista de puntos es el índice.
 - **Footer:** un tono más oscuro que la banda «Hablemos de tus lotes», con una línea arriba, en todas las páginas.

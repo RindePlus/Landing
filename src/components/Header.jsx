@@ -40,6 +40,7 @@ import {
   NOSOTROS_PATH,
 } from '../i18n/config';
 import { ChatIa } from './ChatIa';
+import { irA } from '../scripts/irA';
 import './Header.css';
 
 // Header: Producto ▾ y Recursos ▾ (paneles a lo Notion) y Nosotros a la
@@ -336,13 +337,21 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('resize', handleScroll, { passive: true });
+    // Al ir a una sección (src/scripts/irA.js) el header queda a la vista.
+    const mostrar = () => {
+      direction = 0;
+      anchorY = window.scrollY;
+      setIsHidden(false);
+    };
     window.addEventListener('rp:scroll-propio', scrollPropio);
+    window.addEventListener('rp:mostrar-header', mostrar);
     window.addEventListener('wheel', handleWheel, { passive: true });
     update();
     return () => {
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleScroll);
       window.removeEventListener('rp:scroll-propio', scrollPropio);
+      window.removeEventListener('rp:mostrar-header', mostrar);
       window.removeEventListener('wheel', handleWheel);
       window.clearTimeout(finNavegar.current);
     };
@@ -361,19 +370,17 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
   // Enlace del header a una sección: cierra menús y, si la sección está en
   // esta misma página (Contacto: las páginas internas terminan en
   // «Hablemos de tus lotes»), baja ahí sin recargar.
-  const irA = (event, seccion) => {
+  const irASeccion = (event, seccion) => {
     setIsMenuOpen(false);
     cerrarPanel();
     if (!seccion) return;
     const destino = document.getElementById(seccion);
     if (!destino) return;
     event.preventDefault();
-    setIsHidden(false);
-    navegando.current = true;
-    window.clearTimeout(finNavegar.current);
-    finNavegar.current = window.setTimeout(() => { navegando.current = false; }, 1000);
-    destino.scrollIntoView({ behavior: 'smooth', block: 'start' });
     window.history.replaceState(null, '', `#${seccion}`);
+    // Un cuadro después: el cajón del celular ya se cerró y soltó el
+    // scroll. El lugar, igual que desde cualquier lado (src/scripts/irA.js).
+    window.requestAnimationFrame(() => window.requestAnimationFrame(() => irA(destino)));
   };
 
   const enlace = (clave, className, contenido) => {
@@ -385,7 +392,7 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
         href={href(clave)}
         className={className}
         aria-current={actual ? 'page' : undefined}
-        onClick={(event) => irA(event, d.seccion)}
+        onClick={(event) => irASeccion(event, d.seccion)}
       >
         {contenido}
       </a>
