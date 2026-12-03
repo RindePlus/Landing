@@ -1,0 +1,1 @@
+var e=`https://www.instagram.com/rindeplus/`,t=`@rindeplus`,n=`inforindeplus@gmail.com`,r=`Concejal Lorusso 762, Alta Gracia, Córdoba, Argentina`,i=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(r)}`,a=e=>`https://wa.me/5493564593446?text=${encodeURIComponent(e)}`;export{i as a,e as i,n,a as o,t as r,r as t};
