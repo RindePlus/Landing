@@ -79,6 +79,8 @@ const Encabezado = ({ titulo, bajada, id }) => (
    ============================================================ */
 
 
+const TONOS_EJEMPLOS = ['naranja', 'celeste', 'verde', 'tierra', 'azul', 'amarillo'];
+
 const IaSection = () => {
   const { dict } = useI18n();
   const t = dict.paginas.ia;
@@ -110,11 +112,12 @@ const IaSection = () => {
 
       <section className="rp-pr-bloque" id="ejemplos" aria-labelledby="ejemplos-titulo">
         <Encabezado id="ejemplos-titulo" titulo={t.ejemplos.titulo} bajada={t.ejemplos.bajada} />
-        {/* Las preguntas como mensajes de un chat: la burbuja de quien
-            pregunta y, debajo, lo que la IA consulta en Rinde Plus. */}
-        <ul className="rp-pr-ejemplos">
-          {t.ejemplos.items.map((e) => (
-            <li key={e.pregunta} className="rp-pr-ejemplo rp-reveal">
+        {/* Las preguntas en tarjetas iguales, a lo mosaico: cada una con su
+            tono, la pregunta como la escribiría quien usa la IA y, abajo, lo
+            que la IA consulta en Rinde Plus. */}
+        <ul className="rp-pr-ejemplos rp-reveal-hijos">
+          {t.ejemplos.items.map((e, i) => (
+            <li key={e.pregunta} className={`rp-pr-ejemplo rp-pr-tono--${TONOS_EJEMPLOS[i % TONOS_EJEMPLOS.length]}`} style={{ '--i': i }}>
               <p className="rp-pr-ejemplo__pregunta">{e.pregunta}</p>
               <p className="rp-pr-ejemplo__usa">
                 <LogoR />
@@ -127,25 +130,27 @@ const IaSection = () => {
 
       <section className="rp-pr-bloque" id="puede" aria-labelledby="puede-titulo">
         <Encabezado id="puede-titulo" titulo={t.puede.titulo} />
+        {/* Lo más importante de la página: dos bloques grandes y teñidos,
+            con letra más grande. */}
         <div className="rp-pr-puede">
           {[t.puede.consultar, t.puede.cargar].map((d, i) => {
             const Icono = i === 0 ? PiEye : PiPencilSimple;
             return (
-            <article key={d.titulo} className="rp-pr-tarjeta rp-reveal">
-              <h3 className="rp-pr-tarjeta__titulo">
-                <Icono aria-hidden="true" />
-                {d.titulo}
-              </h3>
-              <p className="rp-pr-tarjeta__nota">{d.texto}</p>
-              <ul className="rp-pr-lista">
-                {d.items.map((i) => (
-                  <li key={i}>
-                    <PiCheckBold aria-hidden="true" />
-                    {i}
-                  </li>
-                ))}
-              </ul>
-            </article>
+              <article key={d.titulo} className={`rp-pr-puede__bloque rp-pr-tono--${i === 0 ? 'azul' : 'verde'} rp-reveal`}>
+                <h3 className="rp-pr-puede__titulo">
+                  <Icono aria-hidden="true" />
+                  {d.titulo}
+                </h3>
+                <p className="rp-pr-puede__nota">{d.texto}</p>
+                <ul className="rp-pr-puede__lista">
+                  {d.items.map((item) => (
+                    <li key={item}>
+                      <PiCheckBold aria-hidden="true" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </article>
             );
           })}
         </div>
@@ -238,10 +243,10 @@ const ICONOS_HERRAMIENTAS = {
 // izquierda, y sus herramientas en tarjetas blancas a la derecha.
 const GRUPOS_HERRAMIENTAS = {
   'clima-agua': { tono: 'azul', Pieza: AguaUtil },
-  suelo: { tono: 'amarillo', Pieza: AnalisisSuelo },
+  suelo: { tono: 'tierra', Pieza: AnalisisSuelo },
   cultivo: { tono: 'verde', Pieza: MapaNdvi },
-  'nutricion-margen': { tono: 'violeta', Pieza: Fertilizacion },
-  avisos: { tono: 'rosa', Pieza: AvisoWhatsApp },
+  'nutricion-margen': { tono: 'amarillo', Pieza: Fertilizacion },
+  avisos: { tono: 'naranja', Pieza: AvisoWhatsApp },
 };
 
 const HerramientasSection = () => {
@@ -311,7 +316,7 @@ const GuiaSection = () => {
   const enlaceDe = (clave) => (clave === 'instalar' ? `${HOME_PATH[locale]}#instalar` : PAGINAS[clave]?.[locale]);
   return (
     <>
-      <Apertura t={t} visual={<AvisoWhatsApp activa />}>
+      <Apertura t={t}>
         <a className="rp-boton rp-boton--primario" href={LOGIN_URL}>
           {t.tutoriales.ingresar}
           <PiArrowRight aria-hidden="true" />
@@ -349,7 +354,7 @@ const GuiaSection = () => {
         </ol>
       </section>
 
-      <section className="rp-pr-bloque rp-pr-dos" aria-label={`${t.secciones.tutoriales}, ${t.secciones.ayuda}`}>
+      <section className="rp-pr-bloque rp-pr-dos" id="ayuda" aria-label={t.secciones.ayuda}>
         <article className="rp-pr-tarjeta rp-pr-tarjeta--grande rp-pr-tarjeta--tenida rp-pr-tono--azul rp-reveal" id="tutoriales">
           <h2 className="rp-pr-tarjeta__titulo">
             <PiPlayCircle aria-hidden="true" />
@@ -361,7 +366,7 @@ const GuiaSection = () => {
             <PiArrowRight aria-hidden="true" />
           </a>
         </article>
-        <article className="rp-pr-tarjeta rp-pr-tarjeta--grande rp-pr-tarjeta--tenida rp-pr-tono--verde rp-reveal" id="ayuda">
+        <article className="rp-pr-tarjeta rp-pr-tarjeta--grande rp-pr-tarjeta--tenida rp-pr-tono--verde rp-reveal">
           <h2 className="rp-pr-tarjeta__titulo">
             <PiWhatsappLogo aria-hidden="true" />
             {t.ayuda.titulo}

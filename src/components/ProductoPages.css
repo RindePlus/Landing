@@ -174,43 +174,54 @@
 }
 
 /* ---- IA: ejemplos ----
-   Como mensajes de un chat: la burbuja de la pregunta y, debajo, chico,
-   lo que la IA consulta en Rinde Plus. Dos columnas, sin tarjetas. */
+   Tarjetas iguales y teñidas, a lo mosaico: la pregunta grande arriba y,
+   abajo, chico, lo que la IA consulta en Rinde Plus. */
 .rp-pr-ejemplos {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(24rem, 1fr));
-  gap: var(--space-400) var(--space-500);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-200);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.rp-pr-ejemplo { display: grid; align-content: start; justify-items: start; gap: var(--space-75); }
+.rp-pr-ejemplo {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: var(--space-300);
+  min-height: 11rem;
+  padding: var(--space-300);
+  border-radius: calc(var(--gh-radius-card) + 8px);
+  background: var(--tono-bg);
+}
 
 .rp-pr-ejemplo__pregunta {
   margin: 0;
-  padding: var(--space-100) var(--space-200);
-  border: 1px solid var(--gh-border);
-  border-radius: 20px 20px 20px 6px;
-  background: var(--gh-surface);
   color: var(--gh-fg);
-  font-size: var(--text-lg);
-  line-height: var(--leading-lg);
+  font-size: var(--text-xl);
+  line-height: var(--leading-xl);
+  letter-spacing: -0.01em;
   text-wrap: pretty;
 }
 
 .rp-pr-ejemplo__usa {
   display: inline-flex;
   align-items: center;
+  justify-self: start;
   gap: var(--space-75);
   margin: 0;
-  padding-left: var(--space-200);
-  color: var(--gh-fg-subtle);
+  padding: 4px var(--space-100);
+  border-radius: 999px;
+  background: var(--gh-surface);
+  color: var(--gh-fg-muted);
   font-size: var(--text-sm);
   line-height: var(--leading-sm);
 }
 
 .rp-pr-ejemplo__usa .rp-logo-r { height: 13px; }
+
+@media (max-width: 1000px) { .rp-pr-ejemplos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .rp-pr-ejemplos { grid-template-columns: 1fr; } .rp-pr-ejemplo { min-height: 0; } }
 
 /* ---- IA: seguridad ----
    Renglón por renglón dentro de una tarjeta, como «Nuestros compromisos». */
@@ -249,12 +260,57 @@
   text-wrap: pretty;
 }
 
-/* ---- IA: qué puede hacer ---- */
+/* ---- IA: qué puede hacer ----
+   Lo más importante de la página: dos bloques grandes y teñidos. */
 .rp-pr-puede {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-200);
 }
+
+.rp-pr-puede__bloque {
+  display: grid;
+  align-content: start;
+  gap: var(--space-100);
+  padding: clamp(28px, 3.5vw, 48px);
+  border-radius: calc(var(--gh-radius-card) + 12px);
+  background: var(--tono-bg);
+}
+
+.rp-pr-puede__titulo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-size: var(--text-3xl);
+  line-height: var(--leading-3xl);
+  letter-spacing: -0.03em;
+}
+
+.rp-pr-puede__titulo svg { flex-shrink: 0; width: 30px; height: 30px; color: var(--gh-accent); }
+
+.rp-pr-puede__nota {
+  margin: 0 0 var(--space-200);
+  color: var(--gh-fg-muted);
+  font-size: var(--text-base);
+  line-height: var(--leading-base);
+}
+
+.rp-pr-puede__lista { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+
+.rp-pr-puede__lista li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-100);
+  padding: 12px var(--space-200);
+  border-radius: var(--gh-radius-card);
+  background: var(--gh-surface);
+  color: var(--gh-fg);
+  font-size: var(--text-lg);
+  line-height: var(--leading-lg);
+}
+
+.rp-pr-puede__lista svg { width: 18px; height: 18px; margin-top: 0.3em; color: var(--gh-accent); }
 
 /* ---- Pasos numerados (IA: conectar; Uso de la plataforma) ---- */
 .rp-pr-pasos {
@@ -495,21 +551,22 @@
 .rp-pr-tono--azul { --tono-bg: #e8f0fe; }
 .rp-pr-tono--amarillo { --tono-bg: #fef7e0; }
 .rp-pr-tono--verde { --tono-bg: #e6f4ea; }
-.rp-pr-tono--violeta { --tono-bg: #f3e8fd; }
-.rp-pr-tono--rosa { --tono-bg: #fce8e6; }
+.rp-pr-tono--naranja { --tono-bg: #fdeedf; }
+.rp-pr-tono--tierra { --tono-bg: #f3ede3; }
 .rp-pr-tono--celeste { --tono-bg: #e4f4f8; }
 
 [data-rp-theme='dark'] .rp-pr-tono--azul { --tono-bg: #15233b; }
 [data-rp-theme='dark'] .rp-pr-tono--amarillo { --tono-bg: #2b2513; }
 [data-rp-theme='dark'] .rp-pr-tono--verde { --tono-bg: #13291c; }
-[data-rp-theme='dark'] .rp-pr-tono--violeta { --tono-bg: #251a33; }
-[data-rp-theme='dark'] .rp-pr-tono--rosa { --tono-bg: #2e1a1c; }
+[data-rp-theme='dark'] .rp-pr-tono--naranja { --tono-bg: #2e2015; }
+[data-rp-theme='dark'] .rp-pr-tono--tierra { --tono-bg: #29241c; }
 [data-rp-theme='dark'] .rp-pr-tono--celeste { --tono-bg: #122a30; }
 
 /* Los grupos, uno debajo del otro, sin la línea entre bloques. */
-.rp-pr-grupo { padding-block: var(--space-100); }
+.rp-pr-grupo { padding-block: 12px; }
 .rp-pr-grupo + .rp-pr-grupo { border-top: 0; }
-.rp-pr-grupo:last-of-type { padding-bottom: var(--space-700); }
+/* El último grupo, con aire antes de la banda de contacto. */
+.rp-pr-grupo:not(:has(+ .rp-pr-grupo)) { padding-bottom: var(--space-800); }
 
 .rp-pr-grupo__caja {
   display: grid;

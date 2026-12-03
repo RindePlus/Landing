@@ -22,8 +22,8 @@ const COLUMNAS = [
     { id: 'clima', grupo: 'clima-agua', tono: 'celeste', Pieza: Clima },
   ],
   [
-    { id: 'alertas', grupo: 'avisos', tono: 'rosa', Pieza: (p) => <Alertas {...p} cuantas={2} /> },
-    { id: 'fert', grupo: 'nutricion-margen', tono: 'violeta', Pieza: Fertilizacion, ancha: true },
+    { id: 'alertas', grupo: 'avisos', tono: 'naranja', Pieza: (p) => <Alertas {...p} cuantas={2} /> },
+    { id: 'fert', grupo: 'nutricion-margen', tono: 'tierra', Pieza: Fertilizacion, ancha: true },
   ],
 ];
 

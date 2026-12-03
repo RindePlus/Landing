@@ -179,8 +179,8 @@ const producto = {
     lead: 'From the first upload to the first alert, in the order the platform is used.',
     secciones: {
       pasos: 'Getting started',
-      tutoriales: 'Tutorials',
-      ayuda: 'Help',
+      // Tutoriales y ayuda van en un mismo bloque: un solo atajo.
+      ayuda: 'Tutorials and help',
     },
     pasosTitulo: 'Getting started',
     pasosBajada: 'Six steps, from the first upload to the first alert.',

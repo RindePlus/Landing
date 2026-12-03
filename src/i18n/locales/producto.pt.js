@@ -180,8 +180,8 @@ const producto = {
     lead: 'Do primeiro cadastro ao primeiro aviso, na ordem em que a plataforma é usada.',
     secciones: {
       pasos: 'Primeiros passos',
-      tutoriales: 'Tutoriais',
-      ayuda: 'Ajuda',
+      // Tutoriales y ayuda van en un mismo bloque: un solo atajo.
+      ayuda: 'Tutoriais e ajuda',
     },
     pasosTitulo: 'Primeiros passos',
     pasosBajada: 'Seis passos, do primeiro cadastro ao primeiro alerta.',
