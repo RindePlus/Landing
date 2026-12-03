@@ -89,6 +89,7 @@
 
 /* Con la barra en la página, las anclas dejan cada sección debajo del
    header y de la barra, no tapada por ella. */
-html:has(.rp-subnav) section[id] {
+html:has(.rp-subnav) section[id],
+html:has(.rp-subnav) article[id] {
   scroll-margin-top: calc(var(--alto-header, 80px) + 60px);
 }

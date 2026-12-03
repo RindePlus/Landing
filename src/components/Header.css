@@ -421,17 +421,18 @@ img.logo-image:hover {
   .header-contacto::after { right: var(--space-200); }
 
   /* ---- Paneles (a lo Notion) ----
-     Uno solo a la vista, debajo de su menú y alineado a la izquierda con
-     él (Header.jsx calcula --panel-x y --panel-flecha); una flechita apunta
-     al título. Al pasar de Producto a Recursos se desliza de costado. Flota
-     sobre el contenido: es lo único con sombra, como en la Plataforma
-     (--shadow-float). */
+     Uno solo a la vista, debajo de su menú y alineado a la izquierda con él
+     (Header.jsx calcula --panel-x; Contacto, que está a la derecha, se
+     corre para entrar). Crecen a lo ancho, no a lo alto. Al pasar de un
+     menú al otro el panel se desliza de costado. Flota sobre el contenido:
+     es lo único con sombra, como en la Plataforma (--shadow-float). */
   .header-panel {
     display: block;
     position: fixed;
     top: calc(var(--alto-header, 64px) + 6px);
     left: 0;
-    width: min(52rem, calc(100vw - 2 * var(--page-gutter)));
+    width: max-content;
+    max-width: calc(100vw - 24px);
     padding: var(--space-200);
     border: 1px solid var(--gh-border);
     border-radius: calc(var(--gh-radius-card) + 4px);
@@ -444,22 +445,6 @@ img.logo-image:hover {
       opacity var(--dur-fast) var(--ease-fluid),
       transform var(--dur-fast) var(--ease-fluid),
       visibility 0s linear var(--dur-fast);
-  }
-
-  /* La flechita, del color y el borde del panel, sobre el título. */
-  .header-panel::after {
-    content: '';
-    position: absolute;
-    top: -6px;
-    left: calc(var(--panel-flecha, 40px) - 6px);
-    width: 11px;
-    height: 11px;
-    border-top: 1px solid var(--gh-border);
-    border-left: 1px solid var(--gh-border);
-    border-top-left-radius: 2px;
-    background: var(--gh-surface);
-    transform: rotate(45deg);
-    transition: left var(--dur-base) var(--ease-fluid);
   }
 
   /* Puente invisible entre el header y el panel: el mouse lo cruza sin
@@ -482,13 +467,14 @@ img.logo-image:hover {
       transform var(--dur-base) var(--ease-fluid);
   }
 
-  .header-panel__contenido { display: grid; gap: var(--space-200); }
+  .header-panel__contenido { display: grid; gap: var(--space-300); }
   .header-panel__contenido[hidden] { display: none; }
 
-  .header-panel__contenido--producto { grid-template-columns: 1fr 1fr; }
-  .header-panel__contenido--recursos { grid-template-columns: 1fr 1fr 1fr; }
+  .header-panel__contenido--producto { grid-template-columns: 40rem 12rem 19rem; }
+  .header-panel__contenido--recursos { grid-template-columns: 19rem 19rem; gap: var(--space-200); }
+  .header-panel__contenido--contacto { width: 21rem; gap: var(--space-100); }
 
-  .header-panel__lista { display: grid; align-content: start; gap: 2px; }
+  .header-panel__columna { display: grid; align-content: start; gap: 2px; }
 
   .header-panel__rotulo {
     margin: 0 0 var(--space-50);
@@ -499,46 +485,55 @@ img.logo-image:hover {
     font-weight: 500;
   }
 
-  .header-panel__fila {
+  .header-panel__rotulo--enlace:hover { color: var(--gh-accent); }
+
+  /* Herramientas: los cinco grupos en tres columnas, cada uno con tres de
+     sus herramientas de muestra. */
+  .header-panel__grupos {
     display: grid;
-    grid-template-columns: auto 1fr;
-    align-items: start;
-    gap: var(--space-100);
-    padding: var(--space-100);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .header-panel__grupo,
+  .header-panel__simple {
+    display: grid;
+    gap: 2px;
+    padding: var(--space-75) var(--space-100);
     border-radius: var(--gh-radius-btn);
     color: var(--gh-fg);
     transition: background var(--dur-fast) var(--ease-fluid);
   }
 
-  .header-panel__fila:hover,
-  .header-panel__fila[aria-current='page'] { background: var(--gh-surface-2); }
+  .header-panel__grupo:hover,
+  .header-panel__simple:hover,
+  .header-panel__simple[aria-current='page'] { background: var(--gh-surface-2); }
 
-  .header-panel__icono {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-    border: 1px solid var(--gh-border);
-    border-radius: var(--gh-radius-btn);
-    background: var(--gh-canvas);
-    color: var(--gh-accent);
-  }
-
-  .header-panel__icono svg { width: 18px; height: 18px; }
-
-  .header-panel__fila-texto { display: grid; gap: 2px; }
-
-  .header-panel__fila-titulo {
+  .header-panel__grupo-titulo {
     font-size: var(--text-sm);
     line-height: var(--leading-sm);
     font-weight: 600;
   }
 
-  .header-panel__fila-bajada {
+  .header-panel__grupo-items {
     color: var(--gh-fg-muted);
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+  }
+
+  .header-panel__simple {
     font-size: var(--text-sm);
     line-height: var(--leading-sm);
+    font-weight: 500;
+  }
+
+  /* Lo de la página principal, separado por una línea fina. */
+  .header-panel__columna--inicio {
+    padding-left: var(--space-200);
+    border-left: 1px solid var(--gh-border-muted);
   }
 
   .header-panel__pie {
@@ -555,68 +550,150 @@ img.logo-image:hover {
 
   .header-panel__pie svg { transition: transform var(--dur-fast) var(--ease-fluid); }
   .header-panel__pie:hover svg,
-  .header-panel__novedad:hover .header-panel__pie svg { transform: translateX(3px); }
+  .header-panel__destacado:hover .header-panel__pie svg { transform: translateX(3px); }
 
-  /* Destacado del panel Producto: la tarjeta de lo que se quiere dar a
-     conocer (hoy, Rinde Plus en tu IA), con su dibujo. */
+  /* La IA: la tarjeta destacada, con su conversación de ejemplo. */
   .header-panel__destacado,
-  .header-panel__novedad {
+  .header-panel__tarjeta {
     display: grid;
     align-content: start;
     gap: var(--space-75);
     padding: var(--space-200);
     border: 1px solid var(--gh-border);
     border-radius: var(--gh-radius-card);
-    background: var(--gh-accent-soft);
     color: var(--gh-fg);
     transition: border-color var(--dur-fast) var(--ease-fluid);
   }
 
+  .header-panel__destacado { background: var(--gh-accent-soft); }
+  .header-panel__tarjeta { background: var(--gh-canvas); }
+
   .header-panel__destacado:hover,
-  .header-panel__novedad:hover { border-color: var(--gh-border-strong); }
+  .header-panel__tarjeta:hover,
+  .header-panel__tarjeta[aria-current='page'] { border-color: var(--gh-border-strong); }
 
-  .header-panel__destacado-titulo {
+  .header-panel__destacado .header-panel__pie { margin-top: 0; padding: 0; }
+
+  .header-panel__destacado-titulo,
+  .header-panel__tarjeta-titulo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-75);
     font-family: var(--font-heading);
-    font-size: var(--text-lg);
-    line-height: var(--leading-lg);
-    font-weight: 600;
-    letter-spacing: -0.01em;
-  }
-
-  .header-panel__destacado-texto {
-    color: var(--gh-fg-muted);
-    font-size: var(--text-sm);
-    line-height: var(--leading-sm);
-  }
-
-  .header-panel__destacado-visual { margin-top: var(--space-75); }
-
-  .header-panel__novedad { background: var(--gh-canvas); }
-  .header-panel__novedad .header-panel__rotulo { padding: 0; }
-  .header-panel__novedad .header-panel__pie { margin-top: 0; padding: 0; }
-
-  .header-panel__novedad-area {
-    color: var(--gh-accent);
-    font-size: var(--text-xs);
-    line-height: var(--leading-xs);
-    font-weight: 600;
-  }
-
-  .header-panel__novedad-titulo {
     font-size: var(--text-base);
     line-height: var(--leading-base);
     font-weight: 600;
   }
 
-  .header-panel__novedad-texto {
+  .header-panel__tarjeta-titulo svg { width: 18px; height: 18px; color: var(--gh-accent); }
+
+  .header-panel__destacado-texto,
+  .header-panel__tarjeta-texto {
     color: var(--gh-fg-muted);
     font-size: var(--text-sm);
     line-height: var(--leading-sm);
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
   }
+
+  .header-panel__destacado-visual { margin-block: var(--space-50); }
+
+  /* Recursos: un adelanto de cada página (los primeros pasos, algunos
+     conceptos), como renglones chicos. */
+  .header-panel__adelanto {
+    display: grid;
+    gap: var(--space-50);
+    margin-top: var(--space-75);
+    padding-top: var(--space-100);
+    border-top: 1px solid var(--gh-border-muted);
+    color: var(--gh-fg-muted);
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+  }
+
+  .header-panel__adelanto > span { display: flex; align-items: center; gap: var(--space-75); }
+
+  .header-panel__adelanto-num {
+    color: var(--gh-accent);
+    font-family: var(--font-data);
+    font-weight: 500;
+  }
+
+  .header-panel__adelanto--terminos > span::before {
+    content: '';
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--gh-fg-subtle);
+  }
+
+  /* Contacto: WhatsApp primero, después los otros canales. */
+  .header-panel__contacto-titulo {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: var(--text-base);
+    line-height: var(--leading-base);
+    font-weight: 600;
+  }
+
+  .header-panel__contacto-texto {
+    margin: 0 0 var(--space-50);
+    color: var(--gh-fg-muted);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+  }
+
+  .header-panel__whatsapp {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-75);
+    height: 40px;
+    border-radius: var(--gh-radius-btn);
+    background: var(--rp-whatsapp);
+    color: #ffffff;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    transition: background var(--dur-fast) var(--ease-fluid);
+  }
+
+  .header-panel__whatsapp:hover { background: var(--rp-whatsapp-hover); }
+  .header-panel__whatsapp svg { width: 18px; height: 18px; }
+
+  .header-panel__canales {
+    display: grid;
+    gap: 2px;
+    margin: var(--space-75) 0 0;
+    padding: var(--space-75) 0 0;
+    border-top: 1px solid var(--gh-border-muted);
+    list-style: none;
+  }
+
+  .header-panel__canales a {
+    display: flex;
+    align-items: center;
+    gap: var(--space-100);
+    padding: var(--space-75) var(--space-100);
+    border-radius: var(--gh-radius-btn);
+    color: var(--gh-fg);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    transition: background var(--dur-fast) var(--ease-fluid);
+  }
+
+  .header-panel__canales a:hover { background: var(--gh-surface-2); }
+  .header-panel__canales svg { flex-shrink: 0; width: 18px; height: 18px; color: var(--gh-accent); }
+}
+
+/* Paneles en escritorio angosto: el de Producto pasa la columna de la
+   página principal debajo de las herramientas. */
+@media (min-width: 1024px) and (max-width: 1340px) {
+  .header-panel__contenido--producto { grid-template-columns: 34rem 18rem; }
+  .header-panel__grupos { grid-template-columns: 1fr 1fr; }
+  .header-panel__contenido--producto .header-panel__columna--inicio {
+    grid-column: 1;
+    padding-left: 0;
+    border-left: 0;
+  }
+  .header-panel__contenido--producto .header-panel__destacado { grid-column: 2; grid-row: 1 / span 2; }
 }
 
 /* Escritorio angosto: el menú se apreta un poco para no tocar el logo. */
@@ -725,6 +802,13 @@ img.logo-image:hover {
   }
 
   .header-nav__grupo:first-child { margin-top: 0; }
+
+  /* Nosotros, fuera de los grupos: separado por una línea. */
+  .menu-item--suelto {
+    margin-top: var(--space-100);
+    border-top: 1px solid var(--gh-border-muted);
+    border-radius: 0;
+  }
 
   .menu-item--drawer {
     display: flex;

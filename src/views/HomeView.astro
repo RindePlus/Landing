@@ -89,8 +89,9 @@ const atajos = (['impacto', 'funcionalidades', 'beneficios', 'instalar', 'contac
        (y "Por qué Rinde Plus" queda fuera de pantalla sin activarse). -->
   <Functionalities client:load lang={lang} />
   <Benefits client:visible lang={lang} />
-  <CtaFinal lang={lang} />
   <InstallApp lang={lang} />
+  <!-- El contacto cierra todas las páginas. -->
+  <CtaFinal lang={lang} />
   <!-- Barra de secciones: aparece al dejar atrás el hero. -->
   <SubNav client:idle lang={lang} items={atajos} />
 </BaseLayout>

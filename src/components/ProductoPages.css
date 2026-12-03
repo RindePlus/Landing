@@ -82,12 +82,19 @@
 .rp-pr-tarjeta--grande { padding: var(--space-500); gap: var(--space-200); }
 
 .rp-pr-tarjeta__titulo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-100);
   margin: 0;
   color: var(--gh-fg);
   font-size: var(--text-lg);
   line-height: var(--leading-lg);
   letter-spacing: -0.01em;
 }
+
+/* El ícono va en el renglón del título, sin recuadro (como en Nosotros). */
+.rp-pr-tarjeta__titulo svg { flex-shrink: 0; width: 20px; height: 20px; color: var(--gh-accent); }
+.rp-pr-tarjeta--grande .rp-pr-tarjeta__titulo svg { width: 26px; height: 26px; }
 
 .rp-pr-tarjeta--grande .rp-pr-tarjeta__titulo { font-size: var(--text-2xl); line-height: var(--leading-2xl); }
 
@@ -100,21 +107,6 @@
 }
 
 .rp-pr-tarjeta__nota { font-size: var(--text-sm); line-height: var(--leading-sm); }
-
-.rp-pr-icono {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  margin-bottom: var(--space-75);
-  border: 1px solid var(--gh-border);
-  border-radius: var(--gh-radius-btn);
-  background: var(--gh-canvas);
-  color: var(--gh-accent);
-}
-
-.rp-pr-icono svg { width: 22px; height: 22px; }
 
 .rp-pr-grilla {
   display: grid;
@@ -181,46 +173,80 @@
   font-size: var(--text-sm);
 }
 
-/* ---- IA: ejemplos ---- */
+/* ---- IA: ejemplos ----
+   Como mensajes de un chat: la burbuja de la pregunta y, debajo, chico,
+   lo que la IA consulta en Rinde Plus. Dos columnas, sin tarjetas. */
 .rp-pr-ejemplos {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
-  gap: var(--space-200);
+  grid-template-columns: repeat(auto-fill, minmax(24rem, 1fr));
+  gap: var(--space-400) var(--space-500);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.rp-pr-ejemplo {
-  display: grid;
-  align-content: space-between;
-  gap: var(--space-200);
-  padding: var(--space-300);
-  border: 1px solid var(--gh-border);
-  border-radius: var(--gh-radius-card);
-  background: var(--gh-surface);
-}
+.rp-pr-ejemplo { display: grid; align-content: start; justify-items: start; gap: var(--space-75); }
 
 .rp-pr-ejemplo__pregunta {
   margin: 0;
+  padding: var(--space-100) var(--space-200);
+  border: 1px solid var(--gh-border);
+  border-radius: 20px 20px 20px 6px;
+  background: var(--gh-surface);
   color: var(--gh-fg);
   font-size: var(--text-lg);
   line-height: var(--leading-lg);
-  font-weight: 500;
+  text-wrap: pretty;
 }
-
-.rp-pr-ejemplo__pregunta::before { content: '“'; color: var(--gh-fg-subtle); }
-.rp-pr-ejemplo__pregunta::after { content: '”'; color: var(--gh-fg-subtle); }
 
 .rp-pr-ejemplo__usa {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-50);
+  gap: var(--space-75);
   margin: 0;
-  color: var(--gh-accent);
+  padding-left: var(--space-200);
+  color: var(--gh-fg-subtle);
   font-size: var(--text-sm);
   line-height: var(--leading-sm);
-  font-weight: 600;
+}
+
+.rp-pr-ejemplo__usa .rp-logo-r { height: 13px; }
+
+/* ---- IA: seguridad ----
+   Renglón por renglón dentro de una tarjeta, como «Nuestros compromisos». */
+.rp-pr-filas {
+  margin: 0;
+  padding: var(--space-75) var(--space-400);
+  border: 1px solid var(--gh-border);
+  border-radius: var(--gh-radius-card);
+  background: var(--gh-surface);
+  list-style: none;
+}
+
+.rp-pr-filas li { display: grid; gap: var(--space-50); padding: var(--space-300) 0; }
+.rp-pr-filas li + li { border-top: 1px solid var(--gh-border-muted); }
+
+@media (min-width: 900px) {
+  .rp-pr-filas li {
+    grid-template-columns: 20rem minmax(0, 1fr);
+    gap: var(--space-400);
+    align-items: baseline;
+  }
+}
+
+.rp-pr-filas h3 {
+  margin: 0;
+  font-size: var(--text-xl);
+  line-height: var(--leading-xl);
+  letter-spacing: -0.015em;
+}
+
+.rp-pr-filas p {
+  margin: 0;
+  color: var(--gh-fg-muted);
+  font-size: var(--text-base);
+  line-height: var(--leading-base);
+  text-wrap: pretty;
 }
 
 /* ---- IA: qué puede hacer ---- */

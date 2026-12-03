@@ -14,21 +14,17 @@ import {
   PiFilePdf,
   PiFlask,
   PiGauge,
-  PiKey,
   PiLeaf,
   PiMapTrifold,
   PiMountains,
   PiPencilSimple,
   PiPlayCircle,
   PiPolygon,
-  PiShieldCheck,
   PiSparkle,
   PiSprayBottle,
   PiTestTube,
   PiThermometerHot,
-  PiTimer,
   PiTrendUp,
-  PiUserCircle,
   PiWarning,
   PiWhatsappLogo,
 } from 'react-icons/pi';
@@ -36,6 +32,8 @@ import { conIdioma, useI18n } from '../i18n/I18nContext';
 import { GUIA_PATH, HERRAMIENTAS_PATH, HOME_PATH, IA_PATH, NOVEDADES_PATH } from '../i18n/config';
 import { LOGIN_URL } from '../data/links';
 import { whatsappUrl } from '../data/social';
+import { urlDe } from '../data/imagen';
+import rindeplusR from '../assets/rindeplus-r.webp';
 import { ChatIa } from './ChatIa';
 import './Destacados.css';
 import './InnerPages.css';
@@ -46,6 +44,9 @@ import './ProductoPages.css';
 // cada vista de src/views las arma con su barra de secciones (SubNav) y el
 // panel «Hablemos de tus lotes». Los textos están en
 // src/i18n/locales/producto.{es,en,pt}.js.
+
+// La R del logo, chica: lo que la IA consulta en Rinde Plus.
+const LogoR = () => <img className="rp-logo-r" src={urlDe(rindeplusR)} alt="" width="17" height="16" />;
 
 const PAGINAS = { ia: IA_PATH, herramientas: HERRAMIENTAS_PATH, guia: GUIA_PATH, novedades: NOVEDADES_PATH };
 
@@ -76,7 +77,6 @@ const Encabezado = ({ titulo, bajada, id }) => (
    Rinde Plus en tu IA
    ============================================================ */
 
-const ICONOS_SEGURIDAD = [PiKey, PiEye, PiCheckBold, PiUserCircle, PiTimer];
 
 const IaSection = () => {
   const { dict } = useI18n();
@@ -109,12 +109,14 @@ const IaSection = () => {
 
       <section className="rp-pr-bloque" id="ejemplos" aria-labelledby="ejemplos-titulo">
         <Encabezado id="ejemplos-titulo" titulo={t.ejemplos.titulo} bajada={t.ejemplos.bajada} />
+        {/* Las preguntas como mensajes de un chat: la burbuja de quien
+            pregunta y, debajo, lo que la IA consulta en Rinde Plus. */}
         <ul className="rp-pr-ejemplos">
           {t.ejemplos.items.map((e) => (
             <li key={e.pregunta} className="rp-pr-ejemplo rp-reveal">
               <p className="rp-pr-ejemplo__pregunta">{e.pregunta}</p>
               <p className="rp-pr-ejemplo__usa">
-                <PiSparkle aria-hidden="true" />
+                <LogoR />
                 {e.usa}
               </p>
             </li>
@@ -129,8 +131,10 @@ const IaSection = () => {
             const Icono = i === 0 ? PiEye : PiPencilSimple;
             return (
             <article key={d.titulo} className="rp-pr-tarjeta rp-reveal">
-              <span className="rp-pr-icono"><Icono aria-hidden="true" /></span>
-              <h3 className="rp-pr-tarjeta__titulo">{d.titulo}</h3>
+              <h3 className="rp-pr-tarjeta__titulo">
+                <Icono aria-hidden="true" />
+                {d.titulo}
+              </h3>
               <p className="rp-pr-tarjeta__nota">{d.texto}</p>
               <ul className="rp-pr-lista">
                 {d.items.map((i) => (
@@ -186,17 +190,14 @@ const IaSection = () => {
 
       <section className="rp-pr-bloque" id="seguridad" aria-labelledby="seguridad-titulo">
         <Encabezado id="seguridad-titulo" titulo={t.seguridad.titulo} />
-        <ul className="rp-pr-grilla">
-          {t.seguridad.items.map((s, i) => {
-            const Icono = ICONOS_SEGURIDAD[i] ?? PiShieldCheck;
-            return (
-              <li key={s.titulo} className="rp-pr-tarjeta rp-reveal">
-                <span className="rp-pr-icono"><Icono aria-hidden="true" /></span>
-                <h3 className="rp-pr-tarjeta__titulo">{s.titulo}</h3>
-                <p className="rp-pr-tarjeta__texto">{s.texto}</p>
-              </li>
-            );
-          })}
+        {/* Renglón por renglón, como «Nuestros compromisos» en Nosotros. */}
+        <ul className="rp-pr-filas rp-reveal">
+          {t.seguridad.items.map((s) => (
+            <li key={s.titulo}>
+              <h3>{s.titulo}</h3>
+              <p>{s.texto}</p>
+            </li>
+          ))}
         </ul>
       </section>
     </>
@@ -245,8 +246,10 @@ const HerramientasSection = () => {
               const Icono = ICONOS_HERRAMIENTAS[h.icono] ?? PiTrendUp;
               const contenido = (
                 <>
-                  <span className="rp-pr-icono"><Icono aria-hidden="true" /></span>
-                  <h3 className="rp-pr-tarjeta__titulo">{h.titulo}</h3>
+                  <h3 className="rp-pr-tarjeta__titulo">
+                    <Icono aria-hidden="true" />
+                    {h.titulo}
+                  </h3>
                   <p className="rp-pr-tarjeta__texto">{h.texto}</p>
                   {h.pagina && (
                     <span className="rp-destacado__mas">
@@ -300,7 +303,7 @@ const GuiaSection = () => {
               <p className="rp-pr-paso__texto">{p.texto}</p>
               {p.enlace && (
                 <a className="rp-destacado__mas" href={enlaceDe(p.enlace)}>
-                  {dict.header.paneles.recursos.items[p.enlace]?.titulo ?? dict.paginas.ia.kicker}
+                  {p.enlace === 'ia' ? dict.paginas.ia.kicker : dict.header.paneles.producto.inicio.items.instalar}
                   <PiArrowRight aria-hidden="true" />
                 </a>
               )}
@@ -311,8 +314,10 @@ const GuiaSection = () => {
 
       <section className="rp-pr-bloque rp-pr-dos" aria-label={`${t.secciones.tutoriales}, ${t.secciones.ayuda}`}>
         <article className="rp-pr-tarjeta rp-pr-tarjeta--grande rp-reveal" id="tutoriales">
-          <span className="rp-pr-icono"><PiPlayCircle aria-hidden="true" /></span>
-          <h2 className="rp-pr-tarjeta__titulo">{t.tutoriales.titulo}</h2>
+          <h2 className="rp-pr-tarjeta__titulo">
+            <PiPlayCircle aria-hidden="true" />
+            {t.tutoriales.titulo}
+          </h2>
           <p className="rp-pr-tarjeta__texto">{t.tutoriales.texto}</p>
           <a className="rp-boton rp-boton--secundario" href={LOGIN_URL}>
             {t.tutoriales.ingresar}
@@ -320,8 +325,10 @@ const GuiaSection = () => {
           </a>
         </article>
         <article className="rp-pr-tarjeta rp-pr-tarjeta--grande rp-reveal" id="ayuda">
-          <span className="rp-pr-icono"><PiWhatsappLogo aria-hidden="true" /></span>
-          <h2 className="rp-pr-tarjeta__titulo">{t.ayuda.titulo}</h2>
+          <h2 className="rp-pr-tarjeta__titulo">
+            <PiWhatsappLogo aria-hidden="true" />
+            {t.ayuda.titulo}
+          </h2>
           <p className="rp-pr-tarjeta__texto">{t.ayuda.texto}</p>
           <a className="rp-boton rp-boton--secundario" href={whatsappUrl(dict.whatsapp.message)} target="_blank" rel="noopener noreferrer">
             {t.ayuda.cta}

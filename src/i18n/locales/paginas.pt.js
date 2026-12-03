@@ -192,6 +192,7 @@ const paginas = {
     ],
     fuentes: {
       titulo: 'De onde vem a informação',
+      corto: 'Fontes', // en la barra de secciones
       bajada: 'Cada cálculo da Rinde Plus se apoia em bibliografia agronômica reconhecida, e a equipe o ajusta e revisa com dados de talhões reais.',
       propio: 'Como ajustamos',
       propios: [

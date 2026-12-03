@@ -40,33 +40,25 @@ const en = {
       about: 'About',
       contact: 'Contact',
     },
-    // Product and Resources menu panels (Header.jsx). Where each entry
-    // leads is set in Header.jsx (DESTINOS); only the text lives here.
+    // Header menu panels (Header.jsx). Every entry goes somewhere different
+    // and none repeats: Product groups the tools (each group to its part of
+    // the page), what is on the home page (labeled as such) and the AI;
+    // Resources, the two pages to learn. Contact opens the channels without
+    // leaving the page.
     paneles: {
       producto: {
-        titulo: 'The platform',
-        pie: 'See the five moments of the season',
-        items: {
-          campania: { titulo: 'What it does', texto: 'Follows each field from the plan to the close of the season.' },
-          herramientas: { titulo: 'Tools', texto: 'Weather, water, soil, nutrition, crop health and margin, field by field.' },
-          ia: { titulo: 'Rinde Plus in your AI', texto: 'Your fields in Claude, ChatGPT and Gemini, with an MCP connector.' },
-          impacto: { titulo: 'Impact', texto: 'Hectares, grain and carbon from the latest season.' },
+        herramientas: { titulo: 'Tools', ver: 'See all tools' },
+        inicio: {
+          titulo: 'On the home page',
+          items: { campania: 'How it follows the season', impacto: 'Impact of the latest season', instalar: 'The app on your phone' },
         },
+        ia: { titulo: 'Rinde Plus in your AI', texto: 'Your fields in Claude, ChatGPT and Gemini, with an MCP connector.', cta: 'See how it works' },
       },
       recursos: {
-        grupos: [
-          { titulo: 'Learn', items: ['guia', 'educacion', 'instalar'] },
-          { titulo: 'Discover', items: ['novedades', 'ia', 'nosotros'] },
-        ],
-        items: {
-          guia: { titulo: 'Using the platform', texto: 'Getting started and tutorials.' },
-          educacion: { titulo: 'Learn', texto: 'The agronomy concepts behind each number.' },
-          instalar: { titulo: 'Install the app', texto: 'On your phone, from the browser.' },
-          novedades: { titulo: 'What’s new', texto: 'The latest additions to the platform.' },
-          ia: { titulo: 'Rinde Plus in your AI', texto: 'Connect Claude, ChatGPT or Gemini.' },
-          nosotros: { titulo: 'About', texto: 'Who we are and how we work.' },
-        },
+        guia: { titulo: 'Using the platform', texto: 'Getting started, tutorials and help.' },
+        educacion: { titulo: 'Learn', texto: 'The agronomy concepts behind each number.' },
       },
+      contacto: { oficina: 'Office' },
     },
     // Section bar (SubNav.jsx): shows up after scrolling past the hero.
     subnav: 'Sections on this page',

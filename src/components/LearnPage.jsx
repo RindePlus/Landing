@@ -30,16 +30,13 @@ const DIAGRAMAS = {
   brecha: DiagramaBrecha,
 };
 
-const num = (i) => String(i + 1).padStart(2, '0');
-
 // La R del logo, chica, para marcar lo que aparece en la plataforma.
 const LogoR = () => <img className="rp-logo-r" src={urlDe(rindeplusR)} alt="" width="17" height="16" />;
 
-// Apertura e índice: los nueve conceptos en tarjetas, en orden de campaña.
-// Cada una dice en qué momento se usa y dónde aparece en Rinde Plus.
+// Apertura e índice: los nueve conceptos como una lista de enlaces (no son
+// pasos: sin números ni colores), cada uno con dónde aparece en Rinde Plus.
 const Intro = () => {
   const t = useI18n().dict.paginas.educacion;
-  const momento = (id) => t.momentos.find((m) => m.id === id)?.nombre;
   return (
     <section className="rp-ed-intro" id="top">
       <div className="rp-ed-intro__texto">
@@ -48,22 +45,19 @@ const Intro = () => {
       </div>
 
       <nav className="rp-indice rp-fade-in rp-d-4" aria-label={t.mapa}>
-        <ol className="rp-indice__lista">
-          {t.lecciones.map((l, i) => (
-            <li key={l.id} className={`rp-indice__item rp-momento--${l.momento}`}>
+        <ul className="rp-indice__lista">
+          {t.lecciones.map((l) => (
+            <li key={l.id} className="rp-indice__item">
               <a href={`#${l.id}`}>
-                <span className="rp-indice__cabeza">
-                  <span className="rp-indice__num">{num(i)}</span>
-                  <span className="rp-indice__momento">{momento(l.momento)}</span>
-                </span>
                 <span className="rp-indice__termino">{l.termino}</span>
                 <span className="rp-indice__donde">
+                  <LogoR />
                   {l.plataforma.donde}
                 </span>
               </a>
             </li>
           ))}
-        </ol>
+        </ul>
       </nav>
     </section>
   );
@@ -75,10 +69,7 @@ const Texto = ({ i }) => {
   const momento = t.momentos.find((m) => m.id === l.momento)?.nombre;
   return (
     <div className="rp-ficha__texto">
-      <p className="rp-ficha__meta">
-        <span className="rp-ficha__num">{num(i)}</span>
-        {l.demo ? t.probar : momento}
-      </p>
+      <p className="rp-ficha__meta">{l.demo ? t.probar : momento}</p>
       <h2 className="rp-ficha__titulo" id={`${l.id}-titulo`}>
         <a href={`#${l.id}`}>{l.termino}</a>
       </h2>

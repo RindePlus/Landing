@@ -590,19 +590,6 @@
   padding-bottom: var(--space-600);
 }
 
-/* En escritorio el título, la bajada y las nueve tarjetas entran en la
-   primera pantalla, con el contenido al medio. */
-@media (min-width: 900px) {
-  .rp-ed-intro {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    min-height: 100svh;
-    padding-top: calc(var(--header-reserva) + var(--space-300));
-    padding-bottom: var(--space-300);
-  }
-}
-
 .rp-ed-intro__texto { max-width: 52rem; }
 
 .rp-ed-intro__titulo {
@@ -629,14 +616,20 @@
   line-height: var(--leading-lg);
 }
 
-/* Índice: los nueve conceptos en tarjetas, en orden de campaña. Cada una
-   lleva el momento (con el punto de su color) y, al pie, la sección de
-   Rinde Plus donde aparece. */
-.rp-indice { margin-top: var(--space-400); }
+/* Índice: los nueve conceptos como lista de enlaces dentro de una tarjeta
+   (no son pasos: sin números ni colores). Cada uno con la sección de Rinde
+   Plus donde aparece, debajo y chico. */
+.rp-indice {
+  margin-top: var(--space-500);
+  padding: var(--space-100);
+  border: 1px solid var(--gh-border);
+  border-radius: var(--gh-radius-card);
+  background: var(--gh-surface);
+}
 
 .rp-indice__lista {
   display: grid;
-  gap: var(--space-100) var(--space-200);
+  gap: 2px var(--space-100);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -650,63 +643,24 @@
   .rp-indice__lista { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
-/* El tono de cada momento: suelo, agua, fertilizante, cultivo, cosecha. */
-.rp-momento--planificar { --momento: var(--rp-carbono); }
-.rp-momento--preparar { --momento: var(--rp-agua); }
-.rp-momento--fertilizar { --momento: var(--rp-azul); }
-.rp-momento--acompanar { --momento: var(--gh-detail-green); }
-.rp-momento--cerrar { --momento: var(--gh-detail-yellow-strong); }
-
 .rp-indice__item a {
   display: grid;
-  gap: var(--space-50);
+  gap: 2px;
   height: 100%;
   padding: var(--space-100) var(--space-200);
-  border-radius: var(--gh-radius-card);
-  background: var(--gh-surface);
-  box-shadow: var(--gh-shadow-card);
+  border-radius: var(--gh-radius-btn);
   color: var(--gh-fg);
-  transition:
-    transform var(--dur-fast) var(--ease-fluid),
-    box-shadow var(--dur-fast) var(--ease-fluid);
+  transition: background var(--dur-fast) var(--ease-fluid);
 }
 
-.rp-indice__item a:hover { transform: translateY(-2px); box-shadow: var(--gh-shadow-overlay); }
-.rp-indice__item a:active { transform: translateY(0); }
+.rp-indice__item a:hover { background: var(--gh-surface-2); }
 .rp-indice__item a:focus-visible { outline: 2px solid var(--gh-accent); outline-offset: 2px; }
-
-.rp-indice__cabeza {
-  display: flex;
-  align-items: center;
-  gap: var(--space-100);
-  color: var(--gh-fg-subtle);
-  font-size: var(--text-xs);
-  line-height: var(--leading-xs);
-  font-weight: 600;
-}
-
-.rp-indice__num {
-  color: var(--gh-fg-subtle);
-  font-family: var(--font-data);
-  font-weight: 500;
-}
-
-.rp-indice__momento { display: inline-flex; align-items: center; gap: var(--space-50); }
-
-.rp-indice__momento::before {
-  content: '';
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--momento);
-}
 
 .rp-indice__termino {
   font-family: var(--font-heading);
-  font-size: var(--text-lg);
-  line-height: var(--leading-lg);
+  font-size: var(--text-base);
+  line-height: var(--leading-base);
   font-weight: 600;
-  text-wrap: balance;
 }
 
 .rp-indice__item a:hover .rp-indice__termino { color: var(--gh-accent); }
@@ -719,6 +673,8 @@
   font-size: var(--text-sm);
   line-height: var(--leading-sm);
 }
+
+.rp-indice__donde .rp-logo-r { height: 12px; }
 
 /* La R del logo, chica: marca lo que aparece en la plataforma. */
 .rp-logo-r { flex: none; display: block; width: auto; height: 16px; }
@@ -757,13 +713,6 @@
   font-size: var(--text-sm);
   line-height: var(--leading-sm);
   font-weight: 600;
-}
-
-.rp-ficha__num {
-  color: var(--gh-accent);
-  font-family: var(--font-data);
-  font-size: var(--text-sm);
-  font-weight: 500;
 }
 
 .rp-ficha__titulo {

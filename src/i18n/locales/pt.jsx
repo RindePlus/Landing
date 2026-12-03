@@ -40,33 +40,25 @@ const pt = {
       about: 'Sobre nós',
       contact: 'Contato',
     },
-    // Painéis dos menus Produto e Recursos (Header.jsx). Para onde leva
-    // cada item fica em Header.jsx (DESTINOS); aqui só o texto.
+    // Painéis dos menus do header (Header.jsx). Cada entrada leva a um lugar
+    // diferente e nenhuma se repete: Produto reúne as ferramentas (cada grupo
+    // à sua parte da página), o que está na página inicial (com esse
+    // rótulo) e a IA; Recursos, as duas páginas para aprender. Contato abre
+    // os canais sem sair da página.
     paneles: {
       producto: {
-        titulo: 'A plataforma',
-        pie: 'Ver os cinco momentos da safra',
-        items: {
-          campania: { titulo: 'O que faz', texto: 'Acompanha cada talhão do planejamento ao fechamento da safra.' },
-          herramientas: { titulo: 'Ferramentas', texto: 'Clima, água, solo, nutrição, sanidade e margem, talhão por talhão.' },
-          ia: { titulo: 'Rinde Plus na sua IA', texto: 'Seus talhões no Claude, ChatGPT e Gemini, com um conector MCP.' },
-          impacto: { titulo: 'Impacto', texto: 'Hectares, grão e carbono da última safra.' },
+        herramientas: { titulo: 'Ferramentas', ver: 'Ver todas as ferramentas' },
+        inicio: {
+          titulo: 'Na página inicial',
+          items: { campania: 'Como acompanha a safra', impacto: 'Impacto da última safra', instalar: 'O app no celular' },
         },
+        ia: { titulo: 'Rinde Plus na sua IA', texto: 'Seus talhões no Claude, ChatGPT e Gemini, com um conector MCP.', cta: 'Ver como funciona' },
       },
       recursos: {
-        grupos: [
-          { titulo: 'Aprender', items: ['guia', 'educacion', 'instalar'] },
-          { titulo: 'Descobrir', items: ['novedades', 'ia', 'nosotros'] },
-        ],
-        items: {
-          guia: { titulo: 'Uso da plataforma', texto: 'Primeiros passos e tutoriais.' },
-          educacion: { titulo: 'Educação', texto: 'Os conceitos agronômicos por trás de cada número.' },
-          instalar: { titulo: 'Instalar o app', texto: 'No celular, pelo navegador.' },
-          novedades: { titulo: 'Novidades', texto: 'O que a plataforma incorporou por último.' },
-          ia: { titulo: 'Rinde Plus na sua IA', texto: 'Conectar Claude, ChatGPT ou Gemini.' },
-          nosotros: { titulo: 'Sobre nós', texto: 'Quem somos e como trabalhamos.' },
-        },
+        guia: { titulo: 'Uso da plataforma', texto: 'Primeiros passos, tutoriais e ajuda.' },
+        educacion: { titulo: 'Educação', texto: 'Os conceitos agronômicos por trás de cada número.' },
       },
+      contacto: { oficina: 'Escritório' },
     },
     // Barra de seções (SubNav.jsx): aparece ao rolar além da abertura.
     subnav: 'Seções desta página',

@@ -196,6 +196,7 @@ const paginas = {
     ],
     fuentes: {
       titulo: 'De dónde sale la información',
+      corto: 'Fuentes', // en la barra de secciones
       bajada: 'Cada cálculo de Rinde Plus se apoya en bibliografía agronómica reconocida, y el equipo lo ajusta y lo revisa con datos de lotes reales.',
       propio: 'Cómo lo ajustamos',
       propios: [

@@ -191,6 +191,7 @@ const paginas = {
     ],
     fuentes: {
       titulo: 'Where the information comes from',
+      corto: 'Sources', // en la barra de secciones
       bajada: 'Every Rinde Plus calculation rests on established agronomy literature, and the team adjusts and reviews it with data from real fields.',
       propio: 'How we adjust it',
       propios: [

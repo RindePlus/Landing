@@ -73,6 +73,10 @@ export const GUIA_PATH = {
   pt: '/pt/guia/',
 };
 
+// Novedades: en pausa. La página no se publica (no hay archivo en
+// src/pages) ni aparece en el header, pero quedan el componente
+// (NovedadesPage en ProductoPages.jsx) y sus textos para retomarla: basta
+// con volver a crear src/pages/novedades/index.astro y sus traducciones.
 export const NOVEDADES_PATH = {
   es: '/novedades/',
   en: '/en/whats-new/',
