@@ -79,8 +79,6 @@ const Encabezado = ({ titulo, bajada, id }) => (
    ============================================================ */
 
 
-const TONOS_EJEMPLOS = ['naranja', 'celeste', 'verde', 'tierra', 'azul', 'amarillo'];
-
 const IaSection = () => {
   const { dict } = useI18n();
   const t = dict.paginas.ia;
@@ -112,12 +110,11 @@ const IaSection = () => {
 
       <section className="rp-pr-bloque" id="ejemplos" aria-labelledby="ejemplos-titulo">
         <Encabezado id="ejemplos-titulo" titulo={t.ejemplos.titulo} bajada={t.ejemplos.bajada} />
-        {/* Las preguntas en tarjetas iguales, a lo mosaico: cada una con su
-            tono, la pregunta como la escribiría quien usa la IA y, abajo, lo
+        {/* Las preguntas en tarjetas iguales, todas del azul suave de la marca, la pregunta como la escribiría quien usa la IA y, abajo, lo
             que la IA consulta en Rinde Plus. */}
         <ul className="rp-pr-ejemplos rp-reveal-hijos">
           {t.ejemplos.items.map((e, i) => (
-            <li key={e.pregunta} className={`rp-pr-ejemplo rp-pr-tono--${TONOS_EJEMPLOS[i % TONOS_EJEMPLOS.length]}`} style={{ '--i': i }}>
+            <li key={e.pregunta} className="rp-pr-ejemplo rp-pr-tono--azul" style={{ '--i': i }}>
               <p className="rp-pr-ejemplo__pregunta">{e.pregunta}</p>
               <p className="rp-pr-ejemplo__usa">
                 <LogoR />
@@ -136,7 +133,7 @@ const IaSection = () => {
           {[t.puede.consultar, t.puede.cargar].map((d, i) => {
             const Icono = i === 0 ? PiEye : PiPencilSimple;
             return (
-              <article key={d.titulo} className={`rp-pr-puede__bloque rp-pr-tono--${i === 0 ? 'azul' : 'verde'} rp-reveal`}>
+              <article key={d.titulo} className={`rp-pr-puede__bloque rp-pr-tono--azul rp-reveal`}>
                 <h3 className="rp-pr-puede__titulo">
                   <Icono aria-hidden="true" />
                   {d.titulo}
@@ -355,7 +352,7 @@ const GuiaSection = () => {
       </section>
 
       <section className="rp-pr-bloque rp-pr-dos" id="ayuda" aria-label={t.secciones.ayuda}>
-        <article className="rp-pr-tarjeta rp-pr-tarjeta--grande rp-pr-tarjeta--tenida rp-pr-tono--azul rp-reveal" id="tutoriales">
+        <article className="rp-pr-tarjeta rp-pr-tarjeta--grande rp-reveal" id="tutoriales">
           <h2 className="rp-pr-tarjeta__titulo">
             <PiPlayCircle aria-hidden="true" />
             {t.tutoriales.titulo}
@@ -366,7 +363,7 @@ const GuiaSection = () => {
             <PiArrowRight aria-hidden="true" />
           </a>
         </article>
-        <article className="rp-pr-tarjeta rp-pr-tarjeta--grande rp-pr-tarjeta--tenida rp-pr-tono--verde rp-reveal">
+        <article className="rp-pr-tarjeta rp-pr-tarjeta--grande rp-reveal">
           <h2 className="rp-pr-tarjeta__titulo">
             <PiWhatsappLogo aria-hidden="true" />
             {t.ayuda.titulo}

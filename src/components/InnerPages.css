@@ -1170,17 +1170,8 @@
 
 /* ============================================================
    Toques del mosaico de la home (fondos apenas teñidos, sin sombra):
-   los tres bloques de Nosotros y el dibujo de cada lección de Educación,
-   éste con el tono de su momento, el mismo de «Qué hace» en la home.
+   el dibujo de cada lección de Educación, con el tono de su momento, el mismo de «Qué hace» en la home.
    ============================================================ */
-.rp-somos__bloque { box-shadow: none; }
-.rp-somos__bloque:nth-child(1) { background: #e8f0fe; }
-.rp-somos__bloque:nth-child(2) { background: #e6f4ea; }
-.rp-somos__bloque:nth-child(3) { background: #fef7e0; }
-
-[data-rp-theme='dark'] .rp-somos__bloque:nth-child(1) { background: #15233b; }
-[data-rp-theme='dark'] .rp-somos__bloque:nth-child(2) { background: #13291c; }
-[data-rp-theme='dark'] .rp-somos__bloque:nth-child(3) { background: #2b2513; }
 
 .rp-ficha__visual { --ficha-tono: #eef3fc; box-shadow: none; background: var(--ficha-tono); }
 .rp-ficha--m-preparar .rp-ficha__visual { --ficha-tono: #edf4ea; }
@@ -1194,3 +1185,25 @@
 
 /* La ley del mínimo (para tocar) sigue en blanco con su borde azul. */
 .rp-ficha--demo .rp-ficha__visual { background: var(--gh-surface); }
+
+/* Nosotros: el panel azul de la apertura, con el logo completo a la
+   derecha (la versión clara, con el «Rinde Plus» en blanco). */
+.rp-ab-empresa__panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  align-items: center;
+  gap: var(--space-600);
+  padding: clamp(32px, 5vw, 72px);
+  border-radius: calc(var(--gh-radius-card) + 16px);
+  background: var(--rp-marino-bg);
+}
+
+.rp-ab-empresa__panel .rp-ab-empresa__titulo { color: #ffffff; }
+.rp-ab-empresa__panel .rp-ab-empresa__lead { color: rgba(255, 255, 255, 0.82); }
+.rp-ab-empresa__logo { justify-self: end; width: 100%; max-width: 22rem; height: auto; }
+
+@media (max-width: 899px) {
+  .rp-ab-empresa__panel { grid-template-columns: 1fr; gap: var(--space-400); }
+  /* En el celular el logo ya está en el header, justo arriba. */
+  .rp-ab-empresa__logo { display: none; }
+}

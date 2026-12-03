@@ -2,6 +2,7 @@ import { PiArrowRight, PiPath, PiPlant, PiUsersThree } from 'react-icons/pi';
 import { conIdioma, useI18n } from '../i18n/I18nContext';
 import { urlDe } from '../data/imagen';
 import fotoMarcos from '../assets/equipo/marcos-flesia.webp';
+import logoClaro from '../assets/rindeplus-logo-dark.webp';
 import './InnerPages.css';
 
 // Página Nosotros, editorial: no repite la home (ni su hero, ni cifras,
@@ -66,18 +67,23 @@ const DosLotes = ({ t }) => (
 const ICONOS_SOMOS = [PiUsersThree, PiPlant, PiPath];
 
 const About = () => {
-  const t = useI18n().dict.paginas.nosotros;
+  const { dict } = useI18n();
+  const t = dict.paginas.nosotros;
   const a = t.anatomia;
   const m = a.mensaje;
 
   return (
     <>
-      {/* Apertura: el título y, debajo, tres textos que cuentan quiénes
-          somos, qué hacemos y cómo lo hacemos. */}
+      {/* Apertura: un panel en el azul de la marca con el título a la
+          izquierda y el logo completo, grande, a la derecha; debajo, tres
+          textos que cuentan quiénes somos, qué hacemos y cómo lo hacemos. */}
       <section className="rp-ab-empresa" id="top">
-        <div className="rp-ab-empresa__texto">
-          <h1 className="rp-ab-empresa__titulo rp-fade-in rp-d-1">{t.title}</h1>
-          <p className="rp-ab-empresa__lead rp-fade-in rp-d-3">{t.lead}</p>
+        <div className="rp-ab-empresa__panel rp-fade-in rp-d-1">
+          <div className="rp-ab-empresa__texto">
+            <h1 className="rp-ab-empresa__titulo">{t.title}</h1>
+            <p className="rp-ab-empresa__lead">{t.lead}</p>
+          </div>
+          <img className="rp-ab-empresa__logo" src={urlDe(logoClaro)} alt={dict.header.logoAlt} width="344" height="121" />
         </div>
         <ul className="rp-somos">
           {t.bloques.map((b, i) => {

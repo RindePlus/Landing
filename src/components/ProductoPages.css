@@ -709,9 +709,6 @@
   .rp-pr-pasos:not(.rp-pr-pasos--3) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-/* Tarjetas teñidas (Uso de la plataforma: tutoriales y ayuda): el tono
-   del mosaico, sin borde. */
-.rp-pr-tarjeta--tenida { border-color: transparent; background: var(--tono-bg); }
 
 /* La apertura con el aviso de WhatsApp al costado: más angosto. */
 .rp-pr-apertura__visual .rp-ui-wa { max-width: 24rem; margin-inline: auto; }

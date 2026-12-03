@@ -474,7 +474,8 @@ img.logo-image:hover {
      flecha) y debajo renglones con título y una línea. Producto suma a la
      derecha lo importante del momento (hoy, la IA). */
   .header-panel__contenido--producto { grid-template-columns: 17rem 19rem; }
-  .header-panel__contenido--herramientas { grid-template-columns: repeat(5, 11rem); gap: var(--space-50) var(--space-100); }
+  /* En tres columnas (dos renglones de grupos): más cuadrado, como los demás. */
+  .header-panel__contenido--herramientas { grid-template-columns: repeat(3, 13rem); gap: var(--space-50) var(--space-200); }
   .header-panel__contenido--recursos { grid-template-columns: 14rem 14rem; }
 
   /* Herramientas: la cabecera ocupa todo el ancho, arriba. */
