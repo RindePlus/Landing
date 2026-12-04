@@ -210,10 +210,10 @@ const pt = {
     ],
     colaboradores: {
       titulo: 'Colaboradores externos',
-      junto: 'Junto com a equipe de',
+      junto: 'Com a equipe da',
       miembros: [
-        { nombre: 'Marcelo Cantarero', rol: 'Validação teórica e acadêmica', profesion: 'Eng. agrônomo, mestre', junto: 'Prof. de Culturas Extensivas', org: 'fca' },
-        { nombre: 'Sergio Luque', rol: 'Validação teórica e acadêmica', profesion: 'Eng. agrônomo, doutor', junto: 'Prof. de Culturas Extensivas', org: 'fca' },
+        { nombre: 'Marcelo Cantarero', rol: 'Validação teórica e acadêmica', profesion: 'Eng. agrônomo, mestre', cargo: 'Prof. Culturas Extensivas', org: 'fca' },
+        { nombre: 'Sergio Luque', rol: 'Validação teórica e acadêmica', profesion: 'Eng. agrônomo, doutor', cargo: 'Prof. Culturas Extensivas', org: 'fca' },
         { nombre: 'Emiliano Ferace', rol: 'Validação a campo e manejo do solo', profesion: 'Eng. agrônomo, Esp. em Ambiente', org: 'aas' },
         { nombre: "Juan Dall'Orso", rol: 'Ensaios de insumos e manejo de culturas', profesion: 'Eng. agrônomo', org: 'agroconsultor' },
         { nombre: 'Lucas Andreoni', rol: 'Bioinsumos e agricultura regenerativa', profesion: 'Eng. agrônomo, Esp. em Agronegócios', org: 'biored' },

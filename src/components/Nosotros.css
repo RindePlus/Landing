@@ -203,16 +203,20 @@
   .rp-equipo__externos { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
 
-/* Al pie de cada colaborador, «Junto al equipo de» (o su cargo) y el logo
-   de su institución o empresa, en color y separados por una línea fina.
+/* Al pie de cada colaborador, separado por una línea fina, «Junto al
+   equipo de» en mayúscula chica y en una sola línea y, debajo, el logo de
+   su institución o empresa, en color (el texto a la izquierda, el logo
+   centrado). El texto y
+   el logo van en dos filas de la grilla (subgrid, ver .rp-persona--h): los
+   logos quedan todos a la misma altura.
    En modo oscuro el logo va en blanco, para que los de letras oscuras se
    lean. */
 .rp-persona__org {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-75);
-  align-items: center;
-  justify-content: flex-start;
+  display: grid;
+  grid-template-rows: subgrid;
+  row-gap: var(--space-75);
+  justify-items: start;
+  align-items: start;
   align-self: stretch;
   width: 100%;
   margin: var(--space-100) 0 0;
@@ -327,18 +331,28 @@
 }
 
 .rp-persona__junto {
-  color: var(--gh-fg-muted);
-  font-size: var(--text-xs);
-  line-height: var(--leading-xs);
+  color: var(--gh-fg-subtle);
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Celular chico: las tarjetas un poco más anchas, para que «Prof. Cultivos
+   Extensivos» entre en una línea. */
+@media (max-width: 399px) {
+  .rp-equipo__externos { grid-auto-columns: 74%; }
 }
 
 /* Colaborador: arriba, la foto chica a la izquierda y, a su derecha, el
-   nombre y el título; debajo, centrado, el rol; al pie, centrado y debajo
-   de una línea fina, «Junto al equipo de» con el logo. Toma las filas de
+   nombre y el título; debajo, centrado, el rol; al pie, debajo de una línea
+   fina y a la izquierda, «Equipo de» con el logo. Toma las filas de
    la grilla (subgrid), así cada renglón queda a la misma altura en todas.
    (Doble clase: pisa a .rp-persona, que va antes.) */
 .rp-persona.rp-persona--h {
-  grid-row: span 4;
+  grid-row: span 5;
   grid-template-columns: 44px minmax(0, 1fr);
   column-gap: calc(var(--space-100) - 2px);
   row-gap: 2px;
@@ -359,6 +373,9 @@
 }
 
 .rp-persona--h .rp-persona__org {
-  grid-area: 4 / 1 / 5 / 3;
+  grid-area: 4 / 1 / 6 / 3;
   margin-top: var(--space-200);
 }
+
+.rp-persona--h .rp-persona__junto { align-self: end; }
+.rp-persona--h .rp-persona__org img { justify-self: center; }

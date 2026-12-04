@@ -57,8 +57,8 @@ const ORGS = Object.fromEntries(
 
 // Una tarjeta por persona: foto (o ícono), nombre, el rol (qué hace en
 // Rinde Plus o con nosotros) y el título. Los colaboradores van con la
-// foto chica al costado y suman al pie «Junto al equipo de» (o su cargo,
-// `m.junto`, como los profesores) con el logo de su institución o
+// foto chica al costado y suman al pie, en mayúscula chica y en una sola
+// línea, «Junto al equipo de» y debajo el logo de su institución o
 // empresa; así su tarjeta mide lo mismo que la del equipo.
 const Persona = ({ m, i, junto }) => {
   // Colaborador (lleva institución): foto chica a la izquierda, nombre y
@@ -80,7 +80,7 @@ const Persona = ({ m, i, junto }) => {
       <p className="rp-persona__profesion">{m.profesion}</p>
       {org && (
         <p className="rp-persona__org">
-          {(m.junto || junto) && <span className="rp-persona__junto">{m.junto || junto}</span>}
+          <span className="rp-persona__junto">{m.cargo || junto}</span>
           <img
             src={urlDe(org.logo)}
             alt={org.nombre}
