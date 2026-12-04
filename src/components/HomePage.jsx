@@ -1,5 +1,5 @@
 import { FaAndroid, FaApple, FaWhatsapp } from 'react-icons/fa';
-import { PiCaretDownBold } from 'react-icons/pi';
+import { PiCaretDown } from 'react-icons/pi';
 import Reveal from './Reveal';
 import LoteMap from './LoteMap';
 import { CampoInstalar } from './LotesMosaic';
@@ -24,19 +24,12 @@ const HeroSection = () => {
 
         <p className="rp-home__hero-subtitle rp-rise rp-d-3">{t.subtitle}</p>
 
+        {/* Un solo enlace, como «Ver todas las herramientas» del mosaico,
+            con el chevron hacia abajo: baja a la Plataforma. */}
         <div className="rp-home__hero-ctas rp-fade-in rp-d-4">
-          <a
-            href={whatsappUrl(dict.whatsapp.message)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rp-boton rp-boton--primario rp-home__hero-cta"
-          >
-            <FaWhatsapp aria-hidden="true" />
-            {t.ctaTalk}
-          </a>
-          <a href="#plataforma" className="rp-boton rp-boton--secundario rp-home__hero-cta rp-home__hero-cta--bajar">
+          <a href="#plataforma" className="rp-home__hero-link">
             {t.ctaCampaign}
-            <PiCaretDownBold aria-hidden="true" />
+            <PiCaretDown aria-hidden="true" />
           </a>
         </div>
       </div>
@@ -88,10 +81,7 @@ const InstallAppSection = () => {
       <div className="rp-install__bg" aria-hidden="true"><CampoInstalar /></div>
       <div className="rp-install__inner">
         <Reveal className="rp-install__header">
-          <h2 className="rp-install__title">
-            {t.titleA}
-            <span className="rp-install__title-accent">{t.titleB}</span>
-          </h2>
+          <h2 className="rp-install__title">{t.title}</h2>
           <p className="rp-install__subtitle">{t.subtitle}</p>
         </Reveal>
 

@@ -74,7 +74,7 @@ const pt = {
       impacto: 'Impacto',
       plataforma: 'Plataforma',
       recursos: 'Recursos',
-      instalar: 'App',
+      instalar: 'Instalar',
       nosotros: 'Sobre nós',
       contacto: 'Contato',
     },
@@ -136,7 +136,6 @@ const pt = {
         quando e se vale a pena.
       </>
     ),
-    ctaTalk: 'Vamos falar dos seus talhões',
     ctaCampaign: 'Ver a plataforma',
     mapAria: 'Talhão desenhado com seu mapa de vigor por ambiente, linhas de plantio e curvas de nível',
     // Notificações das cenas do talhão do hero (doc/ANIMACION_LOTE.md).
@@ -231,8 +230,7 @@ const pt = {
   },
 
   install: {
-    titleA: 'A Rinde Plus no celular,',
-    titleB: 'como um app',
+    title: 'A Rinde Plus no celular, como um app',
     subtitle: 'Instale pelo navegador em quatro passos, sem passar por nenhuma loja.',
     ios: {
       name: 'iPhone',

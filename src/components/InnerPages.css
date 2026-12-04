@@ -10,10 +10,10 @@
 /* ---- Comunes ---- */
 
 .rp-ab-h2 {
-  margin: 0 0 var(--space-200);
-  font-size: var(--text-4xl);
-  line-height: var(--leading-4xl);
-  letter-spacing: -0.03em;
+  margin: 0 0 var(--space-100);
+  font-size: var(--titulo-seccion);
+  line-height: var(--titulo-interlineado);
+  letter-spacing: var(--titulo-tracking);
   text-wrap: balance;
 }
 
@@ -21,8 +21,8 @@
   max-width: 34rem;
   margin: 0;
   color: var(--gh-fg-muted);
-  font-size: var(--text-lg);
-  line-height: var(--leading-lg);
+  font-size: var(--bajada);
+  line-height: var(--bajada-interlineado);
 }
 
 /* Ancho de los bloques: el de las tarjetas de la home (--ancho-tarjetas),
@@ -70,23 +70,19 @@
   color: var(--rp-azul);
   font-family: var(--font-marca);
   font-style: italic; /* la itálica de la marca */
-  font-size: var(--text-4xl);
+  font-size: var(--titulo-pagina);
   line-height: 1.08;
   letter-spacing: -0.01em;
   word-spacing: 0.08em;
   text-wrap: balance;
 }
 
-@media (min-width: 768px) {
-  .rp-ed-intro__titulo { font-size: var(--text-5xl); }
-}
-
 .rp-ed-intro__lead {
   max-width: 42rem;
   margin: 0;
   color: var(--gh-fg-muted);
-  font-size: var(--text-lg);
-  line-height: var(--leading-lg);
+  font-size: var(--bajada);
+  line-height: var(--bajada-interlineado);
 }
 
 /* La R del logo, chica: marca lo que aparece en la plataforma. */
@@ -119,9 +115,9 @@
 
 .rp-ficha__titulo {
   margin: 0;
-  font-size: var(--text-3xl);
-  line-height: var(--leading-3xl);
-  letter-spacing: -0.03em;
+  font-size: var(--titulo-grupo);
+  line-height: var(--titulo-interlineado);
+  letter-spacing: var(--titulo-tracking);
   text-wrap: balance;
 }
 

@@ -7,16 +7,11 @@ import {
   PiDotsThreeVertical,
   PiCheck,
   PiWhatsappLogo,
-  PiHouse,
   PiAppWindow,
-  PiSquaresFour,
-  PiSparkle,
   PiChartLineUp,
-  PiListNumbers,
-  PiPlayCircle,
-  PiGraduationCap,
   PiDeviceMobile,
   PiUsersThree,
+  PiEnvelopeSimple,
 } from 'react-icons/pi';
 import rindeplusLogo from '../assets/rindeplus-logo-light.webp';
 import rindeplusLogoDark from '../assets/rindeplus-logo-dark.webp';
@@ -26,10 +21,7 @@ import { urlDe } from '../data/imagen';
 import { useRpTheme } from '../hooks/useRpTheme';
 import { conIdioma, useI18n } from '../i18n/I18nContext';
 import {
-  EDUCACION_PATH,
-  HERRAMIENTAS_PATH,
   HOME_PATH,
-  IA_PATH,
   LOCALES,
   LOCALE_LABELS,
 } from '../i18n/config';
@@ -37,8 +29,8 @@ import { irA } from '../scripts/irA';
 import './Header.css';
 
 // Header: las secciones de la home a la izquierda, directas (en la home se
-// marca la que se está leyendo), el logo al centro, Contacto y las acciones
-// a la derecha. Si las secciones no entran antes del logo, en su lugar va
+// marca la que se está leyendo), el logo al centro y las acciones a la
+// derecha. Si las secciones no entran antes del logo, en su lugar va
 // un ⋮ que las abre en un panel, como el menú del celular. Arriba de todo
 // es vidrio; se oculta al seguir bajando y vuelve al subir un tramo
 // sostenido (no con un toque sin querer).
@@ -59,23 +51,16 @@ const CAMBIAR_MS = 220;
 const GIRO_RUEDA_MIN = 50;
 const PAUSA_RUEDA_MS = 150;
 
-// Adónde lleva cada entrada de los menús, y su ícono (en el drawer del
-// celular y en los paneles). `seccion`: una sección de la home (se arma
-// con el prefijo `inicio`); `ruta`: una página. Cada destino aparece una
-// sola vez.
+// Las secciones de la home en los menús (escritorio, ⋮ y drawer del
+// celular), con su ícono. Se arman con el prefijo `inicio`.
 const DESTINOS = {
-  inicio: { ruta: HOME_PATH, icono: PiHouse },
-  plataforma: { seccion: 'plataforma', icono: PiAppWindow },
-  herramientas: { ruta: HERRAMIENTAS_PATH, icono: PiSquaresFour },
-  ia: { ruta: IA_PATH, icono: PiSparkle },
   impacto: { seccion: 'impacto', icono: PiChartLineUp },
+  plataforma: { seccion: 'plataforma', icono: PiAppWindow },
   recursos: { seccion: 'recursos', icono: PiBooks },
-  // Recursos: las partes de la sección Recursos de la home.
-  pasos: { seccion: 'primeros-pasos', icono: PiListNumbers },
-  tutoriales: { seccion: 'tutoriales', icono: PiPlayCircle },
-  educacion: { ruta: EDUCACION_PATH, icono: PiGraduationCap },
-  instalar: { seccion: 'instalar', icono: PiDeviceMobile },
+  // «Hablemos de tus lotes», al final de la home.
+  contacto: { seccion: 'contacto', icono: PiEnvelopeSimple },
   nosotros: { seccion: 'nosotros', icono: PiUsersThree },
+  instalar: { seccion: 'instalar', icono: PiDeviceMobile },
 };
 
 const Icono = ({ clave }) => {
@@ -83,15 +68,10 @@ const Icono = ({ clave }) => {
   return <I aria-hidden="true" />;
 };
 
-// Las secciones de la home en el header de escritorio, en el orden de la
-// página (Contacto va aparte, a la derecha).
-const SECCIONES = ['impacto', 'plataforma', 'recursos', 'nosotros', 'instalar'];
+// Las secciones de la home en el header, en el orden de la página.
+const SECCIONES = ['impacto', 'plataforma', 'recursos', 'contacto', 'nosotros', 'instalar'];
 // Margen mínimo entre la última sección y el logo.
 const AIRE_LOGO = 24;
-
-// Los destinos de cada lista, en el orden de la página.
-const LISTA_PRODUCTO = ['inicio', 'ia', 'impacto', 'plataforma'];
-const LISTA_RECURSOS = ['pasos', 'tutoriales', 'educacion', 'instalar'];
 
 // Selector de idioma: cada opción es un enlace a esta misma página en el
 // otro idioma. Antes de salir guarda la sección visible y cuánto se había
@@ -146,13 +126,9 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
   const navegando = useRef(false);
   const finNavegar = useRef(0);
 
-  const aqui = rutas[locale];
   const enHome = inicio === '';
 
-  const href = (clave) => {
-    const d = DESTINOS[clave];
-    return d.ruta ? d.ruta[locale] : `${inicio}#${d.seccion}`;
-  };
+  const href = (clave) => `${inicio}#${DESTINOS[clave].seccion}`;
 
   // ---- Paneles ----
   const programar = useCallback((fn, ms) => {
@@ -182,7 +158,7 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
   const alQuedarse = () => window.clearTimeout(temporizador.current);
 
   // El panel se abre debajo de su menú, alineado a la izquierda con él. Si
-  // no entra a la derecha (Contacto), se corre hacia la izquierda.
+  // no entra a la derecha, se corre hacia la izquierda.
   const panelRef = useRef(null);
   const [posPanel, setPosPanel] = useState(12);
   useLayoutEffect(() => {
@@ -228,7 +204,7 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
   // En la home se marca la sección que cruza el 35 % de la ventana.
   useEffect(() => {
     if (!enHome) return undefined;
-    const secciones = [...SECCIONES, 'contacto']
+    const secciones = SECCIONES
       .map((id) => document.getElementById(id))
       .filter(Boolean);
     let ticking = false;
@@ -443,34 +419,16 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
   };
 
   const enlace = (clave, className, contenido) => {
-    const d = DESTINOS[clave];
-    const actual = d.ruta && d.ruta[locale] === aqui;
     return (
       <a
         key={clave}
         href={href(clave)}
         className={className}
-        aria-current={actual ? 'page' : undefined}
-        onClick={(event) => irASeccion(event, d.seccion)}
+        onClick={(event) => irASeccion(event, DESTINOS[clave].seccion)}
       >
         {contenido}
       </a>
     );
-  };
-
-  const tp = t.paneles.producto;
-  const tituloProducto = (clave) => {
-    if (clave === 'inicio') return tp.inicio.titulo;
-    if (clave === 'ia') return tp.ia.titulo;
-    return tp.inicio.items[clave].titulo;
-  };
-  // Recursos, por ahora sólo el uso de la plataforma: sus partes con los
-  // nombres de esa página.
-  const guia = dict.paginas.guia;
-  const tituloRecursos = (clave) => {
-    if (clave === 'instalar') return t.paneles.recursos.guia.instalar;
-    if (clave === 'educacion') return t.paneles.recursos.educacion.titulo;
-    return guia.secciones[clave];
   };
 
   // Un renglón de una lista: ícono y nombre.
@@ -564,30 +522,10 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
           </div>
         </div>
 
-        {/* Celular y tablet: todo el menú en un drawer, con los mismos
-            grupos que los paneles. */}
+        {/* Celular y tablet: las mismas secciones, en el mismo orden, en
+            un drawer. */}
         <nav className={`header-nav ${isMenuOpen ? 'header-nav--open' : ''}`} id="header-menu" aria-label={t.openMenu}>
-          <p className="header-nav__grupo">{t.nav.producto}</p>
-          {LISTA_PRODUCTO.map((clave) => opcion(clave, 'menu-item menu-item--drawer', tituloProducto))}
-          <p className="header-nav__grupo">{t.nav.herramientas}</p>
-          {enlace(
-            'herramientas',
-            'menu-item menu-item--drawer',
-            <>
-              <Icono clave="herramientas" />
-              <span>{t.paneles.herramientas.ver}</span>
-            </>,
-          )}
-          <p className="header-nav__grupo">{t.nav.recursos}</p>
-          {LISTA_RECURSOS.map((clave) => opcion(clave, 'menu-item menu-item--drawer', tituloRecursos))}
-          {enlace(
-            'nosotros',
-            'menu-item menu-item--drawer menu-item--suelto',
-            <>
-              <Icono clave="nosotros" />
-              <span>{t.nav.about}</span>
-            </>,
-          )}
+          {SECCIONES.map((clave) => opcion(clave, 'menu-item menu-item--drawer', tituloSeccion))}
 
           {/* En el drawer, una sola fila: el tema como switch a la
               izquierda y el idioma a la derecha. */}
@@ -639,15 +577,6 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
         </nav>
 
         <div className="header-actions">
-          {/* Contacto baja a «Hablemos de tus lotes», al final de cada página
-              (en las que no lo tienen, al de la home). */}
-          <a
-            className={`menu-item header-contacto ${enHome && activa === 'contacto' ? 'menu-item--active' : ''}`}
-            href={`${HOME_PATH[locale]}#contacto`}
-            onClick={(event) => irASeccion(event, 'contacto')}
-          >
-            {t.nav.contact}
-          </a>
           <button
             type="button"
             className="header-theme-toggle"

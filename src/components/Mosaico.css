@@ -3,7 +3,8 @@
    rótulo arriba, la pieza de la plataforma y debajo su epígrafe. Al pasar el
    mouse solo se oscurece apenas el fondo: nada se mueve. */
 .rp-mosaico {
-  width: min(100% - 2 * var(--page-gutter, 24px), 76rem);
+  /* Del ancho de las demás secciones de la home (--ancho-tarjetas). */
+  width: min(100% - 2 * var(--page-gutter, 24px), var(--ancho-tarjetas));
   margin-inline: auto;
   padding-block: var(--space-800);
 }
@@ -29,10 +30,9 @@
 
 .rp-mosaico__titulo {
   margin: 0 0 var(--space-100);
-  color: var(--gh-fg);
-  font-size: var(--text-4xl);
-  line-height: 1.1;
-  letter-spacing: -0.025em;
+  font-size: var(--titulo-seccion);
+  line-height: var(--titulo-interlineado);
+  letter-spacing: var(--titulo-tracking);
   text-wrap: balance;
 }
 
@@ -40,8 +40,8 @@
   max-width: 48rem;
   margin: 0;
   color: var(--gh-fg-muted);
-  font-size: var(--text-lg);
-  line-height: var(--leading-lg);
+  font-size: var(--bajada);
+  line-height: var(--bajada-interlineado);
   text-wrap: balance;
 }
 
@@ -162,5 +162,4 @@
 
 @media (max-width: 600px) {
   .rp-mosaico__grilla { grid-template-columns: 1fr; }
-  .rp-mosaico__titulo { font-size: var(--text-3xl); }
 }

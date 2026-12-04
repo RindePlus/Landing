@@ -57,21 +57,19 @@
 }
 
 .rp-impact__title {
-  font-family: var(--font-heading);
-  /* Mismo tamaño que el de «Hablemos de tus lotes»; azul marino de la marca
-     (en oscuro, --rp-marino pasa a crema). */
-  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1.08;
+  /* El título de sección de siempre (--titulo-seccion), centrado como
+     toda la banda; azul marino de la marca (en oscuro, crema). */
+  font-size: var(--titulo-seccion);
+  line-height: var(--titulo-interlineado);
+  letter-spacing: var(--titulo-tracking);
   color: var(--rp-marino);
-  margin: 0 0 18px;
+  margin: 0 0 var(--space-100);
   text-wrap: balance;
 }
 
 .rp-impact__subtitle {
-  font-size: clamp(0.95rem, 1.1vw, 1.05rem);
-  line-height: 1.6;
+  font-size: var(--bajada);
+  line-height: var(--bajada-interlineado);
   color: var(--gh-fg-muted);
   margin: 0;
   text-wrap: balance;

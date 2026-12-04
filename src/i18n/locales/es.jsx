@@ -77,7 +77,7 @@ const es = {
       impacto: 'Impacto',
       plataforma: 'Plataforma',
       recursos: 'Recursos',
-      instalar: 'App',
+      instalar: 'Instalar',
       nosotros: 'Nosotros',
       contacto: 'Contacto',
     },
@@ -139,7 +139,6 @@ const es = {
         cuándo y si conviene.
       </>
     ),
-    ctaTalk: 'Hablemos de tus lotes',
     ctaCampaign: 'Ver la plataforma',
     mapAria: 'Lote dibujado con su mapa de vigor por ambientes, surcos de siembra y curvas de nivel',
     // Notificaciones de las escenas del lote del hero (doc/ANIMACION_LOTE.md):
@@ -235,8 +234,7 @@ const es = {
   },
 
   install: {
-    titleA: 'Rinde Plus en el celular,',
-    titleB: 'como una app',
+    title: 'Rinde Plus en el celular, como una app',
     subtitle: 'Se instala desde el navegador en cuatro pasos, sin pasar por ninguna tienda.',
     ios: {
       name: 'iPhone',

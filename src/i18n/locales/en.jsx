@@ -74,7 +74,7 @@ const en = {
       impacto: 'Impact',
       plataforma: 'Platform',
       recursos: 'Resources',
-      instalar: 'App',
+      instalar: 'Install',
       nosotros: 'About',
       contacto: 'Contact',
     },
@@ -136,7 +136,6 @@ const en = {
         what to do, when, and whether it pays.
       </>
     ),
-    ctaTalk: "Let's talk about your fields",
     ctaCampaign: 'See the platform',
     mapAria: 'A field drawn with its vigor map by management zone, crop rows and contour lines',
     // Hero field scene notifications (doc/ANIMACION_LOTE.md).
@@ -231,8 +230,7 @@ const en = {
   },
 
   install: {
-    titleA: 'Rinde Plus on your phone,',
-    titleB: 'just like an app',
+    title: 'Rinde Plus on your phone, just like an app',
     subtitle: 'Install it from the browser in four steps, no app store needed.',
     ios: {
       name: 'iPhone',

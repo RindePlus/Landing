@@ -33,38 +33,30 @@
 .rp-pr-apertura:not(.rp-pr-apertura--visual) .rp-pr-apertura__texto { max-width: none; }
 .rp-pr-apertura:not(.rp-pr-apertura--visual) .rp-pr-apertura__lead { max-width: 46rem; }
 
-/* Sólo el título (Herramientas): el mismo de Educación (.rp-ed-intro__titulo),
-   en la itálica de la marca y azul, con el mismo aire arriba y abajo, para
-   que el contenido arranque enseguida. */
+/* Sólo el título (Herramientas): con el mismo aire arriba y abajo que
+   Educación, para que el contenido arranque enseguida. */
 .rp-pr-apertura--corta { padding-top: calc(var(--header-reserva) + var(--space-500)); padding-bottom: var(--space-600); }
-.rp-pr-apertura--corta .rp-pr-apertura__titulo {
-  margin: 0;
+.rp-pr-apertura--corta .rp-pr-apertura__titulo { margin: 0; }
+
+/* El título de página (--titulo-pagina), el mismo de Educación
+   (.rp-ed-intro__titulo): en la itálica de la marca y azul. */
+.rp-pr-apertura__titulo {
+  margin: 0 0 var(--space-200);
   color: var(--rp-azul);
   font-family: var(--font-marca);
   font-style: italic;
-  font-size: var(--text-4xl);
+  font-size: var(--titulo-pagina);
   line-height: 1.08;
   letter-spacing: -0.01em;
   word-spacing: 0.08em;
-}
-
-@media (min-width: 768px) {
-  .rp-pr-apertura--corta .rp-pr-apertura__titulo { font-size: var(--text-5xl); }
-}
-
-.rp-pr-apertura__titulo {
-  margin: 0 0 var(--space-200);
-  font-size: var(--text-5xl);
-  line-height: 1.05;
-  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
 .rp-pr-apertura__lead {
   margin: 0;
   color: var(--gh-fg-muted);
-  font-size: var(--text-xl);
-  line-height: var(--leading-xl);
+  font-size: var(--bajada);
+  line-height: var(--bajada-interlineado);
 }
 
 .rp-pr-apertura__ctas {
@@ -78,8 +70,6 @@
   .rp-pr-apertura { padding-top: calc(var(--header-reserva) + var(--space-500)); padding-bottom: var(--space-500); }
   .rp-pr-apertura--corta { padding-bottom: var(--space-600); }
   .rp-pr-apertura--visual { grid-template-columns: 1fr; gap: var(--space-500); }
-  .rp-pr-apertura__titulo { font-size: var(--text-4xl); line-height: var(--leading-4xl); }
-  .rp-pr-apertura__lead { font-size: var(--text-lg); line-height: var(--leading-lg); }
 }
 
 /* ---- Bloques ---- */
@@ -525,16 +515,16 @@
 
 .rp-pr-grupo__titulo {
   margin: 0 0 var(--space-100);
-  font-size: var(--text-3xl);
-  line-height: var(--leading-3xl);
-  letter-spacing: -0.03em;
+  font-size: var(--titulo-grupo);
+  line-height: var(--titulo-interlineado);
+  letter-spacing: var(--titulo-tracking);
 }
 
 .rp-pr-grupo__resumen {
   margin: 0 0 var(--space-400);
   color: var(--gh-fg-muted);
-  font-size: var(--text-lg);
-  line-height: var(--leading-lg);
+  font-size: var(--bajada);
+  line-height: var(--bajada-interlineado);
 }
 
 .rp-pr-grupo__pieza { max-width: 26rem; }

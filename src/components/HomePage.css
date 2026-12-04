@@ -23,7 +23,8 @@
    ============================================================ */
 .rp-home__hero {
   position: relative;
-  padding: 144px 24px 16px;
+  /* A los costados, el margen de todas las secciones (--page-gutter). */
+  padding: 144px var(--page-gutter) 16px;
   min-height: 68vh;
   display: flex;
   flex-direction: column;
@@ -32,7 +33,7 @@
 }
 
 @media (min-width: 768px) {
-  .rp-home__hero { padding: 178px 40px 20px; min-height: 52vh; }
+  .rp-home__hero { padding: 178px var(--page-gutter) 20px; min-height: 52vh; }
 }
 
 /* Escritorio: el título y el lote, centrados en el alto que queda bajo
@@ -44,7 +45,7 @@
     /* Lugar para el header (fijo, encima). Un valor fijo y no
        --alto-header: esa medida llega cuando el header hidrata y correría
        el contenido (y el fondo alineado al lote) unos píxeles. */
-    padding: var(--header-reserva) 40px 0;
+    padding: var(--header-reserva) var(--page-gutter) 0;
   }
 
   /* El 76 % de la pantalla y no toda: más alto, el título y el lote
@@ -93,7 +94,8 @@
   /* 40 px menos que el contenido: el lote y el título, un poco más juntos. */
   max-width: calc(var(--ancho-contenido) - 40px);
   width: 100%;
-  text-align: center;
+  /* A la izquierda, como todos los títulos (en celular también). */
+  text-align: left;
 }
 
 /* GitHub "label" pill */
@@ -123,6 +125,8 @@
 }
 
 .rp-home__hero-title {
+  /* Inter en bold, derecha: probada en la itálica de la marca, no
+     convenció (2026-12-04). */
   font-family: var(--font-heading);
   font-size: clamp(1.9rem, 4.2vw, 3.4rem);
   font-weight: 700;
@@ -148,7 +152,7 @@
   font-size: clamp(1rem, 1.5vw, 1.25rem);
   color: var(--gh-fg-muted);
   max-width: 50rem;
-  margin: 32px auto 44px;
+  margin: 32px 0 44px;
   line-height: 1.6;
   font-weight: 400;
 }
@@ -161,15 +165,10 @@
 .rp-home__hero-ctas {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
   gap: 12px;
   margin-bottom: 6px;
-}
-
-@media (min-width: 1024px) {
-  /* el texto del hero va a la izquierda en desktop: los CTAs también */
-  .rp-home__hero-ctas { justify-content: flex-start; }
 }
 
 /* GitHub buttons */
@@ -227,10 +226,24 @@
 
 .rp-home__hero-btn--whatsapp:hover { background: var(--rp-whatsapp-hover); }
 
-/* Los botones del hero, con los de las demás secciones (.rp-boton):
-   el principal azul (hablar con el equipo, con el ícono de WhatsApp) y el
-   secundario claro con borde, que baja a «Qué hace». Un poco más altos. */
-.rp-home__hero-cta { height: 48px; }
+/* El enlace del hero: como «Ver todas las herramientas» del mosaico
+   (texto azul con chevron, sin caja), con el chevron hacia abajo. */
+.rp-home__hero-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-50);
+  color: var(--gh-accent);
+  font-size: var(--text-base);
+  line-height: var(--leading-base);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--dur-fast) var(--ease-fluid);
+}
+
+.rp-home__hero-link:hover { color: var(--gh-accent-hover); }
+.rp-home__hero-link:focus-visible { outline: 2px solid var(--gh-accent); outline-offset: 4px; border-radius: 4px; }
+.rp-home__hero-link svg { width: 16px; height: 16px; }
 
 /* Tiny marquee of domain labels under CTAs */
 .rp-home__hero-marquee {
@@ -315,7 +328,9 @@
 .rp-home__cta-title {
   font-family: var(--font-marca);
   font-style: italic; /* la itálica de la marca */
-  font-size: clamp(2rem, 4.4vw, 3.25rem);
+  /* Título de marca: del tamaño de los títulos de página, como el hero y
+     las aperturas de las páginas internas. */
+  font-size: var(--titulo-pagina);
   font-weight: 600;
   line-height: 1.08;
   /* Aileron: el espaciado negativo de Inter le junta las palabras. */
@@ -404,14 +419,6 @@
   .rp-home__hero { padding-top: 120px; padding-bottom: 64px; }
   .rp-home__section { padding: 64px 20px; }
   .rp-home__hero-marquee { gap: 16px; font-size: 0.66rem; }
-  /* Los dos CTAs, uno sobre otro y del mismo ancho. */
-  .rp-home__hero-ctas {
-    flex-direction: column;
-    align-items: stretch;
-    width: 100%;
-    max-width: 20rem;
-    margin-inline: auto;
-  }
 }
 
 /* ============================================================
@@ -438,8 +445,8 @@
   --rp-mapa-high2: #4a8a42;
 }
 
-/* Hero: en mobile texto centrado y el lote debajo; en desktop el lote
-   va a la derecha del título y el texto se alinea a su lado */
+/* Hero: en mobile el texto y el lote debajo; en desktop el lote va a la
+   derecha del título y el texto se alinea a su lado */
 .rp-home__hero-visual {
   max-width: 460px;
   margin: 56px auto 0;
@@ -458,9 +465,7 @@
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
     gap: 72px;
     align-items: center;
-    text-align: left;
   }
-  .rp-home__hero-inner .rp-home__hero-subtitle { margin-left: 0; margin-right: 0; }
   /* El título se mide con el ancho de su columna: «Inteligencia
      agronómica» entra justo en una línea y no deja hueco a la derecha.
      9cqi ≈ ancho de columna / 11, lo que mide esa línea en Inter. */
@@ -657,7 +662,7 @@
   display: grid;
   align-content: center;
   min-height: var(--alto-banda);
-  padding: clamp(48px, 6vw, 72px) 24px;
+  padding: clamp(48px, 6vw, 72px) var(--page-gutter);
 }
 
 /* Fondo: otro mosaico de lotes (CampoInstalar), que sale de abajo y se
@@ -694,31 +699,21 @@
   margin: 0 auto;
 }
 
-.rp-install__header {
-  text-align: center;
-  max-width: 37.5rem;
-  margin: 0 auto 32px;
-}
+/* Cabecera como la de las demás secciones: a la izquierda, el título de
+   sección y su bajada. */
+.rp-install__header { margin: 0 0 var(--space-400); }
 
-/* Dos renglones como el título del hero: el segundo, la app, en azul. */
 .rp-install__title {
-  font-family: var(--font-heading);
-  font-size: clamp(1.6rem, 3vw, 2.25rem);
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  color: var(--rp-marino);
-  margin: 0 0 12px;
-}
-
-.rp-install__title-accent {
-  display: block;
-  color: var(--gh-accent);
+  font-size: var(--titulo-seccion);
+  line-height: var(--titulo-interlineado);
+  letter-spacing: var(--titulo-tracking);
+  margin: 0 0 var(--space-100);
+  text-wrap: balance;
 }
 
 .rp-install__subtitle {
-  font-size: 0.98rem;
-  line-height: 1.6;
+  font-size: var(--bajada);
+  line-height: var(--bajada-interlineado);
   color: var(--gh-fg-muted);
   margin: 0;
 }

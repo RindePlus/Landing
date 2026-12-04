@@ -51,10 +51,9 @@
 
 .rp-destacado__titulo {
   margin: 0;
-  color: var(--rp-marino);
-  font-size: var(--text-4xl);
-  line-height: var(--leading-4xl);
-  letter-spacing: -0.03em;
+  font-size: var(--titulo-seccion);
+  line-height: var(--titulo-interlineado);
+  letter-spacing: var(--titulo-tracking);
   text-wrap: balance;
 }
 
@@ -62,8 +61,8 @@
   max-width: 30rem;
   margin: 0;
   color: var(--gh-fg-muted);
-  font-size: var(--text-lg);
-  line-height: var(--leading-lg);
+  font-size: var(--bajada);
+  line-height: var(--bajada-interlineado);
 }
 
 /* Las IA compatibles: logos en el gris del texto secundario, sin cajas. */
@@ -143,7 +142,6 @@
     grid-template-columns: 1fr;
     gap: var(--space-400);
   }
-  .rp-destacado__titulo { font-size: var(--text-3xl); line-height: var(--leading-3xl); }
   .rp-destacado__logos { --x: 9.5px; column-gap: var(--space-200); }
   .rp-destacado__logos-mas { font-size: var(--text-sm); }
 }
