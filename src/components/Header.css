@@ -375,14 +375,6 @@ img.logo-image:hover {
     color: var(--gh-fg);
   }
 
-  .menu-item__caret {
-    width: 12px;
-    height: 12px;
-    transition: transform var(--dur-base) var(--ease-fluid);
-  }
-
-  .menu-item--menu[aria-expanded='true'] .menu-item__caret { transform: rotate(180deg); }
-
   .menu-item::after {
     content: '';
     position: absolute;

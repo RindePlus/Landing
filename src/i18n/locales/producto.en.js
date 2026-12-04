@@ -108,8 +108,6 @@ const producto = {
     },
     kicker: 'Tools',
     titulo: 'Everything Rinde Plus tracks on each field',
-    lead:
-      'Each tool reads the field with its management zones, its soil and its weather, and all of them share the same data: what is loaded once works everywhere.',
     grupos: [
       {
         id: 'clima-agua',
@@ -119,7 +117,7 @@ const producto = {
           { icono: 'clima', titulo: 'Season weather', texto: 'Rain, temperature and humidity at the field’s location, with the forecast for the coming days.' },
           { icono: 'agua', titulo: 'Water balance', texto: 'Plant available water in the profile, day by day and by zone, with the source of each value.' },
           { icono: 'riego', titulo: 'Irrigation', texto: 'How much water is needed to reach the target yield, and a record of each irrigation.' },
-          { icono: 'calor', titulo: 'Heat and VPD', texto: 'Vapor pressure deficit with its own range for each crop stage.' },
+          { icono: 'calor', titulo: 'Vapor pressure deficit', texto: 'VPD, with its own range for each crop stage.' },
         ],
       },
       {

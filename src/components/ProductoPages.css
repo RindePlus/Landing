@@ -28,22 +28,16 @@
 
 .rp-pr-apertura__texto { max-width: 44rem; }
 
-/* Sin pieza al costado: el título a la izquierda y la bajada a la
-   derecha, al pie del título, para usar todo el ancho. */
-@media (min-width: 901px) {
-  .rp-pr-apertura:not(.rp-pr-apertura--visual) .rp-pr-apertura__texto {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-    column-gap: var(--space-700);
-    align-items: end;
-    max-width: none;
-  }
+/* Sin pieza al costado: el título en una fila, a todo el ancho, y la
+   bajada abajo con un ancho cómodo de lectura. */
+.rp-pr-apertura:not(.rp-pr-apertura--visual) .rp-pr-apertura__texto { max-width: none; }
+.rp-pr-apertura:not(.rp-pr-apertura--visual) .rp-pr-apertura__lead { max-width: 46rem; }
 
-  .rp-pr-apertura:not(.rp-pr-apertura--visual) .rp-kicker { grid-column: 1 / -1; }
-  .rp-pr-apertura:not(.rp-pr-apertura--visual) .rp-pr-apertura__titulo { grid-column: 1; margin-bottom: 0; }
-  .rp-pr-apertura:not(.rp-pr-apertura--visual) .rp-pr-apertura__lead { grid-column: 2; padding-bottom: 0.35em; }
-  .rp-pr-apertura:not(.rp-pr-apertura--visual) .rp-pr-apertura__ctas { grid-column: 2; }
-}
+/* Sólo el título (Herramientas): más chico que el de la home, con su
+   mismo peso (700), y el mismo aire arriba y abajo, para que el contenido
+   arranque enseguida. */
+.rp-pr-apertura--corta { padding-top: calc(var(--header-reserva) + var(--space-500)); padding-bottom: var(--space-600); }
+.rp-pr-apertura--corta .rp-pr-apertura__titulo { margin: 0; font-size: var(--text-4xl); line-height: var(--leading-4xl); font-weight: 700; letter-spacing: -0.03em; }
 
 .rp-pr-apertura__titulo {
   margin: 0 0 var(--space-200);
@@ -69,6 +63,7 @@
 
 @media (max-width: 900px) {
   .rp-pr-apertura { padding-top: calc(var(--header-reserva) + var(--space-500)); padding-bottom: var(--space-500); }
+  .rp-pr-apertura--corta { padding-bottom: var(--space-600); }
   .rp-pr-apertura--visual { grid-template-columns: 1fr; gap: var(--space-500); }
   .rp-pr-apertura__titulo { font-size: var(--text-4xl); line-height: var(--leading-4xl); }
   .rp-pr-apertura__lead { font-size: var(--text-lg); line-height: var(--leading-lg); }
@@ -607,19 +602,18 @@
 [data-rp-theme='dark'] .rp-pr-tono--tierra { --tono-bg: #29241c; }
 [data-rp-theme='dark'] .rp-pr-tono--celeste { --tono-bg: #122a30; }
 
-/* Los grupos, uno debajo del otro, sin la línea entre bloques. */
-.rp-pr-grupo { padding-block: 12px; }
+/* Los grupos, uno debajo del otro, como bandas de borde a borde: el tono
+   de cada una los separa, sin recuadro ni línea entre bloques. El
+   contenido queda en el ancho de siempre. */
+.rp-pr-bloque.rp-pr-grupo { max-width: none; padding: 0; }
 .rp-pr-grupo + .rp-pr-grupo { border-top: 0; }
-/* El último grupo, con aire antes de la banda de contacto. */
-.rp-pr-grupo:not(:has(+ .rp-pr-grupo)) { padding-bottom: var(--space-800); }
 
 .rp-pr-grupo__caja {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   gap: var(--space-500);
   align-items: center;
-  padding: clamp(24px, 3.5vw, 48px);
-  border-radius: calc(var(--gh-radius-card) + 12px);
+  padding: var(--space-800) max(var(--page-gutter), (100% - var(--ancho-tarjetas)) / 2);
   background: var(--tono-bg);
 }
 
@@ -639,17 +633,51 @@
 
 .rp-pr-grupo__pieza { max-width: 26rem; }
 
+/* Las herramientas del grupo, sin tarjetas: una grilla de líneas finas,
+   como dibujada con regla en una hoja, con las líneas pasándose un poco
+   en los bordes. Cada celda traza sus cuatro lados (arriba y abajo con
+   ::before, los costados con ::after), estirados `--pasa` hacia afuera; el
+   lado de abajo y el derecho caen 1px afuera, justo sobre el de arriba y
+   el izquierdo de la vecina, así adentro no se ven dobles. */
 .rp-pr-grupo__lista {
+  --pasa: var(--space-200);
+  --regla: color-mix(in srgb, var(--gh-fg) 20%, var(--tono-bg, var(--gh-canvas)));
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin: 0;
+  gap: 0;
+  margin: var(--pasa);
   padding: 0;
   list-style: none;
 }
 
-.rp-pr-grupo__lista .rp-pr-tarjeta { border-color: transparent; }
-.rp-pr-grupo__lista .rp-pr-tarjeta--enlace:hover { border-color: var(--gh-accent); }
+.rp-pr-grupo__lista > li { position: relative; }
+
+.rp-pr-grupo__lista > li::before,
+.rp-pr-grupo__lista > li::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+
+.rp-pr-grupo__lista > li::before {
+  inset: 0 calc(-1 * var(--pasa)) -1px;
+  border-block: 1px solid var(--regla);
+}
+
+.rp-pr-grupo__lista > li::after {
+  inset: calc(-1 * var(--pasa)) -1px calc(-1 * var(--pasa)) 0;
+  border-inline: 1px solid var(--regla);
+}
+
+.rp-pr-grupo__lista .rp-pr-tarjeta {
+  padding: var(--space-300);
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.rp-pr-grupo__lista .rp-pr-tarjeta--enlace { transition: background-color var(--dur-fast) var(--ease-fluid); }
+.rp-pr-grupo__lista .rp-pr-tarjeta--enlace:hover { background: color-mix(in srgb, var(--gh-fg) 5%, transparent); }
 
 @media (max-width: 1000px) {
   .rp-pr-grupo__caja { grid-template-columns: 1fr; }
@@ -658,7 +686,7 @@
 
 @media (max-width: 600px) {
   .rp-pr-grupo__lista { grid-template-columns: 1fr; }
-  .rp-pr-grupo__caja { padding: var(--space-300) var(--space-200); }
+  .rp-pr-grupo__caja { padding-block: var(--space-600); }
 }
 
 /* ---- Uso de la plataforma ---- */

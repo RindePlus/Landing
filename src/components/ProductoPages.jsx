@@ -36,11 +36,10 @@ const num = (i) => String(i + 1).padStart(2, '0');
 // Apertura común: rótulo, título, bajada, botones y, si hay, un dibujo al
 // costado. Lleva id="top": la barra de secciones aparece al dejarla atrás.
 const Apertura = ({ t, children, visual }) => (
-  <section className={`rp-pr-apertura ${visual ? 'rp-pr-apertura--visual' : ''}`} id="top">
+  <section className={`rp-pr-apertura ${visual ? 'rp-pr-apertura--visual' : ''} ${t.lead ? '' : 'rp-pr-apertura--corta'}`} id="top">
     <div className="rp-pr-apertura__texto">
-      <p className="rp-kicker rp-fade-in rp-d-1">{t.kicker}</p>
       <h1 className="rp-pr-apertura__titulo rp-fade-in rp-d-1">{t.titulo}</h1>
-      <p className="rp-pr-apertura__lead rp-fade-in rp-d-3">{t.lead}</p>
+      {t.lead && <p className="rp-pr-apertura__lead rp-fade-in rp-d-3">{t.lead}</p>}
       {children && <div className="rp-pr-apertura__ctas rp-fade-in rp-d-4">{children}</div>}
     </div>
     {visual && <div className="rp-pr-apertura__visual rp-fade-in rp-d-3">{visual}</div>}

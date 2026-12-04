@@ -452,7 +452,6 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
       onPointerLeave={alSalir}
     >
       {label}
-      <PiCaretDown className="menu-item__caret" aria-hidden="true" />
     </button>
   );
 

@@ -111,8 +111,6 @@ const producto = {
     },
     kicker: 'Herramientas',
     titulo: 'Todo lo que mira Rinde Plus en cada lote',
-    lead:
-      'Cada herramienta lee el lote con sus ambientes, su suelo y su clima, y todas comparten los mismos datos: lo que se carga una vez sirve en todas.',
     grupos: [
       {
         id: 'clima-agua',
@@ -122,7 +120,7 @@ const producto = {
           { icono: 'clima', titulo: 'Clima de la campaña', texto: 'Lluvia, temperatura y humedad en la ubicación del lote, con el pronóstico de los próximos días.' },
           { icono: 'agua', titulo: 'Balance hídrico', texto: 'El agua útil del perfil, día por día y por ambiente, con el origen de cada valor.' },
           { icono: 'riego', titulo: 'Riego', texto: 'Cuánta agua hace falta para llegar al rinde objetivo, y el registro de cada riego.' },
-          { icono: 'calor', titulo: 'Calor y DPV', texto: 'Déficit de presión de vapor con un rango propio para cada etapa del cultivo.' },
+          { icono: 'calor', titulo: 'Déficit de presión de vapor', texto: 'El DPV, con un rango propio para cada etapa del cultivo.' },
         ],
       },
       {

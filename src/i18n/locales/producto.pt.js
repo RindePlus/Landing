@@ -109,8 +109,6 @@ const producto = {
     },
     kicker: 'Ferramentas',
     titulo: 'Tudo o que a Rinde Plus acompanha em cada talhão',
-    lead:
-      'Cada ferramenta lê o talhão com seus ambientes, seu solo e seu clima, e todas compartilham os mesmos dados: o que se cadastra uma vez serve em todas.',
     grupos: [
       {
         id: 'clima-agua',
@@ -120,7 +118,7 @@ const producto = {
           { icono: 'clima', titulo: 'Clima da safra', texto: 'Chuva, temperatura e umidade na localização do talhão, com a previsão dos próximos dias.' },
           { icono: 'agua', titulo: 'Balanço hídrico', texto: 'A água disponível no perfil, dia a dia e por ambiente, com a origem de cada valor.' },
           { icono: 'riego', titulo: 'Irrigação', texto: 'Quanta água falta para atingir a produtividade-alvo, e o registro de cada irrigação.' },
-          { icono: 'calor', titulo: 'Calor e DPV', texto: 'Déficit de pressão de vapor com uma faixa própria para cada estádio da cultura.' },
+          { icono: 'calor', titulo: 'Déficit de pressão de vapor', texto: 'O DPV, com uma faixa própria para cada estádio da cultura.' },
         ],
       },
       {

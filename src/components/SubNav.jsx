@@ -4,9 +4,10 @@ import { conIdioma, useI18n } from '../i18n/I18nContext';
 import './SubNav.css';
 
 // Barra de secciones (a lo Slack o Google): una píldora flotante con los
-// atajos de la página en la que se está. Aparece al dejar atrás la apertura
-// (#top) y se acomoda debajo del header, o arriba de todo cuando el header
-// se oculta (Header.jsx pone .rp-header-oculto en <html>). Marca la sección
+// atajos de la página en la que se está. Aparece cuando la apertura (#top)
+// ya pasó entera por debajo del header, y se acomoda debajo del header, o
+// arriba de todo cuando el header se oculta (Header.jsx pone
+// .rp-header-oculto en <html>). Marca la sección
 // que cruza el 35 % de la ventana, como hacía antes el header.
 //
 // `items`: [{ id, label }] en el orden de la página.
@@ -27,7 +28,13 @@ const SubNav = ({ items }) => {
       ticking = false;
       const alto = window.innerHeight;
       const fin = apertura ? apertura.getBoundingClientRect().bottom : 0;
-      setVisible(fin < alto * 0.25);
+      // Recién cuando la apertura terminó de pasar: debajo del header, o del
+      // borde de la pantalla si el header está oculto.
+      const raiz = document.documentElement;
+      const tope = raiz.classList.contains('rp-header-oculto')
+        ? 0
+        : parseFloat(getComputedStyle(raiz).getPropertyValue('--alto-header')) || 64;
+      setVisible(fin <= tope);
       const linea = alto * 0.35;
       const actual = secciones.findLast((s) => {
         const r = s.el.getBoundingClientRect();
