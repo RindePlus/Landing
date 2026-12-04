@@ -15,16 +15,7 @@ const paginas = {
     title: 'Lo que hay detrás de cada número',
     lead:
       'Los conceptos agronómicos detrás de cada decisión del lote, qué significan y cómo se ven en Rinde Plus. Ordenados por momento de la campaña.',
-    mapa: 'Los nueve conceptos',
     enPlataforma: 'En Rinde Plus',
-    momentos: [
-      { id: 'planificar', nombre: 'Planificar' },
-      { id: 'preparar', nombre: 'Preparar el lote' },
-      { id: 'fertilizar', nombre: 'Fertilizar' },
-      { id: 'acompanar', nombre: 'Acompañar el cultivo' },
-      { id: 'cerrar', nombre: 'Cerrar y aprender' },
-    ],
-    probar: 'Para probar',
     comoSeLee: 'Cómo se lee',
     lecciones: [
       {

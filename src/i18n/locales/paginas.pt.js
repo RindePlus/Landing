@@ -12,16 +12,7 @@ const paginas = {
     title: 'O que há por trás de cada número',
     lead:
       'Os conceitos agronômicos por trás de cada decisão do talhão, o que significam e como aparecem na Rinde Plus. Na ordem da safra.',
-    mapa: 'Os nove conceitos',
     enPlataforma: 'Na Rinde Plus',
-    momentos: [
-      { id: 'planificar', nombre: 'Planejar' },
-      { id: 'preparar', nombre: 'Preparar o talhão' },
-      { id: 'fertilizar', nombre: 'Adubar' },
-      { id: 'acompanar', nombre: 'Acompanhar a cultura' },
-      { id: 'cerrar', nombre: 'Fechar e aprender' },
-    ],
-    probar: 'Para testar',
     comoSeLee: 'Como se lê',
     lecciones: [
       {

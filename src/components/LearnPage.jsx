@@ -33,8 +33,8 @@ const DIAGRAMAS = {
 // La R del logo, chica, para marcar lo que aparece en la plataforma.
 const LogoR = () => <img className="rp-logo-r" src={urlDe(rindeplusR)} alt="" width="17" height="16" />;
 
-// Apertura e índice: los nueve conceptos como una lista de enlaces (no son
-// pasos: sin números ni colores), cada uno con dónde aparece en Rinde Plus.
+// Apertura: título y bajada. Los atajos a cada concepto están en la barra
+// de secciones (SubNav).
 const Intro = () => {
   const t = useI18n().dict.paginas.educacion;
   return (
@@ -43,22 +43,6 @@ const Intro = () => {
         <h1 className="rp-ed-intro__titulo rp-fade-in rp-d-1">{t.title}</h1>
         <p className="rp-ed-intro__lead rp-fade-in rp-d-3">{t.lead}</p>
       </div>
-
-      <nav className="rp-indice rp-fade-in rp-d-4" aria-label={t.mapa}>
-        <ul className="rp-indice__lista">
-          {t.lecciones.map((l) => (
-            <li key={l.id} className="rp-indice__item">
-              <a href={`#${l.id}`}>
-                <span className="rp-indice__termino">{l.termino}</span>
-                <span className="rp-indice__donde">
-                  <LogoR />
-                  {l.plataforma.donde}
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
     </section>
   );
 };
@@ -66,10 +50,8 @@ const Intro = () => {
 const Texto = ({ i }) => {
   const t = useI18n().dict.paginas.educacion;
   const l = t.lecciones[i];
-  const momento = t.momentos.find((m) => m.id === l.momento)?.nombre;
   return (
     <div className="rp-ficha__texto">
-      <p className="rp-ficha__meta">{l.demo ? t.probar : momento}</p>
       <h2 className="rp-ficha__titulo" id={`${l.id}-titulo`}>
         <a href={`#${l.id}`}>{l.termino}</a>
       </h2>
