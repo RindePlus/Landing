@@ -17,12 +17,12 @@ const producto = {
     ctaConectar: 'How to connect it',
     secciones: {
       ejemplos: 'Examples',
-      puede: 'What it can do',
+      puede: 'Query and record',
       conectar: 'How to connect it',
       seguridad: 'Security',
     },
     ejemplos: {
-      titulo: 'Questions you can already ask',
+      titulo: 'Questions you can ask',
       items: [
         'Which fields have critical alerts today?',
         'How much did it rain on Field 14 these two weeks, and what does the forecast say?',
@@ -31,7 +31,7 @@ const producto = {
       ],
     },
     puede: {
-      titulo: 'What it can do',
+      titulo: 'From questions to data entry',
       consultar: {
         titulo: 'Check',
         texto: 'Always available.',

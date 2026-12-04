@@ -20,12 +20,12 @@ const producto = {
     ctaConectar: 'Cómo conectarla',
     secciones: {
       ejemplos: 'Ejemplos',
-      puede: 'Qué puede hacer',
+      puede: 'Consultar y cargar',
       conectar: 'Cómo conectarla',
       seguridad: 'Seguridad',
     },
     ejemplos: {
-      titulo: 'Preguntas que ya se pueden hacer',
+      titulo: 'Preguntas que puedes hacer',
       items: [
         '¿Qué lotes tienen alertas críticas hoy?',
         '¿Cuánto llovió en el Lote 14 esta quincena y qué dice el pronóstico?',
@@ -34,7 +34,7 @@ const producto = {
       ],
     },
     puede: {
-      titulo: 'Qué puede hacer',
+      titulo: 'De la consulta a la carga',
       consultar: {
         titulo: 'Consultar',
         texto: 'Siempre disponible.',

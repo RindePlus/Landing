@@ -8,7 +8,8 @@ import './SubNav.css';
 // ya pasó entera por debajo del header, y se acomoda debajo del header, o
 // arriba de todo cuando el header se oculta (Header.jsx pone
 // .rp-header-oculto en <html>). Marca la sección
-// que cruza el 35 % de la ventana, como hacía antes el header. La marca es
+// que cruza el 35 % de la ventana, como hacía antes el header (al final
+// de la página, la última a la vista). La marca es
 // una sola píldora que se desliza de un atajo al otro, como las pestañas
 // de Nosotros (Nosotros.css).
 //
@@ -38,10 +39,15 @@ const SubNav = ({ items }) => {
         : parseFloat(getComputedStyle(raiz).getPropertyValue('--alto-header')) || 64;
       setVisible(fin <= tope);
       const linea = alto * 0.35;
-      const actual = secciones.findLast((s) => {
-        const r = s.el.getBoundingClientRect();
-        return r.top <= linea && r.bottom > linea;
-      });
+      // Al final de la página las últimas secciones, si son cortas, nunca
+      // suben hasta la línea: ahí se marca la última que está a la vista.
+      const alFinal = window.scrollY + alto >= raiz.scrollHeight - 2;
+      const actual = alFinal
+        ? secciones.findLast((s) => s.el.getBoundingClientRect().top < alto)
+        : secciones.findLast((s) => {
+          const r = s.el.getBoundingClientRect();
+          return r.top <= linea && r.bottom > linea;
+        });
       setActiva(actual ? actual.id : null);
     };
     const onScroll = () => {

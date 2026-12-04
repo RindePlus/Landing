@@ -1,4 +1,7 @@
-import { PiCaretDown, PiCaretRight, PiCheckBold, PiCopy, PiPlayCircle } from 'react-icons/pi';
+import {
+  PiBellSimple, PiBookOpen, PiCaretDown, PiCaretRight, PiChartBar, PiCheckBold, PiCloudRain,
+  PiCloudSun, PiCopy, PiFlask, PiHourglassMedium, PiPlant, PiPlayCircle, PiTractor, PiWarning,
+} from 'react-icons/pi';
 import { conIdioma, useI18n } from '../i18n/I18nContext';
 import { HERRAMIENTAS_PATH, IA_PATH, NOVEDADES_PATH } from '../i18n/config';
 import { LOGIN_URL } from '../data/links';
@@ -18,6 +21,14 @@ import './ProductoPages.css';
 const PAGINAS = { ia: IA_PATH, herramientas: HERRAMIENTAS_PATH, novedades: NOVEDADES_PATH };
 
 const num = (i) => String(i + 1).padStart(2, '0');
+
+// Un ícono por renglón de «Qué puede hacer», en el orden de los items de
+// producto.*.js (el mismo en los tres idiomas): primero Consultar, después
+// Cargar. Si se agrega o reordena un item allá, se acompaña acá.
+const ICONOS_PUEDE = [
+  [PiPlant, PiWarning, PiCloudSun, PiHourglassMedium, PiBookOpen],
+  [PiCloudRain, PiTractor, PiChartBar, PiFlask, PiBellSimple],
+];
 
 // Apertura común: título, bajada, un enlace y, si hay, un dibujo al
 // costado. Lleva id="top": la barra de secciones aparece al dejarla atrás.
@@ -59,7 +70,7 @@ const IaSection = () => {
         </a>
       </Apertura>
 
-      {/* Las preguntas una debajo de la otra, separadas por líneas finas. */}
+      {/* Las preguntas como burbujas de chat sueltas, en dos columnas desparejas. */}
       <section className="rp-pr-bloque rp-pr-bloque--banda" id="ejemplos" aria-labelledby="ejemplos-titulo">
         <Encabezado id="ejemplos-titulo" titulo={t.ejemplos.titulo} />
         <ul className="rp-pr-preguntas rp-reveal">
@@ -69,16 +80,25 @@ const IaSection = () => {
         </ul>
       </section>
 
-      {/* Consultar y cargar: dos columnas sobrias, sin cajas ni íconos. */}
+      {/* Consultar y cargar: dos columnas sobrias, sin cajas; cada renglón con
+          un ícono chico y apagado. */}
       <section className="rp-pr-bloque" id="puede" aria-labelledby="puede-titulo">
         <Encabezado id="puede-titulo" titulo={t.puede.titulo} />
         <div className="rp-pr-puede rp-reveal">
-          {[t.puede.consultar, t.puede.cargar].map((d) => (
+          {[t.puede.consultar, t.puede.cargar].map((d, c) => (
             <div key={d.titulo} className="rp-pr-puede__col">
               <h3 className="rp-pr-puede__titulo">{d.titulo}</h3>
               <p className="rp-pr-puede__nota">{d.texto}</p>
               <ul className="rp-pr-puede__lista">
-                {d.items.map((item) => <li key={item}>{item}</li>)}
+                {d.items.map((item, i) => {
+                  const Icono = ICONOS_PUEDE[c][i];
+                  return (
+                    <li key={item}>
+                      {Icono && <Icono className="rp-pr-puede__ico" aria-hidden="true" />}
+                      {item}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           ))}

@@ -172,24 +172,39 @@
 }
 
 /* ---- IA: preguntas ----
-   Una debajo de la otra, separadas por líneas finas: sin tarjetas ni
-   rótulos. */
+   Burbujas de chat sueltas, en dos columnas y dos filas juntas pero
+   desparejas: cada fila corrida distinto, como si flotaran. Mismo tono y misma
+   «colita» que la pregunta del chat del hero (.rp-chat__usuario). */
 .rp-pr-preguntas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, max-content));
+  /* El grupo centrado en la sección; las corridas van adentro. */
+  justify-content: center;
+  column-gap: var(--space-300);
+  row-gap: var(--space-200);
   margin: 0;
-  padding: 0;
+  padding: var(--space-200) 0;
   list-style: none;
-  border-top: 1px solid var(--gh-border);
 }
 
 .rp-pr-preguntas li {
-  padding: var(--space-200) 0;
-  border-bottom: 1px solid var(--gh-border);
+  align-self: start;
+  max-width: 26rem;
+  padding: var(--space-100) var(--space-200);
+  border-radius: 20px 20px 4px 20px;
+  background: var(--gh-accent-soft);
   color: var(--gh-fg);
-  font-size: var(--text-xl);
-  line-height: var(--leading-xl);
-  letter-spacing: -0.01em;
+  font-size: var(--text-lg);
+  line-height: var(--leading-lg);
   text-wrap: pretty;
 }
+
+/* Las corridas: ninguna burbuja alineada con su vecina. */
+.rp-pr-preguntas li { justify-self: start; }
+.rp-pr-preguntas li:nth-child(1) { margin-left: var(--space-600); }
+.rp-pr-preguntas li:nth-child(2) { margin-top: var(--space-400); }
+.rp-pr-preguntas li:nth-child(3) { margin-top: calc(-1 * var(--space-300)); }
+.rp-pr-preguntas li:nth-child(4) { margin-top: var(--space-200); margin-left: var(--space-700); }
 
 /* ---- IA: seguridad ----
    Renglón por renglón, sólo con las líneas finas entre ellos. */
@@ -258,11 +273,24 @@
 .rp-pr-puede__lista { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--gh-border); }
 
 .rp-pr-puede__lista li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-100);
   padding: 12px 0;
   border-bottom: 1px solid var(--gh-border);
   color: var(--gh-fg);
   font-size: var(--text-base);
   line-height: var(--leading-base);
+}
+
+/* El ícono acompaña sin competir con el texto: chico y en el gris de las
+   notas, centrado en la primera línea. */
+.rp-pr-puede__ico {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  color: var(--gh-fg-muted);
 }
 
 /* ---- IA: conectar ----
@@ -314,7 +342,11 @@
 .rp-pr-url__copiar[data-estado='copiado'] .rp-pr-url__ico--ok { display: block; }
 
 @media (max-width: 640px) {
-  .rp-pr-preguntas li { font-size: var(--text-lg); line-height: var(--leading-lg); }
+  /* En celular, una columna: las burbujas se alternan de lado. */
+  .rp-pr-preguntas { grid-template-columns: 1fr; row-gap: var(--space-100); }
+  .rp-pr-preguntas li { max-width: 85%; margin: 0 !important; font-size: var(--text-base); line-height: var(--leading-base); }
+  .rp-pr-preguntas li:nth-child(odd) { justify-self: start; }
+  .rp-pr-preguntas li:nth-child(even) { justify-self: end; }
   .rp-pr-puede { grid-template-columns: 1fr; gap: var(--space-500); }
   #conectar .rp-recursos__tutoriales .rp-recursos__mas { grid-column: 2; }
   /* En celular el paso tiene dos columnas (número y texto): la dirección va con el texto. */

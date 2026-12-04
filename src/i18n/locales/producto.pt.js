@@ -18,12 +18,12 @@ const producto = {
     ctaConectar: 'Como conectar',
     secciones: {
       ejemplos: 'Exemplos',
-      puede: 'O que pode fazer',
+      puede: 'Consultar e registrar',
       conectar: 'Como conectar',
       seguridad: 'Segurança',
     },
     ejemplos: {
-      titulo: 'Perguntas que já dá para fazer',
+      titulo: 'Perguntas que você pode fazer',
       items: [
         'Quais talhões têm alertas críticos hoje?',
         'Quanto choveu no Talhão 14 nesta quinzena e o que diz a previsão?',
@@ -32,7 +32,7 @@ const producto = {
       ],
     },
     puede: {
-      titulo: 'O que pode fazer',
+      titulo: 'Da consulta ao registro',
       consultar: {
         titulo: 'Consultar',
         texto: 'Sempre disponível.',
