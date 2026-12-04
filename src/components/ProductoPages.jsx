@@ -9,8 +9,7 @@ import {
   PiPlusCircle,
 } from 'react-icons/pi';
 import { conIdioma, useI18n } from '../i18n/I18nContext';
-import { GUIA_PATH, HERRAMIENTAS_PATH, HOME_PATH, IA_PATH, NOVEDADES_PATH } from '../i18n/config';
-import { LOGIN_URL } from '../data/links';
+import { HERRAMIENTAS_PATH, IA_PATH, NOVEDADES_PATH } from '../i18n/config';
 import { whatsappUrl } from '../data/social';
 import { urlDe } from '../data/imagen';
 import rindeplusR from '../assets/rindeplus-r.webp';
@@ -29,7 +28,7 @@ import './ProductoPages.css';
 // La R del logo, chica: lo que la IA consulta en Rinde Plus.
 const LogoR = () => <img className="rp-logo-r" src={urlDe(rindeplusR)} alt="" width="17" height="16" />;
 
-const PAGINAS = { ia: IA_PATH, herramientas: HERRAMIENTAS_PATH, guia: GUIA_PATH, novedades: NOVEDADES_PATH };
+const PAGINAS = { ia: IA_PATH, herramientas: HERRAMIENTAS_PATH, novedades: NOVEDADES_PATH };
 
 const num = (i) => String(i + 1).padStart(2, '0');
 
@@ -310,82 +309,6 @@ const HerramientasSection = () => {
 };
 
 /* ============================================================
-   Uso de la plataforma
-   ============================================================ */
-
-const GuiaSection = () => {
-  const { locale, dict } = useI18n();
-  const t = dict.paginas.guia;
-  const enlaceDe = (clave) => (clave === 'instalar' ? `${HOME_PATH[locale]}#instalar` : PAGINAS[clave]?.[locale]);
-  return (
-    <>
-      <Apertura t={t}>
-        <a className="rp-boton rp-boton--primario" href={LOGIN_URL}>
-          {t.tutoriales.ingresar}
-          <PiCaretRight aria-hidden="true" />
-        </a>
-      </Apertura>
-
-      {/* Primeros pasos como un recorrido: a la izquierda (fija al
-          bajar) el título y la entrada a la plataforma; a la derecha, los
-          seis pasos unidos por una línea, con el número grande. */}
-      <section className="rp-pr-bloque rp-pr-recorrido" id="pasos" aria-labelledby="pasos-titulo">
-        <div className="rp-pr-recorrido__lado rp-reveal">
-          <h2 className="rp-ab-h2" id="pasos-titulo">{t.pasosTitulo}</h2>
-          <p className="rp-pr-recorrido__bajada">{t.pasosBajada}</p>
-          <a className="rp-boton rp-boton--secundario" href={LOGIN_URL}>
-            {t.tutoriales.ingresar}
-            <PiCaretRight aria-hidden="true" />
-          </a>
-        </div>
-        <ol className="rp-pr-recorrido__lista">
-          {t.pasos.map((p, i) => (
-            <li key={p.titulo} className="rp-pr-recorrido__paso rp-reveal">
-              <span className="rp-pr-recorrido__num" aria-hidden="true">{i + 1}</span>
-              <div className="rp-pr-recorrido__cuerpo">
-                <h3 className="rp-pr-recorrido__titulo">{p.titulo}</h3>
-                <p className="rp-pr-recorrido__texto">{p.texto}</p>
-                {p.enlace && (
-                  <a className="rp-destacado__mas" href={enlaceDe(p.enlace)}>
-                    {p.enlace === 'ia' ? dict.paginas.ia.kicker : dict.header.paneles.recursos.guia.instalar}
-                    <PiCaretRight aria-hidden="true" />
-                  </a>
-                )}
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section className="rp-pr-bloque rp-pr-dos" id="ayuda" aria-label={t.secciones.ayuda}>
-        <article className="rp-pr-tarjeta rp-pr-tarjeta--grande rp-reveal" id="tutoriales">
-          <h2 className="rp-pr-tarjeta__titulo">
-            <PiPlayCircle aria-hidden="true" />
-            {t.tutoriales.titulo}
-          </h2>
-          <p className="rp-pr-tarjeta__texto">{t.tutoriales.texto}</p>
-          <a className="rp-boton rp-boton--secundario" href={LOGIN_URL}>
-            {t.tutoriales.ingresar}
-            <PiCaretRight aria-hidden="true" />
-          </a>
-        </article>
-        <article className="rp-pr-tarjeta rp-pr-tarjeta--grande rp-reveal">
-          <h2 className="rp-pr-tarjeta__titulo">
-            <PiWhatsappLogo aria-hidden="true" />
-            {t.ayuda.titulo}
-          </h2>
-          <p className="rp-pr-tarjeta__texto">{t.ayuda.texto}</p>
-          <a className="rp-boton rp-boton--secundario" href={whatsappUrl(dict.whatsapp.message)} target="_blank" rel="noopener noreferrer">
-            {t.ayuda.cta}
-            <PiCaretRight aria-hidden="true" />
-          </a>
-        </article>
-      </section>
-    </>
-  );
-};
-
-/* ============================================================
    Novedades
    ============================================================ */
 
@@ -427,5 +350,4 @@ const NovedadesSection = () => {
 
 export const IaPage = conIdioma(IaSection);
 export const HerramientasPage = conIdioma(HerramientasSection);
-export const GuiaPage = conIdioma(GuiaSection);
 export const NovedadesPage = conIdioma(NovedadesSection);

@@ -12,13 +12,14 @@ import { Destacados } from '../components/Destacados.jsx';
 import SubNav from '../components/SubNav.jsx';
 import { Mosaico } from '../components/Mosaico.jsx';
 import { Nosotros } from '../components/Nosotros.jsx';
+import { Recursos } from '../components/Recursos.jsx';
 import { DICTIONARIES } from '../i18n/I18nContext.jsx';
 import { idiomaDe } from '../i18n/config';
 
 const lang = idiomaDe(Astro.currentLocale) as keyof typeof DICTIONARIES;
 // Atajos de la barra de secciones, en el orden de la página.
 const { secciones } = DICTIONARIES[lang].header;
-const atajos = (['impacto', 'plataforma', 'nosotros', 'contacto', 'instalar'] as const).map((id) => ({ id, label: secciones[id] }));
+const atajos = (['impacto', 'plataforma', 'recursos', 'nosotros', 'contacto', 'instalar'] as const).map((id) => ({ id, label: secciones[id] }));
 ---
 
 <BaseLayout>
@@ -79,13 +80,14 @@ const atajos = (['impacto', 'plataforma', 'nosotros', 'contacto', 'instalar'] as
   <!-- Lo que hoy se quiere dar a conocer (hoy, Rinde Plus en tu IA).
        Estático, sin JS. -->
   <Destacados lang={lang} />
-  <!-- client:load: al hidratarse, Impacto fija su alto (--alto-impacto, el
-       de la tabla más alta) y crece. Si pasa en medio de un salto del menú,
-       lo que viene después queda más abajo. -->
+  <!-- client:load: cada indicador abre su tabla por cultivo en un modal. -->
   <ImpactSection client:load lang={lang} />
   <!-- La plataforma: mosaico de herramientas, cada una con su pieza o su
        gráfico, del plan al cierre de la campaña. Estático. -->
   <Mosaico lang={lang} />
+  <!-- Recursos: el uso de la plataforma (los primeros pasos, con su
+       detalle, y los tutoriales). Estático. -->
+  <Recursos lang={lang} />
   <!-- Nosotros: el equipo y los colaboradores externos. Estático. -->
   <Nosotros lang={lang} />
   <!-- El contacto: en las demás páginas las cierra; en la home va antes de

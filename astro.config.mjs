@@ -18,6 +18,10 @@ export default defineConfig({
     '/nosotros': '/#nosotros',
     '/en/about': '/en/#nosotros',
     '/pt/sobre': '/pt/#nosotros',
+    // Lo mismo con Uso de la plataforma: es la sección Recursos.
+    '/guia': '/#recursos',
+    '/en/guide': '/en/#recursos',
+    '/pt/guia': '/pt/#recursos',
   },
   // Español en la raíz (/), inglés bajo /en/ y portugués de Brasil bajo
   // /pt/. Cada idioma tiene su página en src/pages; Astro.currentLocale dice

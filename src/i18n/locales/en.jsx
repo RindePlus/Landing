@@ -73,6 +73,7 @@ const en = {
     secciones: {
       impacto: 'Impact',
       plataforma: 'Platform',
+      recursos: 'Resources',
       instalar: 'App',
       nosotros: 'About',
       contacto: 'Contact',

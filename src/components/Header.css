@@ -401,10 +401,10 @@ img.logo-image:hover {
 
   .header-contacto::after { right: var(--space-200); }
 
-  /* ---- Paneles (a lo Notion) ----
+  /* ---- Paneles ----
      Uno solo a la vista, debajo de su menú y alineado a la izquierda con él
      (Header.jsx calcula --panel-x; Contacto, que está a la derecha, se
-     corre para entrar). Crecen a lo ancho, no a lo alto. Al pasar de un
+     corre para entrar). Al pasar de un
      menú al otro el panel se desliza de costado. Flota sobre el contenido:
      es lo único con sombra, como en la Plataforma (--shadow-float). */
   .header-panel {
@@ -448,13 +448,11 @@ img.logo-image:hover {
       transform var(--dur-base) var(--ease-fluid);
   }
 
-  .header-panel__contenido { display: grid; gap: var(--space-300); }
+  /* Cada panel, una lista corta de renglones con ícono (como en el
+     celular): Producto lleva a la IA y a secciones de la home; Recursos,
+     a las partes de la sección Recursos. */
+  .header-panel__contenido { display: grid; width: 16rem; gap: 2px; }
   .header-panel__contenido[hidden] { display: none; }
-
-  /* Recursos: arriba el enlace a la página (con chevron) y
-     debajo renglones con título y una línea. Producto, como en el celular:
-     una lista corta de renglones con ícono. */
-  .header-panel__contenido--producto { width: 16rem; gap: 2px; }
 
   .header-panel__opcion {
     display: flex;
@@ -473,93 +471,6 @@ img.logo-image:hover {
 
   .header-panel__opcion:hover,
   .header-panel__opcion[aria-current='page'] { background: var(--gh-surface-2); color: var(--gh-accent); }
-  .header-panel__contenido--recursos { grid-template-columns: 14rem 14rem; }
-
-  /* Cabecera: el enlace a la página del panel o de la columna. Más grande
-     que los renglones y con flecha, para que se lea como un botón. */
-  .header-panel__ir {
-    display: inline-flex;
-    align-items: center;
-    justify-self: start;
-    gap: var(--space-75);
-    margin-bottom: var(--space-50);
-    padding: var(--space-75) var(--space-100);
-    border-radius: var(--gh-radius-btn);
-    color: var(--gh-fg);
-    font-family: var(--font-heading);
-    font-size: var(--text-base);
-    line-height: var(--leading-base);
-    font-weight: 600;
-    transition: background var(--dur-fast) var(--ease-fluid), color var(--dur-fast) var(--ease-fluid);
-  }
-
-  .header-panel__ir svg {
-    width: 16px;
-    height: 16px;
-    color: var(--gh-accent);
-  }
-
-  .header-panel__ir:hover { background: var(--gh-surface-2); color: var(--gh-accent); }
-
-  /* Renglón: título que se lee como enlace y, debajo, una línea chica. */
-  .header-panel__fila {
-    display: grid;
-    align-content: start;
-    gap: 2px;
-    padding: var(--space-75) var(--space-100);
-    border-radius: var(--gh-radius-btn);
-    color: var(--gh-fg);
-    transition: background var(--dur-fast) var(--ease-fluid);
-  }
-
-  .header-panel__fila:hover,
-  .header-panel__fila[aria-current='page'] { background: var(--gh-surface-2); }
-
-  .header-panel__fila-titulo {
-    font-size: var(--text-sm);
-    line-height: var(--leading-sm);
-    font-weight: 600;
-  }
-
-  .header-panel__fila:hover .header-panel__fila-titulo { color: var(--gh-accent); }
-
-  .header-panel__fila-texto {
-    color: var(--gh-fg-muted);
-    font-size: var(--text-xs);
-    line-height: var(--leading-xs);
-  }
-  /* Pie de una columna (Educación: las fuentes): separado por una línea,
-     más chico y con ícono, para que no se lea como un renglón más. */
-  .header-panel__pie {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-75);
-    margin-top: var(--space-100);
-    padding: 12px var(--space-100) var(--space-50);
-    border-top: 1px solid var(--gh-border-muted);
-    color: var(--gh-fg-muted);
-    font-size: var(--text-xs);
-    line-height: var(--leading-xs);
-    font-weight: 500;
-    transition: color var(--dur-fast) var(--ease-fluid);
-  }
-
-  .header-panel__pie:hover { color: var(--gh-accent); }
-  .header-panel__pie svg { flex-shrink: 0; width: 16px; height: 16px; }
-
-  .header-panel__columna { display: grid; align-content: start; gap: 2px; }
-
-  .header-panel__pie {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-50);
-    margin-top: var(--space-75);
-    padding: var(--space-50) var(--space-100);
-    color: var(--gh-accent);
-    font-size: var(--text-sm);
-    line-height: var(--leading-sm);
-    font-weight: 600;
-  }
 }
 
 /* Escritorio angosto: el menú se apreta un poco para no tocar el logo. */

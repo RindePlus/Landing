@@ -1,0 +1,52 @@
+import { PiCaretRight, PiPlayCircle } from 'react-icons/pi';
+import { LOGIN_URL } from '../data/links';
+import { conIdioma, useI18n } from '../i18n/I18nContext';
+import './Recursos.css';
+
+// Recursos, como sección de la home: el uso de la plataforma (Educación se
+// suma más adelante, como otro grupo). Los seis primeros pasos, cada uno
+// con una línea; debajo, los tutoriales en video.
+// Textos: paginas.guia. Estática: se renderiza a HTML al compilar, sin JS.
+const RecursosSection = () => {
+  const { dict } = useI18n();
+  const t = dict.paginas.guia;
+  return (
+    <section className="rp-recursos" id="recursos" aria-labelledby="recursos-titulo">
+      <header className="rp-recursos__head rp-reveal">
+        <h2 className="rp-recursos__titulo" id="recursos-titulo">{t.kicker}</h2>
+        <p className="rp-recursos__bajada">{t.pasosBajada}</p>
+      </header>
+
+      {/* Primeros pasos: una secuencia real, por eso numerada. Cada uno,
+          su nombre y una línea con el dato que importa. */}
+      <div className="rp-recursos__bloque" id="primeros-pasos">
+        <h3 className="rp-sr-only">{t.pasosTitulo}</h3>
+        <ol className="rp-recursos__pasos rp-reveal">
+          {t.pasos.map((p, i) => (
+            <li key={p.titulo} className="rp-recursos__paso">
+              <span className="rp-recursos__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <h4 className="rp-recursos__paso-titulo">{p.titulo}</h4>
+              <p className="rp-recursos__paso-texto">{p.texto}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      {/* Tutoriales: lo que hay adentro de la plataforma para aprender cada
+          pantalla. */}
+      <div className="rp-recursos__bloque rp-recursos__tutoriales rp-reveal" id="tutoriales">
+        <PiPlayCircle className="rp-recursos__icono" aria-hidden="true" />
+        <div>
+          <h3 className="rp-recursos__tut-titulo">{t.tutoriales.titulo}</h3>
+          <p className="rp-recursos__tut-texto">{t.tutoriales.texto}</p>
+        </div>
+        <a className="rp-recursos__mas" href={LOGIN_URL}>
+          {t.tutoriales.ingresar}
+          <PiCaretRight aria-hidden="true" />
+        </a>
+      </div>
+    </section>
+  );
+};
+
+export const Recursos = conIdioma(RecursosSection);

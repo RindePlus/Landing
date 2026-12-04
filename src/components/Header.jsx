@@ -5,17 +5,15 @@ import {
   PiMoon,
   PiCheck,
   PiWhatsappLogo,
-  PiCaretRight,
   PiHouse,
   PiAppWindow,
   PiSquaresFour,
   PiSparkle,
   PiChartLineUp,
-  PiBookOpenText,
-  PiGraduationCap,
+  PiListNumbers,
+  PiPlayCircle,
   PiDeviceMobile,
   PiUsersThree,
-  PiBooks,
 } from 'react-icons/pi';
 import rindeplusLogo from '../assets/rindeplus-logo-light.webp';
 import rindeplusLogoDark from '../assets/rindeplus-logo-dark.webp';
@@ -25,8 +23,6 @@ import { urlDe } from '../data/imagen';
 import { useRpTheme } from '../hooks/useRpTheme';
 import { conIdioma, useI18n } from '../i18n/I18nContext';
 import {
-  EDUCACION_PATH,
-  GUIA_PATH,
   HERRAMIENTAS_PATH,
   HOME_PATH,
   IA_PATH,
@@ -36,7 +32,7 @@ import {
 import { irA } from '../scripts/irA';
 import './Header.css';
 
-// Header: Producto ▾ y Recursos ▾ (paneles a lo Notion) y Nosotros a la
+// Header: Producto ▾ y Recursos ▾ (listas de destinos) y Nosotros a la
 // izquierda, el logo al centro, Contacto y las acciones a la derecha. Las
 // secciones de cada página no van acá sino en la barra de secciones
 // (SubNav.jsx), que aparece al bajar: así se suman páginas sin que el
@@ -60,17 +56,18 @@ const GIRO_RUEDA_MIN = 50;
 const PAUSA_RUEDA_MS = 150;
 
 // Adónde lleva cada entrada de los menús, y su ícono (en el drawer del
-// celular y en el panel Producto). `seccion`: una sección de la home (se
-// arma con el prefijo `inicio`); `ruta`: una página. Cada destino aparece
-// una sola vez.
+// celular y en los paneles). `seccion`: una sección de la home (se arma
+// con el prefijo `inicio`); `ruta`: una página. Cada destino aparece una
+// sola vez.
 const DESTINOS = {
   inicio: { ruta: HOME_PATH, icono: PiHouse },
   plataforma: { seccion: 'plataforma', icono: PiAppWindow },
   herramientas: { ruta: HERRAMIENTAS_PATH, icono: PiSquaresFour },
   ia: { ruta: IA_PATH, icono: PiSparkle },
   impacto: { seccion: 'impacto', icono: PiChartLineUp },
-  guia: { ruta: GUIA_PATH, icono: PiBookOpenText },
-  educacion: { ruta: EDUCACION_PATH, icono: PiGraduationCap },
+  // Recursos: las partes de la sección Recursos de la home.
+  pasos: { seccion: 'primeros-pasos', icono: PiListNumbers },
+  tutoriales: { seccion: 'tutoriales', icono: PiPlayCircle },
   instalar: { seccion: 'instalar', icono: PiDeviceMobile },
   nosotros: { seccion: 'nosotros', icono: PiUsersThree },
 };
@@ -80,11 +77,15 @@ const Icono = ({ clave }) => {
   return <I aria-hidden="true" />;
 };
 
-// Qué menú se marca en cada página.
+// Qué menú se marca en cada página. Recursos lleva sólo a secciones de la
+// home: no se marca.
 const MENU_DE_PAGINA = {
   producto: [IA_PATH],
-  recursos: [GUIA_PATH, EDUCACION_PATH],
 };
+
+// Los destinos de cada lista, en el orden de la página.
+const LISTA_PRODUCTO = ['inicio', 'ia', 'impacto', 'plataforma'];
+const LISTA_RECURSOS = ['pasos', 'tutoriales', 'instalar'];
 
 // Selector de idioma: cada opción es un enlace a esta misma página en el
 // otro idioma. Antes de salir guarda la sección visible y cuánto se había
@@ -397,30 +398,22 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
     if (clave === 'ia') return tp.ia.titulo;
     return tp.inicio.items[clave].titulo;
   };
-  const tr = t.paneles.recursos;
+  // Recursos, por ahora sólo el uso de la plataforma: sus partes con los
+  // nombres de esa página.
   const guia = dict.paginas.guia;
-  const educacion = dict.paginas.educacion;
-  // Educación se ordena por momento de la campaña: cada uno lleva a su
-  // primer concepto.
-  const momentos = educacion.momentos
-    .map((m) => ({ ...m, primero: educacion.lecciones.find((l) => l.momento === m.id) }))
-    .filter((m) => m.primero);
+  const tituloRecursos = (clave) =>
+    clave === 'instalar' ? t.paneles.recursos.guia.instalar : guia.secciones[clave];
 
-  // Cabecera de un panel o de una columna: el enlace a la página, bien
-  // visible (con flecha), para que se note que lleva ahí.
-  const cabecera = (href, texto) => (
-    <a className="header-panel__ir" href={href} onClick={cerrarPanel}>
-      {texto}
-      <PiCaretRight aria-hidden="true" />
-    </a>
-  );
-  // Renglón con título y, si hay, una línea que lo explica.
-  const fila = (href, titulo, texto, key = href) => (
-    <a key={key} className="header-panel__fila" href={href} onClick={cerrarPanel}>
-      <span className="header-panel__fila-titulo">{titulo}</span>
-      {texto && <span className="header-panel__fila-texto">{texto}</span>}
-    </a>
-  );
+  // Un renglón de una lista: ícono y nombre.
+  const opcion = (clave, className, titulo) =>
+    enlace(
+      clave,
+      className,
+      <>
+        <Icono clave={clave} />
+        <span>{titulo(clave)}</span>
+      </>,
+    );
 
   const disparador = (nombre, label, clase = '') => (
     <button
@@ -469,7 +462,7 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
         </nav>
 
         {/* Paneles de escritorio: uno solo a la vista, debajo de su menú.
-            Crecen a lo ancho, no a lo alto. */}
+            Cada uno, una lista corta de destinos. */}
         <div
           ref={panelRef}
           className={`header-panel ${panel ? 'header-panel--abierto' : ''}`}
@@ -481,43 +474,19 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
               destino con su ícono: el inicio, la IA y las secciones de la home. */}
           <div
             id="header-panel-producto"
-            className="header-panel__contenido header-panel__contenido--producto"
+            className="header-panel__contenido"
             hidden={panel !== 'producto'}
           >
-            {['inicio', 'ia', 'impacto', 'plataforma'].map((clave) =>
-              enlace(
-                clave,
-                'header-panel__opcion',
-                <>
-                  <Icono clave={clave} />
-                  <span>{tituloProducto(clave)}</span>
-                </>,
-              ),
-            )}
+            {LISTA_PRODUCTO.map((clave) => opcion(clave, 'header-panel__opcion', tituloProducto))}
           </div>
 
-          {/* Recursos: una columna por página, con la página arriba y sus
-              partes debajo (Educación, por momento de la campaña). */}
+          {/* Recursos: las partes de la sección Recursos de la home. */}
           <div
             id="header-panel-recursos"
-            className="header-panel__contenido header-panel__contenido--recursos"
+            className="header-panel__contenido"
             hidden={panel !== 'recursos'}
           >
-            <div className="header-panel__columna">
-              {cabecera(GUIA_PATH[locale], tr.guia.titulo)}
-              {['pasos', 'ayuda'].map((id) => fila(`${GUIA_PATH[locale]}#${id}`, guia.secciones[id]))}
-              {enlace('instalar', 'header-panel__fila', <span className="header-panel__fila-titulo">{tr.guia.instalar}</span>)}
-            </div>
-            <div className="header-panel__columna">
-              {cabecera(EDUCACION_PATH[locale], tr.educacion.titulo)}
-              {momentos.map((m) => fila(`${EDUCACION_PATH[locale]}#${m.primero.id}`, m.nombre, null, m.id))}
-              {/* Las fuentes no son un momento más: van al pie de la
-                  columna, separadas y con su ícono. */}
-              <a className="header-panel__pie" href={`${EDUCACION_PATH[locale]}#fuentes`} onClick={cerrarPanel}>
-                <PiBooks aria-hidden="true" />
-                {educacion.fuentes.corto}
-              </a>
-            </div>
+            {LISTA_RECURSOS.map((clave) => opcion(clave, 'header-panel__opcion', tituloRecursos))}
           </div>
         </div>
 
@@ -525,32 +494,7 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
             grupos que los paneles. */}
         <nav className={`header-nav ${isMenuOpen ? 'header-nav--open' : ''}`} id="header-menu" aria-label={t.openMenu}>
           <p className="header-nav__grupo">{t.nav.producto}</p>
-          {enlace(
-            'inicio',
-            'menu-item menu-item--drawer',
-            <>
-              <Icono clave="inicio" />
-              <span>{tp.inicio.titulo}</span>
-            </>,
-          )}
-          {enlace(
-            'ia',
-            'menu-item menu-item--drawer',
-            <>
-              <Icono clave="ia" />
-              <span>{tp.ia.titulo}</span>
-            </>,
-          )}
-          {['impacto', 'plataforma'].map((clave) =>
-            enlace(
-              clave,
-              'menu-item menu-item--drawer',
-              <>
-                <Icono clave={clave} />
-                <span>{tp.inicio.items[clave].titulo}</span>
-              </>,
-            ),
-          )}
+          {LISTA_PRODUCTO.map((clave) => opcion(clave, 'menu-item menu-item--drawer', tituloProducto))}
           <p className="header-nav__grupo">{t.nav.herramientas}</p>
           {enlace(
             'herramientas',
@@ -561,30 +505,7 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
             </>,
           )}
           <p className="header-nav__grupo">{t.nav.recursos}</p>
-          {enlace(
-            'guia',
-            'menu-item menu-item--drawer',
-            <>
-              <Icono clave="guia" />
-              <span>{tr.guia.titulo}</span>
-            </>,
-          )}
-          {enlace(
-            'instalar',
-            'menu-item menu-item--drawer',
-            <>
-              <Icono clave="instalar" />
-              <span>{tr.guia.instalar}</span>
-            </>,
-          )}
-          {enlace(
-            'educacion',
-            'menu-item menu-item--drawer',
-            <>
-              <Icono clave="educacion" />
-              <span>{tr.educacion.titulo}</span>
-            </>,
-          )}
+          {LISTA_RECURSOS.map((clave) => opcion(clave, 'menu-item menu-item--drawer', tituloRecursos))}
           {enlace(
             'nosotros',
             'menu-item menu-item--drawer menu-item--suelto',

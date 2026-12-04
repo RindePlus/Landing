@@ -73,6 +73,7 @@ const pt = {
     secciones: {
       impacto: 'Impacto',
       plataforma: 'Plataforma',
+      recursos: 'Recursos',
       instalar: 'App',
       nosotros: 'Sobre nós',
       contacto: 'Contato',

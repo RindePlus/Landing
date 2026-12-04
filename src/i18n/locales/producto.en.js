@@ -187,38 +187,28 @@ const producto = {
     verMas: 'Learn more',
   },
 
+  // Uso de la plataforma: la sección Recursos de la home (Recursos.jsx) y
+  // sus entradas en el menú. Ya no es una página aparte.
   guia: {
-    meta: {
-      title: 'Using the platform · Rinde Plus',
-      description: 'Getting started with Rinde Plus: sign in, load fields and soil, follow the season, get alerts and share reports.',
-    },
     kicker: 'Using the platform',
-    titulo: 'Getting started with Rinde Plus',
-    lead: 'From the first upload to the first alert, in the order the platform is used.',
     secciones: {
       pasos: 'Getting started',
-      // Tutoriales y ayuda van en un mismo bloque: un solo atajo.
-      ayuda: 'Tutorials and help',
+      tutoriales: 'Tutorials',
     },
     pasosTitulo: 'Getting started',
     pasosBajada: 'Six steps, from the first upload to the first alert.',
     pasos: [
-      { titulo: 'Sign in', texto: 'At cloud.rindeplus.com, with the user created by the account administrator. On a phone it installs as an app.', enlace: 'instalar' },
-      { titulo: 'Load farms and fields', texto: 'Companies, farms, fields and seasons from the admin panel, one by one or with bulk boundary upload.' },
-      { titulo: 'Add the soil', texto: 'Soil tests are entered in a spreadsheet, imported from the lab’s file or loaded by the lab itself.' },
-      { titulo: 'Follow each field', texto: 'The field screen brings together the season’s weather, available water, zones, scouting, applications and alerts.' },
-      { titulo: 'Get the alerts', texto: 'Each user chooses which companies and fields send them WhatsApp alerts. The alert can be replied to.' },
-      { titulo: 'Share and ask', texto: 'PDF reports ready to send and, once connected, the same queries from Claude, ChatGPT or Gemini.', enlace: 'ia' },
+      { titulo: 'Sign in', texto: 'From a computer or a phone, as an app.' },
+      { titulo: 'Load farms and fields', texto: 'One by one, or every boundary at once.' },
+      { titulo: 'Add the soil', texto: 'The lab itself can load it.' },
+      { titulo: 'Follow each field', texto: 'Weather, available water, scouting and alerts on one screen.' },
+      { titulo: 'Get the alerts', texto: 'On WhatsApp, for the fields each user picks.' },
+      { titulo: 'Share and ask', texto: 'PDF reports, and queries from Claude, ChatGPT or Gemini.' },
     ],
     tutoriales: {
       titulo: 'Video tutorials',
-      texto: 'Inside the platform, the Tutorials button opens short videos for each screen, with search and a link to share each one.',
+      texto: 'Short videos for each screen, inside the platform.',
       ingresar: 'Log in to the platform',
-    },
-    ayuda: {
-      titulo: 'If something doesn’t work',
-      texto: 'The team answers on WhatsApp, with someone who knows the platform and the field.',
-      cta: 'Message the team',
     },
   },
 

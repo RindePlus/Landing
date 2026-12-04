@@ -190,38 +190,28 @@ const producto = {
     verMas: 'Ver más',
   },
 
+  // Uso de la plataforma: la sección Recursos de la home (Recursos.jsx) y
+  // sus entradas en el menú. Ya no es una página aparte.
   guia: {
-    meta: {
-      title: 'Uso de la plataforma · Rinde Plus',
-      description: 'Primeros pasos en Rinde Plus: ingresar, cargar lotes y suelo, seguir la campaña, recibir avisos y compartir informes.',
-    },
     kicker: 'Uso de la plataforma',
-    titulo: 'Primeros pasos en Rinde Plus',
-    lead: 'De la primera carga al primer aviso, en el orden en que se usa la plataforma.',
     secciones: {
       pasos: 'Primeros pasos',
-      // Tutoriales y ayuda van en un mismo bloque: un solo atajo.
-      ayuda: 'Tutoriales y ayuda',
+      tutoriales: 'Tutoriales',
     },
     pasosTitulo: 'Primeros pasos',
     pasosBajada: 'Seis pasos, de la primera carga al primer aviso.',
     pasos: [
-      { titulo: 'Ingresar', texto: 'En cloud.rindeplus.com, con el usuario que crea el administrador de la cuenta. En el celular se instala como una app.', enlace: 'instalar' },
-      { titulo: 'Cargar campos y lotes', texto: 'Empresas, campos, lotes y campañas desde el panel de administración, uno por uno o con la carga masiva de contornos.' },
-      { titulo: 'Sumar el suelo', texto: 'Los análisis se cargan en planilla, se importan desde el archivo del laboratorio o los carga el mismo laboratorio.' },
-      { titulo: 'Seguir cada lote', texto: 'La pantalla del lote junta clima, agua útil, ambientes, monitoreos, aplicaciones y alertas de la campaña.' },
-      { titulo: 'Recibir los avisos', texto: 'Cada usuario elige de qué empresas y lotes le llegan las alertas por WhatsApp. El aviso se puede responder.' },
-      { titulo: 'Compartir y preguntar', texto: 'Informes en PDF listos para mandar y, si se conecta, las mismas consultas desde Claude, ChatGPT o Gemini.', enlace: 'ia' },
+      { titulo: 'Ingresar', texto: 'Desde la computadora o el celular, como una app.' },
+      { titulo: 'Cargar campos y lotes', texto: 'Uno por uno o todos los contornos de una vez.' },
+      { titulo: 'Sumar el suelo', texto: 'Lo puede cargar el mismo laboratorio.' },
+      { titulo: 'Seguir cada lote', texto: 'Clima, agua útil, monitoreos y alertas en una pantalla.' },
+      { titulo: 'Recibir los avisos', texto: 'Por WhatsApp, de los lotes que cada uno elige.' },
+      { titulo: 'Compartir y preguntar', texto: 'Informes en PDF y consultas desde Claude, ChatGPT o Gemini.' },
     ],
     tutoriales: {
       titulo: 'Tutoriales en video',
-      texto: 'Dentro de la plataforma, el botón Tutoriales abre videos cortos de cada pantalla, con buscador y un enlace para compartir cada uno.',
+      texto: 'Videos cortos de cada pantalla, dentro de la plataforma.',
       ingresar: 'Ingresar a la plataforma',
-    },
-    ayuda: {
-      titulo: 'Si algo no sale',
-      texto: 'El equipo responde por WhatsApp, con alguien que conoce la plataforma y el campo.',
-      cta: 'Escribir al equipo',
     },
   },
 
@@ -234,7 +224,7 @@ const producto = {
     titulo: 'Lo último en Rinde Plus',
     lead: 'Lo que se sumó a la plataforma, de lo más reciente a lo más viejo.',
     // `fecha` en ISO (AAAA-MM-DD): la página la escribe en el idioma.
-    // `tipo`: nuevo | mejora. `pagina` (opcional): ia, herramientas o guia.
+    // `tipo`: nuevo | mejora. `pagina` (opcional): ia o herramientas.
     entradas: [
       {
         fecha: '2026-12-02',

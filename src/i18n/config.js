@@ -61,12 +61,6 @@ export const HERRAMIENTAS_PATH = {
   pt: '/pt/ferramentas/',
 };
 
-export const GUIA_PATH = {
-  es: '/guia/',
-  en: '/en/guide/',
-  pt: '/pt/guia/',
-};
-
 // Novedades: en pausa. La página no se publica (no hay archivo en
 // src/pages) ni aparece en el header, pero quedan el componente
 // (NovedadesPage en ProductoPages.jsx) y sus textos para retomarla: basta

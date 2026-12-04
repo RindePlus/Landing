@@ -1,6 +1,6 @@
 import { PiCaretRight } from 'react-icons/pi';
 import { conIdioma, useI18n } from '../i18n/I18nContext';
-import { GUIA_PATH, HERRAMIENTAS_PATH, IA_PATH, NOVEDADES_PATH } from '../i18n/config';
+import { HERRAMIENTAS_PATH, IA_PATH, NOVEDADES_PATH } from '../i18n/config';
 import { ChatIa } from './ChatIa';
 import claudeSvg from '../assets/ia/claude.svg?raw';
 import chatgptSvg from '../assets/ia/chatgpt.svg?raw';
@@ -15,7 +15,7 @@ import './Destacados.css';
 // diccionarios; `visual` elige el dibujo de VISUALES (o ninguno).
 // Estático: se renderiza al compilar, sin JS.
 
-const PAGINAS = { ia: IA_PATH, herramientas: HERRAMIENTAS_PATH, guia: GUIA_PATH, novedades: NOVEDADES_PATH };
+const PAGINAS = { ia: IA_PATH, herramientas: HERRAMIENTAS_PATH, novedades: NOVEDADES_PATH };
 
 const VISUALES = {
   chat: () => <ChatIa />,

@@ -188,38 +188,28 @@ const producto = {
     verMas: 'Ver mais',
   },
 
+  // Uso de la plataforma: la sección Recursos de la home (Recursos.jsx) y
+  // sus entradas en el menú. Ya no es una página aparte.
   guia: {
-    meta: {
-      title: 'Uso da plataforma · Rinde Plus',
-      description: 'Primeiros passos na Rinde Plus: entrar, cadastrar talhões e solo, acompanhar a safra, receber avisos e compartilhar relatórios.',
-    },
     kicker: 'Uso da plataforma',
-    titulo: 'Primeiros passos na Rinde Plus',
-    lead: 'Do primeiro cadastro ao primeiro aviso, na ordem em que a plataforma é usada.',
     secciones: {
       pasos: 'Primeiros passos',
-      // Tutoriales y ayuda van en un mismo bloque: un solo atajo.
-      ayuda: 'Tutoriais e ajuda',
+      tutoriales: 'Tutoriais',
     },
     pasosTitulo: 'Primeiros passos',
     pasosBajada: 'Seis passos, do primeiro cadastro ao primeiro alerta.',
     pasos: [
-      { titulo: 'Entrar', texto: 'Em cloud.rindeplus.com, com o usuário criado pelo administrador da conta. No celular, instala-se como um app.', enlace: 'instalar' },
-      { titulo: 'Cadastrar fazendas e talhões', texto: 'Empresas, fazendas, talhões e safras pelo painel de administração, um por um ou com o cadastro em massa de contornos.' },
-      { titulo: 'Incluir o solo', texto: 'As análises são lançadas em planilha, importadas do arquivo do laboratório ou cadastradas pelo próprio laboratório.' },
-      { titulo: 'Acompanhar cada talhão', texto: 'A tela do talhão reúne clima, água disponível, ambientes, monitoramentos, aplicações e alertas da safra.' },
-      { titulo: 'Receber os avisos', texto: 'Cada usuário escolhe de quais empresas e talhões recebe os alertas pelo WhatsApp. O aviso pode ser respondido.' },
-      { titulo: 'Compartilhar e perguntar', texto: 'Relatórios em PDF prontos para enviar e, se conectada, as mesmas consultas pelo Claude, ChatGPT ou Gemini.', enlace: 'ia' },
+      { titulo: 'Entrar', texto: 'Do computador ou do celular, como um app.' },
+      { titulo: 'Cadastrar fazendas e talhões', texto: 'Um por um ou todos os contornos de uma vez.' },
+      { titulo: 'Incluir o solo', texto: 'O próprio laboratório pode cadastrar.' },
+      { titulo: 'Acompanhar cada talhão', texto: 'Clima, água disponível, monitoramentos e alertas em uma tela.' },
+      { titulo: 'Receber os avisos', texto: 'Pelo WhatsApp, dos talhões que cada um escolhe.' },
+      { titulo: 'Compartilhar e perguntar', texto: 'Relatórios em PDF e consultas pelo Claude, ChatGPT ou Gemini.' },
     ],
     tutoriales: {
       titulo: 'Tutoriais em vídeo',
-      texto: 'Dentro da plataforma, o botão Tutoriais abre vídeos curtos de cada tela, com busca e um link para compartilhar cada um.',
+      texto: 'Vídeos curtos de cada tela, dentro da plataforma.',
       ingresar: 'Entrar na plataforma',
-    },
-    ayuda: {
-      titulo: 'Se algo não der certo',
-      texto: 'A equipe responde pelo WhatsApp, com alguém que conhece a plataforma e o campo.',
-      cta: 'Escrever para a equipe',
     },
   },
 
