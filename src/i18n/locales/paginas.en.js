@@ -5,12 +5,11 @@ const paginas = {
     meta: {
       title: 'Learn · Rinde Plus',
       description:
-        'Nine agronomy concepts and how they look in Rinde Plus: management zones, law of the minimum, plant available water, carryover, optimum rate, water balance, VPD, NDVI and yield gap.',
+        'Nine agronomy concepts, explained: management zones, Liebig’s law, plant available water, carryover, optimum rate, water balance, VPD, NDVI and yield gap.',
     },
     kicker: 'Learn',
     title: 'What’s behind every number',
-    enPlataforma: 'In Rinde Plus',
-    comoSeLee: 'How to read it',
+    comoSeLee: 'What to keep in mind',
     lecciones: [
       {
         id: 'ambientes',
@@ -18,16 +17,14 @@ const paginas = {
         termino: 'Management zones',
         definicion: 'Areas of a field that behave alike because of their soil, relief and history. They yield differently and call for different management.',
         lectura: 'Before comparing numbers, check which zone each one comes from: a low yield in the low zone can be a good result.',
-        plataforma: { donde: 'Zones and trials', texto: 'Each zone has its color, and the field’s charts and tables are split by zone.' },
         etiquetas: { alto: 'High', medio: 'Medium', bajo: 'Low' },
       },
       {
         id: 'ley-del-minimo',
         momento: 'planificar',
-        termino: 'Law of the minimum',
+        termino: 'Liebig’s law',
         definicion: 'Yield is limited by the scarcest nutrient, even when the others are plentiful. And the season’s water sits above them all.',
         lectura: 'Fertilizing a nutrient that isn’t limiting adds no yield. The one that matters is the shortest.',
-        plataforma: { donde: 'Yield gaps', texto: 'Each zone’s base yield, with the nutrient that sets the ceiling: for example, “Limited by nitrogen (N)”.' },
         demo: {
           ejemplo: 'Corn example',
           pista: 'Tap a bar to fertilize that nutrient.',
@@ -47,7 +44,6 @@ const paginas = {
         termino: 'Plant available water',
         definicion: 'Soil water the crop can use: 0% at the wilting point, 100% at field capacity.',
         lectura: '0% doesn’t mean dry soil: it means water the crop can no longer use. What matters is how far it is from the crop’s threshold.',
-        plataforma: { donde: 'Water balance', texto: 'A gauge in green, yellow or red by distance to the stress threshold, by zone and layer by layer.' },
         etiquetas: { pmp: 'Wilting point', cc: 'Field capacity', umbral: 'Threshold', hoy: 'Today' },
       },
       {
@@ -56,7 +52,6 @@ const paginas = {
         termino: 'Herbicide carryover',
         definicion: 'What remains of a herbicide in the soil and can injure the next crop. It breaks down faster with heat and rain.',
         lectura: 'What counts is the residue on planting day, not on application day. If it is above the label limit at planting, you have to wait.',
-        plataforma: { donde: 'Herbicides', texto: 'Each herbicide’s residue curve, the waiting days and an alert based on what the next crop tolerates.' },
         etiquetas: { aplicacion: 'Application', siembra: 'Planting', limite: 'Label limit', espera: 'Waiting days' },
       },
       {
@@ -65,7 +60,6 @@ const paginas = {
         termino: 'Economic optimum rate',
         definicion: 'Each pound of fertilizer adds less yield than the one before. The economic optimum is where the last pound still pays for itself in grain.',
         lectura: 'Chasing maximum yield is rarely good business: the last pounds of fertilizer cost more than they return.',
-        plataforma: { donde: 'Response curves', texto: 'Each rate against the yield it reached, by zone, with the trend that shows where the response flattens.' },
         etiquetas: { dosis: 'Rate', rinde: 'Yield', optima: 'Economic optimum', maximo: 'Maximum' },
       },
       {
@@ -74,7 +68,6 @@ const paginas = {
         termino: 'Water balance and critical period',
         definicion: 'A daily account of soil water: rain and irrigation in, crop use out. The critical period is the stages when a shortage hurts yield the most.',
         lectura: 'The same deficit weighs much more in the critical period. That’s when the next two weeks of forecast matter most.',
-        plataforma: { donde: 'Water balance', texto: 'A daily chart from sowing, with the threshold, rain and the critical period marked.' },
         etiquetas: { umbral: 'Threshold', critico: 'Critical period', hoy: 'Today', pronostico: 'Forecast' },
       },
       {
@@ -83,7 +76,6 @@ const paginas = {
         termino: 'Vapor pressure deficit',
         definicion: 'How dry the air is: the gap between the vapor it could hold and what it holds. High, it pulls water from the crop; low, it favors fungi.',
         lectura: 'A single day out of range the plant can handle. What weighs is several days in a row.',
-        plataforma: { donde: 'Water balance and season weather', texto: 'A gauge in kPa and each day’s status; high VPD days also come by WhatsApp.' },
         etiquetas: { alto: 'Dry air', sano: 'Healthy zone', bajo: 'Fungal risk', dias: 'Days' },
       },
       {
@@ -92,7 +84,6 @@ const paginas = {
         termino: 'NDVI',
         definicion: 'A satellite index calculated from the red and near-infrared light the crop reflects. Higher means more green, active biomass.',
         lectura: 'It’s for comparing: areas of the same field, or the same field on another date. Clouds and their shadows fool it.',
-        plataforma: { donde: 'Field maps', texto: 'The image over the field, on a 0 to 1 scale, with each point’s value on hover.' },
         etiquetas: { bajo: 'Low', alto: 'High', pixel: 'Each square: 10 × 10 m' },
       },
       {
@@ -101,14 +92,12 @@ const paginas = {
         termino: 'Yield potential and yield gap',
         definicion: 'Potential is the ceiling set by the season’s water. The gap is the distance between that ceiling and what the field yields.',
         lectura: 'A large gap with plenty of water usually points to nutrients. If water is what limits, more fertilizer won’t close it.',
-        plataforma: { donde: 'Yield gaps', texto: 'Base, fertilized, potential and harvested yield, by zone and side by side.' },
         etiquetas: { potencial: 'Potential', fertilizando: 'Fertilized', base: 'Base', cosechado: 'Harvested', brecha: 'Gap' },
       },
     ],
     fuentes: {
       titulo: 'Where the information comes from',
       corto: 'Sources', // en la barra de secciones
-      propio: 'How we adjust it',
       propios: [
         { titulo: 'Models from the agronomy team', texto: 'Carryover, crop coefficients and nutrient requirements, calibrated from product labels and field experience.' },
         { titulo: 'Reviews with real fields', texto: 'Calculations are checked against field data and adjusted when they don’t match.' },

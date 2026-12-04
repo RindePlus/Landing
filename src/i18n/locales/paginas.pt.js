@@ -6,12 +6,11 @@ const paginas = {
     meta: {
       title: 'Educação · Rinde Plus',
       description:
-        'Nove conceitos agronômicos e como aparecem na Rinde Plus: ambientes, lei do mínimo, água disponível, carryover, dose ótima, balanço hídrico, DPV, NDVI e lacuna.',
+        'Nove conceitos agronômicos explicados: ambientes, lei de Liebig, água disponível, carryover, dose ótima, balanço hídrico, DPV, NDVI e lacuna.',
     },
     kicker: 'Educação',
     title: 'O que há por trás de cada número',
-    enPlataforma: 'Na Rinde Plus',
-    comoSeLee: 'Como se lê',
+    comoSeLee: 'O que levar em conta',
     lecciones: [
       {
         id: 'ambientes',
@@ -19,16 +18,14 @@ const paginas = {
         termino: 'Ambientes',
         definicion: 'Zonas do talhão que se comportam de forma parecida pelo solo, relevo e histórico. Produzem diferente e pedem manejos diferentes.',
         lectura: 'Antes de comparar números, ver de que ambiente é cada um: uma produtividade baixa no ambiente baixo pode ser um bom resultado.',
-        plataforma: { donde: 'Ambientes e ensaios', texto: 'Cada ambiente tem sua cor, e os gráficos e as tabelas do talhão se separam por ambiente.' },
         etiquetas: { alto: 'Alto', medio: 'Médio', bajo: 'Baixo' },
       },
       {
         id: 'ley-del-minimo',
         momento: 'planificar',
-        termino: 'Lei do mínimo',
+        termino: 'Lei de Liebig',
         definicion: 'A produtividade fica limitada pelo nutriente mais escasso, mesmo que os outros sobrem. E acima de todos está a água da safra.',
         lectura: 'Adubar um nutriente que não limita não aumenta a produtividade. O que importa é o mais curto.',
-        plataforma: { donde: 'Lacunas de produtividade', texto: 'A produtividade base de cada ambiente, com o nutriente que põe o teto: por exemplo, «Limitação por nitrogênio (N)».' },
         demo: {
           ejemplo: 'Exemplo com milho',
           pista: 'Toque numa barra para adubar esse nutriente.',
@@ -48,7 +45,6 @@ const paginas = {
         termino: 'Água disponível',
         definicion: 'A água do solo que a cultura consegue aproveitar: 0 % no ponto de murcha, 100 % na capacidade de campo.',
         lectura: 'Um 0 % não é solo seco: é água que a cultura já não pode usar. O que importa é quanto falta para o limiar da cultura.',
-        plataforma: { donde: 'Balanço hídrico', texto: 'Um indicador em verde, amarelo ou vermelho conforme a distância ao limiar de estresse, por ambiente e camada por camada.' },
         etiquetas: { pmp: 'Ponto de murcha', cc: 'Capacidade de campo', umbral: 'Limiar', hoy: 'Hoje' },
       },
       {
@@ -57,7 +53,6 @@ const paginas = {
         termino: 'Carryover de herbicidas',
         definicion: 'O que resta de um herbicida no solo e pode prejudicar a cultura seguinte. Degrada mais rápido com calor e chuva.',
         lectura: 'O que conta é o resíduo no dia da semeadura, não no da aplicação. Se na semeadura passa do limite da bula, é preciso esperar.',
-        plataforma: { donde: 'Herbicidas', texto: 'A curva do resíduo de cada herbicida, os dias de espera e um alerta conforme o que a próxima cultura tolera.' },
         etiquetas: { aplicacion: 'Aplicação', siembra: 'Semeadura', limite: 'Limite da bula', espera: 'Dias de espera' },
       },
       {
@@ -66,7 +61,6 @@ const paginas = {
         termino: 'Dose de máxima eficiência econômica',
         definicion: 'Cada quilo de fertilizante acrescenta menos produtividade que o anterior. A dose ótima é onde o último quilo ainda se paga com o grão que acrescenta.',
         lectura: 'Buscar a produtividade máxima quase nunca é negócio: os últimos quilos de fertilizante custam mais do que devolvem.',
-        plataforma: { donde: 'Curvas de resposta', texto: 'Cada dose contra a produtividade que alcançou, por ambiente, com a tendência que mostra onde a resposta se achata.' },
         etiquetas: { dosis: 'Dose', rinde: 'Produtividade', optima: 'Ótima econômica', maximo: 'Máxima' },
       },
       {
@@ -75,7 +69,6 @@ const paginas = {
         termino: 'Balanço hídrico e período crítico',
         definicion: 'A conta diária da água do solo: soma chuva e irrigação e desconta o que a cultura consome. O período crítico são os estádios em que a falta de água mais afeta a produtividade.',
         lectura: 'O mesmo déficit pesa muito mais no período crítico. Aí convém olhar a previsão das próximas duas semanas.',
-        plataforma: { donde: 'Balanço hídrico', texto: 'Um gráfico diário desde a semeadura, com o limiar, as chuvas e o período crítico marcado.' },
         etiquetas: { umbral: 'Limiar', critico: 'Período crítico', hoy: 'Hoje', pronostico: 'Previsão' },
       },
       {
@@ -84,7 +77,6 @@ const paginas = {
         termino: 'Déficit de pressão de vapor',
         definicion: 'O quão seco está o ar: a diferença entre o vapor que poderia ter e o que tem. Alto, exige água da cultura; baixo, favorece os fungos.',
         lectura: 'Um dia isolado fora da faixa a planta aguenta. O que pesa são vários dias seguidos.',
-        plataforma: { donde: 'Balanço hídrico e clima da safra', texto: 'Um indicador em kPa e o estado de cada dia; os dias de DPV alto também chegam pelo WhatsApp.' },
         etiquetas: { alto: 'Ar seco', sano: 'Zona saudável', bajo: 'Risco fúngico', dias: 'Dias' },
       },
       {
@@ -93,7 +85,6 @@ const paginas = {
         termino: 'NDVI',
         definicion: 'Um índice de satélite calculado com a luz vermelha e infravermelha que a cultura reflete. Mais alto, mais biomassa verde e ativa.',
         lectura: 'Serve para comparar: zonas do mesmo talhão ou o mesmo talhão em outra data. As nuvens e sua sombra o enganam.',
-        plataforma: { donde: 'Mapas do talhão', texto: 'A imagem sobre o talhão, em escala de 0 a 1, com o valor de cada ponto ao passar o cursor.' },
         etiquetas: { bajo: 'Baixo', alto: 'Alto', pixel: 'Cada quadro: 10 × 10 m' },
       },
       {
@@ -102,14 +93,12 @@ const paginas = {
         termino: 'Produtividade potencial e lacuna',
         definicion: 'A potencial é o teto que a água da safra impõe. A lacuna é a distância entre esse teto e o que o talhão produz.',
         lectura: 'Uma lacuna grande com água de sobra costuma falar de nutrientes. Se a água é que limita, adubar mais não a fecha.',
-        plataforma: { donde: 'Lacunas de produtividade', texto: 'Produtividade base, adubada, potencial e colhida, por ambiente e lado a lado.' },
         etiquetas: { potencial: 'Potencial', fertilizando: 'Adubando', base: 'Base', cosechado: 'Colhida', brecha: 'Lacuna' },
       },
     ],
     fuentes: {
       titulo: 'De onde vem a informação',
       corto: 'Fontes', // en la barra de secciones
-      propio: 'Como ajustamos',
       propios: [
         { titulo: 'Modelos da equipe agronômica', texto: 'Carryover, coeficientes de cultura e exigências de nutrientes, calibrados a partir das bulas e da experiência de campo.' },
         { titulo: 'Revisões com talhões reais', texto: 'Os cálculos são comparados com dados de campo e ajustados quando não coincidem.' },

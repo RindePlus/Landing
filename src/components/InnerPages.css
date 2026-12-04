@@ -77,9 +77,6 @@
   text-wrap: balance;
 }
 
-/* La R del logo, chica: marca lo que aparece en la plataforma. */
-.rp-logo-r { flex: none; display: block; width: auto; height: 16px; }
-
 /* ---- Fichas: abiertas; el dibujo cambia de lado de una a la otra y
    alternan el gris de la página con una banda blanca (.rp-banda). ---- */
 .rp-ficha {
@@ -130,8 +127,7 @@
   line-height: 1.6;
 }
 
-/* «Cómo se lee» y «En Rinde Plus»: dos notas sin recuadro, con una línea
-   fina arriba; la sección de la plataforma en gris, como texto. */
+/* «Qué tener en cuenta»: una nota sin recuadro, con una línea fina arriba. */
 .rp-ficha__nota {
   padding-top: var(--space-200);
   border-top: 1px solid var(--gh-border);
@@ -154,8 +150,6 @@
   font-weight: 600;
 }
 
-.rp-ficha__seccion { color: var(--gh-fg-muted); font-weight: 400; }
-
 .rp-ficha__visual {
   display: grid;
   place-items: center;
@@ -166,8 +160,8 @@
   box-shadow: var(--gh-shadow-card);
 }
 
-/* La ley del mínimo, para tocar: destacada, el texto arriba y la demo a
-   todo el ancho debajo, sobre el marino. */
+/* La ley de Liebig, para tocar: la demo más ancha que el texto, con el
+   mismo fondo que los dibujos de las otras lecciones. */
 .rp-ficha--demo { align-items: start; }
 
 @media (min-width: 900px) {
@@ -177,8 +171,6 @@
 .rp-ficha--demo .rp-ficha__visual {
   place-items: stretch;
   padding: var(--space-400);
-  outline: 2px solid var(--gh-accent);
-  outline-offset: -2px;
 }
 
 /* De dónde sale la información: cómo lo ajustamos y la bibliografía, sin
@@ -199,6 +191,8 @@
   border-top: 1px solid var(--gh-border);
 }
 
+.rp-ed-fuentes__bloque--propio { padding-top: 0; border-top: 0; }
+
 .rp-ed-fuentes__bloque h3 {
   margin: 0 0 var(--space-200);
   color: var(--gh-fg);
@@ -214,9 +208,7 @@
 
 @media (min-width: 900px) {
   .rp-ed-propio { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-400); }
-  .rp-ed-biblio { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-300) var(--space-400); }
-  .rp-ed-propio li + li,
-  .rp-ed-biblio li + li { padding-top: 0; border-top: 0; }
+  .rp-ed-propio li + li { padding-top: 0; border-top: 0; }
 }
 
 .rp-ed-propio h4 {
@@ -317,7 +309,7 @@
 .dg-barra--techo { fill: none; opacity: 1; stroke: var(--gh-accent); stroke-width: 1.5; stroke-dasharray: 4 3; }
 .dg-hueco { fill: var(--gh-danger); opacity: 0.16; }
 
-/* ---- Demo de la ley del mínimo (LiebigDemo.jsx) ---- */
+/* ---- Demo de la ley de Liebig (LiebigDemo.jsx) ---- */
 .rp-liebig { display: grid; gap: var(--space-200); width: 100%; }
 
 .rp-liebig__cabecera {
@@ -495,5 +487,3 @@
 [data-rp-theme='dark'] .rp-ficha--m-fertilizar .rp-ficha__visual { --ficha-tono: #1f1b10; }
 [data-rp-theme='dark'] .rp-ficha--m-acompanar .rp-ficha__visual { --ficha-tono: #0f1f22; }
 
-/* La ley del mínimo (para tocar) sigue en blanco con su borde azul. */
-.rp-ficha--demo .rp-ficha__visual { background: var(--gh-surface); }

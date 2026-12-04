@@ -9,8 +9,6 @@ import {
   DiagramaNdvi,
   DiagramaBrecha,
 } from './LearnDiagramas';
-import { urlDe } from '../data/imagen';
-import rindeplusR from '../assets/rindeplus-r.webp';
 import { BIBLIOGRAFIA } from '../data/bibliografia';
 import './InnerPages.css';
 
@@ -29,9 +27,6 @@ const DIAGRAMAS = {
   ndvi: DiagramaNdvi,
   brecha: DiagramaBrecha,
 };
-
-// La R del logo, chica, para marcar lo que aparece en la plataforma.
-const LogoR = () => <img className="rp-logo-r" src={urlDe(rindeplusR)} alt="" width="17" height="16" />;
 
 // Apertura: sólo el título, como Herramientas. Los atajos a cada concepto están en la barra
 // de secciones (SubNav).
@@ -55,19 +50,11 @@ const Texto = ({ i }) => {
         <a href={`#${l.id}`}>{l.termino}</a>
       </h2>
       <p className="rp-ficha__definicion">{l.definicion}</p>
-      {/* Dos notas sin recuadro, separadas por líneas finas: cómo se lee
-          el número y dónde se ve en la plataforma. */}
+      {/* Una nota sin recuadro, con una línea fina arriba: qué tener en
+          cuenta al leer el número. */}
       <div className="rp-ficha__nota">
         <p className="rp-ficha__nota-titulo">{t.comoSeLee}</p>
         <p>{l.lectura}</p>
-      </div>
-      <div className="rp-ficha__nota">
-        <p className="rp-ficha__nota-titulo">
-          <LogoR />
-          {t.enPlataforma}
-          <span className="rp-ficha__seccion">· {l.plataforma.donde}</span>
-        </p>
-        <p>{l.plataforma.texto}</p>
       </div>
     </div>
   );
@@ -92,8 +79,8 @@ const Fuentes = ({ banda }) => {
       </header>
 
       <div className="rp-ed-fuentes__grid">
-        <div className="rp-ed-fuentes__bloque rp-reveal">
-          <h3>{t.propio}</h3>
+        {/* El trabajo propio, sin título: el de la sección ya lo dice. */}
+        <div className="rp-ed-fuentes__bloque rp-ed-fuentes__bloque--propio rp-reveal">
           <ul className="rp-ed-propio">
             {t.propios.map((p) => (
               <li key={p.titulo}>

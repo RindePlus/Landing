@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { PiArrowCounterClockwise } from 'react-icons/pi';
 import { conIdioma, useI18n } from '../i18n/I18nContext';
 
-// Ley del mínimo, para tocar: seis nutrientes como barras y el techo que
+// Ley de Liebig, para tocar: seis nutrientes como barras y el techo que
 // pone el agua. El rinde es el más bajo de todos (agua incluida). Tocar una
 // barra la fertiliza (+15, hasta el tope) y se ve cómo pasa a limitar otro
 // nutriente, hasta que limita el agua. Ejemplo con maíz: cada punto de la
