@@ -29,6 +29,18 @@ const LOGOS_IA = [
   { nombre: 'Gemini', svg: geminiSvg },
 ];
 
+// Los logos en fila, con «y más» al final. También en la apertura de /mcp.
+export const LogosIa = ({ aria, mas }) => (
+  <ul className="rp-destacado__logos" aria-label={aria}>
+    {LOGOS_IA.map((l) => (
+      <li key={l.nombre} className={`rp-destacado__logo rp-destacado__logo--${l.nombre.toLowerCase()}`}>
+        <span role="img" aria-label={l.nombre} dangerouslySetInnerHTML={{ __html: l.svg }} />
+      </li>
+    ))}
+    <li className="rp-destacado__logos-mas">{mas}</li>
+  </ul>
+);
+
 const hrefDe = (item, locale) => (item.pagina ? PAGINAS[item.pagina][locale] : item.href);
 
 const DestacadosSection = () => {
@@ -46,14 +58,7 @@ const DestacadosSection = () => {
           <h2 className="rp-destacado__titulo rp-titulo-marca">{principal.titulo}</h2>
           <p className="rp-destacado__bajada">{principal.texto}</p>
           {principal.compatibles && (
-            <ul className="rp-destacado__logos" aria-label={principal.compatibles.aria}>
-              {LOGOS_IA.map((l) => (
-                <li key={l.nombre} className={`rp-destacado__logo rp-destacado__logo--${l.nombre.toLowerCase()}`}>
-                  <span role="img" aria-label={l.nombre} dangerouslySetInnerHTML={{ __html: l.svg }} />
-                </li>
-              ))}
-              <li className="rp-destacado__logos-mas">{principal.compatibles.mas}</li>
-            </ul>
+            <LogosIa aria={principal.compatibles.aria} mas={principal.compatibles.mas} />
           )}
           <a className="rp-destacado__link" href={hrefDe(principal, locale)}>
             {principal.cta}

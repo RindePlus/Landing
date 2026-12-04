@@ -55,16 +55,17 @@ const Texto = ({ i }) => {
         <a href={`#${l.id}`}>{l.termino}</a>
       </h2>
       <p className="rp-ficha__definicion">{l.definicion}</p>
-      <div className="rp-ficha__lectura">
-        <p className="rp-ficha__lectura-titulo">{t.comoSeLee}</p>
+      {/* Dos notas sin recuadro, separadas por líneas finas: cómo se lee
+          el número y dónde se ve en la plataforma. */}
+      <div className="rp-ficha__nota">
+        <p className="rp-ficha__nota-titulo">{t.comoSeLee}</p>
         <p>{l.lectura}</p>
       </div>
-      {/* Cómo se ve en la plataforma: la sección y qué muestra. */}
-      <div className="rp-ficha__plataforma">
-        <p className="rp-ficha__plataforma-titulo">
+      <div className="rp-ficha__nota">
+        <p className="rp-ficha__nota-titulo">
           <LogoR />
           {t.enPlataforma}
-          <span className="rp-ficha__seccion">{l.plataforma.donde}</span>
+          <span className="rp-ficha__seccion">· {l.plataforma.donde}</span>
         </p>
         <p>{l.plataforma.texto}</p>
       </div>
@@ -80,12 +81,12 @@ const Diagrama = ({ i }) => {
 
 // De dónde sale la información: el trabajo propio y la bibliografía de
 // terceros, cada cita con los conceptos que respalda. Al pie, los datos.
-const Fuentes = () => {
+const Fuentes = ({ banda }) => {
   const ed = useI18n().dict.paginas.educacion;
   const t = ed.fuentes;
   const termino = (id) => ed.lecciones.find((l) => l.id === id)?.termino;
   return (
-    <section className="rp-ed-fuentes" id="fuentes" aria-labelledby="fuentes-titulo">
+    <section className={`rp-ed-fuentes ${banda ? 'rp-banda' : ''}`} id="fuentes" aria-labelledby="fuentes-titulo">
       <header className="rp-ed-fuentes__head rp-reveal">
         <h2 className="rp-ab-h2 rp-titulo-marca" id="fuentes-titulo">{t.titulo}</h2>
       </header>
@@ -117,9 +118,13 @@ const Fuentes = () => {
                     </>
                   )}
                 </p>
+                {/* Los conceptos que respalda, como enlaces de texto. */}
                 <p className="rp-ed-biblio__conceptos">
-                  {b.conceptos.map((c) => (
-                    <a key={c} href={`#${c}`}>{termino(c)}</a>
+                  {b.conceptos.map((c, k) => (
+                    <span key={c}>
+                      {k > 0 && ' · '}
+                      <a href={`#${c}`}>{termino(c)}</a>
+                    </span>
                   ))}
                 </p>
               </li>

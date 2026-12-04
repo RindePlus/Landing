@@ -4,7 +4,7 @@
    títulos, Chivo Mono en las cifras, el amarillo sólo en puntos y trazos,
    los colores del mapa de ambientes) con formas propias: no copian el hero
    ni los bloques de la home. Las apariciones usan .rp-reveal y .rp-fade-in
-   de HomePage.css (la vista lo importa con el panel «Hablemos»).
+   de HomePage.css (la vista lo importa).
    ============================================================ */
 
 /* ---- Comunes ---- */
@@ -80,17 +80,24 @@
 /* La R del logo, chica: marca lo que aparece en la plataforma. */
 .rp-logo-r { flex: none; display: block; width: auto; height: 16px; }
 
-/* ---- Fichas: abiertas, separadas por una línea fina; el dibujo cambia
-   de lado de una a la otra. ---- */
-.rp-fichas { padding-bottom: var(--space-800); }
-
+/* ---- Fichas: abiertas; el dibujo cambia de lado de una a la otra y
+   alternan el gris de la página con una banda blanca (.rp-banda). ---- */
 .rp-ficha {
   display: grid;
   gap: var(--space-400);
   align-items: stretch;
   padding: var(--space-700) 0;
-  border-top: 1px solid var(--gh-border);
   scroll-margin-top: var(--alto-header, 80px);
+}
+
+/* La primera, gris como la apertura: una línea fina las separa. */
+.rp-ficha:first-child { border-top: 1px solid var(--gh-border); }
+
+/* Banda blanca de borde a borde con la línea fina arriba, como Recursos y
+   Nosotros en la home: el border-image pinta fuera de la caja sin generar
+   scroll. */
+.rp-banda {
+  border-image: linear-gradient(var(--gh-border) 1px, var(--gh-surface) 1px) fill 0 / 0 / 0 100vw;
 }
 
 @media (min-width: 900px) {
@@ -123,68 +130,31 @@
   line-height: 1.6;
 }
 
-/* «Cómo se lee» y «En Rinde Plus»: dos notas iguales, en el color de las
-   tarjetas. */
-.rp-ficha__lectura {
-  padding: var(--space-200);
-  border: 1px solid var(--gh-border);
-  border-radius: var(--gh-radius-card);
-  background: var(--gh-surface);
+/* «Cómo se lee» y «En Rinde Plus»: dos notas sin recuadro, con una línea
+   fina arriba; la sección de la plataforma en gris, como texto. */
+.rp-ficha__nota {
+  padding-top: var(--space-200);
+  border-top: 1px solid var(--gh-border);
 }
 
-.rp-ficha__lectura p {
+.rp-ficha__nota p {
   margin: 0;
   color: var(--gh-fg-muted);
   font-size: var(--text-sm);
   line-height: var(--leading-sm);
 }
 
-.rp-ficha__lectura .rp-ficha__lectura-titulo {
+.rp-ficha__nota .rp-ficha__nota-titulo {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-75);
+  gap: var(--space-50);
   margin-bottom: var(--space-50);
   color: var(--gh-fg);
   font-weight: 600;
 }
 
-
-/* «En Rinde Plus»: cómo se ve el concepto en la plataforma, en un recuadro
-   como una ventana de la app, con la sección en una píldora. */
-.rp-ficha__plataforma {
-  padding: var(--space-200);
-  border: 1px solid var(--gh-border);
-  border-radius: var(--gh-radius-card);
-  background: var(--gh-surface);
-}
-
-.rp-ficha__plataforma p {
-  margin: 0;
-  color: var(--gh-fg-muted);
-  font-size: var(--text-sm);
-  line-height: var(--leading-sm);
-}
-
-.rp-ficha__plataforma .rp-ficha__plataforma-titulo {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-75);
-  margin-bottom: var(--space-75);
-  color: var(--gh-fg);
-  font-weight: 600;
-}
-
-
-.rp-ficha__seccion {
-  padding: 0 var(--space-75);
-  border-radius: 999px;
-  background: var(--gh-accent-soft);
-  color: var(--gh-accent);
-  font-size: var(--text-xs);
-  line-height: 1.7;
-  font-weight: 600;
-}
+.rp-ficha__seccion { color: var(--gh-fg-muted); font-weight: 400; }
 
 .rp-ficha__visual {
   display: grid;
@@ -211,12 +181,11 @@
   outline-offset: -2px;
 }
 
-/* De dónde sale la información: dos tarjetas a todo el ancho, una debajo
-   de la otra (cómo lo ajustamos y la bibliografía); los datos al pie. En
-   escritorio, el contenido de cada tarjeta va en columnas. */
+/* De dónde sale la información: cómo lo ajustamos y la bibliografía, sin
+   tarjetas, separados por una línea fina; los datos al pie. En escritorio,
+   el contenido va en columnas. */
 .rp-ed-fuentes {
-  padding-top: var(--space-700);
-  border-top: 1px solid var(--gh-border);
+  padding-block: var(--space-700) var(--space-800);
   scroll-margin-top: var(--alto-header, 80px);
 }
 
@@ -226,16 +195,15 @@
 
 
 .rp-ed-fuentes__bloque {
-  padding: var(--space-300);
-  border-radius: var(--space-200);
-  background: var(--gh-surface);
-  box-shadow: var(--gh-shadow-card);
+  padding-top: var(--space-300);
+  border-top: 1px solid var(--gh-border);
 }
 
 .rp-ed-fuentes__bloque h3 {
   margin: 0 0 var(--space-200);
-  font-size: var(--text-xl);
-  line-height: var(--leading-xl);
+  color: var(--gh-fg);
+  font-size: var(--text-lg);
+  line-height: var(--leading-lg);
 }
 
 .rp-ed-propio,
@@ -272,23 +240,14 @@
 .rp-ed-biblio__cita a:hover { text-decoration: underline; }
 
 .rp-ed-biblio__conceptos {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-50);
-  margin: var(--space-75) 0 0;
-}
-
-.rp-ed-biblio__conceptos a {
-  padding: 0 var(--space-75);
-  border-radius: 999px;
-  background: var(--gh-accent-soft);
-  color: var(--gh-accent);
+  margin: var(--space-50) 0 0;
+  color: var(--gh-fg-subtle);
   font-size: var(--text-xs);
-  line-height: 1.7;
-  font-weight: 600;
+  line-height: var(--leading-xs);
 }
 
-.rp-ed-biblio__conceptos a:hover { background: color-mix(in srgb, var(--gh-accent) 18%, var(--gh-surface)); }
+.rp-ed-biblio__conceptos a { color: var(--gh-accent); font-weight: 600; }
+.rp-ed-biblio__conceptos a:hover { text-decoration: underline; }
 
 .rp-ed-fuentes__datos {
   max-width: 52rem;

@@ -1,30 +1,19 @@
-import {
-  PiCaretRight,
-  PiCheckBold,
-  PiCopy,
-  PiEye,
-  PiCaretDown,
-  PiPencilSimple,
-  PiPlayCircle,
-} from 'react-icons/pi';
+import { PiCaretDown, PiCaretRight, PiCheckBold, PiCopy, PiPlayCircle } from 'react-icons/pi';
 import { conIdioma, useI18n } from '../i18n/I18nContext';
 import { HERRAMIENTAS_PATH, IA_PATH, NOVEDADES_PATH } from '../i18n/config';
-import { urlDe } from '../data/imagen';
-import rindeplusR from '../assets/rindeplus-r.webp';
+import { LOGIN_URL } from '../data/links';
 import { ChatIa } from './ChatIa';
+import { LogosIa } from './Destacados';
 import { AguaUtil, AnalisisSuelo, AvisoWhatsApp, Fertilizacion, MapaNdvi } from './PlataformaUI';
 import './Destacados.css';
 import './InnerPages.css';
+import './Recursos.css';
 import './ProductoPages.css';
 
-// Páginas de Producto y Recursos: Rinde Plus en tu IA, Herramientas, Uso de
-// la plataforma y Novedades. Estáticas (se renderizan al compilar, sin JS);
-// cada vista de src/views las arma con su barra de secciones (SubNav) y el
-// panel «Hablemos de tus lotes». Los textos están en
+// Páginas de Producto: Conector MCP (/mcp), Herramientas (/tools) y
+// Novedades. Estáticas (se renderizan al compilar, sin JS); cada vista de
+// src/views las arma con su barra de secciones (SubNav). Los textos están en
 // src/i18n/locales/producto.{es,en,pt}.js.
-
-// La R del logo, chica: lo que la IA consulta en Rinde Plus.
-const LogoR = () => <img className="rp-logo-r" src={urlDe(rindeplusR)} alt="" width="17" height="16" />;
 
 const PAGINAS = { ia: IA_PATH, herramientas: HERRAMIENTAS_PATH, novedades: NOVEDADES_PATH };
 
@@ -60,115 +49,83 @@ const IaSection = () => {
   const t = dict.paginas.ia;
   return (
     <>
+      {/* Apertura: qué es en una línea y las IA con sus logos, como el
+          destacado de la home. */}
       <Apertura t={t} visual={<ChatIa />}>
-        {/* Un solo enlace, como «Ver la plataforma» en el hero de la home:
-            el contacto ya está en «Hablemos de tus lotes», al final. */}
+        <LogosIa aria={t.compatibles.aria} mas={t.compatibles.mas} />
         <a className="rp-home__hero-link" href="#conectar">
           {t.ctaConectar}
           <PiCaretDown aria-hidden="true" />
         </a>
       </Apertura>
 
-      <section className="rp-pr-bloque rp-pr-que rp-reveal" id="que" aria-labelledby="que-titulo">
-        <h2 className="rp-ab-h2 rp-titulo-marca" id="que-titulo">{t.que.titulo}</h2>
-        <div className="rp-pr-que__texto">
-          {t.que.parrafos.map((p) => <p key={p}>{p}</p>)}
-          <p className="rp-pr-que__clientes">
-            <span>{t.que.clientes}</span>
-            {t.conectar.clientes.map((c) => (
-              <span key={c.nombre} className="rp-pr-chip">{c.nombre}</span>
-            ))}
-            <span className="rp-pr-chip rp-pr-chip--mas">{t.conectar.mas.chip}</span>
-          </p>
-        </div>
-      </section>
-
-      <section className="rp-pr-bloque" id="ejemplos" aria-labelledby="ejemplos-titulo">
-        <Encabezado id="ejemplos-titulo" titulo={t.ejemplos.titulo} bajada={t.ejemplos.bajada} />
-        {/* Las preguntas en tarjetas iguales, todas del azul suave de la marca, la pregunta como la escribiría quien usa la IA y, abajo, lo
-            que la IA consulta en Rinde Plus. */}
-        <ul className="rp-pr-ejemplos rp-reveal-hijos">
-          {t.ejemplos.items.map((e, i) => (
-            <li key={e.pregunta} className="rp-pr-ejemplo rp-pr-tono--azul" style={{ '--i': i }}>
-              <p className="rp-pr-ejemplo__pregunta">{e.pregunta}</p>
-              <p className="rp-pr-ejemplo__usa">
-                <LogoR />
-                {e.usa}
-              </p>
-            </li>
+      {/* Las preguntas una debajo de la otra, separadas por líneas finas. */}
+      <section className="rp-pr-bloque rp-pr-bloque--banda" id="ejemplos" aria-labelledby="ejemplos-titulo">
+        <Encabezado id="ejemplos-titulo" titulo={t.ejemplos.titulo} />
+        <ul className="rp-pr-preguntas rp-reveal">
+          {t.ejemplos.items.map((pregunta) => (
+            <li key={pregunta}>{pregunta}</li>
           ))}
         </ul>
       </section>
 
+      {/* Consultar y cargar: dos columnas sobrias, sin cajas ni íconos. */}
       <section className="rp-pr-bloque" id="puede" aria-labelledby="puede-titulo">
         <Encabezado id="puede-titulo" titulo={t.puede.titulo} />
-        {/* Lo más importante de la página: dos bloques grandes y teñidos,
-            con letra más grande. */}
-        <div className="rp-pr-puede">
-          {[t.puede.consultar, t.puede.cargar].map((d, i) => {
-            const Icono = i === 0 ? PiEye : PiPencilSimple;
-            return (
-              <article key={d.titulo} className={`rp-pr-puede__bloque rp-pr-tono--azul rp-reveal`}>
-                <h3 className="rp-pr-puede__titulo">
-                  <Icono aria-hidden="true" />
-                  {d.titulo}
-                </h3>
-                <p className="rp-pr-puede__nota">{d.texto}</p>
-                <ul className="rp-pr-puede__lista">
-                  {d.items.map((item) => (
-                    <li key={item}>
-                      <PiCheckBold aria-hidden="true" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            );
-          })}
+        <div className="rp-pr-puede rp-reveal">
+          {[t.puede.consultar, t.puede.cargar].map((d) => (
+            <div key={d.titulo} className="rp-pr-puede__col">
+              <h3 className="rp-pr-puede__titulo">{d.titulo}</h3>
+              <p className="rp-pr-puede__nota">{d.texto}</p>
+              <ul className="rp-pr-puede__lista">
+                {d.items.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+            </div>
+          ))}
         </div>
       </section>
 
-      <section className="rp-pr-bloque" id="conectar" aria-labelledby="conectar-titulo">
-        <Encabezado id="conectar-titulo" titulo={t.conectar.titulo} bajada={t.conectar.bajada} />
-        <div className="rp-pr-conectar">
-          <ol className="rp-pr-pasos rp-pr-pasos--3">
-            {t.conectar.pasos.map((p, i) => (
-              <li key={p.titulo} className="rp-pr-paso rp-reveal">
-                <span className="rp-pr-paso__num">{num(i)}</span>
-                <h3 className="rp-pr-paso__titulo">{p.titulo}</h3>
-                <p className="rp-pr-paso__texto">{p.texto}</p>
-                {i === 0 && (
-                  // El botón copia la dirección: lo maneja el script de
-                  // IaView.astro (data-copiar), sin isla de React.
-                  <div className="rp-pr-url">
-                    <code>{t.conectar.url}</code>
-                    <button type="button" className="rp-pr-url__copiar" data-copiar={t.conectar.url} data-copiado={t.conectar.copiado}>
-                      <PiCopy aria-hidden="true" />
-                      <span>{t.conectar.copiar}</span>
-                    </button>
-                  </div>
-                )}
-              </li>
-            ))}
-          </ol>
-          <div className="rp-pr-clientes rp-reveal">
-            {t.conectar.clientes.map((c) => (
-              <div key={c.nombre} className="rp-pr-cliente">
-                <h3 className="rp-pr-cliente__nombre">{c.nombre}</h3>
-                <p className="rp-pr-cliente__texto">{c.texto}</p>
-              </div>
-            ))}
-            <p className="rp-pr-clientes__nota">
-              <PiPlayCircle aria-hidden="true" />
-              {t.conectar.tutoriales}
-            </p>
+      {/* Los pasos en la grilla de líneas de «Uso de la plataforma» (home)
+          y, debajo, el renglón de los tutoriales. */}
+      <section className="rp-pr-bloque rp-pr-bloque--banda" id="conectar" aria-labelledby="conectar-titulo">
+        <Encabezado id="conectar-titulo" titulo={t.conectar.titulo} />
+        <ol className="rp-recursos__pasos rp-reveal">
+          {t.conectar.pasos.map((p, i) => (
+            <li key={p.titulo} className="rp-recursos__paso">
+              <span className="rp-recursos__num" aria-hidden="true">{num(i)}</span>
+              <h3 className="rp-recursos__paso-titulo">{p.titulo}</h3>
+              <p className="rp-recursos__paso-texto">{p.texto}</p>
+              {i === 0 && (
+                // El botón copia la dirección: lo maneja el script de
+                // ProductoView.astro (data-copiar), sin isla de React.
+                <div className="rp-pr-url">
+                  <code>{t.conectar.url}</code>
+                  <button type="button" className="rp-pr-url__copiar" data-copiar={t.conectar.url} data-copiado={t.conectar.copiado}>
+                    {/* Al copiar, el ícono pasa a un tilde (data-estado). */}
+                    <PiCopy className="rp-pr-url__ico" aria-hidden="true" />
+                    <PiCheckBold className="rp-pr-url__ico rp-pr-url__ico--ok" aria-hidden="true" />
+                    <span>{t.conectar.copiar}</span>
+                  </button>
+                </div>
+              )}
+            </li>
+          ))}
+        </ol>
+        <div className="rp-recursos__tutoriales rp-reveal">
+          <PiPlayCircle className="rp-recursos__icono" aria-hidden="true" />
+          <div>
+            <h3 className="rp-recursos__tut-titulo">{t.conectar.tutoriales.titulo}</h3>
+            <p className="rp-recursos__tut-texto">{t.conectar.tutoriales.texto}</p>
           </div>
+          <a className="rp-recursos__mas" href={LOGIN_URL}>
+            {t.conectar.tutoriales.ingresar}
+            <PiCaretRight aria-hidden="true" />
+          </a>
         </div>
       </section>
 
       <section className="rp-pr-bloque" id="seguridad" aria-labelledby="seguridad-titulo">
         <Encabezado id="seguridad-titulo" titulo={t.seguridad.titulo} />
-        {/* Renglón por renglón, como «Nuestros compromisos» en Nosotros. */}
         <ul className="rp-pr-filas rp-reveal">
           {t.seguridad.items.map((s) => (
             <li key={s.titulo}>

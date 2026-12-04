@@ -1,5 +1,5 @@
-// Textos de las páginas de Producto y Recursos (español): Rinde Plus en tu
-// IA, Herramientas, Uso de la plataforma y Novedades. Mismas reglas que
+// Textos de las páginas de Producto y Recursos (español): Conector MCP
+// (/mcp), Herramientas (/tools), Uso de la plataforma y Novedades. Mismas reglas que
 // es.jsx: tono neutro, sin segunda persona, sólo lo que la plataforma hace
 // hoy. Los datos salen del repo RindePlus: el conector MCP de asistente/
 // (README, «MCP externo»), las secciones del lote de
@@ -15,31 +15,22 @@ const producto = {
     },
     titulo: 'Tus lotes, en la conversación con tu IA',
     lead:
-      'Claude, ChatGPT, Gemini y cualquier IA compatible consultan los datos de cada lote y, con permiso, cargan lo que pasa en el campo. Con la misma cuenta de Rinde Plus.',
+      'Con el conector MCP, la IA de todos los días consulta los datos de cada lote y, con permiso, carga lo que pasa en el campo.',
+    compatibles: { aria: 'Funciona con', mas: 'y más' },
     ctaConectar: 'Cómo conectarla',
     secciones: {
-      que: 'Qué es',
       ejemplos: 'Ejemplos',
       puede: 'Qué puede hacer',
       conectar: 'Cómo conectarla',
       seguridad: 'Seguridad',
     },
-    que: {
-      titulo: 'Un conector, la IA de siempre',
-      parrafos: [
-        'MCP (Model Context Protocol) es el estándar abierto con el que una IA se conecta con otras herramientas. El conector de Rinde Plus es una dirección que se agrega una vez: desde ahí la IA responde con los datos del campo propio, no con promedios de internet.',
-      ],
-      clientes: 'Funciona con:',
-    },
     ejemplos: {
       titulo: 'Preguntas que ya se pueden hacer',
       items: [
-        { pregunta: '¿Qué lotes tienen alertas críticas hoy?', usa: 'Alertas' },
-        { pregunta: '¿Cuánto llovió en el Lote 14 en los últimos 15 días y qué dice el pronóstico?', usa: 'Clima' },
-        { pregunta: 'Un resumen de las campañas de soja de La Esperanza, para mandarle al productor.', usa: 'Lotes y campañas' },
-        { pregunta: '¿Puedo sembrar maíz en el Lote 9 con el herbicida que se aplicó en junio?', usa: 'Carry-over' },
-        { pregunta: 'Cargar 23 mm de lluvia de ayer en los lotes del campo Santa Rosa.', usa: 'Carga de lluvia' },
-        { pregunta: 'Con este informe del laboratorio, cargar el análisis de suelo del Lote 3.', usa: 'Análisis de suelo' },
+        '¿Qué lotes tienen alertas críticas hoy?',
+        '¿Cuánto llovió en el Lote 14 esta quincena y qué dice el pronóstico?',
+        '¿Puedo sembrar maíz en el Lote 9 con el herbicida que se aplicó en junio?',
+        'Cargar 23 mm de lluvia de ayer en los lotes de Santa Rosa.',
       ],
     },
     puede: {
@@ -69,7 +60,6 @@ const producto = {
     },
     conectar: {
       titulo: 'Cómo conectarla',
-      bajada: 'Una sola vez, con cualquier plan activo.',
       url: 'https://mcp.rindeplus.com',
       copiar: 'Copiar',
       copiado: 'Copiada',
@@ -78,14 +68,7 @@ const producto = {
         { titulo: 'Agregarla como conector', texto: 'En la configuración de la IA, como conector personalizado o servidor MCP remoto.' },
         { titulo: 'Ingresar con Rinde Plus', texto: 'Y elegir si la IA solo consulta o también carga datos.' },
       ],
-      clientes: [
-        { nombre: 'Claude', texto: 'En claude.ai o Claude Desktop: Configuración → Conectores → Agregar conector personalizado.' },
-        { nombre: 'ChatGPT', texto: 'Con el modo desarrollador activado: Configuración → Aplicaciones y conectores → Crear.' },
-        { nombre: 'Gemini', texto: 'En Gemini Enterprise o Gemini CLI, como servidor MCP remoto.' },
-      ],
-      // No son las únicas: MCP es un estándar abierto (chip en «Qué es»).
-      mas: { chip: 'y muchas más' },
-      tutoriales: 'En Tutoriales, dentro de la plataforma, hay un video paso a paso para cada una.',
+      tutoriales: { titulo: 'Tutoriales', texto: 'Cada IA se configura distinto: dentro de la plataforma hay un video paso a paso para Claude, ChatGPT y Gemini.', ingresar: 'Ingresar para verlos' },
     },
     seguridad: {
       titulo: 'Seguridad',
@@ -109,49 +92,49 @@ const producto = {
         id: 'clima-agua',
         titulo: 'Clima y agua',
         items: [
-          { icono: 'clima', titulo: 'Clima de la campaña', texto: 'Lluvia, temperatura y humedad en la ubicación del lote, con el pronóstico de los próximos días.' },
-          { icono: 'agua', titulo: 'Balance hídrico', texto: 'El agua útil del perfil, día por día y por ambiente, con el origen de cada valor.' },
-          { icono: 'riego', titulo: 'Riego', texto: 'Cuánta agua hace falta para llegar al rinde objetivo, y el registro de cada riego.' },
-          { icono: 'calor', titulo: 'Déficit de presión de vapor', texto: 'El DPV, con un rango propio para cada etapa del cultivo.' },
+          { icono: 'clima', titulo: 'Clima de la campaña', texto: 'Lluvia, temperatura, humedad y pronóstico en el lote.' },
+          { icono: 'agua', titulo: 'Balance hídrico', texto: 'El agua útil del perfil, día por día y por ambiente.' },
+          { icono: 'riego', titulo: 'Riego', texto: 'Cuánta agua falta para el rinde objetivo, y cada riego registrado.' },
+          { icono: 'calor', titulo: 'Déficit de presión de vapor', texto: 'Con un rango propio para cada etapa del cultivo.' },
         ],
       },
       {
         id: 'suelo',
         titulo: 'Suelo',
         items: [
-          { icono: 'suelo', titulo: 'Análisis de suelo', texto: 'Química, textura, agua útil, compactación y densidad, interpretados con los rangos del método del laboratorio.' },
-          { icono: 'laboratorio', titulo: 'Laboratorios conectados', texto: 'El laboratorio carga sus análisis directo en la planilla de la cuenta, con registro de cada cambio.' },
+          { icono: 'suelo', titulo: 'Análisis de suelo', texto: 'Química, textura, agua útil y compactación, con los rangos del laboratorio.' },
+          { icono: 'laboratorio', titulo: 'Laboratorios conectados', texto: 'El laboratorio carga sus análisis directo en la cuenta.' },
           { icono: 'enmienda', titulo: 'Enmiendas', texto: 'Qué corregir en el suelo y cuánto, por ambiente.' },
-          { icono: 'herbicida', titulo: 'Carry-over de herbicidas', texto: 'Qué cultivo se puede sembrar después de cada aplicación, por zona y principio activo.' },
+          { icono: 'herbicida', titulo: 'Carry-over de herbicidas', texto: 'Qué se puede sembrar después de cada aplicación.' },
         ],
       },
       {
         id: 'cultivo',
         titulo: 'Cultivo y sanidad',
         items: [
-          { icono: 'ambientes', titulo: 'Ambientes y ensayos', texto: 'El lote dividido en ambientes, con las franjas de ensayo de cada productor.' },
-          { icono: 'satelite', titulo: 'Mapas e imágenes', texto: 'Índices satelitales Sentinel-2 y los mapas del lote en una misma vista.' },
-          { icono: 'monitoreo', titulo: 'Monitoreo', texto: 'Visitas de campo con su ubicación; las del monitoreador quedan para revisar.' },
-          { icono: 'vigia', titulo: 'Estrés del cultivo', texto: 'Un índice de estrés para decidir cuándo conviene un bioinsumo.' },
+          { icono: 'ambientes', titulo: 'Ambientes y ensayos', texto: 'El lote en ambientes, con las franjas de ensayo.' },
+          { icono: 'satelite', titulo: 'Mapas e imágenes', texto: 'Índices Sentinel-2 y los mapas del lote en una vista.' },
+          { icono: 'monitoreo', titulo: 'Monitoreo', texto: 'Visitas de campo con su ubicación, y su revisión.' },
+          { icono: 'vigia', titulo: 'Estrés del cultivo', texto: 'Cuándo conviene aplicar un bioinsumo.' },
         ],
       },
       {
         id: 'nutricion-margen',
         titulo: 'Nutrición y margen',
         items: [
-          { icono: 'dosis', titulo: 'Fertilización', texto: 'La dosis óptima económica por ambiente, con los precios del lote.' },
-          { icono: 'curva', titulo: 'Curvas de respuesta', texto: 'Cuánto rinde cada kilo de nutriente, con los ensayos del propio campo.' },
-          { icono: 'brecha', titulo: 'Brechas de rendimiento', texto: 'Rinde base, potencial, fertilizando y cosechado: dónde se perdió rinde.' },
-          { icono: 'margen', titulo: 'Análisis económico', texto: 'El margen del lote y de cada ambiente antes de decidir.' },
+          { icono: 'dosis', titulo: 'Fertilización', texto: 'La dosis óptima económica por ambiente.' },
+          { icono: 'curva', titulo: 'Curvas de respuesta', texto: 'Cuánto rinde cada kilo de nutriente en el propio campo.' },
+          { icono: 'brecha', titulo: 'Brechas de rendimiento', texto: 'Base, potencial, fertilizando y cosechado: dónde se perdió rinde.' },
+          { icono: 'margen', titulo: 'Análisis económico', texto: 'El margen del lote y de cada ambiente.' },
         ],
       },
       {
         id: 'avisos',
         titulo: 'Avisos e informes',
         items: [
-          { icono: 'alerta', titulo: 'Alertas', texto: 'Hídricas, de calor, de enfermedades y de fitotoxicidad, con su severidad y las zonas del lote.' },
-          { icono: 'whatsapp', titulo: 'Asistente por WhatsApp', texto: 'Un aviso diario que se puede responder, y la carga de lluvias, riegos y monitoreos desde el chat.' },
-          { icono: 'informe', titulo: 'Informes en PDF', texto: 'Del lote, de fertilización, hídrico y de sanidad, listos para compartir.' },
+          { icono: 'alerta', titulo: 'Alertas', texto: 'Hídricas, de calor, de enfermedades y de fitotoxicidad, por zona.' },
+          { icono: 'whatsapp', titulo: 'Asistente por WhatsApp', texto: 'Un aviso diario para responder y cargar datos desde el chat.' },
+          { icono: 'informe', titulo: 'Informes en PDF', texto: 'Del lote, de fertilización, hídrico y de sanidad.' },
           { icono: 'ia', titulo: 'Conector MCP', texto: 'Los mismos datos en Claude, ChatGPT, Gemini y otras IA.', pagina: 'ia' },
         ],
       },

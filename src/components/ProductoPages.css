@@ -76,6 +76,16 @@
 .rp-pr-bloque { padding-block: var(--space-700); }
 .rp-pr-bloque + .rp-pr-bloque { border-top: 1px solid var(--gh-border-muted); }
 
+/* Banda blanca de borde a borde (como Recursos y Nosotros en la home), con
+   la línea fina arriba: alterna con el gris de la página. El border-image
+   pinta fuera de la caja sin generar scroll. Al lado de una banda, la
+   línea entre bloques sobra. */
+.rp-pr-bloque--banda {
+  border-image: linear-gradient(var(--gh-border) 1px, var(--gh-surface) 1px) fill 0 / 0 / 0 100vw;
+}
+.rp-pr-bloque--banda + .rp-pr-bloque,
+.rp-pr-bloque + .rp-pr-bloque--banda { border-top: 0; }
+
 .rp-pr-encabezado { margin-bottom: var(--space-500); }
 
 /* ---- Tarjetas ---- */
@@ -151,67 +161,29 @@
 
 .rp-pr-lista svg { width: 16px; height: 16px; margin-top: 4px; color: var(--gh-accent); }
 
-.rp-pr-chip {
-  display: inline-flex;
-  align-items: center;
-  height: 28px;
-  padding: 0 var(--space-100);
-  border: 1px solid var(--gh-border);
-  border-radius: 999px;
-  background: var(--gh-surface);
-  color: var(--gh-fg);
-  font-size: var(--text-sm);
-  font-weight: 600;
+/* ---- IA: apertura ----
+   Los logos de las IA (LogosIa, de Destacados) y debajo el enlace a los
+   pasos, uno sobre el otro. */
+.rp-pr-apertura--visual .rp-pr-apertura__ctas {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-300);
+  margin-top: var(--space-300);
 }
 
-/* ---- IA: qué es ---- */
-.rp-pr-que {
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: var(--space-600);
-}
-
-.rp-pr-que__texto { display: grid; gap: var(--space-200); }
-
-.rp-pr-que__texto p {
-  margin: 0;
-  color: var(--gh-fg-muted);
-  font-size: var(--text-lg);
-  line-height: var(--leading-lg);
-}
-
-.rp-pr-que__texto .rp-pr-que__clientes {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-75);
-  font-size: var(--text-sm);
-}
-
-/* ---- IA: ejemplos ----
-   Tarjetas iguales y teñidas, a lo mosaico: la pregunta grande arriba y,
-   abajo, chico, lo que la IA consulta en Rinde Plus. */
-.rp-pr-ejemplos {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-200);
+/* ---- IA: preguntas ----
+   Una debajo de la otra, separadas por líneas finas: sin tarjetas ni
+   rótulos. */
+.rp-pr-preguntas {
   margin: 0;
   padding: 0;
   list-style: none;
+  border-top: 1px solid var(--gh-border);
 }
 
-.rp-pr-ejemplo {
-  display: grid;
-  grid-template-rows: 1fr auto;
-  gap: var(--space-300);
-  min-height: 11rem;
-  padding: var(--space-300);
-  border-radius: calc(var(--gh-radius-card) + 8px);
-  background: var(--tono-bg);
-}
-
-.rp-pr-ejemplo__pregunta {
-  margin: 0;
+.rp-pr-preguntas li {
+  padding: var(--space-200) 0;
+  border-bottom: 1px solid var(--gh-border);
   color: var(--gh-fg);
   font-size: var(--text-xl);
   line-height: var(--leading-xl);
@@ -219,38 +191,21 @@
   text-wrap: pretty;
 }
 
-.rp-pr-ejemplo__usa {
-  display: inline-flex;
-  align-items: center;
-  justify-self: start;
-  gap: var(--space-75);
-  margin: 0;
-  padding: 4px var(--space-100);
-  border-radius: 999px;
-  background: var(--gh-surface);
-  color: var(--gh-fg-muted);
-  font-size: var(--text-sm);
-  line-height: var(--leading-sm);
-}
-
-.rp-pr-ejemplo__usa .rp-logo-r { height: 13px; }
-
-@media (max-width: 1000px) { .rp-pr-ejemplos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 640px) { .rp-pr-ejemplos { grid-template-columns: 1fr; } .rp-pr-ejemplo { min-height: 0; } }
-
 /* ---- IA: seguridad ----
-   Renglón por renglón dentro de una tarjeta, como «Nuestros compromisos». */
+   Renglón por renglón, sólo con las líneas finas entre ellos. */
 .rp-pr-filas {
   margin: 0;
-  padding: var(--space-75) var(--space-400);
-  border: 1px solid var(--gh-border);
-  border-radius: var(--gh-radius-card);
-  background: var(--gh-surface);
+  padding: 0;
   list-style: none;
+  border-top: 1px solid var(--gh-border);
 }
 
-.rp-pr-filas li { display: grid; gap: var(--space-50); padding: var(--space-300) 0; }
-.rp-pr-filas li + li { border-top: 1px solid var(--gh-border-muted); }
+.rp-pr-filas li {
+  display: grid;
+  gap: var(--space-50);
+  padding: var(--space-300) 0;
+  border-bottom: 1px solid var(--gh-border);
+}
 
 @media (min-width: 900px) {
   .rp-pr-filas li {
@@ -262,9 +217,10 @@
 
 .rp-pr-filas h3 {
   margin: 0;
-  font-size: var(--text-xl);
-  line-height: var(--leading-xl);
-  letter-spacing: -0.015em;
+  color: var(--gh-fg);
+  font-size: var(--text-lg);
+  line-height: var(--leading-lg);
+  font-weight: 600;
 }
 
 .rp-pr-filas p {
@@ -276,100 +232,42 @@
 }
 
 /* ---- IA: qué puede hacer ----
-   Lo más importante de la página: dos bloques grandes y teñidos. */
+   Dos columnas sobrias: un título chico, la condición y la lista con
+   líneas finas, sin cajas ni íconos. */
 .rp-pr-puede {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-200);
-}
-
-.rp-pr-puede__bloque {
-  display: grid;
-  align-content: start;
-  gap: var(--space-100);
-  padding: clamp(28px, 3.5vw, 48px);
-  border-radius: calc(var(--gh-radius-card) + 12px);
-  background: var(--tono-bg);
+  gap: var(--space-600);
 }
 
 .rp-pr-puede__titulo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
   margin: 0;
-  font-size: var(--text-3xl);
-  line-height: var(--leading-3xl);
-  letter-spacing: -0.03em;
+  color: var(--gh-fg);
+  font-size: var(--text-lg);
+  line-height: var(--leading-lg);
+  font-weight: 600;
 }
-
-.rp-pr-puede__titulo svg { flex-shrink: 0; width: 30px; height: 30px; color: var(--gh-accent); }
 
 .rp-pr-puede__nota {
-  margin: 0 0 var(--space-200);
+  margin: 2px 0 var(--space-200);
   color: var(--gh-fg-muted);
-  font-size: var(--text-base);
-  line-height: var(--leading-base);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
 }
 
-.rp-pr-puede__lista { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.rp-pr-puede__lista { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--gh-border); }
 
 .rp-pr-puede__lista li {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: var(--space-100);
-  padding: 12px var(--space-200);
-  border-radius: var(--gh-radius-card);
-  background: var(--gh-surface);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--gh-border);
   color: var(--gh-fg);
-  font-size: var(--text-lg);
-  line-height: var(--leading-lg);
-}
-
-.rp-pr-puede__lista svg { width: 18px; height: 18px; margin-top: 0.3em; color: var(--gh-accent); }
-
-/* ---- Pasos numerados (IA: conectar) ---- */
-.rp-pr-pasos {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-200);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.rp-pr-paso {
-  display: grid;
-  align-content: start;
-  justify-items: start;
-  gap: var(--space-75);
-  padding: var(--space-300);
-  border: 1px solid var(--gh-border);
-  border-radius: var(--gh-radius-card);
-  background: var(--gh-surface);
-}
-
-.rp-pr-paso__num {
-  color: var(--gh-accent);
-  font-family: var(--font-data);
-  font-size: var(--text-sm);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-}
-
-.rp-pr-paso__titulo {
-  margin: 0;
-  color: var(--gh-fg);
-  font-size: var(--text-lg);
-  line-height: var(--leading-lg);
-}
-
-.rp-pr-paso__texto {
-  margin: 0;
-  color: var(--gh-fg-muted);
   font-size: var(--text-base);
   line-height: var(--leading-base);
 }
 
+/* ---- IA: conectar ----
+   Los pasos usan la grilla de Recursos.css; acá, la dirección para copiar
+   dentro del primero. */
 .rp-pr-url {
   display: flex;
   align-items: center;
@@ -411,53 +309,17 @@
 
 .rp-pr-url__copiar:hover { background: #1749b0; }
 .rp-pr-url__copiar svg { width: 16px; height: 16px; }
+.rp-pr-url__ico--ok,
+.rp-pr-url__copiar[data-estado='copiado'] .rp-pr-url__ico:not(.rp-pr-url__ico--ok) { display: none; }
+.rp-pr-url__copiar[data-estado='copiado'] .rp-pr-url__ico--ok { display: block; }
 
-.rp-pr-conectar { display: grid; gap: var(--space-200); }
-
-.rp-pr-clientes {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-300);
-  padding: var(--space-300);
-  border-radius: var(--gh-radius-card);
-  background: var(--gh-surface-2);
+@media (max-width: 640px) {
+  .rp-pr-preguntas li { font-size: var(--text-lg); line-height: var(--leading-lg); }
+  .rp-pr-puede { grid-template-columns: 1fr; gap: var(--space-500); }
+  #conectar .rp-recursos__tutoriales .rp-recursos__mas { grid-column: 2; }
+  /* En celular el paso tiene dos columnas (número y texto): la dirección va con el texto. */
+  .rp-recursos__paso .rp-pr-url { grid-column: 2; }
 }
-
-.rp-pr-cliente__nombre {
-  margin: 0 0 var(--space-50);
-  color: var(--gh-fg);
-  font-size: var(--text-base);
-  line-height: var(--leading-base);
-}
-
-.rp-pr-cliente__texto {
-  margin: 0;
-  color: var(--gh-fg-muted);
-  font-size: var(--text-sm);
-  line-height: var(--leading-sm);
-}
-
-.rp-pr-chip--mas {
-  border-style: dashed;
-  background: transparent;
-  color: var(--gh-fg-muted);
-  font-weight: 500;
-}
-
-.rp-pr-clientes__nota {
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-  gap: var(--space-75);
-  margin: 0;
-  padding-top: var(--space-200);
-  border-top: 1px solid var(--gh-border);
-  color: var(--gh-fg-muted);
-  font-size: var(--text-sm);
-  line-height: var(--leading-sm);
-}
-
-.rp-pr-clientes__nota svg { flex-shrink: 0; width: 18px; height: 18px; color: var(--gh-accent); }
 
 /* ---- Herramientas ----
    Cada grupo es un bloque apenas teñido (los tonos del mosaico de la
@@ -627,17 +489,8 @@
 /* ---- Angostas ---- */
 @media (max-width: 900px) {
   .rp-pr-bloque { padding-block: var(--space-500); }
-  .rp-pr-que,
-  .rp-pr-puede,
-  .rp-pr-pasos,
-  .rp-pr-clientes,
-  .rp-pr-que { gap: var(--space-200); }
   .rp-pr-tarjeta--grande { padding: var(--space-300); }
   .rp-pr-novedad { grid-template-columns: 1fr; gap: var(--space-75); }
-}
-
-@media (min-width: 901px) and (max-width: 1100px) {
-  .rp-pr-pasos:not(.rp-pr-pasos--3) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* La apertura con el aviso de WhatsApp al costado: más angosto. */
