@@ -65,6 +65,36 @@
 
 .rp-equipo__pestanas[hidden] { display: none; }
 
+/* Con el script (data-indicador), el azul suave es una sola píldora que se
+   desliza hasta la pestaña elegida, al mismo ritmo que los grupos de
+   abajo. El script le pasa la posición y el ancho de la pestaña
+   (--pestana-x, --pestana-w). */
+.rp-equipo__pestanas { position: relative; isolation: isolate; }
+
+.rp-equipo__pestanas[data-indicador]::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset-block: 4px;
+  left: 0;
+  width: var(--pestana-w);
+  border-radius: 999px;
+  background: var(--gh-accent-soft);
+  transform: translateX(var(--pestana-x));
+}
+
+.rp-equipo__pestanas[data-indicador='listo']::before {
+  transition:
+    transform 650ms var(--ease-fluid),
+    width 650ms var(--ease-fluid);
+}
+
+.rp-equipo__pestanas[data-indicador] .rp-equipo__pestana[aria-selected='true'] { background: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rp-equipo__pestanas[data-indicador='listo']::before { transition: none; }
+}
+
 .rp-equipo__pestana {
   height: 36px;
   padding: 0 var(--space-200);
@@ -94,31 +124,41 @@
 
 /* Sin JS se ven los dos grupos, uno debajo del otro. Con las pestañas
    armadas (data-pestanas="on") ocupan el mismo lugar: la sección mide lo
-   del grupo más alto y no cambia de alto al pasar de uno al otro. El
-   elegido aparece con un fundido corto; el otro queda invisible e inerte. */
+   del grupo más alto y no cambia de alto al pasar de uno al otro. El que
+   no está elegido queda invisible e inerte.
+   Al cambiar de pestaña los dos grupos se deslizan de costado, juntos,
+   como una cinta (el script de HomeView): el que sigue entra por la
+   derecha y el anterior, por la izquierda. La caja se estira hasta los
+   márgenes de la página y recorta ahí (sólo de costado); mientras se
+   deslizan (data-deslizando), las tarjetas se esfuman en ese margen en
+   lugar de cortarse en seco. */
 .rp-equipo__panel + .rp-equipo__panel { margin-top: var(--space-500); }
 
-.rp-equipo[data-pestanas='on'] .rp-equipo__paneles { display: grid; }
+.rp-equipo[data-pestanas='on'] .rp-equipo__paneles {
+  display: grid;
+  margin-inline: calc(-1 * var(--page-gutter));
+  padding-inline: var(--page-gutter);
+  overflow-x: clip;
+}
+
+.rp-equipo[data-deslizando] .rp-equipo__paneles {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--page-gutter),
+    #000 calc(100% - var(--page-gutter)),
+    transparent
+  );
+}
 
 .rp-equipo[data-pestanas='on'] .rp-equipo__panel {
   grid-area: 1 / 1;
   margin: 0;
-  transition:
-    opacity var(--dur-base) var(--ease-fluid),
-    visibility 0s linear var(--dur-base);
 }
 
 .rp-equipo[data-pestanas='on'] .rp-equipo__panel[inert] {
   opacity: 0;
   visibility: hidden;
-}
-
-.rp-equipo[data-pestanas='on'] .rp-equipo__panel:not([inert]) {
-  transition: opacity var(--dur-base) var(--ease-fluid);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .rp-equipo[data-pestanas='on'] .rp-equipo__panel { transition: none; }
 }
 
 @media (max-width: 599px) {

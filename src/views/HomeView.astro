@@ -105,25 +105,91 @@ const atajos = (['impacto', 'plataforma', 'nosotros', 'contacto', 'instalar'] as
      recién acá; sin JS quedan los dos grupos a la vista. Los dos ocupan el
      mismo lugar (CSS, data-pestanas="on"): el que no está elegido queda
      inerte (sin foco ni lector de pantalla) e invisible. Flechas, Inicio y
-     Fin mueven entre pestañas, como en cualquier tablist. -->
+     Fin mueven entre pestañas, como en cualquier tablist.
+     Al cambiar, los dos grupos se deslizan de costado, juntos, como una
+     cinta: hacia la izquierda si la pestaña nueva está a la derecha, y al
+     revés. Si se cambia a mitad de camino, siguen desde donde estaban. Con
+     movimiento reducido, el cambio es directo. -->
 <script>
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+
   document.querySelectorAll<HTMLElement>('[data-pestanas]').forEach((seccion) => {
     const lista = seccion.querySelector<HTMLElement>('[role="tablist"]');
     const tabs = [...seccion.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
     if (!lista || !tabs.length) return;
+    const panelDe = (t: HTMLButtonElement) => document.getElementById(t.getAttribute('aria-controls') ?? '');
+    let actual = -1;
+
+    // Dónde está un panel ahora (en px): si se está deslizando, su
+    // posición del momento; si no, la de reposo que se le pasa.
+    const posicion = (panel: HTMLElement, reposo: number) =>
+      panel.getAnimations().length ? new DOMMatrixReadOnly(getComputedStyle(panel).transform).m41 : reposo;
+
+    // `dir` 1: la nueva entra por la derecha; -1: por la izquierda. El
+    // recorrido es el ancho de la caja con sus márgenes, así cada grupo
+    // sale del todo antes de desaparecer.
+    const deslizar = (sale: HTMLElement, entra: HTMLElement, dir: number) => {
+      const ancho = (sale.parentElement as HTMLElement).clientWidth;
+      const desdeSale = posicion(sale, 0);
+      const desdeEntra = posicion(entra, dir * ancho);
+      [sale, entra].forEach((p) => p.getAnimations().forEach((a) => a.cancel()));
+      const raiz = getComputedStyle(document.documentElement);
+      const opciones = {
+        duration: 650,
+        easing: raiz.getPropertyValue('--ease-fluid').trim() || 'cubic-bezier(0.32, 0.72, 0, 1)',
+      };
+      seccion.dataset.deslizando = '';
+      // El que sale sigue a la vista mientras se va (el CSS ya lo ocultó).
+      sale.animate(
+        [
+          { transform: `translateX(${desdeSale}px)`, opacity: 1, visibility: 'visible' },
+          { transform: `translateX(${-dir * ancho}px)`, opacity: 1, visibility: 'visible' },
+        ],
+        opciones,
+      );
+      entra
+        .animate([{ transform: `translateX(${desdeEntra}px)` }, { transform: 'translateX(0)' }], opciones)
+        .finished.then(() => delete seccion.dataset.deslizando, () => {});
+    };
+
+    // La píldora azul de la pestaña elegida (Nosotros.css): se le pasa
+    // dónde está la pestaña y cuánto mide, y el CSS la desliza hasta ahí.
+    const ubicar = (tab: HTMLButtonElement) => {
+      lista.style.setProperty('--pestana-x', `${tab.offsetLeft}px`);
+      lista.style.setProperty('--pestana-w', `${tab.offsetWidth}px`);
+    };
+
     const elegir = (tab: HTMLButtonElement, foco = false) => {
+      const nueva = tabs.indexOf(tab);
+      const anterior = actual;
+      ubicar(tab);
       tabs.forEach((t) => {
         const activa = t === tab;
         t.setAttribute('aria-selected', String(activa));
         t.tabIndex = activa ? 0 : -1;
-        const panel = document.getElementById(t.getAttribute('aria-controls') ?? '');
+        const panel = panelDe(t);
         if (panel) panel.inert = !activa;
       });
+      actual = nueva;
       if (foco) tab.focus();
+      if (anterior < 0 || anterior === nueva || quieto.matches) return;
+      const sale = panelDe(tabs[anterior]);
+      const entra = panelDe(tab);
+      if (sale && entra) deslizar(sale, entra, nueva > anterior ? 1 : -1);
     };
     lista.hidden = false;
     seccion.dataset.pestanas = 'on';
     elegir(tabs[0]);
+    // La píldora se acomoda sin deslizarse al aparecer y cuando cambia el
+    // ancho de las pestañas (fuente que termina de cargar, giro del
+    // celular); sólo se desliza al elegir otra pestaña.
+    const acomodar = () => {
+      lista.dataset.indicador = 'quieto';
+      ubicar(tabs[actual]);
+      requestAnimationFrame(() => requestAnimationFrame(() => (lista.dataset.indicador = 'listo')));
+    };
+    acomodar();
+    new ResizeObserver(acomodar).observe(lista);
     tabs.forEach((tab, i) => {
       tab.addEventListener('click', () => elegir(tab));
       tab.addEventListener('keydown', (e) => {
