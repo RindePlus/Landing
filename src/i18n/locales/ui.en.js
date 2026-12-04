@@ -105,7 +105,7 @@ export default {
   },
   mosaico: {
     titulo: 'The whole field, in one place',
-    bajada: 'Weather, soil, maps and margin brought together for each field, from plan to harvest. This is how some of the tools look.',
+    bajada: 'Weather, soil, maps and margin for each field, brought together from plan to season close.',
     cta: 'See all tools',
     tarjetas: {
       carryover: { rotulo: 'Herbicide carryover', texto: 'The residue left after rain, irrigation and time, and the risk for the next crop.' },

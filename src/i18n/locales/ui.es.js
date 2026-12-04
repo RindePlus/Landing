@@ -108,7 +108,7 @@ export default {
   },
   mosaico: {
     titulo: 'Todo el lote, en un solo lugar',
-    bajada: 'Clima, suelo, mapas y margen cruzados para cada lote, del plan al cierre de la campaña. Así se ven algunas de las herramientas.',
+    bajada: 'Clima, suelo, mapas y margen de cada lote, cruzados del plan al cierre de campaña.',
     cta: 'Ver todas las herramientas',
     tarjetas: {
       carryover: { rotulo: 'Carry-over de herbicidas', texto: 'El residuo que queda según lluvia, riego y fecha, y el riesgo para el próximo cultivo.' },

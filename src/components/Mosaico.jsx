@@ -45,9 +45,11 @@ const MosaicoSection = () => {
   return (
     <section className="rp-mosaico" id="plataforma" aria-labelledby="mosaico-titulo">
       <header className="rp-mosaico__head rp-reveal">
-        <h2 className="rp-mosaico__titulo" id="mosaico-titulo">{t.titulo}</h2>
-        <p className="rp-mosaico__bajada">{t.bajada}</p>
-        <a className="rp-boton rp-boton--primario" href={HERRAMIENTAS_PATH[locale]}>
+        <div>
+          <h2 className="rp-mosaico__titulo" id="mosaico-titulo">{t.titulo}</h2>
+          <p className="rp-mosaico__bajada">{t.bajada}</p>
+        </div>
+        <a className="rp-mosaico__link" href={HERRAMIENTAS_PATH[locale]}>
           {t.cta}
           <PiCaretRight aria-hidden="true" />
         </a>

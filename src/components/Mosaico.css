@@ -8,17 +8,27 @@
   padding-block: var(--space-800);
 }
 
+/* Cabecera como la de Nosotros: alineada a la izquierda, el título y una
+   línea; a la derecha, a la altura de la línea, el enlace a Herramientas,
+   como el «Ver cómo funciona» de la IA (texto azul con chevron, sin caja).
+   En celular, el enlace va debajo. */
 .rp-mosaico__head {
   display: grid;
-  justify-items: center;
-  gap: var(--space-200);
-  max-width: 44rem;
-  margin: 0 auto var(--space-600);
-  text-align: center;
+  gap: var(--space-300);
+  margin-bottom: var(--space-600);
+}
+
+@media (min-width: 900px) {
+  .rp-mosaico__head {
+    grid-template-columns: minmax(0, 1fr) auto;
+    /* El enlace, en la misma línea de base que el último renglón. */
+    align-items: last baseline;
+    gap: var(--space-600);
+  }
 }
 
 .rp-mosaico__titulo {
-  margin: 0;
+  margin: 0 0 var(--space-100);
   color: var(--gh-fg);
   font-size: var(--text-4xl);
   line-height: 1.1;
@@ -27,12 +37,31 @@
 }
 
 .rp-mosaico__bajada {
+  max-width: 48rem;
   margin: 0;
   color: var(--gh-fg-muted);
   font-size: var(--text-lg);
   line-height: var(--leading-lg);
-  text-wrap: pretty;
+  text-wrap: balance;
 }
+
+.rp-mosaico__link {
+  display: inline-flex;
+  justify-self: start;
+  align-items: center;
+  gap: var(--space-50);
+  color: var(--gh-accent);
+  font-size: var(--text-base);
+  line-height: var(--leading-base);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--dur-fast) var(--ease-fluid);
+}
+
+.rp-mosaico__link:hover { color: var(--gh-accent-hover); }
+.rp-mosaico__link:focus-visible { outline: 2px solid var(--gh-accent); outline-offset: 4px; border-radius: 4px; }
+.rp-mosaico__link svg { width: 16px; height: 16px; }
 
 /* Cuatro columnas, a lo masonry: cada tarjeta mide lo que su contenido y
    las columnas terminan a distinta altura. Nada se estira, así no queda
@@ -45,6 +74,18 @@
 }
 
 .rp-mosaico__col { display: flex; flex-direction: column; gap: var(--space-200); }
+
+/* Las columnas también arrancan a distinta altura, no sólo terminan: así
+   el mosaico se lee suelto de punta a punta, no como una grilla con el
+   final desparejo. Una ola irregular (ni escalera ni alternada), con los
+   saltos más grandes en las columnas más cortas: los finales quedan
+   menos desparejos que con las cuatro arriba. Sólo con las cuatro
+   columnas; en tablet y celular se deshacen (más abajo). */
+@media (min-width: 1101px) {
+  .rp-mosaico__col:nth-child(1) { margin-top: 48px; }
+  .rp-mosaico__col:nth-child(3) { margin-top: 80px; }
+  .rp-mosaico__col:nth-child(4) { margin-top: 24px; }
+}
 
 .rp-mosaico__tarjeta {
   display: grid;
