@@ -4,8 +4,12 @@
 export default {
   ui: {
     ventana: 'cloud.rindeplus.com',
-    // La tarjeta de la plataforma donde se ve cada momento de «Qué hace».
-    momentos: { planificar: 'Zones and trials', preparar: 'Herbicides', fertilizar: 'Response curves', acompanar: 'Season weather', cerrar: 'Yield gaps' },
+    // Season charts in the mosaic (Graficos.jsx): the platform card they
+    // appear in and what each one measures.
+    graficos: {
+      carryover: { titulo: 'Herbicides', pie: 'Residue and crop injury risk' },
+      brecha: { titulo: 'Yield gaps', rindes: ['Potential', 'Fertilized', 'Harvested', 'Base'], pie: 'Yield gap' },
+    },
     agua: {
       titulo: 'Water balance',
       etiqueta: 'Available water',
@@ -91,28 +95,14 @@ export default {
       ],
       ganancia: { rotulo: 'Estimated profit', valor: 'USD 56/ha' },
     },
-    lote: {
-      nombre: 'Field 14',
-      detalle: 'La Esperanza · Soybean · 86 ha',
-      ambiente: 'High zone',
-      rinde: '4,200 kg/ha potential',
-    },
-    tablero: {
-      titulo: 'Fields',
-      resumen: '12 fields · 3 with alerts',
-      filas: [
-        { lote: 'Field 14', cultivo: 'Soybean', nivel: 'critico', agua: 31 },
-        { lote: 'Field 9', cultivo: 'Corn', nivel: 'alerta', agua: 48 },
-        { lote: 'Field 3', cultivo: 'Soybean', nivel: 'ok', agua: 66 },
-        { lote: 'Field 7', cultivo: 'Sunflower', nivel: 'ok', agua: 71 },
-      ],
-    },
   },
   mosaico: {
     titulo: 'The whole field, in one place',
-    bajada: 'Weather, soil, maps and margin brought together for each field. This is how some of the tools look.',
+    bajada: 'Weather, soil, maps and margin brought together for each field, from plan to harvest. This is how some of the tools look.',
     cta: 'See all tools',
     tarjetas: {
+      carryover: { rotulo: 'Herbicide carryover', texto: 'The residue left after rain, irrigation and time, and the risk for the next crop.' },
+      brecha: { rotulo: 'Potential yield and gap', texto: 'How much each zone can yield and how much it did: where yield was lost.' },
       agua: { rotulo: 'Water balance', texto: 'Available water for each field and each zone, against its stage threshold.' },
       whatsapp: { rotulo: 'WhatsApp alert', texto: 'A daily summary of the fields, which can be answered to ask for details.' },
       alertas: { rotulo: 'Alerts', texto: 'Which field needs attention today and what to do.' },

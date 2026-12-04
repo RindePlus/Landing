@@ -59,7 +59,7 @@ const es = {
           titulo: 'Inicio',
           items: {
             impacto: { titulo: 'Impacto', texto: 'Hectáreas, grano y carbono de la última campaña.' },
-            campania: { titulo: 'Cómo acompaña la campaña', texto: 'Del plan al cierre, en cinco momentos.' },
+            plataforma: { titulo: 'Plataforma', texto: 'Las herramientas de cada lote, del plan al cierre.' },
             beneficios: { titulo: 'Por qué Rinde Plus', texto: 'El lote y no el promedio, con recomendaciones independientes.' },
           },
         },
@@ -76,8 +76,7 @@ const es = {
     subnav: 'Secciones de esta página',
     secciones: {
       impacto: 'Impacto',
-      funcionalidades: 'Plataforma',
-      herramientas: 'Herramientas',
+      plataforma: 'Plataforma',
       beneficios: 'Ventajas',
       instalar: 'App',
       nosotros: 'Nosotros',
@@ -200,82 +199,6 @@ const es = {
     },
   },
 
-  fx: {
-    title: 'Qué hace Rinde Plus',
-    subtitle:
-      'Una sola herramienta que acompaña cada lote durante toda la campaña, del plan al cierre.',
-    momentos: 'Momentos de la campaña',
-    siguiente: 'Siguiente',
-    anterior: 'Anterior',
-    volverInicio: 'Volver al inicio',
-    charts: {
-      zones: ['Alto', 'Medio', 'Bajo'],
-      potentialCaption: 'Rinde base y potencial por ambiente',
-      residueCaption: 'Residuo y riesgo de fitotoxicidad',
-      doseCaption: 'Dosis óptima económica',
-      today: 'Hoy',
-      forecastCaption: 'Clima y pronóstico del lote',
-      fourYields: ['Potencial', 'Fertilizando', 'Cosechado', 'Base'],
-      gapCaption: 'Brecha de rendimiento',
-    },
-    panels: {
-      planificar: {
-        tag: 'Planificar',
-        name: 'El rinde que puede dar cada lote',
-        description:
-          'Cuánto puede rendir cada ambiente del lote, según su suelo, el análisis propio y el agua de la campaña.',
-        bullets: [
-          'Suelo de referencia y análisis propio',
-          'Riego necesario para el rinde objetivo',
-          'Rinde base y potencial de cada ambiente',
-        ],
-      },
-      preparar: {
-        tag: 'Preparar el lote',
-        name: 'El agua del perfil y el residuo de herbicidas',
-        description:
-          'El agua que usa el cultivo de servicio frente a un barbecho, y cuánto herbicida queda según lluvia, riego y fecha.',
-        bullets: [
-          'Alerta de fitotoxicidad para el próximo cultivo',
-          'Aplicaciones de la campaña anterior incluidas',
-          'Análisis de suelo y plan de enmiendas',
-        ],
-      },
-      fertilizar: {
-        tag: 'Fertilizar',
-        name: 'La dosis que se paga',
-        description:
-          'Simulación por producto y dosis con el balance de nutrientes, la curva de respuesta y los precios cargados en el lote.',
-        bullets: [
-          'Dosis óptima económica por lote',
-          'Rinde fertilizando, sin pasar el potencial',
-          'Margen bruto por lote y por ambiente',
-        ],
-      },
-      acompanar: {
-        tag: 'Acompañar el cultivo',
-        name: 'Avisos de lo que viene en cada lote',
-        description:
-          'Clima y pronóstico por lote, y monitoreo a campo con catálogos de malezas, plagas y enfermedades.',
-        bullets: [
-          'Alertas de estrés térmico y enfermedades',
-          'Recomendación que pasa al plan de aplicaciones',
-          'Avisos diarios por WhatsApp, que se responden',
-        ],
-      },
-      cerrar: {
-        tag: 'Cerrar y aprender',
-        name: 'Dónde se perdió rinde',
-        description:
-          'Lo que podía rendir cada lote contra lo cosechado, y el plan contra lo realizado, en rinde y en margen.',
-        bullets: [
-          'Brecha de rendimiento por lote y por ambiente',
-          'Mapa de análisis entre lotes y campañas',
-          'Vista consolidada por empresa',
-        ],
-      },
-    },
-  },
 
   benefits: {
     aria: 'Por qué Rinde Plus',
@@ -289,23 +212,18 @@ const es = {
       {
         title: 'Tu lote, no el promedio',
         copy: 'Cada decisión parte del clima, el suelo y la historia de ese lote, no de lo típico de la zona.',
-        detail: 'Dibujado sobre imagen satelital con sus ambientes. Dos lotes vecinos pueden pedir decisiones distintas.',
       },
       {
         title: 'Más lotes, sin perder detalle',
         copy: 'Clima, suelo, ambientes, monitoreo e historia ya cruzados en un solo lugar, sin armar planillas.',
-        detail: 'El tiempo que se iba en juntar datos queda para recorrer el campo y decidir.',
       },
       {
         title: 'Qué hacer y cuándo',
         copy: 'No solo ver el lote en un mapa: saber qué conviene hacer y en qué momento.',
-        detail:
-          'Alertas de clima, enfermedades y fitotoxicidad, y un aviso diario por WhatsApp que se puede responder.',
       },
       {
         title: 'Independiente',
         copy: 'Rinde Plus no vende insumos: a\u00a0veces la mejor decisión es no aplicar.',
-        detail: 'Antes de aplicar, la simulación con los precios del lote muestra si la dosis se paga.',
       },
     ],
   },

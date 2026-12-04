@@ -308,7 +308,7 @@ html {
 html,
 body {
   /* `clip` (not `hidden`) so these don't become scroll containers, which would
-     break `position: sticky` used by the Functionalities pinned section. */
+     break `position: sticky` (header and section bar). */
   overflow-x: clip;
   width: 100%;
   max-width: 100%;

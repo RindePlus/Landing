@@ -7,7 +7,7 @@ import {
   PiWhatsappLogo,
   PiCaretRight,
   PiHouse,
-  PiCalendarCheck,
+  PiAppWindow,
   PiSquaresFour,
   PiSparkle,
   PiChartLineUp,
@@ -66,7 +66,7 @@ const PAUSA_RUEDA_MS = 150;
 // una sola vez.
 const DESTINOS = {
   inicio: { ruta: HOME_PATH, icono: PiHouse },
-  campania: { seccion: 'funcionalidades', icono: PiCalendarCheck },
+  plataforma: { seccion: 'plataforma', icono: PiAppWindow },
   herramientas: { ruta: HERRAMIENTAS_PATH, icono: PiSquaresFour },
   ia: { ruta: IA_PATH, icono: PiSparkle },
   impacto: { seccion: 'impacto', icono: PiChartLineUp },
@@ -486,7 +486,7 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
             className="header-panel__contenido header-panel__contenido--producto"
             hidden={panel !== 'producto'}
           >
-            {['inicio', 'ia', 'impacto', 'campania', 'beneficios'].map((clave) =>
+            {['inicio', 'ia', 'impacto', 'plataforma', 'beneficios'].map((clave) =>
               enlace(
                 clave,
                 'header-panel__opcion',
@@ -543,7 +543,7 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
               <span>{tp.ia.titulo}</span>
             </>,
           )}
-          {['impacto', 'campania', 'beneficios'].map((clave) =>
+          {['impacto', 'plataforma', 'beneficios'].map((clave) =>
             enlace(
               clave,
               'menu-item menu-item--drawer',

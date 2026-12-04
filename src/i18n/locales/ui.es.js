@@ -5,8 +5,12 @@
 export default {
   ui: {
     ventana: 'cloud.rindeplus.com',
-    // La tarjeta de la plataforma donde se ve cada momento de «Qué hace».
-    momentos: { planificar: 'Ambientes y ensayos', preparar: 'Herbicidas', fertilizar: 'Curvas de Respuesta', acompanar: 'Clima de la campaña', cerrar: 'Brechas de rendimiento' },
+    // Gráficos de la campaña del mosaico (Graficos.jsx): el título de la
+    // tarjeta de la plataforma donde se ven y lo que mide cada uno.
+    graficos: {
+      carryover: { titulo: 'Herbicidas', pie: 'Residuo y riesgo de fitotoxicidad' },
+      brecha: { titulo: 'Brechas de rendimiento', rindes: ['Potencial', 'Fertilizando', 'Cosechado', 'Base'], pie: 'Brecha de rendimiento' },
+    },
     agua: {
       titulo: 'Balance hídrico',
       etiqueta: 'Agua útil',
@@ -92,28 +96,14 @@ export default {
       ],
       ganancia: { rotulo: 'Ganancia estimada', valor: 'USD 56/ha' },
     },
-    lote: {
-      nombre: 'Lote 14',
-      detalle: 'La Esperanza · Soja · 86 ha',
-      ambiente: 'Ambiente alto',
-      rinde: '4.200 kg/ha potencial',
-    },
-    tablero: {
-      titulo: 'Lotes',
-      resumen: '12 lotes · 3 con alertas',
-      filas: [
-        { lote: 'Lote 14', cultivo: 'Soja', nivel: 'critico', agua: 31 },
-        { lote: 'Lote 9', cultivo: 'Maíz', nivel: 'alerta', agua: 48 },
-        { lote: 'Lote 3', cultivo: 'Soja', nivel: 'ok', agua: 66 },
-        { lote: 'Lote 7', cultivo: 'Girasol', nivel: 'ok', agua: 71 },
-      ],
-    },
   },
   mosaico: {
     titulo: 'Todo el lote, en un solo lugar',
-    bajada: 'Clima, suelo, mapas y margen cruzados para cada lote. Así se ven algunas de las herramientas.',
+    bajada: 'Clima, suelo, mapas y margen cruzados para cada lote, del plan al cierre de la campaña. Así se ven algunas de las herramientas.',
     cta: 'Ver todas las herramientas',
     tarjetas: {
+      carryover: { rotulo: 'Carry-over de herbicidas', texto: 'El residuo que queda según lluvia, riego y fecha, y el riesgo para el próximo cultivo.' },
+      brecha: { rotulo: 'Rinde potencial y brecha', texto: 'Cuánto puede rendir cada ambiente y cuánto rindió: dónde se perdió rinde.' },
       agua: { rotulo: 'Balance hídrico', texto: 'El agua útil de cada lote y de cada ambiente, con el umbral de su etapa.' },
       whatsapp: { rotulo: 'Aviso por WhatsApp', texto: 'Un resumen diario de los lotes, que se puede responder para pedir el detalle.' },
       alertas: { rotulo: 'Alertas', texto: 'Qué lote necesita atención hoy y qué conviene hacer.' },

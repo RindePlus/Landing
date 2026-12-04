@@ -35,7 +35,7 @@ src/
 ├── components/
 │   ├── HomePage.jsx        # hero, beneficios, clientes, CTA, instalar app
 │   ├── ImpactSection.jsx   # indicadores y tablas por cultivo
-│   ├── Functionalities.jsx # los cinco momentos de la campaña
+│   ├── Graficos.jsx        # gráficos de la campaña del mosaico (potencial, carry-over, brecha)
 │   ├── Header.jsx          # Producto ▾ / Recursos ▾ (paneles), tema, idioma, Ingresar
 │   ├── SubNav.jsx          # barra de secciones de cada página (aparece al bajar)
 │   ├── Destacados.jsx      # lo nuevo en la home (hoy, Rinde Plus en tu IA)
@@ -51,4 +51,4 @@ src/
 
 El lote del hero tiene escenas animadas, una por momento de la campaña, con su notificación de Rinde Plus: qué representa cada una, sus textos y cómo cambiarlas está en [`doc/ANIMACION_LOTE.md`](doc/ANIMACION_LOTE.md).
 
-Las secciones sin estado (hero, CTA, instalar, footer) se renderizan a HTML al compilar y no cargan JavaScript. Las que tienen interacción se hidratan como islas: el header al cargar, el widget de WhatsApp cuando el navegador está libre, y clientes, impacto, funcionalidades y beneficios al llegar a la pantalla.
+Las secciones sin estado (hero, CTA, instalar, footer) se renderizan a HTML al compilar y no cargan JavaScript. Las que tienen interacción se hidratan como islas: el header al cargar, el widget de WhatsApp cuando el navegador está libre, y clientes, impacto y beneficios al llegar a la pantalla.

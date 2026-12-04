@@ -76,16 +76,16 @@
   animation-delay: 0.35s;
 }
 
-.rp-reveal-on .rp-ui :is(.rp-ui-zona, .rp-ui-tablero__agua) i::after {
+.rp-reveal-on .rp-ui .rp-ui-zona i::after {
   animation: rp-ui-barra 1s cubic-bezier(0.22, 1, 0.36, 1) both paused;
   animation-delay: calc(var(--a, 0s) + 0.3s);
 }
 
 /* Corren cuando la pieza está a la vista (sección estática) o activa (isla). */
 :is(.rp-is-visible, .is-on) .rp-ui :is(.rp-ui-a, .rp-ui-mapa__celda, .rp-ui-medidor__aguja),
-:is(.rp-is-visible, .is-on) .rp-ui :is(.rp-ui-zona, .rp-ui-tablero__agua) i::after,
+:is(.rp-is-visible, .is-on) .rp-ui .rp-ui-zona i::after,
 .rp-ui.is-on :is(.rp-ui-a, .rp-ui-mapa__celda, .rp-ui-medidor__aguja),
-.rp-ui.is-on :is(.rp-ui-zona, .rp-ui-tablero__agua) i::after,
+.rp-ui.is-on .rp-ui-zona i::after,
 .rp-is-visible.rp-ui :is(.rp-ui-a, .rp-ui-mapa__celda, .rp-ui-medidor__aguja) {
   animation-play-state: running;
 }
@@ -199,8 +199,7 @@
 
 .rp-ui-zona strong { font-weight: 700; }
 
-.rp-ui-zona i,
-.rp-ui-tablero__agua i {
+.rp-ui-zona i {
   position: relative;
   grid-column: 1 / -1;
   height: 4px;
@@ -209,8 +208,7 @@
   background: var(--ui-borde);
 }
 
-.rp-ui-zona i::after,
-.rp-ui-tablero__agua i::after {
+.rp-ui-zona i::after {
   content: '';
   position: absolute;
   inset: 0 auto 0 0;
@@ -219,9 +217,9 @@
   background: var(--nivel, var(--ui-ok));
 }
 
-.rp-ui-zona--ok, .rp-ui-tablero__fila--ok { --nivel: var(--ui-ok); }
-.rp-ui-zona--alerta, .rp-ui-tablero__fila--alerta { --nivel: var(--ui-alerta); }
-.rp-ui-zona--critico, .rp-ui-tablero__fila--critico { --nivel: var(--ui-critico); }
+.rp-ui-zona--ok { --nivel: var(--ui-ok); }
+.rp-ui-zona--alerta { --nivel: var(--ui-alerta); }
+.rp-ui-zona--critico { --nivel: var(--ui-critico); }
 
 /* ---- Alertas ---- */
 .rp-ui-alertas { display: grid; gap: 8px; }
@@ -402,88 +400,6 @@
 .rp-ui-fert__fila--total span,
 .rp-ui-fert__fila--total strong { color: #15803d; }
 [data-rp-theme='dark'] .rp-ui-fert__fila--total :is(span, strong) { color: #4ade80; }
-
-/* ---- Tablero ---- */
-.rp-ui-tablero {
-  display: grid;
-  gap: 4px;
-  padding: 12px;
-  border: 1px solid var(--ui-borde);
-  border-radius: 12px;
-  background: var(--ui-sup);
-  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
-}
-
-.rp-ui-tablero__titulo {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 4px !important;
-  font-weight: 600;
-}
-
-.rp-ui-tablero__titulo span { color: var(--ui-muted); font-size: 11px; font-weight: 500; }
-
-.rp-ui-tablero__fila {
-  position: relative;
-  display: grid;
-  grid-template-columns: 4.5rem 1fr 6.5rem;
-  gap: 8px;
-  align-items: center;
-  padding: 6px 8px 6px 12px;
-  border-radius: 6px;
-  background: var(--ui-sup-2);
-  font-size: 12px;
-}
-
-.rp-ui-tablero__fila::before {
-  content: '';
-  position: absolute;
-  inset: 4px auto 4px 0;
-  width: 3px;
-  border-radius: 2px;
-  background: var(--nivel);
-}
-
-.rp-ui-tablero__fila span { color: var(--ui-muted); }
-
-.rp-ui-tablero__agua {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 6px;
-  align-items: center;
-}
-
-.rp-ui-tablero__agua i { grid-column: auto; }
-
-/* ---- Ficha del lote ---- */
-.rp-ui-ficha {
-  display: grid;
-  gap: 2px;
-  padding: 10px 14px;
-  border: 1px solid var(--ui-borde);
-  border-radius: 12px;
-  background: var(--ui-sup);
-  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
-}
-
-.rp-ui-ficha__nombre { font-size: 15px; font-weight: 700; }
-.rp-ui-ficha__detalle { color: var(--ui-muted); font-size: 11.5px; }
-
-.rp-ui-ficha__ambiente {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 4px !important;
-  font-size: 12px;
-}
-
-.rp-ui-ficha__ambiente i { width: 10px; height: 10px; border-radius: 3px; background: #359792; }
-
-@media (prefers-reduced-motion: reduce) {
-  .rp-ui * { animation: none !important; }
-}
 
 /* ---- Clima ---- */
 .rp-ui-clima { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }

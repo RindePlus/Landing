@@ -8,7 +8,6 @@ import { Hero, Benefits, CtaFinal, InstallApp } from '../components/HomePage.jsx
 import Clientes from '../components/TrustedCompanies.jsx';
 import { CampoHero } from '../components/LotesMosaic.jsx';
 import ImpactSection from '../components/ImpactSection.jsx';
-import Functionalities from '../components/Functionalities.jsx';
 import { Destacados } from '../components/Destacados.jsx';
 import SubNav from '../components/SubNav.jsx';
 import { Mosaico } from '../components/Mosaico.jsx';
@@ -19,7 +18,7 @@ import { idiomaDe } from '../i18n/config';
 const lang = idiomaDe(Astro.currentLocale) as keyof typeof DICTIONARIES;
 // Atajos de la barra de secciones, en el orden de la página.
 const { secciones } = DICTIONARIES[lang].header;
-const atajos = (['impacto', 'funcionalidades', 'herramientas', 'beneficios', 'nosotros', 'contacto', 'instalar'] as const).map((id) => ({ id, label: secciones[id] }));
+const atajos = (['impacto', 'plataforma', 'beneficios', 'nosotros', 'contacto', 'instalar'] as const).map((id) => ({ id, label: secciones[id] }));
 ---
 
 <BaseLayout>
@@ -80,17 +79,12 @@ const atajos = (['impacto', 'funcionalidades', 'herramientas', 'beneficios', 'no
   <!-- Lo que hoy se quiere dar a conocer (hoy, Rinde Plus en tu IA).
        Estático, sin JS. -->
   <Destacados lang={lang} />
-  <!-- client:load por lo mismo que Functionalities (abajo): al hidratarse,
-       Impacto fija su alto (--alto-impacto, el de la tabla más alta) y crece.
-       Si pasa en medio de un salto del menú, Contacto queda más abajo. -->
+  <!-- client:load: al hidratarse, Impacto fija su alto (--alto-impacto, el
+       de la tabla más alta) y crece. Si pasa en medio de un salto del menú,
+       lo que viene después queda más abajo. -->
   <ImpactSection client:load lang={lang} />
-  <!-- client:load y no client:visible: al hidratarse, el carrusel fijo
-       calcula su alto (el tramo de scroll de los paneles) y empuja todo lo
-       que viene después. Si se hidrata a mitad de un scroll o de un salto
-       del menú, la página cambia de alto en el medio y se llega a otro lado
-       (y "Por qué Rinde Plus" queda fuera de pantalla sin activarse). -->
-  <Functionalities client:load lang={lang} />
-  <!-- Mosaico de herramientas, con piezas de la plataforma. -->
+  <!-- La plataforma: mosaico de herramientas, cada una con su pieza o su
+       gráfico, del plan al cierre de la campaña. Estático. -->
   <Mosaico lang={lang} />
   <Benefits client:visible lang={lang} />
   <!-- Nosotros: el equipo y los colaboradores externos. Estático. -->

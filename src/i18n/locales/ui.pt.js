@@ -4,8 +4,12 @@
 export default {
   ui: {
     ventana: 'cloud.rindeplus.com',
-    // La tarjeta de la plataforma donde se ve cada momento de «Qué hace».
-    momentos: { planificar: 'Ambientes e ensaios', preparar: 'Herbicidas', fertilizar: 'Curvas de resposta', acompanar: 'Clima da safra', cerrar: 'Lacunas de produtividade' },
+    // Gráficos da safra no mosaico (Graficos.jsx): o título do cartão da
+    // plataforma onde aparecem e o que cada um mede.
+    graficos: {
+      carryover: { titulo: 'Herbicidas', pie: 'Resíduo e risco de fitotoxicidade' },
+      brecha: { titulo: 'Lacunas de produtividade', rindes: ['Potencial', 'Adubada', 'Colhida', 'Base'], pie: 'Lacuna de produtividade' },
+    },
     agua: {
       titulo: 'Balanço hídrico',
       etiqueta: 'Água útil',
@@ -91,28 +95,14 @@ export default {
       ],
       ganancia: { rotulo: 'Lucro estimado', valor: 'USD 56/ha' },
     },
-    lote: {
-      nombre: 'Talhão 14',
-      detalle: 'La Esperanza · Soja · 86 ha',
-      ambiente: 'Ambiente alto',
-      rinde: '4.200 kg/ha potencial',
-    },
-    tablero: {
-      titulo: 'Talhões',
-      resumen: '12 talhões · 3 com alertas',
-      filas: [
-        { lote: 'Talhão 14', cultivo: 'Soja', nivel: 'critico', agua: 31 },
-        { lote: 'Talhão 9', cultivo: 'Milho', nivel: 'alerta', agua: 48 },
-        { lote: 'Talhão 3', cultivo: 'Soja', nivel: 'ok', agua: 66 },
-        { lote: 'Talhão 7', cultivo: 'Girassol', nivel: 'ok', agua: 71 },
-      ],
-    },
   },
   mosaico: {
     titulo: 'Todo o talhão, em um só lugar',
-    bajada: 'Clima, solo, mapas e margem cruzados para cada talhão. É assim que algumas das ferramentas aparecem.',
+    bajada: 'Clima, solo, mapas e margem cruzados para cada talhão, do planejamento ao fechamento da safra. É assim que algumas das ferramentas aparecem.',
     cta: 'Ver todas as ferramentas',
     tarjetas: {
+      carryover: { rotulo: 'Carryover de herbicidas', texto: 'O resíduo que resta conforme chuva, irrigação e data, e o risco para a próxima cultura.' },
+      brecha: { rotulo: 'Potencial e lacuna', texto: 'Quanto cada ambiente pode produzir e quanto produziu: onde se perdeu produtividade.' },
       agua: { rotulo: 'Balanço hídrico', texto: 'A água útil de cada talhão e de cada ambiente, com o limiar da sua fase.' },
       whatsapp: { rotulo: 'Aviso por WhatsApp', texto: 'Um resumo diário dos talhões, que pode ser respondido para pedir o detalhe.' },
       alertas: { rotulo: 'Alertas', texto: 'Qual talhão precisa de atenção hoje e o que convém fazer.' },

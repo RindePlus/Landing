@@ -56,7 +56,7 @@ const en = {
           titulo: 'Home',
           items: {
             impacto: { titulo: 'Impact', texto: 'Hectares, grain and carbon from the latest season.' },
-            campania: { titulo: 'How it follows the season', texto: 'From plan to close, in five moments.' },
+            plataforma: { titulo: 'Platform', texto: 'The tools for each field, from plan to harvest.' },
             beneficios: { titulo: 'Why Rinde Plus', texto: 'The field, not the average, with independent recommendations.' },
           },
         },
@@ -73,8 +73,7 @@ const en = {
     subnav: 'Sections on this page',
     secciones: {
       impacto: 'Impact',
-      funcionalidades: 'Platform',
-      herramientas: 'Tools',
+      plataforma: 'Platform',
       beneficios: 'Benefits',
       instalar: 'App',
       nosotros: 'About',
@@ -196,82 +195,6 @@ const en = {
     },
   },
 
-  fx: {
-    title: 'What Rinde Plus does',
-    subtitle:
-      'One tool that follows every field through the whole season, from plan to close.',
-    momentos: 'Moments of the season',
-    siguiente: 'Next',
-    anterior: 'Previous',
-    volverInicio: 'Back to the start',
-    charts: {
-      zones: ['High', 'Mid', 'Low'],
-      potentialCaption: 'Base and potential yield by zone',
-      residueCaption: 'Residue and crop injury risk',
-      doseCaption: 'Economic optimum rate',
-      today: 'Today',
-      forecastCaption: 'Field weather and forecast',
-      fourYields: ['Potential', 'Fertilized', 'Harvested', 'Base'],
-      gapCaption: 'Yield gap',
-    },
-    panels: {
-      planificar: {
-        tag: 'Plan',
-        name: 'The yield each field can reach',
-        description:
-          'How much each management zone can yield, based on its soil, its own soil test and the season’s water.',
-        bullets: [
-          'Reference soil and own soil analysis',
-          'Irrigation needed for the target yield',
-          'Base and potential yield for each zone',
-        ],
-      },
-      preparar: {
-        tag: 'Prepare the field',
-        name: 'Soil water and herbicide residue',
-        description:
-          'Cover crop water use against a fallow, and how much herbicide remains based on rain, irrigation and date.',
-        bullets: [
-          'Phytotoxicity alert for the next crop',
-          'Last season’s applications included',
-          'Soil analysis and amendment plan',
-        ],
-      },
-      fertilizar: {
-        tag: 'Fertilize',
-        name: 'The rate that pays',
-        description:
-          'Simulation by product and rate with the nutrient balance, the response curve and the prices set for the field.',
-        bullets: [
-          'Economic optimum dose per field',
-          'Fertilized yield, capped at potential',
-          'Gross margin per field and zone',
-        ],
-      },
-      acompanar: {
-        tag: 'Follow the crop',
-        name: 'Notices on what is coming for each field',
-        description:
-          'Field-level weather and forecast, and field scouting with catalogs of weeds, pests and diseases.',
-        bullets: [
-          'Heat stress and disease alerts',
-          'Recommendations that go to the spray plan',
-          'Daily WhatsApp notices that can be answered',
-        ],
-      },
-      cerrar: {
-        tag: 'Close and learn',
-        name: 'Where yield was lost',
-        description:
-          'What each field could have yielded against what was harvested, and the plan against what was done, in yield and in margin.',
-        bullets: [
-          'Yield gap per field and zone',
-          'Analysis map across fields and seasons',
-          'Consolidated view per company',
-        ],
-      },
-    },
-  },
 
   benefits: {
     aria: 'Why Rinde Plus',
@@ -285,22 +208,18 @@ const en = {
       {
         title: 'Your field, not the average',
         copy: 'Every decision starts from that field’s weather, soil and history, not from what is typical for the area.',
-        detail: 'Drawn on satellite imagery with its management zones. Two neighboring fields can call for different decisions.',
       },
       {
         title: 'More fields, no less detail',
         copy: 'Weather, soil, zones, scouting and history already combined in one place, with no spreadsheets to build.',
-        detail: 'The time that went into gathering data goes back to walking the fields and deciding.',
       },
       {
         title: 'What to do and when',
         copy: 'Not just seeing the field on a map: knowing what is worth doing and when.',
-        detail: 'Weather, disease and crop injury alerts, and a daily WhatsApp notice you can reply to.',
       },
       {
         title: 'Independent',
         copy: 'Rinde Plus does not sell inputs: sometimes the best decision is not to apply.',
-        detail: 'Before applying, a simulation with the field’s prices shows whether the rate pays off.',
       },
     ],
   },

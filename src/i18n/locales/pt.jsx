@@ -56,7 +56,7 @@ const pt = {
           titulo: 'Início',
           items: {
             impacto: { titulo: 'Impacto', texto: 'Hectares, grão e carbono da última safra.' },
-            campania: { titulo: 'Como acompanha a safra', texto: 'Do planejamento ao fechamento, em cinco momentos.' },
+            plataforma: { titulo: 'Plataforma', texto: 'As ferramentas de cada talhão, do planejamento ao fechamento.' },
             beneficios: { titulo: 'Por que Rinde Plus', texto: 'O talhão e não a média, com recomendações independentes.' },
           },
         },
@@ -73,8 +73,7 @@ const pt = {
     subnav: 'Seções desta página',
     secciones: {
       impacto: 'Impacto',
-      funcionalidades: 'Plataforma',
-      herramientas: 'Ferramentas',
+      plataforma: 'Plataforma',
       beneficios: 'Vantagens',
       instalar: 'App',
       nosotros: 'Sobre nós',
@@ -196,82 +195,6 @@ const pt = {
     },
   },
 
-  fx: {
-    title: 'O que a Rinde Plus faz',
-    subtitle:
-      'Uma só ferramenta que acompanha cada talhão durante toda a safra, do planejamento ao fechamento.',
-    momentos: 'Momentos da safra',
-    siguiente: 'Próximo',
-    anterior: 'Anterior',
-    volverInicio: 'Voltar ao início',
-    charts: {
-      zones: ['Alto', 'Médio', 'Baixo'],
-      potentialCaption: 'Produtividade base e potencial por ambiente',
-      residueCaption: 'Resíduo e risco de fitotoxicidade',
-      doseCaption: 'Dose de máxima eficiência econômica',
-      today: 'Hoje',
-      forecastCaption: 'Clima e previsão do talhão',
-      fourYields: ['Potencial', 'Adubada', 'Colhida', 'Base'],
-      gapCaption: 'Lacuna de produtividade',
-    },
-    panels: {
-      planificar: {
-        tag: 'Planejar',
-        name: 'A produtividade que cada talhão pode alcançar',
-        description:
-          'Quanto cada ambiente do talhão pode produzir, segundo o solo, a análise própria e a água da safra.',
-        bullets: [
-          'Solo de referência e análise própria',
-          'Irrigação necessária para a produtividade-alvo',
-          'Produtividade base e potencial de cada ambiente',
-        ],
-      },
-      preparar: {
-        tag: 'Preparar o talhão',
-        name: 'A água do perfil e o resíduo de herbicidas',
-        description:
-          'A água que a planta de cobertura usa frente a um pousio, e quanto herbicida resta conforme chuva, irrigação e data.',
-        bullets: [
-          'Alerta de fitotoxicidade para a próxima cultura',
-          'Aplicações da safra anterior incluídas',
-          'Análise de solo e plano de correção',
-        ],
-      },
-      fertilizar: {
-        tag: 'Adubar',
-        name: 'A dose que se paga',
-        description:
-          'Simulação por produto e dose com o balanço de nutrientes, a curva de resposta e os preços cadastrados no talhão.',
-        bullets: [
-          'Dose de máxima eficiência econômica',
-          'Produtividade adubada, sem passar do potencial',
-          'Margem bruta por talhão e por ambiente',
-        ],
-      },
-      acompanar: {
-        tag: 'Acompanhar a cultura',
-        name: 'Avisos do que vem em cada talhão',
-        description:
-          'Clima e previsão por talhão, e monitoramento a campo com catálogos de plantas daninhas, pragas e doenças.',
-        bullets: [
-          'Alertas de estresse térmico e doenças',
-          'Recomendação que vai ao plano de aplicações',
-          'Avisos diários pelo WhatsApp, com resposta',
-        ],
-      },
-      cerrar: {
-        tag: 'Fechar e aprender',
-        name: 'Onde se perdeu produtividade',
-        description:
-          'O que cada talhão podia produzir contra o que foi colhido, e o planejado contra o realizado, em produtividade e em margem.',
-        bullets: [
-          'Lacuna de produtividade por talhão e ambiente',
-          'Mapa de análise entre talhões e safras',
-          'Visão consolidada por empresa',
-        ],
-      },
-    },
-  },
 
   benefits: {
     aria: 'Por que Rinde Plus',
@@ -285,22 +208,18 @@ const pt = {
       {
         title: 'O seu talhão, não a média',
         copy: 'Cada decisão parte do clima, do solo e do histórico daquele talhão, não do que é típico da região.',
-        detail: 'Desenhado sobre imagem de satélite com seus ambientes. Dois talhões vizinhos podem pedir decisões diferentes.',
       },
       {
         title: 'Mais talhões, sem perder detalhe',
         copy: 'Clima, solo, ambientes, monitoramento e histórico já cruzados num só lugar, sem montar planilhas.',
-        detail: 'O tempo que ia em juntar dados fica para percorrer o campo e decidir.',
       },
       {
         title: 'O que fazer e quando',
         copy: 'Não só ver o talhão num mapa: saber o que vale fazer e em que momento.',
-        detail: 'Alertas de clima, doenças e fitotoxicidade, e um aviso diário pelo WhatsApp que pode ser respondido.',
       },
       {
         title: 'Independente',
         copy: 'A Rinde Plus não vende insumos: às\u00a0vezes a melhor decisão é não aplicar.',
-        detail: 'Antes de aplicar, a simulação com os preços do talhão mostra se a dose se paga.',
       },
     ],
   },

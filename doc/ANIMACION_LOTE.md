@@ -6,7 +6,7 @@ El lote dibujado a la derecha del hero no es sólo una ilustración: cada tanto 
 
 - **El lote es uno entre muchos.** Es uno de los potreros del mosaico de fondo (2 × 2 celdas), alineado con el fondo: muchas hectáreas, una remarcada.
 - **El lote tiene su mapa de ambientes**, como un mapa de NDVI o de rinde: mayormente verde (sano), con un bajo en la esquina de arriba a la izquierda y un pozo a la derecha (amarillo, naranja y rojo), que siguen el relieve. Para las escenas se agrupa en tres ambientes: alto (verde oscuro), bajo (las zonas problema con su borde amarillo) y medio (el resto).
-- **Las escenas recorren toda la campaña, del plan al cierre**, con los mismos cinco momentos de la sección «Qué hace» (`Functionalities.jsx`). Ninguna escena sola es «lo que hace Rinde Plus»: el ciclo completo muestra que acompaña cada lote durante toda la campaña.
+- **Las escenas recorren toda la campaña, del plan al cierre**, con los cinco momentos de la campaña (planificar, preparar, fertilizar, acompañar, cerrar). Ninguna escena sola es «lo que hace Rinde Plus»: el ciclo completo muestra que acompaña cada lote durante toda la campaña.
 - **Cada escena tiene tres tiempos**: la condición (lo que pasa en el lote), el análisis (un barrido azul recorre el lote: Rinde Plus mirando) y la respuesta (una notificación de Rinde Plus, como las que manda la plataforma).
 - **El clima no es lo central.** Las condiciones de clima (sequía, calor, lluvia) son variantes de un solo momento, Acompañar el cultivo. Así no se lee como una app de alertas climáticas, que además es el terreno de VigIA BioEstrés.
 - **El viento es ambiente**: ráfagas que cruzan el lote en la calma entre escenas, sin análisis ni respuesta.
