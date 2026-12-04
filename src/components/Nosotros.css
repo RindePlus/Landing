@@ -11,6 +11,10 @@
   max-width: calc(var(--ancho-tarjetas) + 2 * var(--page-gutter));
   margin: 0 auto;
   padding: var(--space-800) var(--page-gutter);
+  /* Banda blanca de borde a borde, con una línea fina arriba: separa la
+     sección de la anterior (gris). El border-image pinta fuera de la caja
+     sin agrandar la página (no genera scroll horizontal). */
+  border-image: linear-gradient(var(--gh-border) 1px, var(--gh-surface) 1px) fill 0 / 0 / 0 100vw;
 }
 
 /* Cabecera: en celular, el título, la línea y debajo las pestañas; desde
@@ -194,8 +198,8 @@
   min-width: 0;
   padding: var(--space-300) var(--space-100) var(--space-200);
   border-radius: var(--space-200);
-  background: var(--gh-surface);
-  box-shadow: var(--gh-shadow-card);
+  /* Sobre la banda blanca, la tarjeta va en el gris de la página. */
+  background: var(--gh-canvas);
   text-align: center;
 }
 
@@ -212,7 +216,7 @@
 .rp-persona__foto--vacia {
   display: grid;
   place-items: center;
-  background: var(--gh-canvas);
+  background: var(--gh-surface);
   color: var(--gh-fg-subtle);
   font-size: 40px;
 }

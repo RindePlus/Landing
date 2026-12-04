@@ -110,6 +110,8 @@ const pt = {
   // Conversa de exemplo (desenho do destaque, do painel Produto e da
   // página da IA): como fica qualquer chat, sem marca.
   chatIa: {
+    titulo: 'Seu assistente de IA',
+    conectado: 'Rinde Plus conectado',
     aria: 'Exemplo de conversa com uma IA conectada à Rinde Plus',
     pregunta: 'Quais talhões têm alerta de estresse hídrico esta semana?',
     herramienta: 'Consultou a Rinde Plus',

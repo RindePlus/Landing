@@ -8,6 +8,10 @@
   max-width: calc(var(--ancho-tarjetas) + 2 * var(--page-gutter));
   margin: 0 auto;
   padding: var(--space-800) var(--page-gutter);
+  /* Banda blanca de borde a borde, con una línea fina arriba: separa la
+     sección de la anterior (gris). El border-image pinta fuera de la caja
+     sin agrandar la página (no genera scroll horizontal). */
+  border-image: linear-gradient(var(--gh-border) 1px, var(--gh-surface) 1px) fill 0 / 0 / 0 100vw;
 }
 
 .rp-destacado { color: var(--gh-fg); }
@@ -99,7 +103,7 @@
 /* El chat, al alto del texto: la conversación arriba y la caja para
    responder abajo, como una ventana de chat. */
 .rp-destacado__visual { display: flex; }
-.rp-destacado__visual .rp-chat { grid-template-rows: 1fr auto; }
+.rp-destacado__visual .rp-chat { grid-template-rows: auto 1fr auto; }
 
 .rp-destacados__resto {
   display: grid;

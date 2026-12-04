@@ -110,6 +110,8 @@ const en = {
   // Sample conversation (highlight, Product panel and AI page illustration):
   // how any chat looks, unbranded.
   chatIa: {
+    titulo: 'Your AI assistant',
+    conectado: 'Rinde Plus connected',
     aria: 'Sample conversation with an AI connected to Rinde Plus',
     pregunta: 'Which fields have a water stress alert this week?',
     herramienta: 'Checked Rinde Plus',

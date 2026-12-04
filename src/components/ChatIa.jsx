@@ -5,7 +5,8 @@ import rindeplusR from '../assets/rindeplus-r.webp';
 import './ChatIa.css';
 
 // Conversación de ejemplo con una IA conectada a Rinde Plus por MCP, como
-// se ve un chat cualquiera (sin la marca de ninguno): la pregunta en una
+// se ve un chat cualquiera (sin la marca de ninguno): arriba «Tu asistente
+// de IA» (sin marca: puede ser cualquiera) y el conector activo; la pregunta en una
 // burbuja a la derecha, la línea plegada de la consulta a Rinde Plus, la
 // respuesta como texto corrido y la caja para responder abajo. Dibujo
 // estático (sin JS), con los textos de dict.chatIa. `compacto`: la versión
@@ -19,6 +20,12 @@ export const ChatIa = ({ compacto = false }) => {
       role={compacto ? undefined : 'img'}
       aria-label={compacto ? undefined : t.aria}
     >
+      {!compacto && (
+        <div className="rp-chat__header" aria-hidden="true">
+          <span className="rp-chat__titulo">{t.titulo}</span>
+          <span className="rp-chat__conector">{t.conectado}</span>
+        </div>
+      )}
       <div className="rp-chat__hilo">
         <p className="rp-chat__usuario">{t.pregunta}</p>
         <div className="rp-chat__ia">
