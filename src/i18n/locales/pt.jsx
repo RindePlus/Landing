@@ -309,7 +309,7 @@ const pt = {
   // colaboradores externos, cada um com sua instituição ou empresa.
   equipo: {
     titulo: 'Agronomia e software, na mesma mesa',
-    bajada: 'Agrônomos e engenheiros que pensam juntos cada número da plataforma.',
+    bajada: 'Uma equipe interdisciplinar para enfrentar os desafios do agro moderno.',
     // Pestañas (un grupo a la vez): la del equipo; la otra usa colaboradores.titulo.
     pestana: 'Equipe',
     miembros: [

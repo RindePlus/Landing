@@ -309,7 +309,7 @@ const en = {
   // collaborators, each with their institution or company.
   equipo: {
     titulo: 'Agronomy and software, at the same table',
-    bajada: 'Agronomists and engineers who work out every number in the platform together.',
+    bajada: 'An interdisciplinary team taking on the challenges of modern agriculture.',
     // Pestañas (un grupo a la vez): la del equipo; la otra usa colaboradores.titulo.
     pestana: 'Team',
     miembros: [
