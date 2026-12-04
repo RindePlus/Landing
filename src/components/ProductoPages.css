@@ -210,48 +210,42 @@
 .rp-pr-preguntas li:nth-child(4) { margin-top: var(--space-200); margin-left: var(--space-700); }
 
 /* ---- IA: seguridad ----
-   Renglón por renglón, sólo con las líneas finas entre ellos. */
-.rp-pr-filas {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--gh-border);
+   La grilla de líneas de «Cómo conectarla» (Recursos.css), con cuatro
+   celdas por fila en escritorio y sin número: sólo título y texto. Las
+   variables de lo que sobra de las líneas se recalculan para 4 columnas. */
+
+.rp-pr-seguridad.rp-recursos__pasos .rp-recursos__paso-titulo {
+  font-size: var(--text-lg);
+  line-height: var(--leading-lg);
 }
 
-.rp-pr-filas li {
-  display: grid;
-  gap: var(--space-50);
-  padding: var(--space-300) 0;
-  border-bottom: 1px solid var(--gh-border);
+@media (min-width: 1025px) {
+  .rp-pr-seguridad.rp-recursos__pasos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .rp-pr-seguridad.rp-recursos__pasos .rp-recursos__paso { --izq: 0px; --der: 0px; padding: var(--space-300); }
+  .rp-pr-seguridad.rp-recursos__pasos .rp-recursos__paso:nth-child(4n + 1) { --izq: var(--sobra); }
+  .rp-pr-seguridad.rp-recursos__pasos .rp-recursos__paso:nth-child(4n) { --der: var(--sobra); }
+  .rp-pr-seguridad.rp-recursos__pasos .rp-recursos__paso:nth-child(-n + 4) { --arr: var(--sobra); }
+  .rp-pr-seguridad.rp-recursos__pasos .rp-recursos__paso:nth-last-child(-n + 4) { --aba: var(--sobra); }
 }
 
-@media (min-width: 900px) {
-  .rp-pr-filas li {
-    grid-template-columns: 20rem minmax(0, 1fr);
-    gap: var(--space-400);
-    align-items: baseline;
+/* Con más de una columna, cada punto ocupa dos filas compartidas (título
+   y texto, con subgrid): los textos arrancan a la misma altura aunque un
+   título ocupe un renglón y otro dos. */
+@media (min-width: 641px) {
+  .rp-pr-seguridad.rp-recursos__pasos .rp-recursos__paso {
+    grid-row: span 2;
+    grid-template-rows: subgrid;
   }
 }
 
-.rp-pr-filas h3 {
-  margin: 0;
-  color: var(--gh-fg);
-  font-size: var(--text-lg);
-  line-height: var(--leading-lg);
-  font-weight: 600;
-}
-
-.rp-pr-filas p {
-  margin: 0;
-  color: var(--gh-fg-muted);
-  font-size: var(--text-base);
-  line-height: var(--leading-base);
-  text-wrap: pretty;
+/* En celular el paso deja una columna para el número: acá no hay. */
+@media (max-width: 640px) {
+  .rp-pr-seguridad.rp-recursos__pasos .rp-recursos__paso { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ---- IA: qué puede hacer ----
    Dos columnas sobrias: un título chico, la condición y la lista con
-   líneas finas, sin cajas ni íconos. */
+   líneas finas, sin cajas; cada renglón con un ícono chico y apagado. */
 .rp-pr-puede {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

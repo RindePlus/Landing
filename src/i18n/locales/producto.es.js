@@ -74,8 +74,9 @@ const producto = {
       titulo: 'Seguridad',
       items: [
         { titulo: 'Sin compartir la contraseña', texto: 'La conexión usa OAuth: la IA recibe un permiso, nunca la contraseña.' },
-        { titulo: 'Los permisos de la web', texto: 'La IA ve solo los lotes del usuario y hace solo lo que su rol permite.' },
-        { titulo: 'Conexión con vencimiento', texto: 'Cada conexión dura 30 días; después se vuelve a ingresar.' },
+        { titulo: 'Los mismos permisos que en la web', texto: 'La IA ve solo los lotes del usuario y hace solo lo que su rol permite.' },
+        { titulo: 'Nada se carga sin confirmar', texto: 'Antes de cambiar un dato, la IA muestra qué va a cargar y espera la confirmación.' },
+        { titulo: 'Vence a los 30 días', texto: 'Después se vuelve a ingresar con Rinde Plus.' },
       ],
     },
   },

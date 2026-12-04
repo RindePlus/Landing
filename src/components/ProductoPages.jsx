@@ -146,11 +146,12 @@ const IaSection = () => {
 
       <section className="rp-pr-bloque" id="seguridad" aria-labelledby="seguridad-titulo">
         <Encabezado id="seguridad-titulo" titulo={t.seguridad.titulo} />
-        <ul className="rp-pr-filas rp-reveal">
+        {/* La grilla de líneas de «Cómo conectarla», sin números ni íconos. */}
+        <ul className="rp-recursos__pasos rp-pr-seguridad rp-reveal">
           {t.seguridad.items.map((s) => (
-            <li key={s.titulo}>
-              <h3>{s.titulo}</h3>
-              <p>{s.texto}</p>
+            <li key={s.titulo} className="rp-recursos__paso">
+              <h3 className="rp-recursos__paso-titulo">{s.titulo}</h3>
+              <p className="rp-recursos__paso-texto">{s.texto}</p>
             </li>
           ))}
         </ul>

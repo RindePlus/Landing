@@ -72,7 +72,8 @@ const producto = {
       items: [
         { titulo: 'No password sharing', texto: 'The connection uses OAuth: the AI gets a permission, never the password.' },
         { titulo: 'The same permissions as the web', texto: 'The AI sees only the user’s fields and does only what their role allows.' },
-        { titulo: 'Connections expire', texto: 'Each connection lasts 30 days; after that, sign in again.' },
+        { titulo: 'Nothing saved without confirmation', texto: 'Before changing any data, the AI shows what it will record and waits for confirmation.' },
+        { titulo: 'Expires after 30 days', texto: 'After that, sign in again with Rinde Plus.' },
       ],
     },
   },

@@ -72,8 +72,9 @@ const producto = {
       titulo: 'Segurança',
       items: [
         { titulo: 'Sem compartilhar a senha', texto: 'A conexão usa OAuth: a IA recebe uma permissão, nunca a senha.' },
-        { titulo: 'As permissões da web', texto: 'A IA vê só os talhões do usuário e faz só o que o seu perfil permite.' },
-        { titulo: 'Conexão com validade', texto: 'Cada conexão dura 30 dias; depois é preciso entrar de novo.' },
+        { titulo: 'As mesmas permissões da web', texto: 'A IA vê só os talhões do usuário e faz só o que o seu perfil permite.' },
+        { titulo: 'Nada é registrado sem confirmar', texto: 'Antes de mudar um dado, a IA mostra o que vai registrar e espera a confirmação.' },
+        { titulo: 'Vence em 30 dias', texto: 'Depois é preciso entrar de novo com a Rinde Plus.' },
       ],
     },
   },
