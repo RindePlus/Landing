@@ -130,9 +130,7 @@ export const formateadorPct = (locale) => {
 };
 
 /**
- * Filas de las tablas (la última es el total), ya formateadas. Una celda
- * puede ser `{ v, parte }`: el texto y qué parte del total es (0 a 1), que
- * la tabla dibuja como una barra.
+ * Filas de las tablas (la última es el total), ya formateadas como texto.
  * @param {(n: number) => string} fmt
  * @param {(n: number) => string} pct
  * @param {Record<string, string>} nombres nombre de cada cultivo por id (y `otros`)
@@ -142,18 +140,18 @@ export const filasImpacto = (fmt, pct, nombres, total) => ({
   hectareas: [
     ...CULTIVOS_IMPACTO.map((c) => [
       nombres[c.id],
-      { v: fmt(c.hectareas), parte: c.hectareas / HA_TOTAL },
+      fmt(c.hectareas),
       pct(c.hectareas / HA_TOTAL),
       fmt(c.rindeKgHa),
     ]),
-    [nombres.otros, { v: fmt(HA_OTROS_CULTIVOS), parte: HA_OTROS_CULTIVOS / HA_TOTAL }, pct(HA_OTROS_CULTIVOS / HA_TOTAL), '—'],
+    [nombres.otros, fmt(HA_OTROS_CULTIVOS), pct(HA_OTROS_CULTIVOS / HA_TOTAL), '—'],
     [total, fmt(HA_TOTAL), '', ''],
   ],
   grano: [
     ...CULTIVOS_IMPACTO.map((c) => [
       nombres[c.id],
       fmt(redondearPar(c.rindeKgHa * PORCENTAJE_BRECHAS)),
-      { v: `${fmt(granoExtraT(c))} t`, parte: granoExtraT(c) / GRANO_T },
+      `${fmt(granoExtraT(c))} t`,
     ]),
     [total, '', `${fmt(GRANO_T)} t`],
   ],
@@ -164,7 +162,7 @@ export const filasImpacto = (fmt, pct, nombres, total) => ({
         nombres[c.id],
         fmt(t * c.co2.fijado),
         fmt(t * c.co2.suelo),
-        { v: fmt(t * c.co2.estable), parte: (t * c.co2.estable) / CO2_ESTABLE },
+        fmt(t * c.co2.estable),
       ];
     }),
     [total, `~${fmt(CIFRAS.co2Fijado)}`, `~${fmt(CIFRAS.co2Suelo)}`, fmt(CO2_ESTABLE)],
@@ -172,12 +170,12 @@ export const filasImpacto = (fmt, pct, nombres, total) => ({
   suelo: [
     ...CULTIVOS_IMPACTO.map((c) => [
       nombres[c.id],
-      { v: fmt(c.analisis), parte: c.analisis / ANALISIS_SUELO },
+      fmt(c.analisis),
       pct(c.analisis / ANALISIS_SUELO),
     ]),
     [
       nombres.otros,
-      { v: fmt(ANALISIS_OTROS_CULTIVOS), parte: ANALISIS_OTROS_CULTIVOS / ANALISIS_SUELO },
+      fmt(ANALISIS_OTROS_CULTIVOS),
       pct(ANALISIS_OTROS_CULTIVOS / ANALISIS_SUELO),
     ],
     [total, fmt(ANALISIS_SUELO), ''],

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { LuChevronRight, LuX } from 'react-icons/lu';
+import { LuX } from 'react-icons/lu';
 import Reveal from './Reveal';
 import { conIdioma, useI18n } from '../i18n/I18nContext';
 import {
@@ -33,8 +33,10 @@ const conSeparadores = (cifra) =>
     i % 2 ? <span key={i} className="rp-impact__sep">{parte}</span> : parte,
   );
 
+// Filas de texto: la grilla y el mismo alto para todas las tablas van por
+// CSS (--n: cuántas filas tiene el cuerpo de esta).
 const Tabla = ({ columnas, filas }) => (
-  <div className="rp-impact__tabla">
+  <div className="rp-impact__tabla" style={{ '--n': filas.length }}>
     <table>
       <thead>
         <tr>
@@ -47,17 +49,9 @@ const Tabla = ({ columnas, filas }) => (
         {filas.map((f, j) => (
           <tr key={f[0]} className={j === filas.length - 1 ? 'rp-impact__total' : undefined}>
             <th scope="row">{f[0]}</th>
-            {f.slice(1).map((v, k) =>
-              v && typeof v === 'object' ? (
-                // Con barra: qué parte del total es la fila.
-                <td key={k} className="rp-impact__con-barra">
-                  <span className="rp-impact__barra" style={{ '--parte': v.parte }} aria-hidden="true" />
-                  <span className="rp-impact__valor">{v.v}</span>
-                </td>
-              ) : (
-                <td key={k}>{v}</td>
-              ),
-            )}
+            {f.slice(1).map((v, k) => (
+              <td key={k}>{v}</td>
+            ))}
           </tr>
         ))}
       </tbody>
@@ -176,7 +170,6 @@ const ImpactSection = () => {
                     onClick={() => abrir(ind.id)}
                   >
                     {contenido}
-                    <LuChevronRight className="rp-impact__caret" aria-hidden="true" />
                   </button>
                 ) : (
                   <div className="rp-impact__ind">{contenido}</div>

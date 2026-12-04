@@ -140,9 +140,10 @@
   flex-direction: column;
   align-items: center;
   gap: 6px;
-  padding: clamp(20px, 2.6vw, 32px) 8px clamp(16px, 2vw, 24px);
+  position: relative;
+  padding: clamp(28px, 3.4vw, 40px) 8px;
   border: 0;
-  border-radius: var(--gh-radius-card, 10px);
+  border-radius: 0;
   background: transparent;
   color: inherit;
   font: inherit;
@@ -192,20 +193,12 @@
 
 .rp-impact__ind--boton:hover strong { color: var(--tono); }
 
+/* El foco marca la celda entera: recto, sobre las líneas de la grilla
+   (la celda tiene 8px de padding alrededor del botón). */
 .rp-impact__ind--boton:focus-visible {
   outline: 2px solid var(--tono);
-  outline-offset: 2px;
+  outline-offset: 7px;
 }
-
-.rp-impact__caret {
-  margin-top: auto;
-  width: 18px;
-  height: 18px;
-  color: var(--gh-fg-subtle);
-  transition: color var(--imp-dur) var(--imp-ease);
-}
-
-.rp-impact__ind--boton:hover .rp-impact__caret { color: var(--tono); }
 
 /* Aviso de una sola vez, debajo de los indicadores que se despliegan (los
    del medio). Absoluto, para no mover nada al desaparecer. */
@@ -314,73 +307,65 @@ html:has(.rp-impact__dialog[open]) { overflow: hidden; }
 .rp-impact__cerrar:hover { background: var(--gh-surface-2); color: var(--gh-fg); }
 .rp-impact__cerrar:focus-visible { outline: 2px solid var(--gh-accent); outline-offset: 1px; }
 
-/* ---- Tabla por cultivo (modal) ---- */
+/* ---- Tabla por cultivo (modal) ----
+   Grilla completa: líneas en filas y columnas, todas las columnas del mismo
+   ancho (table-layout: fixed), encabezado y total sobre un fondo apenas
+   más claro. Las cuatro tablas ocupan el mismo alto: el encabezado, con
+   lugar para dos líneas, y el cuerpo de seis filas (la más larga),
+   repartido entre las --n filas de cada una. */
 .rp-impact__tabla {
+  --cabeza: 60px;
+  --fila: 46px;
+  --n: 6;
   min-width: 0;
   overflow-x: auto;
+  border: 1px solid var(--gh-border);
+  border-radius: 8px;
 }
 
 .rp-impact__tabla table {
   width: 100%;
   border-collapse: collapse;
+  table-layout: fixed;
   font-size: 0.9rem;
-  line-height: 1.4;
+  line-height: 1.35;
   font-variant-numeric: tabular-nums;
 }
 
+.rp-impact__tabla thead tr { height: var(--cabeza); }
+.rp-impact__tabla tbody tr { height: calc(6 * var(--fila) / var(--n)); }
+
 .rp-impact__tabla th,
 .rp-impact__tabla td {
-  padding: 11px 12px;
+  padding: 10px 16px;
+  border-right: 1px solid var(--gh-border-muted);
   border-bottom: 1px solid var(--gh-border-muted);
   text-align: right;
-  white-space: nowrap;
+  vertical-align: middle;
 }
 
-.rp-impact__tabla th:first-child { padding-left: 0; text-align: left; }
+.rp-impact__tabla th:first-child { text-align: left; }
 .rp-impact__tabla th:last-child,
-.rp-impact__tabla td:last-child { padding-right: 0; }
+.rp-impact__tabla td:last-child { border-right: 0; }
 
 .rp-impact__tabla thead th {
-  padding-top: 0;
   border-bottom-color: var(--gh-border);
-  color: var(--gh-fg-subtle);
+  background: rgb(255 255 255 / 0.04);
+  color: var(--gh-fg-muted);
   font-size: 0.8rem;
-  font-weight: 500;
+  font-weight: 600;
 }
 
-.rp-impact__tabla tbody th { color: var(--gh-fg); font-weight: 600; }
-.rp-impact__tabla td { color: var(--gh-fg-muted); }
+.rp-impact__tabla tbody th { color: var(--gh-fg); font-weight: 500; }
+.rp-impact__tabla td { color: var(--gh-fg); }
 
 .rp-impact__total th,
 .rp-impact__total td {
   border-top: 1px solid var(--gh-border);
   border-bottom: 0;
+  background: rgb(255 255 255 / 0.04);
   color: var(--gh-fg);
   font-weight: 700;
-}
-
-/* Barra de la parte del total: una pista fija y, adentro, la parte de la
-   fila en el color de la tabla. Va a la izquierda del número, así las
-   barras arrancan todas en el mismo lugar y se comparan de un vistazo. */
-.rp-impact__barra {
-  display: inline-block;
-  width: clamp(56px, 10vw, 140px);
-  height: 6px;
-  margin-right: 14px;
-  vertical-align: middle;
-  border-radius: 999px;
-  background:
-    linear-gradient(var(--tono), var(--tono)) left / calc(var(--parte) * 100%) 100% no-repeat,
-    var(--gh-border-muted);
-}
-
-.rp-impact__con-barra { color: var(--gh-fg); }
-
-/* El número al lado de la barra, de ancho fijo: las barras arrancan y
-   terminan en la misma columna aunque los números tengan largos distintos. */
-.rp-impact__valor {
-  display: inline-block;
-  min-width: 7.5ch;
 }
 
 .rp-impact__dialog .rp-impact__total td:last-child { color: var(--tono); }
@@ -410,15 +395,16 @@ html:has(.rp-impact__dialog[open]) { overflow: hidden; }
   .rp-impact__cell { padding: 4px; }
   /* en 320px "+90.000 t" no entra en media columna a 1.85rem */
   .rp-impact__ind strong { font-size: clamp(1.5rem, 8vw, 1.85rem); }
-  .rp-impact__dialog { padding: 22px 14px; }
+  /* «Otros cultivos» pasa a dos líneas y estira su tabla unos px: el
+     piso iguala el alto de los cuatro modales también acá. */
+  .rp-impact__dialog { padding: 22px 14px; min-height: min(100% - 32px, 462px); }
   /* área táctil de 40px, con el margen negativo la cruz no se mueve */
   .rp-impact__cerrar { padding: 11px; margin: -5px -5px -5px 0; }
   /* cinco columnas en 360px: encabezados en dos líneas y letra más chica */
   .rp-impact__tabla table { font-size: 0.8rem; }
+  .rp-impact__tabla { --cabeza: 72px; --fila: 44px; }
   .rp-impact__tabla th,
-  .rp-impact__tabla td { padding: 8px 5px; }
-  .rp-impact__barra { display: none; }
-  .rp-impact__tabla thead th { white-space: normal; vertical-align: bottom; line-height: 1.25; }
+  .rp-impact__tabla td { padding: 8px; }
   .rp-impact__pista { white-space: normal; width: 100%; text-align: center; }
 }
 
@@ -426,6 +412,5 @@ html:has(.rp-impact__dialog[open]) { overflow: hidden; }
   .rp-impact__dialog,
   .rp-impact__dialog::backdrop,
   .rp-impact__pista,
-  .rp-impact__ind strong,
-  .rp-impact__caret { transition: none; }
+  .rp-impact__ind strong { transition: none; }
 }
