@@ -118,7 +118,6 @@ export default {
   },
   mosaico: {
     titulo: 'Todo o talhão, em um só lugar',
-    bajada: 'Clima, solo, mapas e margem de cada talhão, cruzados do planejamento ao fechamento da safra.',
     cta: 'Ver todas as ferramentas',
     tarjetas: {
       carryover: { rotulo: 'Carryover de herbicidas', texto: 'O resíduo que resta conforme chuva, irrigação e data, e o risco para a próxima cultura.' },

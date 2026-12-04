@@ -9,8 +9,6 @@ const paginas = {
     },
     kicker: 'Learn',
     title: 'What’s behind every number',
-    lead:
-      'The agronomic concepts behind every field decision, what they mean and how they look in Rinde Plus. In season order.',
     enPlataforma: 'In Rinde Plus',
     comoSeLee: 'How to read it',
     lecciones: [

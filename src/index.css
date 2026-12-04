@@ -197,7 +197,7 @@
      - Grupo: los h2 que se repiten dentro de una página (grupos de
        Herramientas, fichas de Educación).
      - Bajada: la línea debajo de cualquier título, salvo el del hero. */
-  --titulo-pagina: var(--text-5xl);
+  --titulo-pagina: 2.5rem;
   --titulo-seccion: var(--text-4xl);
   --titulo-grupo: var(--text-3xl);
   --titulo-interlineado: 1.1;
@@ -281,7 +281,7 @@
 @media (max-width: 680px) {
   :root {
     --page-gutter: var(--space-200);
-    --titulo-pagina: var(--text-4xl);
+    --titulo-pagina: 2rem;
     --titulo-seccion: var(--text-3xl);
     --titulo-grupo: var(--text-2xl);
   }
@@ -355,6 +355,30 @@ h6 {
   font-weight: 600;
   color: var(--rp-marino);
   text-wrap: pretty;
+}
+
+/* Títulos de sección de la home en la itálica de la marca (como «Hablemos
+   de tus lotes» y los h1 de las páginas internas). Aileron: el espaciado
+   negativo de Inter le junta las palabras. */
+.rp-titulo-marca {
+  --titulo-tracking: -0.01em;
+  font-family: var(--font-marca);
+  font-style: italic;
+  word-spacing: 0.08em;
+}
+
+/* Rótulo arriba del título de las secciones claras de la home
+   (RotuloSeccion.jsx): el nombre de la sección en el header, chico, en
+   mayúsculas y en azul. Sin líneas a los costados. Las bandas azules
+   (Impacto, «Hablemos de tus lotes») no lo llevan. */
+.rp-rotulo-seccion {
+  margin: 0 0 var(--space-100);
+  color: var(--gh-accent);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 p,

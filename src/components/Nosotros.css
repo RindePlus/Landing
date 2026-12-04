@@ -24,8 +24,8 @@
 }
 
 
-/* Cabecera: en celular, el título, la línea y debajo las pestañas; desde
-   tablet, las pestañas a la derecha, a la altura de la línea. */
+/* Cabecera: en celular, el rótulo, el título y debajo las pestañas; desde
+   tablet, las pestañas a la derecha, a la altura del título. */
 .rp-equipo__head {
   display: grid;
   gap: var(--space-300);
@@ -41,19 +41,10 @@
 }
 
 .rp-equipo__titulo {
-  margin: 0 0 var(--space-100);
+  margin: 0;
   font-size: var(--titulo-seccion);
   line-height: var(--titulo-interlineado);
   letter-spacing: var(--titulo-tracking);
-  text-wrap: balance;
-}
-
-.rp-equipo__bajada {
-  max-width: 40rem;
-  margin: 0;
-  color: var(--gh-fg-muted);
-  font-size: var(--bajada);
-  line-height: var(--bajada-interlineado);
   text-wrap: balance;
 }
 

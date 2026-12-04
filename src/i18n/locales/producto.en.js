@@ -177,7 +177,6 @@ const producto = {
       tutoriales: 'Tutorials',
     },
     pasosTitulo: 'Getting started',
-    pasosBajada: 'Six steps, from the first upload to the first alert.',
     pasos: [
       { titulo: 'Sign in', texto: 'From a computer or a phone, as an app.' },
       { titulo: 'Load farms and fields', texto: 'One by one, or every boundary at once.' },

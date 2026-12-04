@@ -9,8 +9,8 @@
   padding-block: var(--space-800);
 }
 
-/* Cabecera como la de Nosotros: alineada a la izquierda, el título y una
-   línea; a la derecha, a la altura de la línea, el enlace a Herramientas,
+/* Cabecera como la de Nosotros: alineada a la izquierda, el rótulo y el
+   título; a la derecha, a la altura del título, el enlace a Herramientas,
    como el «Ver cómo funciona» de la IA (texto azul con chevron, sin caja).
    En celular, el enlace va debajo. */
 .rp-mosaico__head {
@@ -22,26 +22,17 @@
 @media (min-width: 900px) {
   .rp-mosaico__head {
     grid-template-columns: minmax(0, 1fr) auto;
-    /* El enlace, en la misma línea de base que el último renglón. */
+    /* El enlace, en la misma línea de base que el último renglón del título. */
     align-items: last baseline;
     gap: var(--space-600);
   }
 }
 
 .rp-mosaico__titulo {
-  margin: 0 0 var(--space-100);
+  margin: 0;
   font-size: var(--titulo-seccion);
   line-height: var(--titulo-interlineado);
   letter-spacing: var(--titulo-tracking);
-  text-wrap: balance;
-}
-
-.rp-mosaico__bajada {
-  max-width: 48rem;
-  margin: 0;
-  color: var(--gh-fg-muted);
-  font-size: var(--bajada);
-  line-height: var(--bajada-interlineado);
   text-wrap: balance;
 }
 

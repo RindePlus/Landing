@@ -2,6 +2,7 @@ import { PiCaretRight, PiGraduationCap, PiPlayCircle } from 'react-icons/pi';
 import { LOGIN_URL } from '../data/links';
 import { EDUCACION_PATH } from '../i18n/config';
 import { conIdioma, useI18n } from '../i18n/I18nContext';
+import { RotuloSeccion } from './RotuloSeccion';
 import './Recursos.css';
 
 // Recursos, como sección de la home: los seis primeros pasos, cada uno con
@@ -14,8 +15,8 @@ const RecursosSection = () => {
   return (
     <section className="rp-recursos" id="recursos" aria-labelledby="recursos-titulo">
       <header className="rp-recursos__head rp-reveal">
-        <h2 className="rp-recursos__titulo" id="recursos-titulo">{t.kicker}</h2>
-        <p className="rp-recursos__bajada">{t.pasosBajada}</p>
+        <RotuloSeccion clave="recursos" />
+        <h2 className="rp-recursos__titulo rp-titulo-marca" id="recursos-titulo">{t.kicker}</h2>
       </header>
 
       {/* Primeros pasos: una secuencia real, por eso numerada. Cada uno,

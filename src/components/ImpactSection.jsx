@@ -143,7 +143,7 @@ const ImpactSection = () => {
   return (
     <section className="rp-impacto" id="impacto" data-fondo-oscuro>
       <Reveal className="rp-impact__head">
-        <h2 className="rp-impact__title">{t.title}</h2>
+        <h2 className="rp-impact__title rp-titulo-marca">{t.title}</h2>
         <p className="rp-impact__subtitle">{t.subtitle(d)}</p>
       </Reveal>
 

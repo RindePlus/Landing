@@ -3,6 +3,7 @@ import { conIdioma, useI18n } from '../i18n/I18nContext';
 import { HERRAMIENTAS_PATH } from '../i18n/config';
 import { AguaUtil, Alertas, AvisoWhatsApp, Clima, MapaNdvi, Fertilizacion, Monitoreo } from './PlataformaUI';
 import { Brecha, Carryover } from './Graficos';
+import { RotuloSeccion } from './RotuloSeccion';
 import './Mosaico.css';
 
 // La plataforma en la home: un mosaico chico, a lo Google, de nueve
@@ -46,8 +47,8 @@ const MosaicoSection = () => {
     <section className="rp-mosaico" id="plataforma" aria-labelledby="mosaico-titulo">
       <header className="rp-mosaico__head rp-reveal">
         <div>
-          <h2 className="rp-mosaico__titulo" id="mosaico-titulo">{t.titulo}</h2>
-          <p className="rp-mosaico__bajada">{t.bajada}</p>
+          <RotuloSeccion clave="plataforma" />
+          <h2 className="rp-mosaico__titulo rp-titulo-marca" id="mosaico-titulo">{t.titulo}</h2>
         </div>
         <a className="rp-mosaico__link" href={HERRAMIENTAS_PATH[locale]}>
           {t.cta}

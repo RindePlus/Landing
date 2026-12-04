@@ -178,7 +178,6 @@ const producto = {
       tutoriales: 'Tutoriais',
     },
     pasosTitulo: 'Primeiros passos',
-    pasosBajada: 'Seis passos, do primeiro cadastro ao primeiro alerta.',
     pasos: [
       { titulo: 'Entrar', texto: 'Do computador ou do celular, como um app.' },
       { titulo: 'Cadastrar fazendas e talhões', texto: 'Um por um ou todos os contornos de uma vez.' },

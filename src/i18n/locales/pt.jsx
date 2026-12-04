@@ -132,8 +132,7 @@ const pt = {
     subtitle: (
       <>
         A Rinde Plus integra o clima, o solo, os ambientes e o histórico de
-        cada talhão e transforma tudo em <strong>decisões</strong>: o que fazer,
-        quando e se vale a pena.
+        cada talhão e transforma tudo em <strong>decisões</strong>.
       </>
     ),
     ctaCampaign: 'Ver a plataforma',
@@ -196,8 +195,7 @@ const pt = {
   // Sobre nós, como seção da home (Nosotros.jsx): a equipe e os
   // colaboradores externos, cada um com sua instituição ou empresa.
   equipo: {
-    titulo: 'Agronomia e software, na mesma mesa',
-    bajada: 'Uma equipe interdisciplinar para enfrentar os desafios do agro moderno.',
+    titulo: 'Agronomia e software, uma mesma equipe',
     // Pestañas (un grupo a la vez): la del equipo; la otra usa colaboradores.titulo.
     pestana: 'Equipe',
     miembros: [
@@ -231,7 +229,6 @@ const pt = {
 
   install: {
     title: 'A Rinde Plus no celular, como um app',
-    subtitle: 'Instale pelo navegador em quatro passos, sem passar por nenhuma loja.',
     ios: {
       name: 'iPhone',
       steps: [

@@ -5,6 +5,7 @@ import LoteMap from './LoteMap';
 import { CampoInstalar } from './LotesMosaic';
 import { whatsappUrl } from '../data/social';
 import { conIdioma, useI18n } from '../i18n/I18nContext';
+import { RotuloSeccion } from './RotuloSeccion';
 import './HomePage.css';
 
 /* ---------------- Subcomponents ---------------- */
@@ -81,8 +82,8 @@ const InstallAppSection = () => {
       <div className="rp-install__bg" aria-hidden="true"><CampoInstalar /></div>
       <div className="rp-install__inner">
         <Reveal className="rp-install__header">
-          <h2 className="rp-install__title">{t.title}</h2>
-          <p className="rp-install__subtitle">{t.subtitle}</p>
+          <RotuloSeccion clave="instalar" />
+          <h2 className="rp-install__title rp-titulo-marca">{t.title}</h2>
         </Reveal>
 
         <div className="rp-install__grid">

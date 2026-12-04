@@ -43,7 +43,7 @@ const DestacadosSection = () => {
 
       <article className="rp-destacado rp-destacado--principal rp-reveal">
         <div className="rp-destacado__texto">
-          <h2 className="rp-destacado__titulo">{principal.titulo}</h2>
+          <h2 className="rp-destacado__titulo rp-titulo-marca">{principal.titulo}</h2>
           <p className="rp-destacado__bajada">{principal.texto}</p>
           {principal.compatibles && (
             <ul className="rp-destacado__logos" aria-label={principal.compatibles.aria}>

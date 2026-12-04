@@ -10,8 +10,6 @@ const paginas = {
     },
     kicker: 'Educação',
     title: 'O que há por trás de cada número',
-    lead:
-      'Os conceitos agronômicos por trás de cada decisão do talhão, o que significam e como aparecem na Rinde Plus. Na ordem da safra.',
     enPlataforma: 'Na Rinde Plus',
     comoSeLee: 'Como se lê',
     lecciones: [

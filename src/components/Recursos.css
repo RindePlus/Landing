@@ -32,18 +32,11 @@
 .rp-recursos__head { margin-bottom: var(--space-500); }
 
 .rp-recursos__titulo {
-  margin: 0 0 var(--space-100);
+  margin: 0;
   font-size: var(--titulo-seccion);
   line-height: var(--titulo-interlineado);
   letter-spacing: var(--titulo-tracking);
   text-wrap: balance;
-}
-
-.rp-recursos__bajada {
-  margin: 0;
-  color: var(--gh-fg-muted);
-  font-size: var(--bajada);
-  line-height: var(--bajada-interlineado);
 }
 
 .rp-recursos__mas {

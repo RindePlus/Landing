@@ -132,8 +132,7 @@ const en = {
     subtitle: (
       <>
         Rinde Plus brings together the weather, soil, management zones and
-        history of every field and turns them into <strong>decisions</strong>:
-        what to do, when, and whether it pays.
+        history of every field and turns them into <strong>decisions</strong>.
       </>
     ),
     ctaCampaign: 'See the platform',
@@ -196,8 +195,7 @@ const en = {
   // About, as a home section (Nosotros.jsx): the team and the external
   // collaborators, each with their institution or company.
   equipo: {
-    titulo: 'Agronomy and software, at the same table',
-    bajada: 'An interdisciplinary team taking on the challenges of modern agriculture.',
+    titulo: 'Agronomy and software, one team',
     // Pestañas (un grupo a la vez): la del equipo; la otra usa colaboradores.titulo.
     pestana: 'Team',
     miembros: [
@@ -231,7 +229,6 @@ const en = {
 
   install: {
     title: 'Rinde Plus on your phone, just like an app',
-    subtitle: 'Install it from the browser in four steps, no app store needed.',
     ios: {
       name: 'iPhone',
       steps: [

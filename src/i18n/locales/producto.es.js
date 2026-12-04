@@ -180,7 +180,6 @@ const producto = {
       tutoriales: 'Tutoriales',
     },
     pasosTitulo: 'Primeros pasos',
-    pasosBajada: 'Seis pasos, de la primera carga al primer aviso.',
     pasos: [
       { titulo: 'Ingresar', texto: 'Desde la computadora o el celular, como una app.' },
       { titulo: 'Cargar campos y lotes', texto: 'Uno por uno o todos los contornos de una vez.' },

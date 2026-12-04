@@ -149,7 +149,9 @@
 }
 
 .rp-home__hero-subtitle {
-  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  /* Un escalón más que antes (20 → 22 px en escritorio, 16 → 18 en
+     celular): con la frase más corta, la bajada acompaña al título. */
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
   color: var(--gh-fg-muted);
   max-width: 50rem;
   margin: 32px 0 44px;
@@ -654,6 +656,7 @@
 /* ============================================================
    Instalar la plataforma en el celular (PWA, iOS / Android).
    Bloque chico después del CTA final; viene de la vieja página
+  text-wrap: balance;
    de selección de plataforma.
    ============================================================ */
 .rp-install {
@@ -699,22 +702,14 @@
   margin: 0 auto;
 }
 
-/* Cabecera como la de las demás secciones: a la izquierda, el título de
-   sección y su bajada. */
+/* Cabecera como la de las demás secciones: a la izquierda, el rótulo y el
+   título de sección. */
 .rp-install__header { margin: 0 0 var(--space-400); }
 
 .rp-install__title {
   font-size: var(--titulo-seccion);
   line-height: var(--titulo-interlineado);
   letter-spacing: var(--titulo-tracking);
-  margin: 0 0 var(--space-100);
-  text-wrap: balance;
-}
-
-.rp-install__subtitle {
-  font-size: var(--bajada);
-  line-height: var(--bajada-interlineado);
-  color: var(--gh-fg-muted);
   margin: 0;
 }
 

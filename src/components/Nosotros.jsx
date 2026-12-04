@@ -9,6 +9,7 @@ import fotoLuque from '../assets/equipo/sergio-luque.webp';
 import fotoFerace from '../assets/equipo/emiliano-ferace.webp';
 import fotoDallorso from '../assets/equipo/juan-dallorso.webp';
 import fotoAndreoni from '../assets/equipo/lucas-andreoni.webp';
+import { RotuloSeccion } from './RotuloSeccion';
 import logoFcaUnc from '../assets/colaboradores/fca-unc.webp';
 import logoAaas from '../assets/soporte/aaas.webp';
 import logoAgroconsultor from '../assets/soporte/agroconsultor.webp';
@@ -171,8 +172,8 @@ const NosotrosSection = () => {
     <section className="rp-equipo" id="nosotros" aria-labelledby="nosotros-titulo" data-pestanas>
       <header className="rp-equipo__head rp-reveal">
         <div className="rp-equipo__texto">
-          <h2 className="rp-equipo__titulo" id="nosotros-titulo">{t.titulo}</h2>
-          <p className="rp-equipo__bajada">{t.bajada}</p>
+          <RotuloSeccion clave="nosotros" />
+          <h2 className="rp-equipo__titulo rp-titulo-marca" id="nosotros-titulo">{t.titulo}</h2>
         </div>
         <div className="rp-equipo__pestanas" role="tablist" aria-labelledby="nosotros-titulo" hidden>
           {grupos.map((g, i) => (

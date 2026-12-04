@@ -33,7 +33,7 @@ const DIAGRAMAS = {
 // La R del logo, chica, para marcar lo que aparece en la plataforma.
 const LogoR = () => <img className="rp-logo-r" src={urlDe(rindeplusR)} alt="" width="17" height="16" />;
 
-// Apertura: título y bajada. Los atajos a cada concepto están en la barra
+// Apertura: sólo el título, como Herramientas. Los atajos a cada concepto están en la barra
 // de secciones (SubNav).
 const Intro = () => {
   const t = useI18n().dict.paginas.educacion;
@@ -41,7 +41,6 @@ const Intro = () => {
     <section className="rp-ed-intro" id="top">
       <div className="rp-ed-intro__texto">
         <h1 className="rp-ed-intro__titulo rp-fade-in rp-d-1">{t.title}</h1>
-        <p className="rp-ed-intro__lead rp-fade-in rp-d-3">{t.lead}</p>
       </div>
     </section>
   );

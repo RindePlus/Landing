@@ -135,8 +135,7 @@ const es = {
     subtitle: (
       <>
         Rinde Plus integra el clima, el suelo, los ambientes y la historia de
-        cada lote y los convierte en <strong>decisiones</strong>: qué hacer,
-        cuándo y si conviene.
+        cada lote y los convierte en <strong>decisiones</strong>.
       </>
     ),
     ctaCampaign: 'Ver la plataforma',
@@ -200,8 +199,7 @@ const es = {
   // Nosotros, como sección de la home (Nosotros.jsx): el equipo y los
   // colaboradores externos, cada uno con su institución o empresa.
   equipo: {
-    titulo: 'Agronomía y software, en la misma mesa',
-    bajada: 'Un equipo interdisciplinario para resolver los desafíos del agro moderno.',
+    titulo: 'Agronomía y software, un mismo equipo',
     // Pestañas (un grupo a la vez): la del equipo; la otra usa colaboradores.titulo.
     pestana: 'Equipo',
     miembros: [
@@ -235,7 +233,6 @@ const es = {
 
   install: {
     title: 'Rinde Plus en el celular, como una app',
-    subtitle: 'Se instala desde el navegador en cuatro pasos, sin pasar por ninguna tienda.',
     ios: {
       name: 'iPhone',
       steps: [

@@ -13,8 +13,6 @@ const paginas = {
     },
     kicker: 'Educación',
     title: 'Lo que hay detrás de cada número',
-    lead:
-      'Los conceptos agronómicos detrás de cada decisión del lote, qué significan y cómo se ven en Rinde Plus. Ordenados por momento de la campaña.',
     enPlataforma: 'En Rinde Plus',
     comoSeLee: 'Cómo se lee',
     lecciones: [
