@@ -33,7 +33,6 @@ import {
   IA_PATH,
   LOCALES,
   LOCALE_LABELS,
-  NOSOTROS_PATH,
 } from '../i18n/config';
 import { irA } from '../scripts/irA';
 import './Header.css';
@@ -75,7 +74,7 @@ const DESTINOS = {
   educacion: { ruta: EDUCACION_PATH, icono: PiGraduationCap },
   instalar: { seccion: 'instalar', icono: PiDeviceMobile },
   beneficios: { seccion: 'beneficios', icono: PiStar },
-  nosotros: { ruta: NOSOTROS_PATH, icono: PiUsersThree },
+  nosotros: { seccion: 'nosotros', icono: PiUsersThree },
 };
 
 const Icono = ({ clave }) => {
@@ -440,7 +439,6 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
     </button>
   );
 
-  const nosotrosActual = NOSOTROS_PATH[locale] === aqui;
   const herramientasActual = HERRAMIENTAS_PATH[locale] === aqui;
 
   return (
@@ -468,13 +466,8 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
             {t.nav.herramientas}
           </a>
           {disparador('recursos', t.nav.recursos)}
-          <a
-            href={NOSOTROS_PATH[locale]}
-            className={`menu-item ${nosotrosActual ? 'menu-item--active' : ''}`}
-            aria-current={nosotrosActual ? 'page' : undefined}
-          >
-            {t.nav.about}
-          </a>
+          {/* Nosotros: la sección del equipo, en la home. */}
+          {enlace('nosotros', 'menu-item', t.nav.about)}
         </nav>
 
         {/* Paneles de escritorio: uno solo a la vista, debajo de su menú.

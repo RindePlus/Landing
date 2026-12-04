@@ -77,6 +77,7 @@ const pt = {
       herramientas: 'Ferramentas',
       beneficios: 'Vantagens',
       instalar: 'App',
+      nosotros: 'Sobre nós',
       contacto: 'Contato',
     },
     themeDark: 'Modo escuro',
@@ -302,6 +303,34 @@ const pt = {
         detail: 'Antes de aplicar, a simulação com os preços do talhão mostra se a dose se paga.',
       },
     ],
+  },
+
+  // Sobre nós, como seção da home (Nosotros.jsx): a equipe e os
+  // colaboradores externos, cada um com sua instituição ou empresa.
+  equipo: {
+    titulo: 'Agronomia e software, na mesma mesa',
+    bajada: 'Agrônomos e engenheiros que pensam juntos cada número da plataforma.',
+    // Pestañas (un grupo a la vez): la del equipo; la otra usa colaboradores.titulo.
+    pestana: 'Equipe',
+    miembros: [
+      { nombre: 'Marcos Flesia', rol: 'Direção geral', profesion: 'Eng. agrônomo, mestre em Ciência de Dados', area: 'agro' },
+      { nombre: 'Diego Chiaraviglio', rol: 'Validação do produto', profesion: 'Eng. agrônomo, Esp. em Ciência do Solo', area: 'agro' },
+      { nombre: 'Santiago Quesada', rol: 'Direção técnica', profesion: 'Eng. de sistemas de informação', area: 'sis' },
+      { nombre: 'Manuel Frías', rol: 'Integração de IA', profesion: 'Eng. de sistemas de informação', area: 'sis' },
+      { nombre: 'Ángeles Sanz', rol: 'Ensaios a campo', profesion: 'Eng. agrônoma', area: 'agro' },
+      { nombre: 'Tomás Abrate', rol: 'Melhoria do produto', profesion: 'Eng. de sistemas de informação', area: 'sis' },
+    ],
+    colaboradores: {
+      titulo: 'Colaboradores externos',
+      junto: 'Junto com a equipe de',
+      miembros: [
+        { nombre: 'Marcelo Cantarero', rol: 'Validação teórica e acadêmica', profesion: 'Eng. agrônomo, mestre', junto: 'Prof. de Culturas Extensivas', org: 'fca' },
+        { nombre: 'Sergio Luque', rol: 'Validação teórica e acadêmica', profesion: 'Eng. agrônomo, doutor', junto: 'Prof. de Culturas Extensivas', org: 'fca' },
+        { nombre: 'Emiliano Ferace', rol: 'Validação a campo e manejo do solo', profesion: 'Eng. agrônomo, Esp. em Ambiente', org: 'aas' },
+        { nombre: "Juan Dall'Orso", rol: 'Ensaios de insumos e manejo de culturas', profesion: 'Eng. agrônomo', org: 'agroconsultor' },
+        { nombre: 'Lucas Andreoni', rol: 'Bioinsumos e agricultura regenerativa', profesion: 'Eng. agrônomo, Esp. em Agronegócios', org: 'biored' },
+      ],
+    },
   },
 
   cta: {

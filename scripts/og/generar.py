@@ -1,6 +1,6 @@
 """Genera las imágenes para compartir links (Open Graph, 1200×630).
 
-Una por página (inicio, nosotros, educacion) y por idioma, en public/og/.
+Una por página (inicio, educacion) y por idioma, en public/og/.
 Arma cada imagen como HTML con las fuentes y el logo del sitio y la
 captura con Edge sin ventana.
 
@@ -35,14 +35,11 @@ MOMENTOS = {
     'acompanar': '#3b6e25',
     'cerrar': '#8a5300',
 }
-MAPA = {'alto': '#4fa045', 'alto-claro': '#9cc94f', 'medio': '#d8cf4a', 'bajo': '#e8933f', 'bajo-fuerte': '#d4533b'}
 
 TEXTOS = {
     'es': {
         'inicio': ('Inteligencia agronómica', 'para cada lote.', 'Clima, suelo, ambientes e historia de cada lote, convertidos en <b>decisiones</b>.'),
-        'nosotros': ('Somos Rinde Plus', None, 'Mezclamos conocimiento agronómico y tecnología para que cada lote se decida con datos y con criterio.'),
         'educacion': ('Lo que hay detrás', 'de cada número', 'Los conceptos agronómicos detrás de cada decisión del lote y cómo se ven en Rinde Plus.'),
-        'lotes': ('Lote 14', 'Lote 15'),
         'conceptos': [
             ('planificar', 'Ambientes'), ('planificar', 'Ley del mínimo'), ('preparar', 'Agua útil'),
             ('preparar', 'Carry-over de herbicidas'), ('fertilizar', 'Dosis óptima económica'), ('acompanar', 'Balance hídrico'),
@@ -51,9 +48,7 @@ TEXTOS = {
     },
     'en': {
         'inicio': ('Agronomic intelligence', 'for every field.', 'Weather, soil, zones and history of every field, turned into <b>decisions</b>.'),
-        'nosotros': ('We are Rinde Plus', None, 'We combine agronomic knowledge and technology so every field is decided with data and with judgment.'),
         'educacion': ('What’s behind', 'every number', 'The agronomic concepts behind every field decision and how they look in Rinde Plus.'),
-        'lotes': ('Field 14', 'Field 15'),
         'conceptos': [
             ('planificar', 'Management zones'), ('planificar', 'Law of the minimum'), ('preparar', 'Available water'),
             ('preparar', 'Herbicide carryover'), ('fertilizar', 'Economic optimum rate'), ('acompanar', 'Water balance'),
@@ -62,9 +57,7 @@ TEXTOS = {
     },
     'pt': {
         'inicio': ('Inteligência agronômica', 'para cada talhão.', 'Clima, solo, ambientes e histórico de cada talhão, convertidos em <b>decisões</b>.'),
-        'nosotros': ('Somos a Rinde Plus', None, 'Unimos conhecimento agronômico e tecnologia para que cada talhão seja decidido com dados e com critério.'),
         'educacion': ('O que há por trás', 'de cada número', 'Os conceitos agronômicos por trás de cada decisão do talhão e como aparecem na Rinde Plus.'),
-        'lotes': ('Talhão 14', 'Talhão 15'),
         'conceptos': [
             ('planificar', 'Ambientes'), ('planificar', 'Lei do mínimo'), ('preparar', 'Água disponível'),
             ('preparar', 'Carryover de herbicidas'), ('fertilizar', 'Dose econômica'), ('acompanar', 'Balanço hídrico'),
@@ -72,41 +65,6 @@ TEXTOS = {
         ],
     },
 }
-
-
-def dos_lotes(nombres):
-    """Los dos lotes vecinos de Nosotros (mismo dibujo que AboutPage.jsx)."""
-    a, b = (html.escape(n) for n in nombres)
-    m = MAPA
-    return f'''
-<svg viewBox="0 0 480 360" width="520" height="390">
-  <defs>
-    <clipPath id="A"><path d="M20 40 L250 24 L232 330 L12 316 Z"/></clipPath>
-    <clipPath id="B"><path d="M250 24 L466 46 L458 322 L232 330 Z"/></clipPath>
-    <pattern id="sA" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-4)"><line x1="0" y1="0" x2="0" y2="9" stroke="#fff" stroke-opacity=".2"/></pattern>
-    <pattern id="sB" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(84)"><line x1="0" y1="0" x2="0" y2="9" stroke="#fff" stroke-opacity=".2"/></pattern>
-  </defs>
-  <g clip-path="url(#A)">
-    <rect width="480" height="360" fill="{m['alto']}"/>
-    <path fill="{m['alto-claro']}" d="M0 176 C 80 146, 160 206, 260 166 V360 H0 Z"/>
-    <path fill="{m['medio']}" d="M0 262 C 80 242, 170 292, 260 252 V360 H0 Z"/>
-    <rect width="480" height="360" fill="url(#sA)"/>
-  </g>
-  <g clip-path="url(#B)">
-    <rect width="480" height="360" fill="{m['bajo']}"/>
-    <path fill="{m['medio']}" d="M220 0 H480 V112 C 400 142, 320 92, 220 132 Z"/>
-    <ellipse fill="{m['bajo-fuerte']}" cx="372" cy="252" rx="72" ry="44"/>
-    <rect width="480" height="360" fill="url(#sB)"/>
-  </g>
-  <path d="M20 40 L250 24 L232 330 L12 316 Z" fill="none" stroke="{TINTA}" stroke-width="2.5" stroke-linejoin="round"/>
-  <path d="M250 24 L466 46 L458 322 L232 330 Z" fill="none" stroke="{TINTA}" stroke-width="2.5" stroke-linejoin="round"/>
-  <g font-family="IBM Plex Sans" font-size="13" font-weight="600" fill="{TINTA}">
-    <rect x="36" y="52" width="84" height="26" rx="13" fill="{TARJETA}" opacity=".92"/>
-    <text x="78" y="70" text-anchor="middle">{a}</text>
-    <rect x="364" y="284" width="84" height="26" rx="13" fill="{TARJETA}" opacity=".92"/>
-    <text x="406" y="302" text-anchor="middle">{b}</text>
-  </g>
-</svg>'''
 
 
 def conceptos(lista):
@@ -125,8 +83,6 @@ def pagina(lang, tipo, fuentes, logo, mapa):
     italica = tipo != 'inicio'
     if tipo == 'inicio':
         visual = f'<img class="mapa" src="{mapa}" alt="">'
-    elif tipo == 'nosotros':
-        visual = dos_lotes(t['lotes'])
     else:
         visual = conceptos(t['conceptos'])
     titulo = html.escape(a) + (f'<br><span class="acento">{html.escape(b)}</span>' if b else '')
@@ -141,7 +97,7 @@ body {{ position: relative; display: grid; grid-template-columns: 560px 1fr; ali
 body::after {{ content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 12px; background: {AMARILLO}; }}
 .logo {{ display: block; height: 64px; margin-bottom: 44px; }}
 h1 {{ font-family: 'Aileron'; font-weight: 700; font-size: {64 if tipo == 'inicio' else 66}px; line-height: 1.06;
-  letter-spacing: -0.01em; word-spacing: 0.08em; color: {AZUL if tipo == 'nosotros' else MARINO}; {'font-style: italic;' if italica else ''} }}
+  letter-spacing: -0.01em; word-spacing: 0.08em; color: {MARINO}; {'font-style: italic;' if italica else ''} }}
 h1 .acento {{ color: {AZUL}; }}
 p {{ margin-top: 24px; font-size: 25px; line-height: 1.45; color: {GRIS}; }}
 p b {{ color: {TINTA}; }}
@@ -172,7 +128,7 @@ def main():
         logo = (RAIZ / 'src' / 'assets' / 'rindeplus-logo-light.webp').as_uri()
         mapa = (Path(__file__).parent / 'mapa-lote.png').as_uri()
         for lang in TEXTOS:
-            for tipo in ('inicio', 'nosotros', 'educacion'):
+            for tipo in ('inicio', 'educacion'):
                 archivo = tmp / f'{tipo}-{lang}.html'
                 archivo.write_text(pagina(lang, tipo, fuentes, logo, mapa), encoding='utf-8')
                 nombre = f'rindeplus-{lang}.png' if tipo == 'inicio' else f'rindeplus-{tipo}-{lang}.png'

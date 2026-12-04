@@ -1,97 +1,10 @@
-// Textos de las páginas Nosotros y Educación (español). Mismas reglas que
-// es.jsx: tono neutro, sin segunda persona, solo lo que la plataforma hace
-// hoy. Ninguna de las dos repite la home (cifras, ventajas, funciones,
-// clientes): Nosotros cuenta cómo se trabaja; Educación enseña los
+// Textos de la página Educación (español). Mismas reglas que es.jsx: tono
+// neutro, sin segunda persona, solo lo que la plataforma hace hoy. No
+// repite la home (cifras, ventajas, funciones, clientes): enseña los
 // conceptos. Las definiciones salen de la documentación del equipo (repo
 // RindePlus, backend/rag_corpus): si cambia un cálculo allá, se revisa acá.
 
 const paginas = {
-  nosotros: {
-    meta: {
-      title: 'Nosotros · Rinde Plus',
-      description:
-        'Rinde Plus es una empresa de Alta Gracia, Córdoba, que junta agronomía y sistemas de información para que cada lote se decida con criterio agronómico. Quiénes somos y cómo trabajamos.',
-    },
-    title: 'Somos Rinde Plus',
-    lead:
-      'Mezclamos conocimiento agronómico y tecnología para que cada lote se decida con datos y con criterio.',
-    bloques: [
-      { titulo: 'Quiénes somos', texto: 'Un equipo de Alta Gracia, Córdoba, que junta dos mundos: el saber agronómico de quien camina el lote y la tecnología que lo lleva a cada decisión. Trabajamos en la misma mesa, y eso se nota en cada número de la plataforma.' },
-      { titulo: 'Qué hacemos', texto: 'Rinde Plus acompaña cada lote durante toda la campaña: cuánto puede rendir, cuánta agua tiene el suelo, qué dosis se paga, qué riesgos vienen y, al cierre, dónde se perdió rinde. Para productores, asesores y empresas del sector.' },
-      { titulo: 'Cómo lo hacemos', texto: 'Juntamos el suelo, el clima, las imágenes satelitales y la historia de cada lote, y los leemos con criterio agronómico. El resultado llega claro: en la plataforma, en informes y en un aviso por WhatsApp que se puede responder.' },
-    ],
-    idea: {
-      kicker: 'La idea',
-      titulo: 'Dos lotes vecinos pueden pedir decisiones distintas.',
-      lead: 'Rinde Plus existe para encontrar esa diferencia y explicarla: el suelo, el agua del perfil, la historia de cada ambiente y el clima de esa campaña, cruzados lote por lote.',
-    },
-    equipo: {
-      kicker: 'Nuestro equipo',
-      titulo: 'Agronomía y software, en la misma mesa',
-      bajada: 'Cada número de la plataforma lo piensan juntos quienes conocen el campo y quienes construyen el software.',
-      miembros: [
-        { nombre: 'Marcos Flesia', rol: 'Dirección general', profesion: 'Ing. agrónomo, MSc en Ciencia de Datos', area: 'agro' },
-        { nombre: 'Diego Chiaraviglio', rol: 'Validación de producto', profesion: 'Ing. agrónomo, Esp. en Ciencia del Suelo', area: 'agro' },
-        { nombre: 'Santiago Quesada', rol: 'Dirección técnica', profesion: 'Ing. en sistemas de información', area: 'sis' },
-        { nombre: 'Manuel Frías', rol: 'Integración de IA', profesion: 'Ing. en sistemas de información', area: 'sis' },
-        { nombre: 'Ángeles Sanz', rol: 'Ensayos a campo', profesion: 'Ing. agrónoma', area: 'agro' },
-        { nombre: 'Tomás Abrate', rol: 'Mejora de producto', profesion: 'Ing. en sistemas de información', area: 'sis' },
-      ],
-      colaboradores: {
-        titulo: 'Colaboradores externos',
-        junto: 'Junto al equipo de',
-        bajada: 'Profesionales que, junto a sus instituciones y empresas, nos ayudan a validar y mejorar el producto.',
-        miembros: [
-          { nombre: 'Marcelo Cantarero', rol: 'Validación teórica y académica', profesion: 'Ing. agrónomo, MSc', junto: 'Prof. de Cultivos Extensivos', org: 'fca' },
-          { nombre: 'Sergio Luque', rol: 'Validación teórica y académica', profesion: 'Ing. agrónomo, Dr.', junto: 'Prof. de Cultivos Extensivos', org: 'fca' },
-          { nombre: 'Emiliano Ferace', rol: 'Validación a campo y manejo del suelo', profesion: 'Ing. agrónomo, Esp. en Ambiente', org: 'aas' },
-          { nombre: "Juan Dall'Orso", rol: 'Ensayos de insumos y manejo de cultivos', profesion: 'Ing. agrónomo', org: 'agroconsultor' },
-          { nombre: 'Lucas Andreoni', rol: 'Bioinsumos y agricultura regenerativa', profesion: 'Ing. agrónomo, Esp. en Agronegocios', org: 'biored' },
-        ],
-      },
-    },
-    dosLotes: {
-      aria: 'Dos lotes vecinos con mapas de ambientes distintos y un aviso distinto para cada uno',
-      a: { nombre: 'Lote 14', aviso: 'Conviene fertilizar el ambiente alto.' },
-      b: { nombre: 'Lote 15', aviso: 'El agua limita: fertilizar no se paga.' },
-    },
-    anatomia: {
-      kicker: 'Cómo pensamos cada número',
-      titulo: 'Anatomía de un aviso',
-      bajada:
-        'Cada aviso dice qué se midió, con qué criterio se leyó y qué conviene hacer. Este es uno del balance hídrico, como llega por WhatsApp.',
-      mensaje: {
-        encabezado: 'Estrés hídrico · Alerta temprana',
-        medido: 'Agua útil 52,3 % · DPV 1,2 kPa',
-        criterio: 'Umbral 60 % · DPV máx. 1,7 · tres días seguidos',
-        decision: 'Aplicar si el pronóstico sube el DPV.',
-        lote: 'Lote 14 · ambiente bajo',
-        hora: '7:02',
-      },
-      partes: [
-        { titulo: 'Lo medido', texto: 'El agua útil sale del balance hídrico del ambiente, día por día; el DPV, de la temperatura y la humedad en la ubicación del lote.' },
-        { titulo: 'El criterio', texto: 'El umbral depende del cultivo y de la etapa en la que está. Un día suelto no alcanza: la alerta pide tres días seguidos.' },
-        { titulo: 'La decisión', texto: 'El nivel dice qué tan grave es y qué conviene hacer. Si faltara un dato, el aviso lo diría en lugar de inventarlo.' },
-      ],
-    },
-    compromisos: {
-      titulo: 'Nuestros compromisos',
-      items: [
-        { titulo: 'No inventamos datos.', texto: 'Un día sin clima queda como hueco y un análisis que falta se avisa. Mejor un número menos que uno falso.' },
-        { titulo: 'No usamos cajas negras.', texto: 'Cada cálculo sigue una regla que se puede leer y discutir con el asesor.' },
-        { titulo: 'No reemplazamos al agrónomo.', texto: 'Le sacamos de encima el trabajo de juntar datos para que tenga más tiempo en el campo.' },
-        { titulo: 'Recomendamos con independencia.', texto: 'La recomendación sale del lote, no de un producto. Si la simulación muestra que una dosis no se paga, la plataforma lo dice.' },
-      ],
-    },
-    lugar: {
-      kicker: 'Dónde estamos',
-      titulo: 'Alta Gracia, Córdoba',
-      texto: 'En el centro del país agrícola, cerca de los lotes que seguimos. Rinde Plus® es una marca de Conextion S.A.S.',
-      direccion: 'Concejal Lorusso 762, Alta Gracia, Córdoba, Argentina',
-      mapa: 'Ver en el mapa',
-    },
-  },
-
   educacion: {
     meta: {
       title: 'Lo que hay detrás de cada número · Rinde Plus',

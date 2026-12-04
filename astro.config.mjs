@@ -12,6 +12,13 @@ export default defineConfig({
   outDir: './docs',
   trailingSlash: 'ignore',
   integrations: [react()],
+  // Nosotros dejó de ser una página: es una sección de la home. Los links
+  // viejos (compartidos o indexados) llevan a esa sección en su idioma.
+  redirects: {
+    '/nosotros': '/#nosotros',
+    '/en/about': '/en/#nosotros',
+    '/pt/sobre': '/pt/#nosotros',
+  },
   // Español en la raíz (/), inglés bajo /en/ y portugués de Brasil bajo
   // /pt/. Cada idioma tiene su página en src/pages; Astro.currentLocale dice
   // en cuál se está renderizando.

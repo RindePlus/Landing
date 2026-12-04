@@ -77,6 +77,7 @@ const en = {
       herramientas: 'Tools',
       beneficios: 'Benefits',
       instalar: 'App',
+      nosotros: 'About',
       contacto: 'Contact',
     },
     themeDark: 'Dark mode',
@@ -302,6 +303,34 @@ const en = {
         detail: 'Before applying, a simulation with the field’s prices shows whether the rate pays off.',
       },
     ],
+  },
+
+  // About, as a home section (Nosotros.jsx): the team and the external
+  // collaborators, each with their institution or company.
+  equipo: {
+    titulo: 'Agronomy and software, at the same table',
+    bajada: 'Agronomists and engineers who work out every number in the platform together.',
+    // Pestañas (un grupo a la vez): la del equipo; la otra usa colaboradores.titulo.
+    pestana: 'Team',
+    miembros: [
+      { nombre: 'Marcos Flesia', rol: 'General management', profesion: 'Agronomist, MSc in Data Science', area: 'agro' },
+      { nombre: 'Diego Chiaraviglio', rol: 'Product validation', profesion: 'Agronomist, specialist in Soil Science', area: 'agro' },
+      { nombre: 'Santiago Quesada', rol: 'Technical direction', profesion: 'Information systems engineer', area: 'sis' },
+      { nombre: 'Manuel Frías', rol: 'AI integration', profesion: 'Information systems engineer', area: 'sis' },
+      { nombre: 'Ángeles Sanz', rol: 'Field trials', profesion: 'Agronomist', area: 'agro' },
+      { nombre: 'Tomás Abrate', rol: 'Product improvement', profesion: 'Information systems engineer', area: 'sis' },
+    ],
+    colaboradores: {
+      titulo: 'External collaborators',
+      junto: 'Together with the team at',
+      miembros: [
+        { nombre: 'Marcelo Cantarero', rol: 'Theoretical and academic validation', profesion: 'Agronomist, MSc', junto: 'Field Crops professor', org: 'fca' },
+        { nombre: 'Sergio Luque', rol: 'Theoretical and academic validation', profesion: 'Agronomist, PhD', junto: 'Field Crops professor', org: 'fca' },
+        { nombre: 'Emiliano Ferace', rol: 'Field validation and soil management', profesion: 'Agronomist, specialist in Environment', org: 'aas' },
+        { nombre: "Juan Dall'Orso", rol: 'Input and crop management trials', profesion: 'Agronomist', org: 'agroconsultor' },
+        { nombre: 'Lucas Andreoni', rol: 'Biologicals and regenerative agriculture', profesion: 'Agronomist, specialist in Agribusiness', org: 'biored' },
+      ],
+    },
   },
 
   cta: {

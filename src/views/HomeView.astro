@@ -12,13 +12,14 @@ import Functionalities from '../components/Functionalities.jsx';
 import { Destacados } from '../components/Destacados.jsx';
 import SubNav from '../components/SubNav.jsx';
 import { Mosaico } from '../components/Mosaico.jsx';
+import { Nosotros } from '../components/Nosotros.jsx';
 import { DICTIONARIES } from '../i18n/I18nContext.jsx';
 import { idiomaDe } from '../i18n/config';
 
 const lang = idiomaDe(Astro.currentLocale) as keyof typeof DICTIONARIES;
 // Atajos de la barra de secciones, en el orden de la página.
 const { secciones } = DICTIONARIES[lang].header;
-const atajos = (['impacto', 'funcionalidades', 'herramientas', 'beneficios', 'instalar', 'contacto'] as const).map((id) => ({ id, label: secciones[id] }));
+const atajos = (['impacto', 'funcionalidades', 'herramientas', 'beneficios', 'nosotros', 'contacto', 'instalar'] as const).map((id) => ({ id, label: secciones[id] }));
 ---
 
 <BaseLayout>
@@ -92,9 +93,12 @@ const atajos = (['impacto', 'funcionalidades', 'herramientas', 'beneficios', 'in
   <!-- Mosaico de herramientas, con piezas de la plataforma. -->
   <Mosaico lang={lang} />
   <Benefits client:visible lang={lang} />
-  <InstallApp lang={lang} />
-  <!-- El contacto cierra todas las páginas. -->
+  <!-- Nosotros: el equipo y los colaboradores externos. Estático. -->
+  <Nosotros lang={lang} />
+  <!-- El contacto: en las demás páginas las cierra; en la home va antes de
+       la guía para instalar la app, que queda al final, junto al footer. -->
   <CtaFinal lang={lang} />
+  <InstallApp lang={lang} />
   <!-- Barra de secciones: aparece al dejar atrás el hero. -->
   <SubNav client:idle lang={lang} items={atajos} />
 </BaseLayout>
@@ -102,4 +106,40 @@ const atajos = (['impacto', 'funcionalidades', 'herramientas', 'beneficios', 'in
 <!-- Escenas del lote del hero (doc/ANIMACION_LOTE.md). -->
 <script>
   import '../scripts/escenasLote.js';
+</script>
+
+<!-- Pestañas de Nosotros (Nosotros.jsx): un grupo por vez. Se muestran
+     recién acá; sin JS quedan los dos grupos a la vista. Los dos ocupan el
+     mismo lugar (CSS, data-pestanas="on"): el que no está elegido queda
+     inerte (sin foco ni lector de pantalla) e invisible. Flechas, Inicio y
+     Fin mueven entre pestañas, como en cualquier tablist. -->
+<script>
+  document.querySelectorAll<HTMLElement>('[data-pestanas]').forEach((seccion) => {
+    const lista = seccion.querySelector<HTMLElement>('[role="tablist"]');
+    const tabs = [...seccion.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    if (!lista || !tabs.length) return;
+    const elegir = (tab: HTMLButtonElement, foco = false) => {
+      tabs.forEach((t) => {
+        const activa = t === tab;
+        t.setAttribute('aria-selected', String(activa));
+        t.tabIndex = activa ? 0 : -1;
+        const panel = document.getElementById(t.getAttribute('aria-controls') ?? '');
+        if (panel) panel.inert = !activa;
+      });
+      if (foco) tab.focus();
+    };
+    lista.hidden = false;
+    seccion.dataset.pestanas = 'on';
+    elegir(tabs[0]);
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => elegir(tab));
+      tab.addEventListener('keydown', (e) => {
+        const n = tabs.length;
+        const destino = { ArrowRight: i + 1, ArrowLeft: i - 1 + n, Home: 0, End: n - 1 }[e.key];
+        if (destino === undefined) return;
+        e.preventDefault();
+        elegir(tabs[destino % n], true);
+      });
+    });
+  });
 </script>
