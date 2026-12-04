@@ -1,31 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
 import { FaAndroid, FaApple, FaWhatsapp } from 'react-icons/fa';
 import { PiCaretDownBold } from 'react-icons/pi';
 import Reveal from './Reveal';
 import LoteMap from './LoteMap';
 import { CampoInstalar } from './LotesMosaic';
 import { whatsappUrl } from '../data/social';
-import { urlDe } from '../data/imagen';
 import { conIdioma, useI18n } from '../i18n/I18nContext';
-import pampaAvion from '../assets/campo/pampa-avion.webp';
-import pampaAvionSm from '../assets/campo/pampa-avion-1100.webp';
-import sojaAtardecer from '../assets/campo/soja-atardecer.webp';
-import sojaAtardecerSm from '../assets/campo/soja-atardecer-1100.webp';
-import girasolTormenta from '../assets/campo/girasol-tormenta.webp';
-import girasolTormentaSm from '../assets/campo/girasol-tormenta-1100.webp';
-import cosechaSoja from '../assets/campo/cosecha-soja.webp';
-import cosechaSojaSm from '../assets/campo/cosecha-soja-1100.webp';
 import './HomePage.css';
-
-/* ---------------- Data ---------------- */
-
-// Fotos del slider "Por qué Rinde Plus", en el orden de dict.benefits.items.
-const BENEFIT_PHOTOS = [
-  { id: 'lote', src: pampaAvion, srcSm: pampaAvionSm, w: 1100, pos: '50% 50%' },
-  { id: 'detalle', src: sojaAtardecer, srcSm: sojaAtardecerSm, w: 1100, pos: '50% 60%' },
-  { id: 'cuando', src: girasolTormenta, srcSm: girasolTormentaSm, w: 1100, pos: '50% 70%' },
-  { id: 'independiente', src: cosechaSoja, srcSm: cosechaSojaSm, w: 1100, pos: '60% 55%' },
-];
 
 /* ---------------- Subcomponents ---------------- */
 
@@ -65,130 +45,6 @@ const HeroSection = () => {
         <LoteMap aria={t.mapAria} avisos={t.avisos} />
       </div>
     </div>
-  );
-};
-
-// "Por qué Rinde Plus": el título sobre la página y debajo una banda a
-// sangre con fotos de campo (Wikimedia Commons, CC BY-SA; créditos en el
-// footer): un punto por vez, centrado, con la foto
-// que le toca de fondo y un acercamiento lento. Debajo, una barra por punto
-// que se llena con el tiempo; cualquiera se toca para ir a ese punto.
-// Avanza solo con la sección en pantalla y la pestaña visible; con
-// reduced-motion no avanza solo. Barras, teclado y deslizar para moverse.
-const SLIDE_MS = 12000;
-
-const BenefitsSection = () => {
-  const t = useI18n().dict.benefits;
-  const ref = useRef(null);
-  const touchX = useRef(null);
-  const [active, setActive] = useState(0);
-  const [visible, setVisible] = useState(false);
-  const [autoplay, setAutoplay] = useState(true);
-  const running = autoplay && visible;
-  const n = BENEFIT_PHOTOS.length;
-  const go = (i) => setActive((i + n) % n);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return undefined;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setAutoplay(false);
-    let inView = false;
-    const sync = () => setVisible(inView && !document.hidden);
-    const io = new IntersectionObserver(([e]) => { inView = e.isIntersecting; sync(); }, { threshold: 0.15 });
-    io.observe(el);
-    document.addEventListener('visibilitychange', sync);
-    return () => {
-      io.disconnect();
-      document.removeEventListener('visibilitychange', sync);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!running) return undefined;
-    const id = setTimeout(() => setActive((a) => (a + 1) % n), SLIDE_MS);
-    return () => clearTimeout(id);
-  }, [running, active, n]);
-
-  const onKeyDown = (e) => {
-    if (e.key === 'ArrowRight') { e.preventDefault(); go(active + 1); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); go(active - 1); }
-  };
-  const onTouchStart = (e) => { touchX.current = { x: e.touches[0].clientX, y: e.touches[0].clientY }; };
-  const onTouchEnd = (e) => {
-    if (touchX.current == null) return;
-    const dx = e.changedTouches[0].clientX - touchX.current.x;
-    const dy = e.changedTouches[0].clientY - touchX.current.y;
-    touchX.current = null;
-    // Sólo si el gesto es más horizontal que vertical: bajar por la página
-    // con un poco de desvío no cambia de foto.
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) go(active + (dx < 0 ? 1 : -1));
-  };
-
-  return (
-    <section ref={ref} className="rp-porque" id="beneficios" aria-labelledby="porque-titulo">
-      {/* El título va sobre el fondo de la página, como en las otras
-          secciones; la banda de fotos empieza debajo. */}
-      <h2 className="rp-porque__titulo" id="porque-titulo">{t.aria}</h2>
-
-      <div
-        className="rp-porque__banda"
-        data-fondo-oscuro
-        onTouchStart={onTouchStart}
-        onTouchEnd={onTouchEnd}
-        onKeyDown={onKeyDown}
-      >
-        <div className="rp-porque__fondo" aria-hidden="true">
-          {BENEFIT_PHOTOS.map((photo, i) => (
-            <img
-              key={photo.id}
-              className={`rp-porque__foto${i === active ? ' is-active' : ''}`}
-              src={urlDe(photo.src)}
-              srcSet={`${urlDe(photo.srcSm)} ${photo.w}w, ${urlDe(photo.src)} 1920w`}
-              sizes="100vw"
-              style={{ objectPosition: photo.pos }}
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-          ))}
-        </div>
-
-        <div className="rp-porque__contenido">
-          {/* Los cuatro puntos en la misma celda: el alto es el del más
-              largo y no salta nada al cambiar. */}
-          <ol className="rp-porque__puntos">
-            {t.items.map((b, i) => (
-              <li
-                key={BENEFIT_PHOTOS[i].id}
-                id={`porque-${BENEFIT_PHOTOS[i].id}`}
-                className={`rp-porque__punto${i === active ? ' is-active' : ''}`}
-                aria-hidden={i !== active}
-                inert={i !== active}
-              >
-                <h3 className="rp-porque__nombre">{b.title}</h3>
-                <p className="rp-porque__lead">{b.copy}</p>
-              </li>
-            ))}
-          </ol>
-
-          <div className={`rp-porque__nav${running ? ' is-running' : ''}`}>
-            {t.items.map((b, i) => (
-              <button
-                key={BENEFIT_PHOTOS[i].id}
-                type="button"
-                className={`rp-porque__ir${i === active ? ' is-active' : ''}`}
-                aria-label={t.dotLabel(i + 1, b.title)}
-                aria-controls={`porque-${BENEFIT_PHOTOS[i].id}`}
-                aria-current={i === active ? 'true' : undefined}
-                onClick={() => go(i)}
-              >
-                <span className="rp-porque__barra" style={{ '--rp-slide-ms': `${SLIDE_MS}ms` }} />
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
   );
 };
 
@@ -269,9 +125,8 @@ const InstallAppSection = () => {
 /* ---------------- Exports ----------------
    Cada sección se usa desde src/views/HomeView.astro con su `lang`. Las
    estáticas se renderizan a HTML al compilar; las que tienen estado
-   (Beneficios, Clientes) se hidratan como islas. */
+   (Clientes) se hidratan como islas. */
 
 export const Hero = conIdioma(HeroSection);
-export const Benefits = conIdioma(BenefitsSection);
 export const CtaFinal = conIdioma(FinalCta);
 export const InstallApp = conIdioma(InstallAppSection);

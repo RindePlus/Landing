@@ -151,35 +151,12 @@
   border-top: 1px solid var(--gh-border);
 }
 
-/* Desde tablet: copyright a la izquierda y créditos a la derecha, en los
-   mismos bordes que la fila de arriba. */
-@media (min-width: 768px) {
-  .rp-footer__bottom { justify-content: space-between; }
-}
-
 @media (max-width: 767px) {
   .rp-footer__bottom { text-align: center; }
 }
 
-.rp-footer__copyright,
-.rp-footer__creditos {
+.rp-footer__copyright {
   color: var(--gh-fg-subtle);
   font-size: var(--text-xs);
   line-height: var(--leading-xs);
-}
-
-/* Créditos de las fotos: lo más discreto posible, en un renglón. */
-.rp-footer__creditos {
-  font-size: 0.6875rem;
-}
-
-.rp-footer__creditos a {
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-/* En celular, sin "vía Wikimedia Commons" (la licencia no lo pide): así
-   entra en un renglón. */
-@media (max-width: 560px) {
-  .rp-footer__creditos-via { display: none; }
 }

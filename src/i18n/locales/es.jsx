@@ -60,7 +60,6 @@ const es = {
           items: {
             impacto: { titulo: 'Impacto', texto: 'Hectáreas, grano y carbono de la última campaña.' },
             plataforma: { titulo: 'Plataforma', texto: 'Las herramientas de cada lote, del plan al cierre.' },
-            beneficios: { titulo: 'Por qué Rinde Plus', texto: 'El lote y no el promedio, con recomendaciones independientes.' },
           },
         },
         ia: { titulo: 'Rinde Plus en tu IA', texto: 'Tus lotes en Claude, ChatGPT y Gemini, con un conector MCP.', cta: 'Ver cómo funciona' },
@@ -77,7 +76,6 @@ const es = {
     secciones: {
       impacto: 'Impacto',
       plataforma: 'Plataforma',
-      beneficios: 'Ventajas',
       instalar: 'App',
       nosotros: 'Nosotros',
       contacto: 'Contacto',
@@ -199,35 +197,6 @@ const es = {
     },
   },
 
-
-  benefits: {
-    aria: 'Por qué Rinde Plus',
-    roledesc: 'carrusel',
-    slideRoledesc: 'punto',
-    slideLabel: (i, n) => `${i} de ${n}`,
-    prev: 'Punto anterior',
-    next: 'Punto siguiente',
-    dotLabel: (i, title) => `Punto ${i}: ${title}`,
-    items: [
-      {
-        title: 'Tu lote, no el promedio',
-        copy: 'Cada decisión parte del clima, el suelo y la historia de ese lote, no de lo típico de la zona.',
-      },
-      {
-        title: 'Más lotes, sin perder detalle',
-        copy: 'Clima, suelo, ambientes, monitoreo e historia ya cruzados en un solo lugar, sin armar planillas.',
-      },
-      {
-        title: 'Qué hacer y cuándo',
-        copy: 'No solo ver el lote en un mapa: saber qué conviene hacer y en qué momento.',
-      },
-      {
-        title: 'Independiente',
-        copy: 'Rinde Plus no vende insumos: a\u00a0veces la mejor decisión es no aplicar.',
-      },
-    ],
-  },
-
   // Nosotros, como sección de la home (Nosotros.jsx): el equipo y los
   // colaboradores externos, cada uno con su institución o empresa.
   equipo: {
@@ -286,17 +255,6 @@ const es = {
         <>Tocar <strong>Instalar</strong> para confirmar.</>,
       ],
     },
-  },
-
-  credits: {
-    lead: 'Fotos',
-    via: 'vía Wikimedia Commons',
-    photos: [
-      'Lotes de la pampa desde el avión, Murray Foubister',
-      'Sembrado de soja en Argentina, Alfonso',
-      'Girasol pampeano, Emilio Küffer',
-      'Cosecha de soja, Clasonsf',
-    ],
   },
 
   footer: {

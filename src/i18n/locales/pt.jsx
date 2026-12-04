@@ -57,7 +57,6 @@ const pt = {
           items: {
             impacto: { titulo: 'Impacto', texto: 'Hectares, grão e carbono da última safra.' },
             plataforma: { titulo: 'Plataforma', texto: 'As ferramentas de cada talhão, do planejamento ao fechamento.' },
-            beneficios: { titulo: 'Por que Rinde Plus', texto: 'O talhão e não a média, com recomendações independentes.' },
           },
         },
         ia: { titulo: 'Rinde Plus na sua IA', texto: 'Seus talhões no Claude, ChatGPT e Gemini, com um conector MCP.', cta: 'Ver como funciona' },
@@ -74,7 +73,6 @@ const pt = {
     secciones: {
       impacto: 'Impacto',
       plataforma: 'Plataforma',
-      beneficios: 'Vantagens',
       instalar: 'App',
       nosotros: 'Sobre nós',
       contacto: 'Contato',
@@ -195,35 +193,6 @@ const pt = {
     },
   },
 
-
-  benefits: {
-    aria: 'Por que Rinde Plus',
-    roledesc: 'carrossel',
-    slideRoledesc: 'item',
-    slideLabel: (i, n) => `${i} de ${n}`,
-    prev: 'Item anterior',
-    next: 'Próximo item',
-    dotLabel: (i, title) => `Item ${i}: ${title}`,
-    items: [
-      {
-        title: 'O seu talhão, não a média',
-        copy: 'Cada decisão parte do clima, do solo e do histórico daquele talhão, não do que é típico da região.',
-      },
-      {
-        title: 'Mais talhões, sem perder detalhe',
-        copy: 'Clima, solo, ambientes, monitoramento e histórico já cruzados num só lugar, sem montar planilhas.',
-      },
-      {
-        title: 'O que fazer e quando',
-        copy: 'Não só ver o talhão num mapa: saber o que vale fazer e em que momento.',
-      },
-      {
-        title: 'Independente',
-        copy: 'A Rinde Plus não vende insumos: às\u00a0vezes a melhor decisão é não aplicar.',
-      },
-    ],
-  },
-
   // Sobre nós, como seção da home (Nosotros.jsx): a equipe e os
   // colaboradores externos, cada um com sua instituição ou empresa.
   equipo: {
@@ -282,17 +251,6 @@ const pt = {
         <>Tocar em <strong>Instalar</strong> para confirmar.</>,
       ],
     },
-  },
-
-  credits: {
-    lead: 'Fotos',
-    via: 'via Wikimedia Commons',
-    photos: [
-      'Talhões do pampa vistos do avião, Murray Foubister',
-      'Plantação de soja na Argentina, Alfonso',
-      'Girassol do pampa, Emilio Küffer',
-      'Colheita de soja, Clasonsf',
-    ],
   },
 
   footer: {

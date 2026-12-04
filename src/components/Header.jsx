@@ -15,7 +15,6 @@ import {
   PiGraduationCap,
   PiDeviceMobile,
   PiUsersThree,
-  PiStar,
   PiBooks,
 } from 'react-icons/pi';
 import rindeplusLogo from '../assets/rindeplus-logo-light.webp';
@@ -73,7 +72,6 @@ const DESTINOS = {
   guia: { ruta: GUIA_PATH, icono: PiBookOpenText },
   educacion: { ruta: EDUCACION_PATH, icono: PiGraduationCap },
   instalar: { seccion: 'instalar', icono: PiDeviceMobile },
-  beneficios: { seccion: 'beneficios', icono: PiStar },
   nosotros: { seccion: 'nosotros', icono: PiUsersThree },
 };
 
@@ -486,7 +484,7 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
             className="header-panel__contenido header-panel__contenido--producto"
             hidden={panel !== 'producto'}
           >
-            {['inicio', 'ia', 'impacto', 'plataforma', 'beneficios'].map((clave) =>
+            {['inicio', 'ia', 'impacto', 'plataforma'].map((clave) =>
               enlace(
                 clave,
                 'header-panel__opcion',
@@ -543,7 +541,7 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
               <span>{tp.ia.titulo}</span>
             </>,
           )}
-          {['impacto', 'plataforma', 'beneficios'].map((clave) =>
+          {['impacto', 'plataforma'].map((clave) =>
             enlace(
               clave,
               'menu-item menu-item--drawer',

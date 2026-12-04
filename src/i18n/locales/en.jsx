@@ -57,7 +57,6 @@ const en = {
           items: {
             impacto: { titulo: 'Impact', texto: 'Hectares, grain and carbon from the latest season.' },
             plataforma: { titulo: 'Platform', texto: 'The tools for each field, from plan to harvest.' },
-            beneficios: { titulo: 'Why Rinde Plus', texto: 'The field, not the average, with independent recommendations.' },
           },
         },
         ia: { titulo: 'Rinde Plus in your AI', texto: 'Your fields in Claude, ChatGPT and Gemini, with an MCP connector.', cta: 'See how it works' },
@@ -74,7 +73,6 @@ const en = {
     secciones: {
       impacto: 'Impact',
       plataforma: 'Platform',
-      beneficios: 'Benefits',
       instalar: 'App',
       nosotros: 'About',
       contacto: 'Contact',
@@ -195,35 +193,6 @@ const en = {
     },
   },
 
-
-  benefits: {
-    aria: 'Why Rinde Plus',
-    roledesc: 'carousel',
-    slideRoledesc: 'slide',
-    slideLabel: (i, n) => `${i} of ${n}`,
-    prev: 'Previous point',
-    next: 'Next point',
-    dotLabel: (i, title) => `Point ${i}: ${title}`,
-    items: [
-      {
-        title: 'Your field, not the average',
-        copy: 'Every decision starts from that field’s weather, soil and history, not from what is typical for the area.',
-      },
-      {
-        title: 'More fields, no less detail',
-        copy: 'Weather, soil, zones, scouting and history already combined in one place, with no spreadsheets to build.',
-      },
-      {
-        title: 'What to do and when',
-        copy: 'Not just seeing the field on a map: knowing what is worth doing and when.',
-      },
-      {
-        title: 'Independent',
-        copy: 'Rinde Plus does not sell inputs: sometimes the best decision is not to apply.',
-      },
-    ],
-  },
-
   // About, as a home section (Nosotros.jsx): the team and the external
   // collaborators, each with their institution or company.
   equipo: {
@@ -282,17 +251,6 @@ const en = {
         <>Tap <strong>Install</strong> to confirm.</>,
       ],
     },
-  },
-
-  credits: {
-    lead: 'Photos',
-    via: 'via Wikimedia Commons',
-    photos: [
-      'Pampas fields from the air, Murray Foubister',
-      'Soybean field in Argentina, Alfonso',
-      'Pampas sunflower, Emilio Küffer',
-      'Soybean harvest, Clasonsf',
-    ],
   },
 
   footer: {
