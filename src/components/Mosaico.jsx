@@ -1,4 +1,4 @@
-import { PiArrowUpRight, PiArrowRight } from 'react-icons/pi';
+import { PiArrowRight } from 'react-icons/pi';
 import { conIdioma, useI18n } from '../i18n/I18nContext';
 import { HERRAMIENTAS_PATH } from '../i18n/config';
 import { AguaUtil, Alertas, AvisoWhatsApp, Clima, MapaNdvi, Fertilizacion } from './PlataformaUI';
@@ -63,7 +63,6 @@ const MosaicoSection = () => {
                   </div>
                   <p className="rp-mosaico__rotulo">{c.rotulo}</p>
                   <p className="rp-mosaico__texto">{c.texto}</p>
-                  <PiArrowUpRight className="rp-mosaico__flecha" aria-hidden="true" />
                 </a>
               );
             })}

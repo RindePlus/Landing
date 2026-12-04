@@ -139,12 +139,11 @@ const producto = {
       {
         id: 'cultivo',
         titulo: 'Cultivo y sanidad',
-        resumen: 'Ambientes, mapas, monitoreo y adversidades.', // en el menú Herramientas del header
+        resumen: 'Ambientes, mapas, monitoreo y estrés del cultivo.', // en el menú Herramientas del header
         items: [
           { icono: 'ambientes', titulo: 'Ambientes y ensayos', texto: 'El lote dividido en ambientes, con las franjas de ensayo de cada productor.' },
           { icono: 'satelite', titulo: 'Mapas e imágenes', texto: 'Índices satelitales Sentinel-2 y los mapas del lote en una misma vista.' },
           { icono: 'monitoreo', titulo: 'Monitoreo', texto: 'Visitas de campo con su ubicación; las del monitoreador quedan para revisar.' },
-          { icono: 'adversidad', titulo: 'Adversidades', texto: 'Granizo, heladas o plagas, con fotos, videos e imágenes satelitales.' },
           { icono: 'vigia', titulo: 'Estrés del cultivo', texto: 'Índice VIG IA de estrés para decidir cuándo conviene un bioinsumo.' },
         ],
       },

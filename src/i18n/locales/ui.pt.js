@@ -28,7 +28,7 @@ export default {
       ],
     },
     whatsapp: {
-      contacto: 'Rinde Plus',
+      contacto: 'RindePlus',
       hora: '7:02',
       saludo: 'Olá 👋 Compartilhamos o estado atual dos seus talhões:',
       campo: 'Em *San Carlos*:',

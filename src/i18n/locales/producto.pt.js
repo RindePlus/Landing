@@ -137,12 +137,11 @@ const producto = {
       {
         id: 'cultivo',
         titulo: 'Cultura e sanidade',
-        resumen: 'Ambientes, mapas, monitoramento e adversidades.', // en el menú Herramientas del header
+        resumen: 'Ambientes, mapas, monitoramento e estresse da cultura.', // en el menú Herramientas del header
         items: [
           { icono: 'ambientes', titulo: 'Ambientes e ensaios', texto: 'O talhão dividido em ambientes, com as faixas de ensaio de cada produtor.' },
           { icono: 'satelite', titulo: 'Mapas e imagens', texto: 'Índices de satélite Sentinel-2 e os mapas do talhão numa mesma tela.' },
           { icono: 'monitoreo', titulo: 'Monitoramento', texto: 'Visitas a campo com sua localização; as do monitor ficam para revisão.' },
-          { icono: 'adversidad', titulo: 'Adversidades', texto: 'Granizo, geadas ou pragas, com fotos, vídeos e imagens de satélite.' },
           { icono: 'vigia', titulo: 'Estresse da cultura', texto: 'Índice de estresse VIG IA para decidir quando vale a pena um bioinsumo.' },
         ],
       },

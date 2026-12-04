@@ -136,12 +136,11 @@ const producto = {
       {
         id: 'cultivo',
         titulo: 'Crop and crop health',
-        resumen: 'Zones, maps, scouting and adverse events.', // en el menú Herramientas del header
+        resumen: 'Zones, maps, scouting and crop stress.', // en el menú Herramientas del header
         items: [
           { icono: 'ambientes', titulo: 'Zones and trials', texto: 'The field split into management zones, with each grower’s trial strips.' },
           { icono: 'satelite', titulo: 'Maps and imagery', texto: 'Sentinel-2 satellite indices and the field’s maps in a single view.' },
           { icono: 'monitoreo', titulo: 'Scouting', texto: 'Field visits with their location; the scout’s visits are held for review.' },
-          { icono: 'adversidad', titulo: 'Adverse events', texto: 'Hail, frost or pests, with photos, videos and satellite imagery.' },
           { icono: 'vigia', titulo: 'Crop stress', texto: 'VIG IA stress index to decide when a biological input is worth applying.' },
         ],
       },

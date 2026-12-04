@@ -11,6 +11,8 @@ import {
 } from 'react-icons/pi';
 import { useId } from 'react';
 import { useI18n } from '../i18n/I18nContext';
+import { urlDe } from '../data/imagen';
+import rindeplusAvatar from '../assets/rindeplus-avatar.webp';
 import './PlataformaUI.css';
 
 // Piezas de la plataforma para la landing, a lo Notion: pedazos chicos de
@@ -163,7 +165,7 @@ export const AvisoWhatsApp = ({ activa, completo }) => {
   return (
     <div className={`rp-ui rp-ui-wa ${activa ? 'is-on' : ''}`} aria-hidden="true">
       <div className="rp-ui-wa__barra">
-        <span className="rp-ui-wa__avatar">R</span>
+        <img className="rp-ui-wa__avatar" src={urlDe(rindeplusAvatar)} alt="" width="28" height="28" />
         <span className="rp-ui-wa__contacto">{t.contacto}</span>
       </div>
       <div className="rp-ui-wa__chat">

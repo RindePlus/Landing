@@ -106,15 +106,6 @@
   text-wrap: balance;
 }
 
-.rp-mosaico__flecha {
-  width: 20px;
-  height: 20px;
-  color: var(--gh-accent);
-  transition: transform var(--dur-fast) var(--ease-fluid);
-}
-
-.rp-mosaico__tarjeta:hover .rp-mosaico__flecha { transform: translate(2px, -2px); }
-
 /* Tablet: las columnas se deshacen en una grilla de dos; WhatsApp ocupa
    dos filas y el análisis económico cierra a todo el ancho. */
 @media (max-width: 1100px) {

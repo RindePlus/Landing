@@ -1,31 +1,10 @@
 import {
   PiArrowRight,
-  PiBinoculars,
-  PiBug,
-  PiChartBar,
-  PiChartLine,
   PiCheckBold,
-  PiCloudSun,
   PiCopy,
-  PiCurrencyDollar,
-  PiDrop,
-  PiDropHalf,
   PiEye,
-  PiFilePdf,
-  PiFlask,
-  PiGauge,
-  PiLeaf,
-  PiMapTrifold,
-  PiMountains,
   PiPencilSimple,
   PiPlayCircle,
-  PiPolygon,
-  PiSparkle,
-  PiSprayBottle,
-  PiTestTube,
-  PiThermometerHot,
-  PiTrendUp,
-  PiWarning,
   PiWhatsappLogo,
   PiPlusCircle,
 } from 'react-icons/pi';
@@ -36,7 +15,7 @@ import { whatsappUrl } from '../data/social';
 import { urlDe } from '../data/imagen';
 import rindeplusR from '../assets/rindeplus-r.webp';
 import { ChatIa } from './ChatIa';
-import { AguaUtil, AnalisisSuelo, AvisoWhatsApp, Fertilizacion, MapaNdvi, Tablero } from './PlataformaUI';
+import { AguaUtil, AnalisisSuelo, AvisoWhatsApp, Fertilizacion, MapaNdvi } from './PlataformaUI';
 import './Destacados.css';
 import './InnerPages.css';
 import './ProductoPages.css';
@@ -221,30 +200,6 @@ const IaSection = () => {
    Herramientas
    ============================================================ */
 
-const ICONOS_HERRAMIENTAS = {
-  clima: PiCloudSun,
-  agua: PiDrop,
-  riego: PiDropHalf,
-  calor: PiThermometerHot,
-  suelo: PiMountains,
-  laboratorio: PiTestTube,
-  enmienda: PiFlask,
-  herbicida: PiSprayBottle,
-  ambientes: PiPolygon,
-  satelite: PiMapTrifold,
-  monitoreo: PiBinoculars,
-  adversidad: PiBug,
-  vigia: PiLeaf,
-  dosis: PiGauge,
-  curva: PiChartLine,
-  brecha: PiChartBar,
-  margen: PiCurrencyDollar,
-  alerta: PiWarning,
-  whatsapp: PiWhatsappLogo,
-  informe: PiFilePdf,
-  ia: PiSparkle,
-};
-
 // Cada grupo, a lo mosaico de la home: un bloque apenas teñido con el
 // título, el resumen y la pieza de la plataforma que lo muestra a la
 // izquierda, y sus herramientas en tarjetas blancas a la derecha.
@@ -261,7 +216,7 @@ const HerramientasSection = () => {
   const t = dict.paginas.herramientas;
   return (
     <>
-      <Apertura t={t} visual={<Tablero activa />} />
+      <Apertura t={t} />
       {t.grupos.map((g) => {
         const { tono, Pieza } = GRUPOS_HERRAMIENTAS[g.id] ?? { tono: 'azul', Pieza: null };
         return (
@@ -278,13 +233,9 @@ const HerramientasSection = () => {
               </div>
               <ul className="rp-pr-grupo__lista rp-reveal-hijos">
                 {g.items.map((h, i) => {
-                  const Icono = ICONOS_HERRAMIENTAS[h.icono] ?? PiTrendUp;
                   const contenido = (
                     <>
-                      <h3 className="rp-pr-tarjeta__titulo">
-                        <Icono aria-hidden="true" />
-                        {h.titulo}
-                      </h3>
+                      <h3 className="rp-pr-tarjeta__titulo">{h.titulo}</h3>
                       <p className="rp-pr-tarjeta__texto">{h.texto}</p>
                       {h.pagina && (
                         <span className="rp-destacado__mas">

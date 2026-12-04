@@ -28,7 +28,7 @@ export default {
       ],
     },
     whatsapp: {
-      contacto: 'Rinde Plus',
+      contacto: 'RindePlus',
       hora: '7:02',
       saludo: 'Hi 👋 Here is the current status of your fields:',
       campo: 'At *San Carlos*:',

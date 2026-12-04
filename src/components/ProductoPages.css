@@ -28,6 +28,23 @@
 
 .rp-pr-apertura__texto { max-width: 44rem; }
 
+/* Sin pieza al costado: el título a la izquierda y la bajada a la
+   derecha, al pie del título, para usar todo el ancho. */
+@media (min-width: 901px) {
+  .rp-pr-apertura:not(.rp-pr-apertura--visual) .rp-pr-apertura__texto {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    column-gap: var(--space-700);
+    align-items: end;
+    max-width: none;
+  }
+
+  .rp-pr-apertura:not(.rp-pr-apertura--visual) .rp-kicker { grid-column: 1 / -1; }
+  .rp-pr-apertura:not(.rp-pr-apertura--visual) .rp-pr-apertura__titulo { grid-column: 1; margin-bottom: 0; }
+  .rp-pr-apertura:not(.rp-pr-apertura--visual) .rp-pr-apertura__lead { grid-column: 2; padding-bottom: 0.35em; }
+  .rp-pr-apertura:not(.rp-pr-apertura--visual) .rp-pr-apertura__ctas { grid-column: 2; }
+}
+
 .rp-pr-apertura__titulo {
   margin: 0 0 var(--space-200);
   font-size: var(--text-5xl);

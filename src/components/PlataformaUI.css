@@ -291,18 +291,13 @@
 
 [data-rp-theme='dark'] .rp-ui-wa__barra { background: #202c33; }
 
+/* El ícono de la app (la R sobre azul), redondo como en WhatsApp. */
 .rp-ui-wa__avatar {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
+  flex: none;
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: #f2cd00;
-  color: #0f172a;
-  font-family: var(--font-marca);
-  font-style: italic;
-  font-weight: 800;
 }
 
 .rp-ui-wa__chat { display: grid; justify-items: start; gap: 6px; padding: 14px; }
