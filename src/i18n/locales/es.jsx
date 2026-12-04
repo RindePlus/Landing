@@ -210,7 +210,7 @@ const es = {
       { nombre: 'Diego Chiaraviglio', rol: 'Validación de producto', profesion: 'Ing. agrónomo, Esp. en Ciencia del Suelo', area: 'agro' },
       { nombre: 'Santiago Quesada', rol: 'Dirección técnica', profesion: 'Ing. en sistemas de información', area: 'sis' },
       { nombre: 'Manuel Frías', rol: 'Integración de IA', profesion: 'Ing. en sistemas de información', area: 'sis' },
-      { nombre: 'Ángeles Sanz', rol: 'Ensayos a campo', profesion: 'Ing. agrónoma', area: 'agro' },
+      { nombre: 'Ángeles Sanz', rol: 'Ensayos a campo', profesion: 'Ingeniera\nagrónoma', area: 'agro' },
       { nombre: 'Tomás Abrate', rol: 'Mejora de producto', profesion: 'Ing. en sistemas de información', area: 'sis' },
     ],
     colaboradores: {

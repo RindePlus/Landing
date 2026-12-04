@@ -1,4 +1,4 @@
-import { PiUser } from 'react-icons/pi';
+import { PiCodeBold, PiPlantBold } from 'react-icons/pi';
 import { conIdioma, useI18n } from '../i18n/I18nContext';
 import { urlDe } from '../data/imagen';
 import fotoMarcos from '../assets/equipo/marcos-flesia.webp';
@@ -22,7 +22,7 @@ import './Nosotros.css';
 // usan .rp-reveal (HomePage.css y el script de BaseLayout).
 
 // Fotos del equipo (la de Marcos es la de la landing de VigIA). Quien no
-// tiene foto todavía lleva un ícono de persona en el mismo círculo.
+// tiene foto todavía lleva sus iniciales en el mismo círculo.
 const FOTOS = {
   'Marcos Flesia': fotoMarcos,
   'Santiago Quesada': fotoSantiago,
@@ -41,8 +41,8 @@ const FOTOS = {
 // horizontal (ícono a la izquierda y el nombre a la derecha), armado
 // desde su logo apilado. `escala` corrige a ojo los que llenan su caja más
 // o menos que el resto (Agroconsultor y FCA-UNC, con renglones chicos).
-const AREA_LOGO = 4000;
-const ALTO_MAX_LOGO = 48;
+const AREA_LOGO = 5200;
+const ALTO_MAX_LOGO = 54;
 const altoLogo = (img, escala = 1) =>
   Math.min(ALTO_MAX_LOGO, Math.round(escala * Math.sqrt((AREA_LOGO * img.height) / img.width)));
 
@@ -55,29 +55,88 @@ const ORGS = Object.fromEntries(
   }).map(([id, o]) => [id, { ...o, h: altoLogo(o.logo, o.escala) }]),
 );
 
+// La marca de disciplina, en la esquina de la foto: una planta en verde
+// para agronomía y el código en azul para software. Sólo el equipo (los
+// colaboradores no llevan `area`).
+const AREAS = { agro: PiPlantBold, sis: PiCodeBold };
+
+const Area = ({ area }) => {
+  const Icono = AREAS[area];
+  return Icono ? (
+    <span className={`rp-persona__area rp-persona__area--${area}`} aria-hidden="true">
+      <Icono />
+    </span>
+  ) : null;
+};
+
+const iniciales = (nombre) =>
+  nombre
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((p) => p[0])
+    .join('');
+
 // Una tarjeta por persona: foto (o ícono), nombre, el rol (qué hace en
 // Rinde Plus o con nosotros) y el título. Los colaboradores van con la
 // foto chica al costado y suman al pie, en mayúscula chica y en una sola
 // línea, «Junto al equipo de» y debajo el logo de su institución o
 // empresa; así su tarjeta mide lo mismo que la del equipo.
 const Persona = ({ m, i, junto }) => {
-  // Colaborador (lleva institución): foto chica a la izquierda, nombre y
+  // Colaborador (lleva institución): una cápsula con la foto a la
+  // izquierda (su aro es el borde de la cápsula) y el nombre y el
   // título a su derecha; debajo el rol y, al pie, el logo.
   const horizontal = Boolean(m.org);
   const foto = FOTOS[m.nombre];
   const org = m.org && ORGS[m.org];
-  return (
-    <li className={`rp-persona ${horizontal ? 'rp-persona--h' : ''} rp-reveal rp-reveal--delay-${Math.min(i + 1, 4)}`}>
+  const avatar = (
+    <span className="rp-persona__avatar">
       {foto ? (
-        <img className="rp-persona__foto" src={urlDe(foto)} alt="" width="80" height="80" loading="lazy" decoding="async" />
+        <img className="rp-persona__foto" src={urlDe(foto)} alt="" width="104" height="104" loading="lazy" decoding="async" />
       ) : (
         <span className="rp-persona__foto rp-persona__foto--vacia" aria-hidden="true">
-          <PiUser />
+          {iniciales(m.nombre)}
         </span>
       )}
-      <h3 className="rp-persona__nombre">{m.nombre}</h3>
-      <p className="rp-persona__rol">{m.rol}</p>
-      <p className="rp-persona__profesion">{m.profesion}</p>
+      <Area area={m.area} />
+    </span>
+  );
+  const nombre = <h3 className="rp-persona__nombre">{m.nombre}</h3>;
+  const rol = <p className="rp-persona__rol">{m.rol}</p>;
+  // Un «\n» en el título marca dónde cortarlo en escritorio, para que
+  // ocupe dos renglones como los de al lado (en otros anchos, sigue
+  // corrido).
+  const [antes, despues] = m.profesion.split('\n');
+  const profesion = (
+    <p className="rp-persona__profesion">
+      {antes}
+      {despues && (
+        <>
+          <br className="rp-persona__corte" /> {despues}
+        </>
+      )}
+    </p>
+  );
+  return (
+    <li className={`rp-persona ${horizontal ? 'rp-persona--h' : ''} rp-reveal rp-reveal--delay-${Math.min(i + 1, 4)}`}>
+      {horizontal ? (
+        <>
+          <div className="rp-persona__capsula">
+            {avatar}
+            <div className="rp-persona__datos">
+              {nombre}
+              {profesion}
+            </div>
+          </div>
+          {rol}
+        </>
+      ) : (
+        <>
+          {avatar}
+          {nombre}
+          {rol}
+          {profesion}
+        </>
+      )}
       {org && (
         <p className="rp-persona__org">
           <span className="rp-persona__junto">{m.cargo || junto}</span>
@@ -96,11 +155,11 @@ const Persona = ({ m, i, junto }) => {
   );
 };
 
-// La cabecera, alineada a la izquierda: el título y una línea de quiénes
-// somos; a la derecha, las pestañas. Debajo, un grupo por vez: el equipo
-// o los colaboradores externos. Sin JS (o antes de que corra) se ven los
-// dos grupos, uno debajo del otro; el script de HomeView arma las
-// pestañas (data-pestanas) y oculta el que no está elegido.
+// La sección, sobre la banda gris. La cabecera, alineada a la izquierda:
+// el título y una línea de quiénes somos; a la derecha, las pestañas.
+// Debajo, un grupo por vez: el equipo o los colaboradores externos. Sin JS (o antes de que corra) se ven los dos grupos,
+// uno debajo del otro; el script de HomeView arma las pestañas
+// (data-pestanas) y oculta el que no está elegido.
 const NosotrosSection = () => {
   const t = useI18n().dict.equipo;
   const c = t.colaboradores;
@@ -111,7 +170,7 @@ const NosotrosSection = () => {
   return (
     <section className="rp-equipo" id="nosotros" aria-labelledby="nosotros-titulo" data-pestanas>
       <header className="rp-equipo__head rp-reveal">
-        <div>
+        <div className="rp-equipo__texto">
           <h2 className="rp-equipo__titulo" id="nosotros-titulo">{t.titulo}</h2>
           <p className="rp-equipo__bajada">{t.bajada}</p>
         </div>

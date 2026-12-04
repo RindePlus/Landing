@@ -84,11 +84,12 @@ const lang = idiomaDe(Astro.currentLocale) as keyof typeof DICTIONARIES;
   <!-- Recursos: el uso de la plataforma (los primeros pasos, con su
        detalle, y los tutoriales). Estático. -->
   <Recursos lang={lang} />
+  <!-- El contacto: en las demás páginas las cierra; en la home le siguen
+       Nosotros y la guía para instalar la app, que queda al final, junto
+       al footer. -->
+  <CtaFinal lang={lang} />
   <!-- Nosotros: el equipo y los colaboradores externos. Estático. -->
   <Nosotros lang={lang} />
-  <!-- El contacto: en las demás páginas las cierra; en la home va antes de
-       la guía para instalar la app, que queda al final, junto al footer. -->
-  <CtaFinal lang={lang} />
   <InstallApp lang={lang} />
 </BaseLayout>
 
