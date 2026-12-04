@@ -1,6 +1,6 @@
 /* Mosaico de herramientas (Mosaico.jsx), a lo Google: cabecera centrada y
-   tarjetas sin borde con un fondo apenas teñido (cada una su tono), la
-   pieza de la plataforma arriba y el texto centrado debajo. Al pasar el
+   tarjetas sin borde con un fondo apenas teñido (cada una su tono): el
+   rótulo arriba, la pieza de la plataforma y debajo su epígrafe. Al pasar el
    mouse solo se oscurece apenas el fondo: nada se mueve. */
 .rp-mosaico {
   width: min(100% - 2 * var(--page-gutter, 24px), 76rem);
@@ -34,34 +34,27 @@
   text-wrap: pretty;
 }
 
-/* Cuatro columnas de dos tarjetas. Cada columna apila las suyas y las
-   estira hasta el alto de la más alta: la pieza queda centrada en el aire
-   que sobra. */
+/* Cuatro columnas, a lo masonry: cada tarjeta mide lo que su contenido y
+   las columnas terminan a distinta altura. Nada se estira, así no queda
+   aire vacío adentro de las tarjetas. */
 .rp-mosaico__grilla {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
   gap: var(--space-200);
 }
 
 .rp-mosaico__col { display: flex; flex-direction: column; gap: var(--space-200); }
-.rp-mosaico__col > .rp-mosaico__tarjeta { flex: 1 1 0; }
-
-/* Intercaladas: en las columnas impares la de arriba es más baja y en las
-   pares más alta, así las uniones no quedan en línea (a lo masonry). */
-.rp-mosaico__col:nth-child(odd) > .rp-mosaico__tarjeta:first-child,
-.rp-mosaico__col:nth-child(even) > .rp-mosaico__tarjeta:last-child { flex-grow: 0.8; }
-.rp-mosaico__col:nth-child(odd) > .rp-mosaico__tarjeta:last-child,
-.rp-mosaico__col:nth-child(even) > .rp-mosaico__tarjeta:first-child { flex-grow: 1.25; }
 
 .rp-mosaico__tarjeta {
   display: grid;
-  grid-template-rows: 1fr auto auto;
+  grid-template-rows: auto auto auto;
   gap: var(--space-75);
-  padding: var(--space-300) var(--space-300) var(--space-300);
+  padding: var(--space-300);
   border-radius: calc(var(--gh-radius-card) + 8px);
   background: var(--tono-bg);
   color: var(--gh-fg);
-  text-align: center;
+  text-align: left;
   transition: background var(--dur-base) var(--ease-fluid);
 }
 
@@ -84,11 +77,10 @@
 
 .rp-mosaico__tarjeta:hover { background: var(--tono-hover); }
 
-/* La pieza entera, un poco achicada (zoom) para que la tarjeta sea chica. */
+/* La pieza entera, un poco achicada (zoom) para que la tarjeta sea chica,
+   entre el rótulo y su epígrafe. */
 .rp-mosaico__pieza {
-  align-self: center;
-  margin: 0 calc(-1 * var(--space-100)) var(--space-200);
-  text-align: left;
+  margin: var(--space-200) calc(-1 * var(--space-100)) var(--space-100);
 }
 
 .rp-mosaico__pieza > * { zoom: 0.82; }
@@ -112,13 +104,15 @@
   color: var(--gh-fg-muted);
   font-size: var(--text-sm);
   line-height: var(--leading-sm);
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 
 /* Tablet: las columnas se deshacen en una grilla de dos. Celular: una. */
 @media (max-width: 1100px) {
   .rp-mosaico__grilla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rp-mosaico__col { display: contents; }
+  /* Nueve tarjetas: la última ocupa la fila entera. */
+  .rp-mosaico__col:last-child > .rp-mosaico__tarjeta:last-child { grid-column: 1 / -1; }
 }
 
 @media (max-width: 600px) {

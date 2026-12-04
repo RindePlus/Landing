@@ -1,16 +1,19 @@
 import { PiCaretRight } from 'react-icons/pi';
 import { conIdioma, useI18n } from '../i18n/I18nContext';
 import { HERRAMIENTAS_PATH } from '../i18n/config';
-import { AguaUtil, Alertas, AvisoWhatsApp, Clima, MapaNdvi, Fertilizacion } from './PlataformaUI';
+import { AguaUtil, Alertas, AvisoWhatsApp, Clima, MapaNdvi, Fertilizacion, Monitoreo } from './PlataformaUI';
 import { Brecha, Carryover } from './Graficos';
 import './Mosaico.css';
 
-// La plataforma en la home: un mosaico chico, a lo Google, de ocho
-// tarjetas en cuatro columnas de dos. Cada tarjeta tiene un fondo apenas
-// teñido, una pieza de la plataforma arriba (entera, un poco achicada) y el
-// rótulo y una línea debajo. Las piezas tienen alturas distintas: en cada
-// columna se alternan una baja y una alta, así las uniones quedan
-// intercaladas y las columnas terminan parejas (se estiran a la más alta).
+// La plataforma en la home: un mosaico chico, a lo Google, de nueve
+// tarjetas en cuatro columnas. Cada tarjeta tiene un fondo apenas teñido,
+// el rótulo arriba, la pieza de la plataforma (entera, un poco achicada) y
+// la línea que la explica debajo, como un epígrafe. A lo masonry: cada
+// tarjeta mide lo que su contenido y las columnas terminan a distinta
+// altura. Las tres piezas más bajas (clima, monitoreo, fertilización) van
+// juntas en la columna de tres, y las más altas (WhatsApp, alertas con sus
+// tres avisos) en columnas de dos, así los finales no quedan tan
+// desparejos.
 // El detalle está en la página de Herramientas: cada tarjeta lleva a su
 // grupo. Estático: las piezas se arman cuando la tarjeta aparece
 // (.rp-reveal de BaseLayout). Los dos gráficos (Graficos.jsx: los cuatro
@@ -19,19 +22,20 @@ import './Mosaico.css';
 const COLUMNAS = [
   [
     { id: 'brecha', grupo: 'nutricion-margen', tono: 'tierra', Pieza: Brecha },
-    { id: 'agua', grupo: 'clima-agua', tono: 'azul', Pieza: AguaUtil },
-  ],
-  [
-    { id: 'alertas', grupo: 'avisos', tono: 'naranja', Pieza: (p) => <Alertas {...p} cuantas={2} /> },
-    { id: 'mapa', grupo: 'cultivo', tono: 'amarillo', Pieza: MapaNdvi },
-  ],
-  [
-    { id: 'clima', grupo: 'clima-agua', tono: 'celeste', Pieza: Clima },
     { id: 'whatsapp', grupo: 'avisos', tono: 'verde', Pieza: (p) => <AvisoWhatsApp {...p} completo /> },
   ],
   [
-    { id: 'fert', grupo: 'nutricion-margen', tono: 'tierra', Pieza: Fertilizacion },
+    { id: 'alertas', grupo: 'avisos', tono: 'naranja', Pieza: Alertas },
+    { id: 'mapa', grupo: 'cultivo', tono: 'amarillo', Pieza: MapaNdvi },
+  ],
+  [
     { id: 'carryover', grupo: 'suelo', tono: 'azul', Pieza: Carryover },
+    { id: 'agua', grupo: 'clima-agua', tono: 'celeste', Pieza: AguaUtil },
+  ],
+  [
+    { id: 'clima', grupo: 'clima-agua', tono: 'celeste', Pieza: Clima },
+    { id: 'monitoreo', grupo: 'cultivo', tono: 'amarillo', Pieza: Monitoreo },
+    { id: 'fert', grupo: 'nutricion-margen', tono: 'tierra', Pieza: Fertilizacion },
   ],
 ];
 
@@ -62,10 +66,10 @@ const MosaicoSection = () => {
                   href={`${HERRAMIENTAS_PATH[locale]}#${grupo}`}
                   className={`rp-mosaico__tarjeta rp-mosaico__tarjeta--${tono} rp-reveal rp-reveal--delay-${Math.min(col + fila + 1, 4)}`}
                 >
+                  <h3 className="rp-mosaico__rotulo">{c.rotulo}</h3>
                   <div className="rp-mosaico__pieza">
                     <Pieza />
                   </div>
-                  <p className="rp-mosaico__rotulo">{c.rotulo}</p>
                   <p className="rp-mosaico__texto">{c.texto}</p>
                 </a>
               );

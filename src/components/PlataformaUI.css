@@ -427,6 +427,54 @@
 .rp-ui-clima__mm { color: var(--ui-info); font-weight: 600; white-space: nowrap; }
 .rp-ui-clima__mm.is-cero { color: var(--ui-muted); font-weight: 400; }
 
+/* ---- Monitoreo ---- */
+.rp-ui-monitoreo { display: grid; gap: 6px; }
+
+.rp-ui-monitoreo__lote {
+  display: grid;
+  gap: 4px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--ui-sup-2);
+  font-size: 12px;
+}
+
+.rp-ui-monitoreo__cabeza { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.rp-ui-monitoreo__cabeza strong { font-weight: 700; white-space: nowrap; }
+.rp-ui-monitoreo__cabeza > span:not(.rp-ui-chip) {
+  overflow: hidden;
+  color: var(--ui-muted);
+  font-size: 11px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.rp-ui-monitoreo__cabeza .rp-ui-chip { margin-left: auto; }
+.rp-ui-monitoreo__visita { color: var(--ui-muted); font-size: 11px; }
+.rp-ui-monitoreo__bloques { display: flex; flex-wrap: wrap; gap: 4px; }
+
+/* El chip de estado de la plataforma: el semáforo, y azul para lo que
+   espera revisión. Con borde, el diagnóstico de cada bloque. */
+.rp-ui-chip {
+  flex: none;
+  padding: 1px 7px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.rp-ui-chip--critico { background: var(--ui-critico-bg); color: #b91c1c; }
+.rp-ui-chip--alerta { background: var(--ui-alerta-bg); color: #b45309; }
+.rp-ui-chip--ok { background: var(--ui-ok-bg); color: #15803d; }
+.rp-ui-chip--info { background: var(--ui-info-bg); color: #1d4ed8; }
+.rp-ui-chip--borde { border-color: color-mix(in srgb, currentColor 30%, transparent); }
+
+[data-rp-theme='dark'] .rp-ui-chip--critico { color: #fca5a5; }
+[data-rp-theme='dark'] .rp-ui-chip--alerta { color: #fcd34d; }
+[data-rp-theme='dark'] .rp-ui-chip--ok { color: #86efac; }
+[data-rp-theme='dark'] .rp-ui-chip--info { color: #93c5fd; }
+
 /* ---- Análisis de suelo ---- */
 .rp-ui-suelo { display: grid; gap: 6px; }
 

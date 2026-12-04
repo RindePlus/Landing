@@ -95,6 +95,13 @@ export default {
       ],
       ganancia: { rotulo: 'Estimated profit', valor: 'USD 56/ha' },
     },
+    monitoreo: {
+      titulo: 'Scouting',
+      lotes: [
+        { lote: 'Field 14', campo: 'La Esperanza · Soybean', nivel: 'critico', estado: 'Needs spraying', visita: 'Last visit 11/27 · R3', bloques: [{ nivel: 'critico', texto: 'Weeds · Spray' }, { nivel: 'alerta', texto: 'Pests · Check in 2-3 days' }] },
+        { lote: 'Field 9', campo: 'San Carlos · Corn', nivel: 'info', estado: 'To review', visita: 'Last visit 11/26 · V6', bloques: [{ nivel: 'ok', texto: 'Pests · No issues' }] },
+      ],
+    },
   },
   mosaico: {
     titulo: 'The whole field, in one place',
@@ -109,6 +116,7 @@ export default {
       mapa: { rotulo: 'Field maps', texto: 'Satellite indices and zones in the same view.' },
       clima: { rotulo: 'Weather', texto: 'Rain, temperature and forecast at the field location.' },
       fert: { rotulo: 'Economic analysis', texto: 'Whether the rate pays off, with the prices loaded for the field.' },
+      monitoreo: { rotulo: 'Scouting', texto: 'The scouting visits of each field and whether they call for spraying.' },
     },
   },
 };

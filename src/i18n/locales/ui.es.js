@@ -96,6 +96,15 @@ export default {
       ],
       ganancia: { rotulo: 'Ganancia estimada', valor: 'USD 56/ha' },
     },
+    // Monitoreo: las últimas visitas de la pantalla de monitoreo de la
+    // plataforma (estado del lote y el diagnóstico de cada bloque).
+    monitoreo: {
+      titulo: 'Monitoreo',
+      lotes: [
+        { lote: 'Lote 14', campo: 'La Esperanza · Soja', nivel: 'critico', estado: 'Pide aplicar', visita: 'Última visita 27/11 · R3', bloques: [{ nivel: 'critico', texto: 'Malezas · Aplicar' }, { nivel: 'alerta', texto: 'Plagas · Ver en 2-3 días' }] },
+        { lote: 'Lote 9', campo: 'San Carlos · Maíz', nivel: 'info', estado: 'Por revisar', visita: 'Última visita 26/11 · V6', bloques: [{ nivel: 'ok', texto: 'Plagas · Sin problemas' }] },
+      ],
+    },
   },
   mosaico: {
     titulo: 'Todo el lote, en un solo lugar',
@@ -110,6 +119,7 @@ export default {
       mapa: { rotulo: 'Mapas del lote', texto: 'Índices satelitales y ambientes en una misma vista.' },
       clima: { rotulo: 'Clima', texto: 'Lluvia, temperatura y pronóstico en la ubicación del lote.' },
       fert: { rotulo: 'Análisis económico', texto: 'Si la dosis se paga, con los precios cargados en el lote.' },
+      monitoreo: { rotulo: 'Monitoreo', texto: 'Las recorridas de cada lote y si piden aplicar.' },
     },
   },
 };

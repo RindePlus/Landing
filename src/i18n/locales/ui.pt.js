@@ -95,6 +95,13 @@ export default {
       ],
       ganancia: { rotulo: 'Lucro estimado', valor: 'USD 56/ha' },
     },
+    monitoreo: {
+      titulo: 'Monitoramento',
+      lotes: [
+        { lote: 'Talhão 14', campo: 'La Esperanza · Soja', nivel: 'critico', estado: 'Pede aplicação', visita: 'Última visita 27/11 · R3', bloques: [{ nivel: 'critico', texto: 'Plantas daninhas · Aplicar' }, { nivel: 'alerta', texto: 'Pragas · Ver em 2-3 dias' }] },
+        { lote: 'Talhão 9', campo: 'San Carlos · Milho', nivel: 'info', estado: 'Para revisar', visita: 'Última visita 26/11 · V6', bloques: [{ nivel: 'ok', texto: 'Pragas · Sem problemas' }] },
+      ],
+    },
   },
   mosaico: {
     titulo: 'Todo o talhão, em um só lugar',
@@ -109,6 +116,7 @@ export default {
       mapa: { rotulo: 'Mapas do talhão', texto: 'Índices de satélite e ambientes na mesma visão.' },
       clima: { rotulo: 'Clima', texto: 'Chuva, temperatura e previsão na localização do talhão.' },
       fert: { rotulo: 'Análise econômica', texto: 'Se a dose se paga, com os preços cadastrados no talhão.' },
+      monitoreo: { rotulo: 'Monitoramento', texto: 'As visitas a campo de cada talhão e se pedem aplicação.' },
     },
   },
 };

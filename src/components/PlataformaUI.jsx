@@ -297,6 +297,34 @@ export const Fertilizacion = ({ activa, sinVentana }) => {
   return <Ventana titulo={t.titulo} activa={activa}>{cuerpo}</Ventana>;
 };
 
+/* ---- Monitoreo: las últimas visitas, como la pantalla de monitoreo de
+   la plataforma (el estado del lote y el diagnóstico de cada bloque). ---- */
+
+export const Monitoreo = ({ activa }) => {
+  const t = useI18n().dict.ui.monitoreo;
+  return (
+    <Ventana titulo={t.titulo} activa={activa}>
+      <div className="rp-ui-monitoreo">
+        {t.lotes.map((l, i) => (
+          <div key={l.lote} className="rp-ui-monitoreo__lote rp-ui-a" style={a(0.1 + i * 0.14)}>
+            <p className="rp-ui-monitoreo__cabeza">
+              <strong>{l.lote}</strong>
+              <span>{l.campo}</span>
+              <span className={`rp-ui-chip rp-ui-chip--${l.nivel}`}>{l.estado}</span>
+            </p>
+            <p className="rp-ui-monitoreo__visita">{l.visita}</p>
+            <p className="rp-ui-monitoreo__bloques">
+              {l.bloques.map((b) => (
+                <span key={b.texto} className={`rp-ui-chip rp-ui-chip--${b.nivel} rp-ui-chip--borde`}>{b.texto}</span>
+              ))}
+            </p>
+          </div>
+        ))}
+      </div>
+    </Ventana>
+  );
+};
+
 /* ---- Análisis de suelo: cada valor con su interpretación (el semáforo
    de la plataforma). ---- */
 
