@@ -48,9 +48,7 @@
   transition: color var(--dur-fast) var(--ease-fluid);
 }
 
-.rp-page__link svg { transition: transform var(--dur-fast) var(--ease-fluid); }
 .rp-page__link:hover { color: var(--gh-accent-hover); }
-.rp-page__link:hover svg { transform: translateX(3px); }
 
 /* Ancho de los bloques: el de las tarjetas de la home (--ancho-tarjetas),
    con sus márgenes, así los bordes quedan alineados entre páginas. */
@@ -470,46 +468,75 @@
   }
 
   /* Colaboradores del mismo ancho que las tarjetas del equipo. */
-  .rp-equipo__grupo--principal { --col: calc((70rem - 5 * var(--space-200)) / 6); }
+
+  /* Seis por fila: menos margen a los costados, así los roles entran en
+     una línea («Validación de producto»). */
+  .rp-equipo__grupo .rp-persona { padding-inline: var(--space-50); }
 }
 
-/* Los colaboradores externos: dos tarjetas, del ancho de una columna cada
-   una, al medio. */
-.rp-equipo__grupo--principal { grid-template-columns: repeat(2, var(--col)); justify-content: center; }
-
-/* Colaboradores externos: un subtítulo y su fila, debajo del equipo. */
-.rp-equipo__subtitulo {
-  margin: var(--space-600) 0 var(--space-300);
-  font-size: var(--text-xl);
-  line-height: var(--leading-xl);
-  letter-spacing: -0.015em;
-  text-align: center;
-}
-
-/* Empresas que dan soporte: los logos en color, en una fila centrada. En
-   modo oscuro van en blanco para que los de letras oscuras se lean. */
-.rp-soporte {
+/* Los colaboradores externos: en tablet, tarjetas horizontales de ancho
+   fijo, al medio (la última fila queda centrada); en escritorio, los cinco
+   en una fila (ver más abajo); en celular, una fila que se desliza. */
+.rp-equipo__externos {
+  --externo: 18rem;
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   justify-content: center;
-  gap: var(--space-300) var(--space-600);
-  margin: 0;
+  gap: var(--space-200);
+  max-width: calc(3 * var(--externo) + 2 * var(--space-200));
+  margin: 0 auto;
   padding: 0;
   list-style: none;
 }
 
-.rp-soporte img { display: block; width: auto; max-width: 100%; object-fit: contain; }
+.rp-equipo__externos > li { width: min(100%, var(--externo)); }
 
-[data-rp-theme="dark"] .rp-soporte img { filter: grayscale(1) brightness(0) invert(1); }
 
-/* Cada persona: tarjeta con foto, nombre, título y rol. La tarjeta toma
+/* Colaboradores externos: un subtítulo y su fila, debajo del equipo. */
+/* Colaboradores externos: un solo bloque con su título y una línea, las
+   personas y, debajo, los logos de las empresas. */
+.rp-equipo__colaboradores { margin: var(--space-600) 0 var(--space-300); text-align: center; }
+
+.rp-equipo__subtitulo {
+  margin: 0;
+  font-size: var(--text-xl);
+  line-height: var(--leading-xl);
+  letter-spacing: -0.015em;
+}
+
+.rp-equipo__bajada {
+  margin: var(--space-50) 0 0;
+  color: var(--gh-fg-muted);
+  font-size: var(--text-base);
+  line-height: var(--leading-base);
+}
+
+/* Al pie de cada colaborador, el logo de su institución o empresa, en
+   color y separado por una línea fina. En modo oscuro va en blanco, para
+   que los de letras oscuras se lean. */
+.rp-persona__org {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: end;
+  width: 100%;
+  min-height: 60px;
+  margin: var(--space-100) 0 0;
+  padding-top: var(--space-200);
+  border-top: 1px solid var(--gh-border-muted);
+}
+
+.rp-persona__org img { display: block; width: auto; max-width: 100%; object-fit: contain; }
+
+[data-rp-theme="dark"] .rp-persona__org img { filter: grayscale(1) brightness(0) invert(1); }
+
+
+/* Cada persona: tarjeta con foto, nombre, rol y título. La tarjeta toma
    las filas de la grilla (subgrid), así cada renglón mide lo del más alto
-   de su fila: todo queda alineado sin reservar espacio de más. Sin color
-   en los textos: el rol va en el color del texto, el título apagado. */
+   de su fila: todo queda alineado sin reservar espacio de más. */
 .rp-persona {
   display: grid;
-  grid-row: span 4;
+  grid-row: span 5;
   grid-template-rows: subgrid;
   justify-items: center;
   align-content: start;
@@ -548,28 +575,152 @@
   white-space: nowrap;
 }
 
-.rp-persona__profesion {
+/* El rol, pegado al nombre y en el color de acento: lo que hace cada uno
+   en Rinde Plus. Debajo, el título, más chico y apagado. */
+.rp-persona__rol {
   margin: 0;
-  color: var(--gh-fg-muted);
+  color: var(--gh-accent);
   font-size: var(--text-sm);
   line-height: var(--leading-sm);
+  font-weight: 600;
   text-wrap: balance;
 }
 
-.rp-persona__rol {
+.rp-persona__profesion {
   margin: 0;
   padding-top: var(--space-50);
-  color: var(--gh-fg);
-  font-size: var(--text-sm);
-  line-height: var(--leading-sm);
-  font-weight: 500;
+  color: var(--gh-fg-muted);
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
   text-wrap: balance;
 }
 
 @media (max-width: 599px) {
   .rp-persona__nombre { font-size: var(--text-sm); line-height: var(--leading-sm); }
-  .rp-persona__profesion,
   .rp-persona__rol { font-size: var(--text-xs); line-height: var(--leading-xs); }
+}
+
+/* Celular: el equipo y los colaboradores, en una fila que se desliza de
+   costado (con el dedo, sin flechas), de borde a borde de la pantalla.
+   Se ve una tarjeta y asoma la siguiente, para que se note que hay más. */
+@media (max-width: 699px) {
+  .rp-equipo__grupo--tres,
+  .rp-equipo__externos {
+    max-width: none;
+    margin-inline: calc(-1 * var(--page-gutter));
+    padding: var(--space-50) var(--page-gutter) var(--space-200);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--page-gutter);
+    scrollbar-width: none;
+  }
+
+  .rp-equipo__grupo--tres::-webkit-scrollbar,
+  .rp-equipo__externos::-webkit-scrollbar { display: none; }
+
+  /* El equipo sigue en subgrid: una columna por persona, así nombres,
+     roles y títulos quedan alineados entre tarjetas. */
+  .rp-equipo__grupo--tres {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 62%;
+    column-gap: var(--space-100);
+  }
+
+  .rp-equipo__externos { flex-wrap: nowrap; justify-content: flex-start; gap: var(--space-100); }
+  .rp-equipo__externos > li { flex: none; width: 84%; }
+
+  .rp-equipo__grupo--tres > li,
+  .rp-equipo__externos > li { scroll-snap-align: start; }
+}
+
+/* Colaborador, en horizontal: arriba la foto y, a su lado y a la misma
+   altura, «Junto al equipo de» con el logo de su institución o empresa;
+   debajo, a todo el ancho, nombre, rol y título. (Doble clase: pisa a
+   .rp-persona, que va antes.) */
+.rp-persona.rp-persona--h {
+  grid-row: auto;
+  grid-template-rows: none;
+  grid-template-columns: 64px minmax(0, 1fr);
+  column-gap: var(--space-200);
+  row-gap: 2px;
+  justify-items: start;
+  padding: calc(var(--space-200) + var(--space-50));
+  text-align: left;
+}
+
+.rp-persona--h .rp-persona__foto { grid-area: 1 / 1; width: 64px; height: 64px; margin: 0 0 var(--space-100); }
+.rp-persona--h .rp-persona__foto--vacia { font-size: 30px; }
+.rp-persona--h .rp-persona__nombre { grid-column: 1 / -1; white-space: normal; }
+.rp-persona--h .rp-persona__rol,
+.rp-persona--h .rp-persona__profesion { grid-column: 1 / -1; }
+
+.rp-persona--h .rp-persona__org {
+  grid-area: 1 / 2;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: center;
+  justify-content: center;
+  gap: var(--space-50);
+  min-height: 0;
+  margin: 0 0 var(--space-100);
+  padding: 0;
+  border: 0;
+}
+
+.rp-persona__junto {
+  color: var(--gh-fg-muted);
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
+}
+
+/* Escritorio: los cinco colaboradores en una fila. Arriba, la foto y, a
+   su derecha, el nombre y el título; debajo, centrado, el rol; al pie,
+   centrado y debajo de una línea fina, «Junto al equipo de» con el logo.
+   La tarjeta toma las filas de la grilla (subgrid), así cada renglón
+   queda a la misma altura en todas. */
+@media (min-width: 1180px) {
+  .rp-equipo__externos {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    max-width: var(--ancho-tarjetas);
+  }
+
+  .rp-equipo__externos > li.rp-persona--h {
+    width: auto;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    column-gap: calc(var(--space-100) - 2px);
+    row-gap: 2px;
+    padding: var(--space-200) calc(var(--space-200) - 2px);
+  }
+
+  /* Foto, nombre y título arrancan arriba, a la misma altura en todas;
+     el nombre, en una línea. */
+  .rp-persona--h .rp-persona__foto { grid-area: 1 / 1 / 3 / 2; align-self: start; width: 44px; height: 44px; margin: 0; }
+  .rp-persona--h .rp-persona__foto--vacia { font-size: 22px; }
+  .rp-persona--h .rp-persona__nombre { grid-area: 1 / 2; align-self: start; font-size: var(--text-sm); line-height: var(--leading-sm); white-space: nowrap; }
+  .rp-persona--h .rp-persona__profesion { grid-area: 2 / 2; align-self: start; padding-top: 0; }
+
+  .rp-persona--h .rp-persona__rol {
+    grid-area: 3 / 1 / 4 / 3;
+    justify-self: center;
+    margin-top: var(--space-200);
+    text-align: center;
+  }
+
+  .rp-persona--h .rp-persona__org {
+    grid-area: 4 / 1 / 5 / 3;
+    align-self: start;
+    align-items: center;
+    width: 100%;
+    margin: var(--space-200) 0 0;
+    padding-top: var(--space-200);
+    border-top: 1px solid var(--gh-border-muted);
+    text-align: center;
+  }
 }
 
 /* Dónde estamos: ficha con el texto y un recorte de campo con el punto. */
