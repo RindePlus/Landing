@@ -1,5 +1,5 @@
 import {
-  PiArrowRight,
+  PiCaretRight,
   PiCheckBold,
   PiCopy,
   PiEye,
@@ -66,7 +66,7 @@ const IaSection = () => {
       <Apertura t={t} visual={<ChatIa />}>
         <a className="rp-boton rp-boton--primario" href="#conectar">
           {t.ctaConectar}
-          <PiArrowRight aria-hidden="true" />
+          <PiCaretRight aria-hidden="true" />
         </a>
         <a className="rp-boton rp-boton--secundario" href={whatsappUrl(dict.whatsapp.message)} target="_blank" rel="noopener noreferrer">
           <PiWhatsappLogo aria-hidden="true" />
@@ -239,7 +239,7 @@ const HerramientasSection = () => {
                       {h.pagina && (
                         <span className="rp-destacado__mas">
                           {t.verMas}
-                          <PiArrowRight aria-hidden="true" />
+                          <PiCaretRight aria-hidden="true" />
                         </span>
                       )}
                     </>
@@ -276,7 +276,7 @@ const GuiaSection = () => {
       <Apertura t={t}>
         <a className="rp-boton rp-boton--primario" href={LOGIN_URL}>
           {t.tutoriales.ingresar}
-          <PiArrowRight aria-hidden="true" />
+          <PiCaretRight aria-hidden="true" />
         </a>
       </Apertura>
 
@@ -289,7 +289,7 @@ const GuiaSection = () => {
           <p className="rp-pr-recorrido__bajada">{t.pasosBajada}</p>
           <a className="rp-boton rp-boton--secundario" href={LOGIN_URL}>
             {t.tutoriales.ingresar}
-            <PiArrowRight aria-hidden="true" />
+            <PiCaretRight aria-hidden="true" />
           </a>
         </div>
         <ol className="rp-pr-recorrido__lista">
@@ -302,7 +302,7 @@ const GuiaSection = () => {
                 {p.enlace && (
                   <a className="rp-destacado__mas" href={enlaceDe(p.enlace)}>
                     {p.enlace === 'ia' ? dict.paginas.ia.kicker : dict.header.paneles.recursos.guia.instalar}
-                    <PiArrowRight aria-hidden="true" />
+                    <PiCaretRight aria-hidden="true" />
                   </a>
                 )}
               </div>
@@ -320,7 +320,7 @@ const GuiaSection = () => {
           <p className="rp-pr-tarjeta__texto">{t.tutoriales.texto}</p>
           <a className="rp-boton rp-boton--secundario" href={LOGIN_URL}>
             {t.tutoriales.ingresar}
-            <PiArrowRight aria-hidden="true" />
+            <PiCaretRight aria-hidden="true" />
           </a>
         </article>
         <article className="rp-pr-tarjeta rp-pr-tarjeta--grande rp-reveal">
@@ -331,7 +331,7 @@ const GuiaSection = () => {
           <p className="rp-pr-tarjeta__texto">{t.ayuda.texto}</p>
           <a className="rp-boton rp-boton--secundario" href={whatsappUrl(dict.whatsapp.message)} target="_blank" rel="noopener noreferrer">
             {t.ayuda.cta}
-            <PiArrowRight aria-hidden="true" />
+            <PiCaretRight aria-hidden="true" />
           </a>
         </article>
       </section>
@@ -367,7 +367,7 @@ const NovedadesSection = () => {
                 {n.pagina && (
                   <a className="rp-destacado__mas" href={PAGINAS[n.pagina][locale]}>
                     {t.ver}
-                    <PiArrowRight aria-hidden="true" />
+                    <PiCaretRight aria-hidden="true" />
                   </a>
                 )}
               </article>

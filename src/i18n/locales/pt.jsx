@@ -53,7 +53,7 @@ const pt = {
       producto: {
         // Va a la izquierda, en el orden de la página principal.
         inicio: {
-          titulo: 'Página inicial',
+          titulo: 'Início',
           items: {
             impacto: { titulo: 'Impacto', texto: 'Hectares, grão e carbono da última safra.' },
             campania: { titulo: 'Como acompanha a safra', texto: 'Do planejamento ao fechamento, em cinco momentos.' },

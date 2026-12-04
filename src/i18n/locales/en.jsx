@@ -53,7 +53,7 @@ const en = {
       producto: {
         // Va a la izquierda, en el orden de la página principal.
         inicio: {
-          titulo: 'Home page',
+          titulo: 'Home',
           items: {
             impacto: { titulo: 'Impact', texto: 'Hectares, grain and carbon from the latest season.' },
             campania: { titulo: 'How it follows the season', texto: 'From plan to close, in five moments.' },

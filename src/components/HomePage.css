@@ -189,8 +189,6 @@
   transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-.rp-home__hero-btn svg { transition: transform 0.2s ease; }
-.rp-home__hero-btn:hover svg { transform: translateX(3px); }
 
 /* secundario — sin borde: se distingue por el relleno, un azul suave de
    la marca con letras azules, del mismo alto que el principal. La flecha
@@ -210,7 +208,6 @@
 }
 
 .rp-home__hero-btn--ghost svg { width: 16px; height: 16px; }
-.rp-home__hero-btn--ghost:hover svg { transform: none; }
 
 /* primary — la acción de la página: hablar con el equipo */
 .rp-home__hero-btn--primary {
@@ -221,7 +218,6 @@
 
 .rp-home__hero-btn--primary:hover { background: var(--gh-accent-emphasis-hover); }
 .rp-home__hero-btn--primary svg { width: 18px; height: 18px; }
-.rp-home__hero-btn--primary:hover svg { transform: none; }
 
 /* La del hero va al WhatsApp: con su verde. */
 .rp-home__hero-btn--whatsapp {
@@ -235,7 +231,6 @@
    el principal azul (hablar con el equipo, con el ícono de WhatsApp) y el
    secundario claro con borde, que baja a «Qué hace». Un poco más altos. */
 .rp-home__hero-cta { height: 48px; }
-.rp-home__hero-cta--bajar:hover svg { transform: translateY(3px); }
 
 /* Tiny marquee of domain labels under CTAs */
 .rp-home__hero-marquee {
@@ -352,7 +347,6 @@
 /* Ícono en el verde oscuro del sitio (--rp-whatsapp, 5:1 sobre el blanco
    del botón): el verde de WhatsApp (#25d366) no llega a 2:1 y se pierde. */
 .rp-home__cta-btn svg { width: 20px; height: 20px; color: var(--rp-whatsapp); }
-.rp-home__cta-btn:hover svg { transform: none; }
 
 .rp-home__cta-hint {
   margin: var(--space-200) 0 0;

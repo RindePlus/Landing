@@ -235,7 +235,7 @@
   transition: transform var(--imp-dur) var(--imp-ease), color var(--imp-dur) var(--imp-ease);
 }
 
-.rp-impact__ind--boton:hover .rp-impact__caret { color: var(--tono); transform: translateY(2px); }
+.rp-impact__ind--boton:hover .rp-impact__caret { color: var(--tono); }
 /* El indicador desplegado no lleva flecha: ya lo señala la del panel. */
 .rp-impact__ind--boton.is-active .rp-impact__caret { opacity: 0; }
 

@@ -1,4 +1,4 @@
-import { PiArrowRight, PiCheckBold } from 'react-icons/pi';
+import { PiCaretRight, PiCheckBold } from 'react-icons/pi';
 import { conIdioma, useI18n } from '../i18n/I18nContext';
 import { GUIA_PATH, HERRAMIENTAS_PATH, IA_PATH, NOVEDADES_PATH } from '../i18n/config';
 import { ChatIa } from './ChatIa';
@@ -46,7 +46,7 @@ const DestacadosSection = () => {
           )}
           <a className="rp-boton rp-boton--primario" href={hrefDe(principal, locale)}>
             {principal.cta}
-            <PiArrowRight aria-hidden="true" />
+            <PiCaretRight aria-hidden="true" />
           </a>
         </div>
         {Visual && (
@@ -65,7 +65,7 @@ const DestacadosSection = () => {
               <p className="rp-destacado__bajada">{item.texto}</p>
               <span className="rp-destacado__mas">
                 {item.cta}
-                <PiArrowRight aria-hidden="true" />
+                <PiCaretRight aria-hidden="true" />
               </span>
             </a>
           ))}

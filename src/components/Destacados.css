@@ -135,8 +135,7 @@
     color var(--dur-fast) var(--ease-fluid);
 }
 
-.rp-boton svg { width: 18px; height: 18px; transition: transform var(--dur-fast) var(--ease-fluid); }
-.rp-boton:hover svg { transform: translateX(3px); }
+.rp-boton svg { width: 18px; height: 18px; }
 
 /* Primario: el azul de la marca, como Ingresar (igual en claro y oscuro). */
 .rp-boton--primario { background: #1a56cc; color: #ffffff; }

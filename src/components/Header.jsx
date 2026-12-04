@@ -3,10 +3,10 @@ import { LuLogIn } from 'react-icons/lu';
 import {
   PiSun,
   PiMoon,
-  PiCaretDown,
   PiCheck,
   PiWhatsappLogo,
-  PiArrowRight,
+  PiCaretRight,
+  PiHouse,
   PiCalendarCheck,
   PiSquaresFour,
   PiSparkle,
@@ -16,16 +16,12 @@ import {
   PiDeviceMobile,
   PiUsersThree,
   PiStar,
-  PiCopy,
-  PiEnvelopeSimple,
-  PiInstagramLogo,
-  PiMapPin,
   PiBooks,
 } from 'react-icons/pi';
 import rindeplusLogo from '../assets/rindeplus-logo-light.webp';
 import rindeplusLogoDark from '../assets/rindeplus-logo-dark.webp';
 import { LOGIN_URL } from '../data/links';
-import { ADDRESS, EMAIL, INSTAGRAM_HANDLE, INSTAGRAM_URL, MAPS_URL, whatsappUrl } from '../data/social';
+import { whatsappUrl } from '../data/social';
 import { urlDe } from '../data/imagen';
 import { useRpTheme } from '../hooks/useRpTheme';
 import { conIdioma, useI18n } from '../i18n/I18nContext';
@@ -39,7 +35,6 @@ import {
   LOCALE_LABELS,
   NOSOTROS_PATH,
 } from '../i18n/config';
-import { ChatIa } from './ChatIa';
 import { irA } from '../scripts/irA';
 import './Header.css';
 
@@ -66,10 +61,12 @@ const CAMBIAR_MS = 220;
 const GIRO_RUEDA_MIN = 50;
 const PAUSA_RUEDA_MS = 150;
 
-// Adónde lleva cada entrada de los menús, y su ícono (sólo en el drawer
-// del celular). `seccion`: una sección de la home (se arma con el prefijo
-// `inicio`); `ruta`: una página. Cada destino aparece una sola vez.
+// Adónde lleva cada entrada de los menús, y su ícono (en el drawer del
+// celular y en el panel Producto). `seccion`: una sección de la home (se
+// arma con el prefijo `inicio`); `ruta`: una página. Cada destino aparece
+// una sola vez.
 const DESTINOS = {
+  inicio: { ruta: HOME_PATH, icono: PiHouse },
   campania: { seccion: 'funcionalidades', icono: PiCalendarCheck },
   herramientas: { ruta: HERRAMIENTAS_PATH, icono: PiSquaresFour },
   ia: { ruta: IA_PATH, icono: PiSparkle },
@@ -89,7 +86,6 @@ const Icono = ({ clave }) => {
 // Qué menú se marca en cada página.
 const MENU_DE_PAGINA = {
   producto: [IA_PATH],
-  herramientas: [HERRAMIENTAS_PATH],
   recursos: [GUIA_PATH, EDUCACION_PATH],
 };
 
@@ -130,8 +126,7 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
   // translúcido pasa a casi opaco, para que se lean logo y menú.
   const [sobreOscuro, setSobreOscuro] = useState(false);
   const [isLangOpen, setIsLangOpen] = useState(false);
-  // Panel abierto en escritorio: 'producto', 'herramientas', 'recursos',
-  // 'contacto' o null.
+  // Panel abierto en escritorio: 'producto', 'recursos' o null.
   const [panel, setPanel] = useState(null);
   const headerRef = useRef(null);
   const langRef = useRef(null);
@@ -400,9 +395,12 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
   };
 
   const tp = t.paneles.producto;
+  const tituloProducto = (clave) => {
+    if (clave === 'inicio') return tp.inicio.titulo;
+    if (clave === 'ia') return tp.ia.titulo;
+    return tp.inicio.items[clave].titulo;
+  };
   const tr = t.paneles.recursos;
-  const tc = t.paneles.contacto;
-  const grupos = dict.paginas.herramientas.grupos;
   const guia = dict.paginas.guia;
   const educacion = dict.paginas.educacion;
   // Educación se ordena por momento de la campaña: cada uno lleva a su
@@ -416,7 +414,7 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
   const cabecera = (href, texto) => (
     <a className="header-panel__ir" href={href} onClick={cerrarPanel}>
       {texto}
-      <PiArrowRight aria-hidden="true" />
+      <PiCaretRight aria-hidden="true" />
     </a>
   );
   // Renglón con título y, si hay, una línea que lo explica.
@@ -426,19 +424,6 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
       {texto && <span className="header-panel__fila-texto">{texto}</span>}
     </a>
   );
-
-  // Copiar el mail: mucha gente no toca el enlace sino que copia la
-  // dirección. El texto también se puede seleccionar a mano.
-  const [mailCopiado, setMailCopiado] = useState(false);
-  const copiarMail = async () => {
-    try {
-      await navigator.clipboard.writeText(EMAIL);
-      setMailCopiado(true);
-      window.setTimeout(() => setMailCopiado(false), 1600);
-    } catch {
-      // Sin portapapeles: queda el texto para seleccionar.
-    }
-  };
 
   const disparador = (nombre, label, clase = '') => (
     <button
@@ -456,6 +441,7 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
   );
 
   const nosotrosActual = NOSOTROS_PATH[locale] === aqui;
+  const herramientasActual = HERRAMIENTAS_PATH[locale] === aqui;
 
   return (
     <header
@@ -473,7 +459,14 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
         {/* Escritorio: los dos menús y Nosotros. */}
         <nav className="header-menus" aria-label={[t.nav.producto, t.nav.herramientas, t.nav.recursos].join(', ')}>
           {disparador('producto', t.nav.producto)}
-          {disparador('herramientas', t.nav.herramientas)}
+          {/* Herramientas, sin panel: va directo a la página. */}
+          <a
+            href={HERRAMIENTAS_PATH[locale]}
+            className={`menu-item ${herramientasActual ? 'menu-item--active' : ''}`}
+            aria-current={herramientasActual ? 'page' : undefined}
+          >
+            {t.nav.herramientas}
+          </a>
           {disparador('recursos', t.nav.recursos)}
           <a
             href={NOSOTROS_PATH[locale]}
@@ -493,53 +486,23 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
           onPointerEnter={(e) => e.pointerType === 'mouse' && alQuedarse()}
           onPointerLeave={alSalir}
         >
-          {/* Producto: qué es Rinde Plus. A la izquierda, la página
-              principal y sus partes en el orden en que aparecen; a la
-              derecha, lo importante del momento (hoy, la IA). */}
+          {/* Producto: la misma lista que en el celular, un renglón por
+              destino con su ícono: el inicio, la IA y las secciones de la home. */}
           <div
             id="header-panel-producto"
             className="header-panel__contenido header-panel__contenido--producto"
             hidden={panel !== 'producto'}
           >
-            <div className="header-panel__columna">
-              {cabecera(`${HOME_PATH[locale]}#top`, tp.inicio.titulo)}
-              {['impacto', 'campania', 'beneficios'].map((clave) =>
-                enlace(
-                  clave,
-                  'header-panel__fila',
-                  <>
-                    <span className="header-panel__fila-titulo">{tp.inicio.items[clave].titulo}</span>
-                    <span className="header-panel__fila-texto">{tp.inicio.items[clave].texto}</span>
-                  </>,
-                ),
-              )}
-            </div>
-            {enlace(
-              'ia',
-              'header-panel__destacado',
-              <>
-                <span className="header-panel__destacado-titulo">{tp.ia.titulo}</span>
-                <span className="header-panel__destacado-texto">{tp.ia.texto}</span>
-                <span className="header-panel__destacado-visual" aria-hidden="true">
-                  <ChatIa compacto />
-                </span>
-                <span className="header-panel__pie">
-                  {tp.ia.cta}
-                  <PiArrowRight aria-hidden="true" />
-                </span>
-              </>,
+            {['inicio', 'ia', 'impacto', 'campania', 'beneficios'].map((clave) =>
+              enlace(
+                clave,
+                'header-panel__opcion',
+                <>
+                  <Icono clave={clave} />
+                  <span>{tituloProducto(clave)}</span>
+                </>,
+              ),
             )}
-          </div>
-
-          {/* Herramientas: arriba, a la página; debajo, un renglón por grupo
-              con lo que junta. Ordena, no enumera cada herramienta. */}
-          <div
-            id="header-panel-herramientas"
-            className="header-panel__contenido header-panel__contenido--herramientas"
-            hidden={panel !== 'herramientas'}
-          >
-            <div className="header-panel__arriba">{cabecera(HERRAMIENTAS_PATH[locale], t.paneles.herramientas.ver)}</div>
-            {grupos.map((g) => fila(`${HERRAMIENTAS_PATH[locale]}#${g.id}`, g.titulo, g.resumen))}
           </div>
 
           {/* Recursos: una columna por página, con la página arriba y sus
@@ -565,66 +528,20 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
               </a>
             </div>
           </div>
-
-          {/* Contacto: los canales a mano, sin salir de la página (el panel
-              «Hablemos de tus lotes» sigue al final de cada página). El mail
-              se puede seleccionar y copiar. */}
-          <div
-            id="header-panel-contacto"
-            className="header-panel__contenido header-panel__contenido--contacto"
-            hidden={panel !== 'contacto'}
-          >
-            <p className="header-panel__contacto-titulo">{dict.cta.title}</p>
-            <p className="header-panel__contacto-texto">{dict.cta.hint}</p>
-            <a
-              className="header-panel__whatsapp"
-              href={whatsappUrl(dict.whatsapp.message)}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={cerrarPanel}
-            >
-              <PiWhatsappLogo aria-hidden="true" />
-              {dict.whatsapp.cta}
-            </a>
-            <ul className="header-panel__canales">
-              <li className="header-panel__mail">
-                <a href={`mailto:${EMAIL}`} className="header-panel__mail-icono" aria-label={tc.escribir} title={tc.escribir}>
-                  <PiEnvelopeSimple aria-hidden="true" />
-                </a>
-                <span className="header-panel__mail-texto">{EMAIL}</span>
-                <button
-                  type="button"
-                  className={`header-panel__copiar ${mailCopiado ? 'header-panel__copiar--ok' : ''}`}
-                  onClick={copiarMail}
-                  aria-label={mailCopiado ? tc.copiado : tc.copiar}
-                  title={tc.copiar}
-                >
-                  {mailCopiado ? <PiCheck aria-hidden="true" /> : <PiCopy aria-hidden="true" />}
-                  <span aria-live="polite">{mailCopiado ? tc.copiado : ''}</span>
-                </button>
-              </li>
-              <li>
-                <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">
-                  <PiInstagramLogo aria-hidden="true" />
-                  <span>{INSTAGRAM_HANDLE}</span>
-                </a>
-              </li>
-              <li>
-                <a href={MAPS_URL} target="_blank" rel="noopener noreferrer">
-                  <PiMapPin aria-hidden="true" />
-                  <span>
-                    {tc.oficina} · {ADDRESS.split(',').slice(0, 2).join(',')}
-                  </span>
-                </a>
-              </li>
-            </ul>
-          </div>
         </div>
 
         {/* Celular y tablet: todo el menú en un drawer, con los mismos
             grupos que los paneles. */}
         <nav className={`header-nav ${isMenuOpen ? 'header-nav--open' : ''}`} id="header-menu" aria-label={t.openMenu}>
           <p className="header-nav__grupo">{t.nav.producto}</p>
+          {enlace(
+            'inicio',
+            'menu-item menu-item--drawer',
+            <>
+              <Icono clave="inicio" />
+              <span>{tp.inicio.titulo}</span>
+            </>,
+          )}
           {enlace(
             'ia',
             'menu-item menu-item--drawer',
@@ -736,7 +653,15 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
         </nav>
 
         <div className="header-actions">
-          {disparador('contacto', t.nav.contact, 'header-contacto')}
+          {/* Contacto baja a «Hablemos de tus lotes», al final de cada página
+              (en las que no lo tienen, al de la home). */}
+          <a
+            className="menu-item header-contacto"
+            href={`${HOME_PATH[locale]}#contacto`}
+            onClick={(event) => irASeccion(event, 'contacto')}
+          >
+            {t.nav.contact}
+          </a>
           <button
             type="button"
             className="header-theme-toggle"
@@ -757,7 +682,6 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
               onClick={() => setIsLangOpen((open) => !open)}
             >
               <span>{locale.toUpperCase()}</span>
-              <PiCaretDown className="header-lang__caret" aria-hidden="true" />
             </button>
             <ul className={`header-lang__menu ${isLangOpen ? 'header-lang__menu--open' : ''}`} role="menu">
               {LOCALES.map((code) => (

@@ -1,4 +1,4 @@
-import { PiArrowRight } from 'react-icons/pi';
+import { PiCaretRight } from 'react-icons/pi';
 import { conIdioma, useI18n } from '../i18n/I18nContext';
 import { HERRAMIENTAS_PATH } from '../i18n/config';
 import { AguaUtil, Alertas, AvisoWhatsApp, Clima, MapaNdvi, Fertilizacion } from './PlataformaUI';
@@ -37,7 +37,7 @@ const MosaicoSection = () => {
         <p className="rp-mosaico__bajada">{t.bajada}</p>
         <a className="rp-boton rp-boton--primario" href={HERRAMIENTAS_PATH[locale]}>
           {t.cta}
-          <PiArrowRight aria-hidden="true" />
+          <PiCaretRight aria-hidden="true" />
         </a>
       </header>
 

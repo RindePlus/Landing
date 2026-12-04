@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { FaAndroid, FaApple, FaWhatsapp } from 'react-icons/fa';
-import { PiArrowDownBold } from 'react-icons/pi';
+import { PiCaretDownBold } from 'react-icons/pi';
 import Reveal from './Reveal';
 import LoteMap from './LoteMap';
 import { Alertas, FichaLote, Fertilizacion, Tablero } from './PlataformaUI';
@@ -57,7 +57,7 @@ const HeroSection = () => {
           </a>
           <a href="#funcionalidades" className="rp-boton rp-boton--secundario rp-home__hero-cta rp-home__hero-cta--bajar">
             {t.ctaCampaign}
-            <PiArrowDownBold aria-hidden="true" />
+            <PiCaretDownBold aria-hidden="true" />
           </a>
         </div>
       </div>

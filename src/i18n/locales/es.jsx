@@ -56,7 +56,7 @@ const es = {
       producto: {
         // Va a la izquierda, en el orden de la página principal.
         inicio: {
-          titulo: 'Página principal',
+          titulo: 'Inicio',
           items: {
             impacto: { titulo: 'Impacto', texto: 'Hectáreas, grano y carbono de la última campaña.' },
             campania: { titulo: 'Cómo acompaña la campaña', texto: 'Del plan al cierre, en cinco momentos.' },
