@@ -30,12 +30,21 @@ const paginas = {
       titulo: 'Agronomía y software, en la misma mesa',
       bajada: 'Cada número de la plataforma lo piensan juntos quienes conocen el campo y quienes construyen el software.',
       miembros: [
-        { nombre: 'Marcos Flesia', cargo: 'CEO', profesion: 'Ingeniero agrónomo', area: 'agro' },
-        { nombre: 'Santiago Quesada', cargo: 'CTO', profesion: 'Ingeniero en sistemas de información', area: 'sis' },
-        { nombre: 'Manuel Frías', profesion: 'Ingeniero en sistemas de información', area: 'sis' },
-        { nombre: 'Ángeles Sanz', profesion: 'Ingeniera agrónoma', area: 'agro' },
-        { nombre: 'Tomás Abrate', profesion: 'Ingeniero en sistemas de información', area: 'sis' },
+        { nombre: 'Marcos Flesia', rol: 'CEO', profesion: 'Ing. agrónomo, MSc en Ciencia de Datos', area: 'agro' },
+        { nombre: 'Diego Chiaraviglio', rol: 'Socio · Validación de producto', profesion: 'Ing. agrónomo, Esp. en Ciencia del Suelo', area: 'agro' },
+        { nombre: 'Santiago Quesada', rol: 'CTO', profesion: 'Ing. en sistemas de información', area: 'sis' },
+        { nombre: 'Manuel Frías', rol: 'Full stack developer', profesion: 'Ing. en sistemas de información', area: 'sis' },
+        { nombre: 'Ángeles Sanz', rol: 'Soporte y pruebas', profesion: 'Ing. agrónoma', area: 'agro' },
+        { nombre: 'Tomás Abrate', rol: 'Full stack developer', profesion: 'Ing. en sistemas de información', area: 'sis' },
       ],
+      soporte: 'Con el soporte de',
+      colaboradores: {
+        titulo: 'Colaboradores externos',
+        miembros: [
+          { nombre: 'Marcelo Cantarero', rol: 'Prof. de Cultivos Extensivos (FCA-UNC)', profesion: 'Ing. agrónomo, MSc', area: 'agro' },
+          { nombre: 'Sergio Luque', rol: 'Prof. de Cultivos Extensivos (FCA-UNC)', profesion: 'Ing. agrónomo, Dr.', area: 'agro' },
+        ],
+      },
     },
     dosLotes: {
       aria: 'Dos lotes vecinos con mapas de ambientes distintos y un aviso distinto para cada uno',

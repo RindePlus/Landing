@@ -1,7 +1,15 @@
-import { PiArrowRight, PiPath, PiPlant, PiUsersThree } from 'react-icons/pi';
+import { PiArrowRight, PiPath, PiPlant, PiUser, PiUsersThree } from 'react-icons/pi';
 import { conIdioma, useI18n } from '../i18n/I18nContext';
 import { urlDe } from '../data/imagen';
 import fotoMarcos from '../assets/equipo/marcos-flesia.webp';
+import fotoSantiago from '../assets/equipo/santiago-quesada.webp';
+import fotoDiego from '../assets/equipo/diego-chiaraviglio.webp';
+import fotoCantarero from '../assets/equipo/marcelo-cantarero.webp';
+import fotoLuque from '../assets/equipo/sergio-luque.webp';
+import logoAaas from '../assets/soporte/aaas.webp';
+import logoAgroconsultor from '../assets/soporte/agroconsultor.webp';
+import logoAcronex from '../assets/soporte/acronex.webp';
+import logoBiored from '../assets/related companies/biored.webp';
 import logoClaro from '../assets/rindeplus-logo-dark.webp';
 import './InnerPages.css';
 
@@ -173,32 +181,52 @@ const About = () => {
 };
 
 // Fotos del equipo (la de Marcos es la de la landing de VigIA). Quien no
-// tiene foto todavía va sin círculo: sólo el nombre y el oficio.
-const FOTOS = { 'Marcos Flesia': fotoMarcos };
+// tiene foto todavía lleva un ícono de persona en el mismo círculo.
+const FOTOS = {
+  'Marcos Flesia': fotoMarcos,
+  'Santiago Quesada': fotoSantiago,
+  'Diego Chiaraviglio': fotoDiego,
+  'Marcelo Cantarero': fotoCantarero,
+  'Sergio Luque': fotoLuque,
+};
 
-// Una tarjeta por persona: foto si la hay, nombre, cargo si lo tiene y
-// oficio. Verde agronomía, azul sistemas.
+// Empresas que dan soporte: solo el logo. `h` es el alto en px, para que
+// todos pesen parecido a la vista (los apilados más altos, los anchos más
+// bajos).
+const SOPORTE = [
+  { logo: logoAaas, nombre: 'Agro Assistance Service', h: 44 },
+  { logo: logoAgroconsultor, nombre: 'Agroconsultor', h: 40 },
+  { logo: logoAcronex, nombre: 'Acronex', h: 30 },
+  { logo: logoBiored, nombre: 'BioRed', h: 56 },
+];
+
+// Una tarjeta por persona: foto (o ícono), nombre, título y, abajo de
+// todo, el rol. El aro de la foto y el rol marcan el área: verde
+// agronomía, azul sistemas.
 const Persona = ({ m, i }) => {
   const foto = FOTOS[m.nombre];
   return (
-    <li className={`rp-persona rp-persona--${m.area} rp-reveal rp-reveal--delay-${Math.min(i + 1, 4)}`}>
-      {foto && (
+    <li className={`rp-persona rp-reveal rp-reveal--delay-${Math.min(i + 1, 4)}`}>
+      {foto ? (
         <img className="rp-persona__foto" src={urlDe(foto)} alt="" width="80" height="80" loading="lazy" decoding="async" />
+      ) : (
+        <span className="rp-persona__foto rp-persona__foto--vacia" aria-hidden="true">
+          <PiUser />
+        </span>
       )}
-      <div className="rp-persona__texto">
-        {m.cargo && <p className="rp-persona__cargo">{m.cargo}</p>}
-        <h3 className="rp-persona__nombre">{m.nombre}</h3>
-        <p className="rp-persona__profesion">{m.profesion}</p>
-      </div>
+      <h3 className="rp-persona__nombre">{m.nombre}</h3>
+      <p className="rp-persona__profesion">{m.profesion}</p>
+      <p className="rp-persona__rol">{m.rol}</p>
     </li>
   );
 };
 
-// Nuestro equipo: el CEO solo en la primera fila y el resto debajo, todas
-// las tarjetas del mismo tamaño.
+// Nuestro equipo: todas las personas al mismo nivel, en un zigzag suave;
+// después
+// los colaboradores externos y al final los logos de las empresas que dan
+// soporte. Todas las tarjetas del mismo tamaño.
 const Equipo = () => {
   const t = useI18n().dict.paginas.nosotros.equipo;
-  const [principal, ...resto] = t.miembros;
   return (
     <section className="rp-equipo" id="equipo">
       <header className="rp-equipo__head rp-reveal">
@@ -206,11 +234,28 @@ const Equipo = () => {
         <h2 className="rp-ab-h2">{t.titulo}</h2>
         <p className="rp-ab-bajada">{t.bajada}</p>
       </header>
-      <ul className="rp-equipo__grupo rp-equipo__grupo--principal">
-        <Persona m={principal} i={0} />
+      <ul className="rp-equipo__grupo rp-equipo__grupo--tres">
+        {t.miembros.map((m, i) => <Persona key={m.nombre} m={m} i={i} />)}
       </ul>
-      <ul className="rp-equipo__grupo">
-        {resto.map((m, i) => <Persona key={m.nombre} m={m} i={i + 1} />)}
+      <h3 className="rp-equipo__subtitulo rp-reveal">{t.colaboradores.titulo}</h3>
+      <ul className="rp-equipo__grupo rp-equipo__grupo--principal">
+        {t.colaboradores.miembros.map((m, i) => <Persona key={m.nombre} m={m} i={i} />)}
+      </ul>
+      <h3 className="rp-equipo__subtitulo rp-reveal">{t.soporte}</h3>
+      <ul className="rp-soporte rp-reveal">
+        {SOPORTE.map((e) => (
+          <li key={e.nombre}>
+            <img
+              src={urlDe(e.logo)}
+              alt={e.nombre}
+              height={e.h}
+              width={Math.round((e.h * e.logo.width) / e.logo.height)}
+              style={{ height: `${e.h}px` }}
+              loading="lazy"
+              decoding="async"
+            />
+          </li>
+        ))}
       </ul>
     </section>
   );

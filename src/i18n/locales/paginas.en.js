@@ -25,12 +25,21 @@ const paginas = {
       titulo: 'Agronomy and software, at the same table',
       bajada: 'Every number in the platform is worked out together by people who know the field and people who build the software.',
       miembros: [
-        { nombre: 'Marcos Flesia', cargo: 'CEO', profesion: 'Agronomist', area: 'agro' },
-        { nombre: 'Santiago Quesada', cargo: 'CTO', profesion: 'Information systems engineer', area: 'sis' },
-        { nombre: 'Manuel Frías', profesion: 'Information systems engineer', area: 'sis' },
-        { nombre: 'Ángeles Sanz', profesion: 'Agronomist', area: 'agro' },
-        { nombre: 'Tomás Abrate', profesion: 'Information systems engineer', area: 'sis' },
+        { nombre: 'Marcos Flesia', rol: 'CEO', profesion: 'Agronomist, MSc in Data Science', area: 'agro' },
+        { nombre: 'Diego Chiaraviglio', rol: 'Partner · Product validation', profesion: 'Agronomist, specialist in Soil Science', area: 'agro' },
+        { nombre: 'Santiago Quesada', rol: 'CTO', profesion: 'Information systems engineer', area: 'sis' },
+        { nombre: 'Manuel Frías', rol: 'Full stack developer', profesion: 'Information systems engineer', area: 'sis' },
+        { nombre: 'Ángeles Sanz', rol: 'Support and testing', profesion: 'Agronomist', area: 'agro' },
+        { nombre: 'Tomás Abrate', rol: 'Full stack developer', profesion: 'Information systems engineer', area: 'sis' },
       ],
+      soporte: 'With the support of',
+      colaboradores: {
+        titulo: 'External collaborators',
+        miembros: [
+          { nombre: 'Marcelo Cantarero', rol: 'Field Crops professor (FCA-UNC)', profesion: 'Agronomist, MSc', area: 'agro' },
+          { nombre: 'Sergio Luque', rol: 'Field Crops professor (FCA-UNC)', profesion: 'Agronomist, PhD', area: 'agro' },
+        ],
+      },
     },
     dosLotes: {
       aria: 'Two neighboring fields with different zone maps and a different alert for each',
