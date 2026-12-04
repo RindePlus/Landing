@@ -36,7 +36,7 @@ const HeroSection = () => {
       </div>
 
       <div className="rp-home__hero-visual rp-fade-in rp-d-3">
-        <LoteMap aria={t.mapAria} avisos={t.avisos} />
+        <LoteMap aria={t.mapAria} avisos={t.avisos} ambientes={t.ambientes} app={t.avisoApp} />
       </div>
     </div>
   );

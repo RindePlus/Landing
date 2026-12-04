@@ -141,15 +141,20 @@ const es = {
     ctaCampaign: 'Ver la plataforma',
     mapAria: 'Lote dibujado con su mapa de vigor por ambientes, surcos de siembra y curvas de nivel',
     // Notificaciones de las escenas del lote del hero (doc/ANIMACION_LOTE.md):
-    // una por momento de la campaña; Acompañar tiene una por clima.
+    // una por momento de la campaña; Acompañar tiene una por clima. Como las
+    // de la app: título y un dato concreto.
+    avisoApp: { lote: 'Lote 7', ahora: 'ahora' },
+    // Rótulos de los tres ambientes (escena Planificar).
+    ambientes: { alto: 'ALTA', medio: 'MEDIA', bajo: 'BAJA' },
     avisos: {
-            planificar: { titulo: 'Planificación', texto: 'Rinde potencial por ambiente, listo.' },
-      preparar: { titulo: 'Suelo', texto: 'Análisis de suelo interpretado.' },
-      fertilizar: { titulo: 'Fertilización', texto: 'Dosis óptima económica por ambiente.' },
-      sequia: { titulo: 'Alerta hídrica', texto: 'Riego necesario para llegar al rinde objetivo.' },
-      calor: { titulo: 'Alerta de calor', texto: 'Estrés térmico previsto para los próximos días.' },
-      lluvia: { titulo: 'Alerta sanitaria', texto: 'Riesgo de enfermedades fúngicas después de la lluvia.' },
-      cerrar: { titulo: 'Cierre de campaña', texto: 'Brecha de rinde por ambiente, calculada.' },
+      planificar: { titulo: 'Ambientes listos', texto: 'Rinde potencial de 8,6 a 10,4 t/ha según ambiente.' },
+      preparar: { titulo: 'Análisis de suelo', texto: '9 muestras interpretadas, 3 por ambiente.' },
+      ndvi: { titulo: 'NDVI actualizado', texto: 'Nueva imagen satelital: vigor parejo, más bajo en el ambiente BAJA.' },
+      humedad: { titulo: 'Humedad del suelo', texto: 'Agua útil: 68 % en el lote y 52 % en el ambiente BAJA.' },
+      sequia: { titulo: 'Alerta hídrica', texto: 'Ambiente BAJA con 32 % de agua útil. Hace falta riego para el rinde objetivo.' },
+      calor: { titulo: 'Alerta de calor', texto: 'Máximas de 36 °C el jueves y el viernes, en plena floración.' },
+      lluvia: { titulo: 'Alerta sanitaria', texto: '48 mm en dos días: riesgo de enfermedades fúngicas en el ambiente ALTA.' },
+      cerrar: { titulo: 'Cierre de campaña', texto: 'Brecha de rinde de 1,1 t/ha en el ambiente BAJA.' },
     },
   },
 

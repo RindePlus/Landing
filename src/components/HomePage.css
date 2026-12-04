@@ -428,9 +428,7 @@
    (LotesMosaic.jsx) — reemplaza la grilla dorada
    ============================================================ */
 .rp-home {
-  /* suelo pelado del lote, antes de que aparezca el NDVI */
-  --rp-suelo: #d8ccb2;
-  /* mapa de ambientes del lote: rampa rojo → amarillo → verde */
+  /* rampa rojo → amarillo → verde (diagramas de Educación) */
   --rp-mapa-low2: #d4533b;
   --rp-mapa-low: #e8933f;
   --rp-mapa-mid: #d8cf4a;
@@ -439,7 +437,6 @@
 }
 
 [data-rp-theme="dark"] .rp-home {
-  --rp-suelo: #4a4234;
   --rp-mapa-low2: #b8503c;
   --rp-mapa-low: #c48140;
   --rp-mapa-mid: #b3ab45;
@@ -494,80 +491,41 @@
   height: auto;
 }
 
-.rp-lote__mapa { opacity: 0.92; }
-.rp-lote__mapa--low2 { fill: var(--rp-mapa-low2); }
-.rp-lote__mapa--low { fill: var(--rp-mapa-low); }
-.rp-lote__mapa--mid { fill: var(--rp-mapa-mid); }
-.rp-lote__mapa--high { fill: var(--rp-mapa-high); }
-.rp-lote__mapa--high2 { fill: var(--rp-mapa-high2); }
+/* Ambientación: dos tonos por ambiente, de terracota (bajo) a verde (alto):
+   sin rojos fuertes, que en un lote parejo exageran el problema. */
+.rp-lote__tono--0 { fill: #d98a5f; }
+.rp-lote__tono--1 { fill: #eba872; }
+.rp-lote__tono--2 { fill: #edc965; }
+.rp-lote__tono--3 { fill: #e6dc7a; }
+.rp-lote__tono--4 { fill: #a6cf69; }
+.rp-lote__tono--5 { fill: #5fa552; }
 
-.rp-lote__row { stroke: #ffffff; stroke-opacity: 0.18; stroke-width: 1; }
-[data-rp-theme="dark"] .rp-lote__row { stroke: #000000; stroke-opacity: 0.2; }
-
-.rp-lote__contour {
-  fill: none;
-  /* el dibujo se estira sobre la caja del lote: el trazo no */
-  vector-effect: non-scaling-stroke;
-  stroke: var(--gh-fg);
-  stroke-opacity: 0.22;
-  stroke-width: 1;
-}
+[data-rp-theme="dark"] .rp-lote__tono--0 { fill: #b0704f; }
+[data-rp-theme="dark"] .rp-lote__tono--1 { fill: #c08a5c; }
+[data-rp-theme="dark"] .rp-lote__tono--2 { fill: #c2a552; }
+[data-rp-theme="dark"] .rp-lote__tono--3 { fill: #bcb262; }
+[data-rp-theme="dark"] .rp-lote__tono--4 { fill: #87ab55; }
+[data-rp-theme="dark"] .rp-lote__tono--5 { fill: #4f8c45; }
 
 .rp-lote__outline {
   fill: none;
   stroke: var(--gh-fg);
-  stroke-width: 2;
+  stroke-width: 1.5;
   stroke-linejoin: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: rp-lote-draw 1.3s 0.3s cubic-bezier(0.65, 0, 0.35, 1) forwards;
 }
 
-/* Entrada del lote, en tres tiempos:
-   0,3 – 1,6 s  se dibuja el borde;
-   1,3 – 1,9 s  aparece el suelo pelado (surcos y curvas de nivel);
-   1,8 – 4,0 s  un barrido recorre el lote y revela el mapa NDVI detrás,
-                con borde suave (máscara rpNdviMascara en LoteMap.jsx).
-   Las escenas arrancan después (PRIMERA_MS en escenasLote.js). */
-.rp-lote__map > g { animation: rp-lote-fill 0.6s 1.3s ease both; }
-
-.rp-lote__suelo { fill: var(--rp-suelo); }
-
-.rp-lote__revelado {
-  animation: rp-lote-revelar 2.2s 1.8s cubic-bezier(0.45, 0, 0.55, 1) both;
-}
-
-.rp-lote__escaneo {
-  opacity: 0;
-  animation: rp-lote-escaneo 2.2s 1.8s cubic-bezier(0.45, 0, 0.55, 1) both;
-}
-
-@keyframes rp-lote-draw {
-  to { stroke-dashoffset: 0; }
-}
+/* Entrada del lote: la ambientación aparece con un fundido sobre el
+   potrero del fondo, una sola vez. Las escenas arrancan después
+   (PRIMERA_MS en escenasLote.js). */
+.rp-lote__cuerpo { animation: rp-lote-fill 0.8s 0.3s ease-out both; }
 
 @keyframes rp-lote-fill {
   from { opacity: 0; }
   to { opacity: 1; }
 }
 
-@keyframes rp-lote-revelar {
-  from { transform: translateX(0); }
-  to { transform: translateX(640px); }
-}
-
-@keyframes rp-lote-escaneo {
-  0% { opacity: 0; transform: translateX(0); }
-  8% { opacity: 1; }
-  92% { opacity: 1; }
-  100% { opacity: 0; transform: translateX(640px); }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .rp-lote__map > g { animation: none; }
-  .rp-lote__outline { animation: none; stroke-dashoffset: 0; }
-  .rp-lote__revelado { animation: none; transform: translateX(640px); }
-  .rp-lote__escaneo { display: none; }
+  .rp-lote__cuerpo { animation: none; }
 }
 
 /* Fondo: mosaico de lotes + velo sobre --gh-canvas para que el texto se
