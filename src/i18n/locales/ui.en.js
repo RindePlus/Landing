@@ -7,8 +7,21 @@ export default {
     // Season charts in the mosaic (Graficos.jsx): the platform card they
     // appear in and what each one measures.
     graficos: {
-      carryover: { titulo: 'Herbicides', pie: 'Residue and crop injury risk' },
-      brecha: { titulo: 'Yield gaps', rindes: ['Potential', 'Fertilized', 'Harvested', 'Base'], pie: 'Yield gap' },
+      carryover: {
+        titulo: 'Herbicides',
+        lote: 'Field 3',
+        proximo: 'Next crop: soybean',
+        siembra: 'Planting',
+        activos: ['Atrazine', 'Picloram', 'Metsulfuron'],
+      },
+      brecha: {
+        titulo: 'Yield gaps',
+        cultivo: 'Corn',
+        lote: 'Field 9',
+        brecha: 'Gap',
+        unidad: 'kg/ha',
+        rindes: ['Potential', 'Fertilized', 'Harvested', 'Base'],
+      },
     },
     agua: {
       titulo: 'Water balance',
@@ -26,16 +39,16 @@ export default {
       titulo: 'Alerts',
       accion: 'Recommended action:',
       items: [
-        { nivel: 'critico', rotulo: 'Critical', titulo: 'Severe water stress', lote: 'Field 14 · La Esperanza', texto: 'consider irrigating the low zone.', seccion: 'Water balance' },
+        { nivel: 'critico', rotulo: 'Critical', titulo: 'High water stress', lote: 'Field 14 · La Esperanza', texto: 'apply a biological for stress management.', seccion: 'Water balance' },
         { nivel: 'alerta', rotulo: 'Alert', titulo: 'Critical period ahead', lote: 'Field 9 · San Carlos', texto: 'check available water before flowering.', seccion: 'Cycle' },
-        { nivel: 'info', rotulo: 'Info', titulo: 'Carry-over risk', lote: 'Field 3 · Santa Rosa', texto: 'Atrazine, next crop corn.', seccion: 'Herbicides' },
+        { nivel: 'info', rotulo: 'Info', titulo: 'Carry-over risk', lote: 'Field 3 · Santa Rosa', texto: 'wait 15 more days before planting.', seccion: 'Herbicides' },
       ],
     },
     whatsapp: {
       contacto: 'RindePlus',
       hora: '7:02',
       saludo: 'Hi 👋 Here is the current status of your fields:',
-      campo: 'At *San Carlos*:',
+      campo: 'At *La Esperanza*:',
       lineas: [
         '42.5 mm expected in 14 days',
         'Maximum temperature: 33 °C on 11/12',
@@ -50,7 +63,7 @@ export default {
         lote: '_Field 14_ · La Esperanza (Soybean)',
         lineas: [
         'Water stress: available water 31 % (threshold 50 %)',
-        'Carry-over risk: Atrazine, next crop corn',
+        'Carry-over risk: wait 15 more days before planting',
         ],
         hora: '7:03',
       },

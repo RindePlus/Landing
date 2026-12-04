@@ -130,6 +130,10 @@
    hace falta. */
 .rp-mosaico__pieza .fx-caption { display: none; }
 
+/* Ni el título de la tarjeta dentro de la ventana (Clima, Monitoreo…): es
+   el mismo rótulo de arriba. En Herramientas sí va. */
+.rp-mosaico__pieza .rp-ui-tarjeta__titulo { display: none; }
+
 .rp-mosaico__rotulo {
   margin: 0;
   color: var(--gh-fg);

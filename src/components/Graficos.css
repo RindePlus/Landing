@@ -6,11 +6,24 @@
   --fx-dot-fill: var(--ui-sup, var(--gh-canvas));
 }
 
-.rp-graf--blue { --fx-c1: #1a56cc; --fx-c2: #6f97e6; }
+.rp-graf--blue {
+  --fx-c1: #1a56cc;
+  --fx-c2: #6f97e6;
+  /* Una curva por principio activo (carry-over). */
+  --fx-l1: #1a56cc;
+  --fx-l2: #7c3aed;
+  --fx-l3: #0f8a7e;
+}
 .rp-graf--amber { --fx-c1: #8a6d00; --fx-c2: #d4b42a; }
 
 [data-rp-theme='dark'] .rp-graf { --fx-grid: var(--gh-border); }
-[data-rp-theme='dark'] .rp-graf--blue { --fx-c1: #8fb0ef; --fx-c2: #5890f0; }
+[data-rp-theme='dark'] .rp-graf--blue {
+  --fx-c1: #8fb0ef;
+  --fx-c2: #5890f0;
+  --fx-l1: #8fb0ef;
+  --fx-l2: #b89af5;
+  --fx-l3: #5fcfc2;
+}
 [data-rp-theme='dark'] .rp-graf--amber { --fx-c1: #e3c24a; --fx-c2: #b8961f; }
 
 .rp-graf__svg {
@@ -27,6 +40,37 @@
 .rp-graf .fx-dot { fill: var(--fx-dot-fill); }
 .rp-graf .fx-f1 { fill: var(--fx-c1); }
 .rp-graf .fx-f-neutral { fill: var(--gh-fg-subtle); }
+.rp-graf .fx-l1 { stroke: var(--fx-l1); }
+.rp-graf .fx-l2 { stroke: var(--fx-l2); }
+.rp-graf .fx-l3 { stroke: var(--fx-l3); }
+
+/* El renglón de arriba: de qué lote es (y el cultivo) a la izquierda; a la
+   derecha, el dato que importa (la brecha, en rojo como su tramo). */
+.rp-graf__cab {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+  margin-bottom: 10px;
+  color: var(--ui-muted);
+  font-size: 12px;
+}
+
+.rp-graf__cab b { color: var(--ui-texto); font-weight: 600; }
+.rp-graf__dato { color: var(--ui-texto); font-weight: 500; }
+
+.rp-graf__chip {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--ui-critico-bg);
+  color: #dc2626;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+[data-rp-theme='dark'] .rp-graf__chip { color: #f87171; }
 
 /* Franjas de riesgo de fitotoxicidad: tokens gh que ya cambian en oscuro,
    con poca opacidad para que queden como lavados de fondo. */
@@ -50,6 +94,42 @@
   font-size: 7px;
   font-weight: 500;
 }
+
+.rp-graf .fx-label--fuerte { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+
+/* Referencia de colores debajo del gráfico: un trazo corto del color de
+   cada curva y el nombre del principio activo. */
+.rp-graf__leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 14px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ui-texto);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.rp-graf__ref {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rp-graf__ref::before {
+  content: '';
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--ref);
+}
+
+.rp-graf__ref--1 { --ref: var(--fx-l1); }
+.rp-graf__ref--2 { --ref: var(--fx-l2); }
+.rp-graf__ref--3 { --ref: var(--fx-l3); }
 
 /* ---- Dibujo ----
    Con JS (.rp-reveal-on) las piezas esperan quietas hasta que la tarjeta

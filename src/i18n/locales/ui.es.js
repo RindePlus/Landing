@@ -8,8 +8,21 @@ export default {
     // Gráficos de la campaña del mosaico (Graficos.jsx): el título de la
     // tarjeta de la plataforma donde se ven y lo que mide cada uno.
     graficos: {
-      carryover: { titulo: 'Herbicidas', pie: 'Residuo y riesgo de fitotoxicidad' },
-      brecha: { titulo: 'Brechas de rendimiento', rindes: ['Potencial', 'Fertilizando', 'Cosechado', 'Base'], pie: 'Brecha de rendimiento' },
+      carryover: {
+        titulo: 'Herbicidas',
+        lote: 'Lote 3',
+        proximo: 'Próximo cultivo: soja',
+        siembra: 'Siembra',
+        activos: ['Atrazina', 'Picloram', 'Metsulfurón'],
+      },
+      brecha: {
+        titulo: 'Brechas de rendimiento',
+        cultivo: 'Maíz',
+        lote: 'Lote 9',
+        brecha: 'Brecha',
+        unidad: 'kg/ha',
+        rindes: ['Potencial', 'Fertilizando', 'Cosechado', 'Base'],
+      },
     },
     agua: {
       titulo: 'Balance hídrico',
@@ -27,16 +40,16 @@ export default {
       titulo: 'Alertas',
       accion: 'Acción recomendada:',
       items: [
-        { nivel: 'critico', rotulo: 'Crítico', titulo: 'Estrés hídrico severo', lote: 'Lote 14 · La Esperanza', texto: 'evaluar el riego en el ambiente bajo.', seccion: 'Balance hídrico' },
+        { nivel: 'critico', rotulo: 'Crítico', titulo: 'Estrés hídrico alto', lote: 'Lote 14 · La Esperanza', texto: 'aplicar un bioinsumo de manejo de estrés.', seccion: 'Balance hídrico' },
         { nivel: 'alerta', rotulo: 'Alerta', titulo: 'Período crítico próximo', lote: 'Lote 9 · San Carlos', texto: 'revisar el agua útil antes de la floración.', seccion: 'Ciclo' },
-        { nivel: 'info', rotulo: 'Info', titulo: 'Riesgo de carry-over', lote: 'Lote 3 · Santa Rosa', texto: 'Atrazina, próximo cultivo maíz.', seccion: 'Herbicidas' },
+        { nivel: 'info', rotulo: 'Info', titulo: 'Riesgo de carry-over', lote: 'Lote 3 · Santa Rosa', texto: 'esperar 15 días más para sembrar.', seccion: 'Herbicidas' },
       ],
     },
     whatsapp: {
       contacto: 'RindePlus',
       hora: '7:02',
       saludo: 'Hola 👋 Te compartimos el estado actual de tus lotes:',
-      campo: 'En *San Carlos*:',
+      campo: 'En *La Esperanza*:',
       lineas: [
         'Se esperan 42,5 mm en 14 días',
         'Temperatura máxima: 33 °C el 12/11',
@@ -51,7 +64,7 @@ export default {
         lote: '_Lote 14_ · La Esperanza (Soja)',
         lineas: [
         'Estrés hídrico: agua útil 31 % (umbral 50 %)',
-        'Riesgo de carry-over: Atrazina, próximo cultivo maíz',
+        'Riesgo de carry-over: esperar 15 días más para sembrar',
         ],
         hora: '7:03',
       },

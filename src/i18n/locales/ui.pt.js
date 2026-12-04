@@ -7,8 +7,21 @@ export default {
     // Gráficos da safra no mosaico (Graficos.jsx): o título do cartão da
     // plataforma onde aparecem e o que cada um mede.
     graficos: {
-      carryover: { titulo: 'Herbicidas', pie: 'Resíduo e risco de fitotoxicidade' },
-      brecha: { titulo: 'Lacunas de produtividade', rindes: ['Potencial', 'Adubada', 'Colhida', 'Base'], pie: 'Lacuna de produtividade' },
+      carryover: {
+        titulo: 'Herbicidas',
+        lote: 'Talhão 3',
+        proximo: 'Próxima cultura: soja',
+        siembra: 'Semeadura',
+        activos: ['Atrazina', 'Picloram', 'Metsulfurom'],
+      },
+      brecha: {
+        titulo: 'Lacunas de produtividade',
+        cultivo: 'Milho',
+        lote: 'Talhão 9',
+        brecha: 'Lacuna',
+        unidad: 'kg/ha',
+        rindes: ['Potencial', 'Adubada', 'Colhida', 'Base'],
+      },
     },
     agua: {
       titulo: 'Balanço hídrico',
@@ -26,16 +39,16 @@ export default {
       titulo: 'Alertas',
       accion: 'Ação recomendada:',
       items: [
-        { nivel: 'critico', rotulo: 'Crítico', titulo: 'Estresse hídrico severo', lote: 'Talhão 14 · La Esperanza', texto: 'avaliar a irrigação no ambiente baixo.', seccion: 'Balanço hídrico' },
+        { nivel: 'critico', rotulo: 'Crítico', titulo: 'Estresse hídrico alto', lote: 'Talhão 14 · La Esperanza', texto: 'aplicar um bioinsumo para manejo de estresse.', seccion: 'Balanço hídrico' },
         { nivel: 'alerta', rotulo: 'Alerta', titulo: 'Período crítico próximo', lote: 'Talhão 9 · San Carlos', texto: 'revisar a água útil antes da floração.', seccion: 'Ciclo' },
-        { nivel: 'info', rotulo: 'Info', titulo: 'Risco de carry-over', lote: 'Talhão 3 · Santa Rosa', texto: 'Atrazina, próxima cultura milho.', seccion: 'Herbicidas' },
+        { nivel: 'info', rotulo: 'Info', titulo: 'Risco de carry-over', lote: 'Talhão 3 · Santa Rosa', texto: 'esperar mais 15 dias para semear.', seccion: 'Herbicidas' },
       ],
     },
     whatsapp: {
       contacto: 'RindePlus',
       hora: '7:02',
       saludo: 'Olá 👋 Compartilhamos o estado atual dos seus talhões:',
-      campo: 'Em *San Carlos*:',
+      campo: 'Em *La Esperanza*:',
       lineas: [
         'Previsão de 42,5 mm em 14 dias',
         'Temperatura máxima: 33 °C em 12/11',
@@ -50,7 +63,7 @@ export default {
         lote: '_Talhão 14_ · La Esperanza (Soja)',
         lineas: [
         'Estresse hídrico: água útil 31 % (limiar 50 %)',
-        'Risco de carry-over: Atrazina, próxima cultura milho',
+        'Risco de carry-over: esperar mais 15 dias para semear',
         ],
         hora: '7:03',
       },
