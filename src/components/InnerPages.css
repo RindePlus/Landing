@@ -166,6 +166,9 @@
 
 @media (min-width: 900px) {
   .rp-ficha--demo { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
+  /* Si le toca el dibujo a la izquierda, la columna ancha sigue siendo la
+     de la demo. */
+  .rp-ficha--demo.rp-ficha--invertida { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); }
 }
 
 .rp-ficha--demo .rp-ficha__visual {

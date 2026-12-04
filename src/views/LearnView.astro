@@ -1,6 +1,6 @@
 ---
 // Educación, igual en los tres idiomas. Estática salvo la demo de la ley
-// del mínimo (isla). Cada lección es una ficha abierta con el texto y su
+// de Liebig (isla). Cada lección es una ficha abierta con el texto y su
 // dibujo, que cambia de lado de una a la otra; las fichas alternan el gris
 // de la página con una banda blanca de borde a borde (.rp-banda).
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -25,7 +25,7 @@ const atajos = [...lecciones.map((l) => ({ id: l.id, label: l.termino })), { id:
     {lecciones.map((l, i) => (
       <article
         id={l.id}
-        class:list={['rp-ficha', `rp-ficha--m-${l.momento}`, 'rp-reveal', { 'rp-ficha--demo': l.demo, 'rp-ficha--invertida': !l.demo && i % 2 === 1, 'rp-banda': i % 2 === 1 }]}
+        class:list={['rp-ficha', `rp-ficha--m-${l.momento}`, 'rp-reveal', { 'rp-ficha--demo': l.demo, 'rp-ficha--invertida': i % 2 === 1, 'rp-banda': i % 2 === 1 }]}
         aria-labelledby={`${l.id}-titulo`}
       >
         <LeccionTexto lang={lang} i={i} />
