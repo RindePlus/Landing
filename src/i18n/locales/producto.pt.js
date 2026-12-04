@@ -7,16 +7,14 @@
 const producto = {
   ia: {
     meta: {
-      title: 'Rinde Plus na sua IA · Claude, ChatGPT e Gemini',
+      title: 'Conector MCP · Rinde Plus',
       description:
-        'Com o conector MCP da Rinde Plus, Claude, ChatGPT e Gemini consultam os alertas, o clima e as safras de cada talhão e, com permissão, registram chuvas, aplicações e monitoramentos.',
+        'Com o conector MCP da Rinde Plus, Claude, ChatGPT, Gemini e outras IAs consultam os alertas, o clima e as safras de cada talhão e, com permissão, registram chuvas, aplicações e monitoramentos.',
     },
-    kicker: 'Rinde Plus na sua IA',
     titulo: 'Seus talhões, na conversa com a sua IA',
     lead:
-      'A Rinde Plus se conecta com Claude, ChatGPT e Gemini. A IA consulta os dados de cada talhão para responder e, com permissão, registra o que acontece no campo: sem trocar de tela, com a mesma conta.',
+      'Claude, ChatGPT, Gemini e qualquer IA compatível consultam os dados de cada talhão e, com permissão, registram o que acontece no campo. Com a mesma conta da Rinde Plus.',
     ctaConectar: 'Como conectar',
-    ctaHablar: 'Falar com a equipe',
     secciones: {
       que: 'O que é',
       ejemplos: 'Exemplos',
@@ -27,14 +25,12 @@ const producto = {
     que: {
       titulo: 'Um conector, a IA de sempre',
       parrafos: [
-        'MCP (Model Context Protocol) é o padrão aberto com que uma IA se conecta a outras ferramentas. A Rinde Plus tem seu próprio conector: um endereço que se adiciona uma vez na IA que já se usa.',
-        'A partir daí a IA deixa de responder com médias da internet e passa a falar do próprio campo: quais talhões têm alertas, quanto choveu em cada um, em que estádio está a cultura ou que risco de carryover tem um herbicida.',
+        'MCP (Model Context Protocol) é o padrão aberto com que uma IA se conecta a outras ferramentas. O conector da Rinde Plus é um endereço que se adiciona uma vez: a partir daí a IA responde com os dados do próprio campo, não com médias da internet.',
       ],
-      clientes: 'Funciona com a IA que você preferir:',
+      clientes: 'Funciona com:',
     },
     ejemplos: {
       titulo: 'Perguntas que já dá para fazer',
-      bajada: 'A cada pergunta, a IA escolhe o que consultar na Rinde Plus e responde com os dados da conta.',
       items: [
         { pregunta: 'Quais talhões têm alertas críticos hoje?', usa: 'Alertas' },
         { pregunta: 'Quanto choveu no Talhão 14 nos últimos 15 dias e o que diz a previsão?', usa: 'Clima' },
@@ -50,52 +46,50 @@ const producto = {
         titulo: 'Consultar',
         texto: 'Sempre disponível.',
         items: [
-          'Talhões e safras: cultura, cultivar, data de semeadura, estádio e produtividade',
-          'Alertas de todos os talhões ou de um, com severidade e zonas',
-          'Clima: chuva e temperatura de 15 dias e previsão de 15 dias',
-          'Risco de carryover de herbicidas por zona e princípio ativo',
-          'A documentação da Rinde Plus, para explicar alertas e cálculos',
+          'Talhões e safras: cultura, variedade, semeadura, estádio e produtividade',
+          'Alertas, com severidade e zonas',
+          'Clima: os últimos 15 dias e a previsão',
+          'Carryover de herbicidas por zona e princípio ativo',
+          'A documentação da Rinde Plus',
         ],
       },
       cargar: {
         titulo: 'Registrar e alterar dados',
-        texto: 'Só se for habilitado ao conectar, e com confirmação.',
+        texto: 'Com permissão, e cada registro é confirmado.',
         items: [
           'Chuvas e irrigações',
           'Aplicações e monitoramentos',
-          'Produtividade colhida e dados da safra',
+          'Produtividade e dados da safra',
           'Análises de solo, também a partir do laudo do laboratório',
-          'De quais talhões chegam os alertas e as preferências do assistente',
+          'De quais talhões chegam os alertas',
         ],
       },
     },
     conectar: {
       titulo: 'Como conectar',
-      bajada: 'Três passos, uma única vez. Disponível para qualquer usuário com um plano ativo.',
+      bajada: 'Uma única vez, com qualquer plano ativo.',
       url: 'https://mcp.rindeplus.com',
       copiar: 'Copiar',
       copiado: 'Copiado',
       pasos: [
-        { titulo: 'Copiar o endereço', texto: 'É o mesmo para todas as IAs.' },
+        { titulo: 'Copiar o endereço', texto: 'O mesmo para todas as IAs.' },
         { titulo: 'Adicionar como conector', texto: 'Nas configurações da IA, como conector personalizado ou servidor MCP remoto.' },
-        { titulo: 'Entrar com a Rinde Plus', texto: 'Abre-se o acesso da Rinde Plus: ali se escolhe se a IA só consulta ou também registra dados.' },
+        { titulo: 'Entrar com a Rinde Plus', texto: 'E escolher se a IA só consulta ou também registra dados.' },
       ],
       clientes: [
         { nombre: 'Claude', texto: 'No claude.ai ou no Claude Desktop: Configurações → Conectores → Adicionar conector personalizado.' },
         { nombre: 'ChatGPT', texto: 'Com o modo desenvolvedor ativado: Configurações → Aplicativos e conectores → Criar.' },
         { nombre: 'Gemini', texto: 'No Gemini Enterprise ou no Gemini CLI, como servidor MCP remoto.' },
       ],
-      // Las tres de arriba no son las únicas: se suman más (en «Qué es» y en «Cómo conectarla»).
-      mas: { chip: 'e muitas mais', titulo: 'Com a IA que você preferir', texto: 'Não só Claude, ChatGPT e Gemini: o Rinde Plus usa MCP, um padrão aberto, então se conecta com qualquer assistente que o suporte. E são cada vez mais.' },
-      tutoriales: 'Na plataforma, em Tutoriais, há um vídeo passo a passo para cada uma.',
+      // No son las únicas: MCP es un estándar abierto (chip en «Qué es»).
+      mas: { chip: 'e muitas mais' },
+      tutoriales: 'Em Tutoriais, dentro da plataforma, há um vídeo passo a passo para cada uma.',
     },
     seguridad: {
-      titulo: 'Segurança e controle',
+      titulo: 'Segurança',
       items: [
-        { titulo: 'Sem compartilhar a senha', texto: 'A conexão usa OAuth: o acesso é feito na Rinde Plus e a IA recebe uma permissão, nunca a senha.' },
-        { titulo: 'Consultar, ou também registrar', texto: 'Consultar vem sempre; registrar e alterar dados é uma opção à parte ao conectar.' },
-        { titulo: 'Cada registro é confirmado', texto: 'Antes de gravar, a IA mostra o que vai registrar; só é salvo depois da confirmação.' },
-        { titulo: 'As permissões da web', texto: 'A IA vê só os talhões do usuário e faz só o que o seu perfil permite na plataforma.' },
+        { titulo: 'Sem compartilhar a senha', texto: 'A conexão usa OAuth: a IA recebe uma permissão, nunca a senha.' },
+        { titulo: 'As permissões da web', texto: 'A IA vê só os talhões do usuário e faz só o que o seu perfil permite.' },
         { titulo: 'Conexão com validade', texto: 'Cada conexão dura 30 dias; depois é preciso entrar de novo.' },
       ],
     },
@@ -107,13 +101,11 @@ const producto = {
       description:
         'Clima, balanço hídrico, solo, ambientes, monitoramento, adubação, margem, alertas e relatórios: tudo o que a Rinde Plus acompanha em cada talhão.',
     },
-    kicker: 'Ferramentas',
     titulo: 'Tudo o que a Rinde Plus acompanha em cada talhão',
     grupos: [
       {
         id: 'clima-agua',
         titulo: 'Clima e água',
-        resumen: 'Chuva, temperatura, água útil e irrigação de cada talhão.', // en el menú Herramientas del header
         items: [
           { icono: 'clima', titulo: 'Clima da safra', texto: 'Chuva, temperatura e umidade na localização do talhão, com a previsão dos próximos dias.' },
           { icono: 'agua', titulo: 'Balanço hídrico', texto: 'A água disponível no perfil, dia a dia e por ambiente, com a origem de cada valor.' },
@@ -124,7 +116,6 @@ const producto = {
       {
         id: 'suelo',
         titulo: 'Solo',
-        resumen: 'Análises, laboratórios, corretivos e carry-over.', // en el menú Herramientas del header
         items: [
           { icono: 'suelo', titulo: 'Análise de solo', texto: 'Química, textura, água disponível, compactação e densidade, interpretadas com as faixas do método do laboratório.' },
           { icono: 'laboratorio', titulo: 'Laboratórios conectados', texto: 'O laboratório cadastra suas análises direto na planilha da conta, com registro de cada alteração.' },
@@ -135,18 +126,16 @@ const producto = {
       {
         id: 'cultivo',
         titulo: 'Cultura e sanidade',
-        resumen: 'Ambientes, mapas, monitoramento e estresse da cultura.', // en el menú Herramientas del header
         items: [
           { icono: 'ambientes', titulo: 'Ambientes e ensaios', texto: 'O talhão dividido em ambientes, com as faixas de ensaio de cada produtor.' },
           { icono: 'satelite', titulo: 'Mapas e imagens', texto: 'Índices de satélite Sentinel-2 e os mapas do talhão numa mesma tela.' },
           { icono: 'monitoreo', titulo: 'Monitoramento', texto: 'Visitas a campo com sua localização; as do monitor ficam para revisão.' },
-          { icono: 'vigia', titulo: 'Estresse da cultura', texto: 'Índice de estresse VIG IA para decidir quando vale a pena um bioinsumo.' },
+          { icono: 'vigia', titulo: 'Estresse da cultura', texto: 'Um índice de estresse para decidir quando vale a pena um bioinsumo.' },
         ],
       },
       {
         id: 'nutricion-margen',
         titulo: 'Nutrição e margem',
-        resumen: 'Doses, curvas de resposta, lacunas e margem.', // en el menú Herramientas del header
         items: [
           { icono: 'dosis', titulo: 'Adubação', texto: 'A dose de máxima eficiência econômica por ambiente, com os preços do talhão.' },
           { icono: 'curva', titulo: 'Curvas de resposta', texto: 'Quanto rende cada quilo de nutriente, com os ensaios do próprio campo.' },
@@ -157,12 +146,11 @@ const producto = {
       {
         id: 'avisos',
         titulo: 'Alertas e relatórios',
-        resumen: 'Alertas por WhatsApp, relatórios em PDF e IA.', // en el menú Herramientas del header
         items: [
           { icono: 'alerta', titulo: 'Alertas', texto: 'Hídricos, de calor, de doenças e de fitotoxicidade, com sua severidade e as zonas do talhão.' },
           { icono: 'whatsapp', titulo: 'Assistente pelo WhatsApp', texto: 'Um aviso diário que pode ser respondido, e o registro de chuvas, irrigações e monitoramentos pelo chat.' },
           { icono: 'informe', titulo: 'Relatórios em PDF', texto: 'Do talhão, de adubação, hídrico e de sanidade, prontos para compartilhar.' },
-          { icono: 'ia', titulo: 'Rinde Plus na sua IA', texto: 'Os mesmos dados no Claude, no ChatGPT e no Gemini.', pagina: 'ia' },
+          { icono: 'ia', titulo: 'Conector MCP', texto: 'Os mesmos dados no Claude, ChatGPT, Gemini e outras IAs.', pagina: 'ia' },
         ],
       },
     ],

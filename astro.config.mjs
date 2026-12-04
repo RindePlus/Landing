@@ -22,6 +22,14 @@ export default defineConfig({
     '/guia': '/#recursos',
     '/en/guide': '/en/#recursos',
     '/pt/guia': '/pt/#recursos',
+    // Las páginas sueltas pasaron a slugs en inglés sin barra final.
+    '/ia': '/mcp',
+    '/en/ai': '/en/mcp',
+    '/pt/ia': '/pt/mcp',
+    '/herramientas': '/tools',
+    '/pt/ferramentas': '/pt/tools',
+    '/educacion': '/learn',
+    '/pt/educacao': '/pt/learn',
   },
   // Español en la raíz (/), inglés bajo /en/ y portugués de Brasil bajo
   // /pt/. Cada idioma tiene su página en src/pages; Astro.currentLocale dice
@@ -32,6 +40,10 @@ export default defineConfig({
     routing: { prefixDefaultLocale: false },
   },
   build: {
+    // pagina.astro → pagina.html (servida en /pagina, sin barra final) y
+    // carpeta/index.astro → carpeta/index.html (la home de cada idioma y
+    // privacidad siguen con barra).
+    format: 'preserve',
     assets: 'assets',
     // El CSS va dentro del HTML: sin hojas aparte que bloqueen el primer
     // render (en celular cada pedido extra suma un viaje de red).

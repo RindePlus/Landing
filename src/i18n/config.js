@@ -38,11 +38,14 @@ export const PRIVACY_PATH = {
   pt: '/pt/privacidade/',
 };
 
-// Ruta de Educación en cada idioma, con el slug traducido.
+// Páginas sueltas (Educación, MCP, Herramientas): el mismo slug en inglés
+// en los tres idiomas y sin barra final. Son archivos planos en src/pages
+// (learn.astro, mcp.astro…), que con build.format 'preserve' salen como
+// learn.html: GitHub Pages los sirve en /learn sin redirigir a /learn/.
 export const EDUCACION_PATH = {
-  es: '/educacion/',
-  en: '/en/learn/',
-  pt: '/pt/educacao/',
+  es: '/learn',
+  en: '/en/learn',
+  pt: '/pt/learn',
 };
 
 // Idioma de la página a partir de Astro.currentLocale.
@@ -50,15 +53,15 @@ export const idiomaDe = (locale) => (LOCALES.includes(locale) ? locale : DEFAULT
 
 // Páginas del menú Producto y Recursos (header), con el slug traducido.
 export const IA_PATH = {
-  es: '/ia/',
-  en: '/en/ai/',
-  pt: '/pt/ia/',
+  es: '/mcp',
+  en: '/en/mcp',
+  pt: '/pt/mcp',
 };
 
 export const HERRAMIENTAS_PATH = {
-  es: '/herramientas/',
-  en: '/en/tools/',
-  pt: '/pt/ferramentas/',
+  es: '/tools',
+  en: '/en/tools',
+  pt: '/pt/tools',
 };
 
 // Novedades: en pausa. La página no se publica (no hay archivo en

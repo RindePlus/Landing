@@ -51,7 +51,7 @@ const Texto = ({ i }) => {
   const l = t.lecciones[i];
   return (
     <div className="rp-ficha__texto">
-      <h2 className="rp-ficha__titulo" id={`${l.id}-titulo`}>
+      <h2 className="rp-ficha__titulo rp-titulo-marca" id={`${l.id}-titulo`}>
         <a href={`#${l.id}`}>{l.termino}</a>
       </h2>
       <p className="rp-ficha__definicion">{l.definicion}</p>
@@ -87,8 +87,7 @@ const Fuentes = () => {
   return (
     <section className="rp-ed-fuentes" id="fuentes" aria-labelledby="fuentes-titulo">
       <header className="rp-ed-fuentes__head rp-reveal">
-        <h2 className="rp-ab-h2" id="fuentes-titulo">{t.titulo}</h2>
-        <p className="rp-ab-bajada">{t.bajada}</p>
+        <h2 className="rp-ab-h2 rp-titulo-marca" id="fuentes-titulo">{t.titulo}</h2>
       </header>
 
       <div className="rp-ed-fuentes__grid">
@@ -127,13 +126,6 @@ const Fuentes = () => {
             ))}
           </ol>
         </div>
-      </div>
-
-      {/* Lo que viene: un lugar con los trabajos y las fuentes. */}
-      <div className="rp-ed-proximo rp-reveal">
-        <span className="rp-ed-proximo__etiqueta">{t.proximamente.etiqueta}</span>
-        <h3>{t.proximamente.titulo}</h3>
-        <p>{t.proximamente.texto}</p>
       </div>
 
       <p className="rp-ed-fuentes__datos rp-reveal">

@@ -290,41 +290,6 @@
 
 .rp-ed-biblio__conceptos a:hover { background: color-mix(in srgb, var(--gh-accent) 18%, var(--gh-surface)); }
 
-/* Próximamente: la biblioteca abierta, en una nota en el azul suave. */
-.rp-ed-proximo {
-  display: grid;
-  justify-items: start;
-  gap: var(--space-75);
-  margin-top: var(--space-300);
-  padding: var(--space-300);
-  border-radius: var(--space-200);
-  background: var(--gh-accent-soft);
-}
-
-.rp-ed-proximo__etiqueta {
-  padding: 0 var(--space-75);
-  border-radius: 999px;
-  background: var(--gh-accent);
-  color: var(--gh-accent-fg);
-  font-size: var(--text-xs);
-  line-height: 20px;
-  font-weight: 600;
-}
-
-.rp-ed-proximo h3 {
-  margin: 0;
-  font-size: var(--text-xl);
-  line-height: var(--leading-xl);
-}
-
-.rp-ed-proximo p {
-  max-width: 44rem;
-  margin: 0;
-  color: var(--gh-fg-muted);
-  font-size: var(--text-base);
-  line-height: var(--leading-base);
-}
-
 .rp-ed-fuentes__datos {
   max-width: 52rem;
   margin: var(--space-300) 0 0;

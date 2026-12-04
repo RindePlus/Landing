@@ -9,16 +9,14 @@
 const producto = {
   ia: {
     meta: {
-      title: 'Rinde Plus en tu IA · Claude, ChatGPT y Gemini',
+      title: 'Conector MCP · Rinde Plus',
       description:
-        'Con el conector MCP de Rinde Plus, Claude, ChatGPT y Gemini consultan las alertas, el clima y las campañas de cada lote, y con permiso cargan lluvias, aplicaciones y monitoreos.',
+        'Con el conector MCP de Rinde Plus, Claude, ChatGPT, Gemini y otras IA consultan las alertas, el clima y las campañas de cada lote, y con permiso cargan lluvias, aplicaciones y monitoreos.',
     },
-    kicker: 'Rinde Plus en tu IA',
     titulo: 'Tus lotes, en la conversación con tu IA',
     lead:
-      'Rinde Plus se conecta con Claude, ChatGPT y Gemini. La IA consulta los datos de cada lote para responder, y con permiso carga lo que pasa en el campo: sin cambiar de pantalla, con la misma cuenta.',
+      'Claude, ChatGPT, Gemini y cualquier IA compatible consultan los datos de cada lote y, con permiso, cargan lo que pasa en el campo. Con la misma cuenta de Rinde Plus.',
     ctaConectar: 'Cómo conectarla',
-    ctaHablar: 'Consultar al equipo',
     secciones: {
       que: 'Qué es',
       ejemplos: 'Ejemplos',
@@ -29,14 +27,12 @@ const producto = {
     que: {
       titulo: 'Un conector, la IA de siempre',
       parrafos: [
-        'MCP (Model Context Protocol) es el estándar abierto con el que una IA se conecta con otras herramientas. Rinde Plus tiene su propio conector: una dirección que se agrega una vez en la IA que ya se usa.',
-        'Desde ahí la IA deja de responder con promedios de internet y pasa a hablar del campo propio: qué lotes tienen alertas, cuánto llovió en cada uno, en qué etapa está el cultivo o qué riesgo de carry-over tiene un herbicida.',
+        'MCP (Model Context Protocol) es el estándar abierto con el que una IA se conecta con otras herramientas. El conector de Rinde Plus es una dirección que se agrega una vez: desde ahí la IA responde con los datos del campo propio, no con promedios de internet.',
       ],
-      clientes: 'Funciona con la IA que prefieras:',
+      clientes: 'Funciona con:',
     },
     ejemplos: {
       titulo: 'Preguntas que ya se pueden hacer',
-      bajada: 'La IA elige qué consultar en Rinde Plus para cada pregunta y responde con los datos de la cuenta.',
       items: [
         { pregunta: '¿Qué lotes tienen alertas críticas hoy?', usa: 'Alertas' },
         { pregunta: '¿Cuánto llovió en el Lote 14 en los últimos 15 días y qué dice el pronóstico?', usa: 'Clima' },
@@ -52,52 +48,50 @@ const producto = {
         titulo: 'Consultar',
         texto: 'Siempre disponible.',
         items: [
-          'Lotes y campañas: cultivo, variedad, fecha de siembra, etapa y rinde',
-          'Alertas de todos los lotes o de uno, con severidad y zonas',
-          'Clima: lluvia y temperatura de 15 días y pronóstico de 15 días',
-          'Riesgo de carry-over de herbicidas por zona y principio activo',
-          'La documentación de Rinde Plus, para explicar alertas y cálculos',
+          'Lotes y campañas: cultivo, variedad, siembra, etapa y rinde',
+          'Alertas, con severidad y zonas',
+          'Clima: los últimos 15 días y el pronóstico',
+          'Carry-over de herbicidas por zona y principio activo',
+          'La documentación de Rinde Plus',
         ],
       },
       cargar: {
         titulo: 'Cargar y cambiar datos',
-        texto: 'Sólo si se habilita al conectar, y con confirmación.',
+        texto: 'Con permiso, y cada carga se confirma.',
         items: [
           'Lluvias y riegos',
           'Aplicaciones y monitoreos',
-          'Rinde cosechado y datos de la campaña',
+          'Rinde y datos de la campaña',
           'Análisis de suelo, también desde el informe del laboratorio',
-          'De qué lotes llegan las alertas y las preferencias del asistente',
+          'De qué lotes llegan las alertas',
         ],
       },
     },
     conectar: {
       titulo: 'Cómo conectarla',
-      bajada: 'Tres pasos, una sola vez. Disponible para cualquier usuario con un plan activo.',
+      bajada: 'Una sola vez, con cualquier plan activo.',
       url: 'https://mcp.rindeplus.com',
       copiar: 'Copiar',
       copiado: 'Copiada',
       pasos: [
-        { titulo: 'Copiar la dirección', texto: 'Es la misma para todas las IA.' },
+        { titulo: 'Copiar la dirección', texto: 'La misma para todas las IA.' },
         { titulo: 'Agregarla como conector', texto: 'En la configuración de la IA, como conector personalizado o servidor MCP remoto.' },
-        { titulo: 'Ingresar con Rinde Plus', texto: 'Se abre el ingreso de Rinde Plus: ahí se elige si la IA sólo consulta o también carga datos.' },
+        { titulo: 'Ingresar con Rinde Plus', texto: 'Y elegir si la IA solo consulta o también carga datos.' },
       ],
       clientes: [
         { nombre: 'Claude', texto: 'En claude.ai o Claude Desktop: Configuración → Conectores → Agregar conector personalizado.' },
         { nombre: 'ChatGPT', texto: 'Con el modo desarrollador activado: Configuración → Aplicaciones y conectores → Crear.' },
         { nombre: 'Gemini', texto: 'En Gemini Enterprise o Gemini CLI, como servidor MCP remoto.' },
       ],
-      // Las tres de arriba no son las únicas: se suman más (en «Qué es» y en «Cómo conectarla»).
-      mas: { chip: 'y muchas más', titulo: 'Con la IA que prefieras', texto: 'No sólo Claude, ChatGPT y Gemini: Rinde Plus usa MCP, un estándar abierto, así que se conecta con cualquier asistente que lo admita. Y cada vez son más.' },
-      tutoriales: 'En la plataforma, en Tutoriales, hay un video paso a paso para cada una.',
+      // No son las únicas: MCP es un estándar abierto (chip en «Qué es»).
+      mas: { chip: 'y muchas más' },
+      tutoriales: 'En Tutoriales, dentro de la plataforma, hay un video paso a paso para cada una.',
     },
     seguridad: {
-      titulo: 'Seguridad y control',
+      titulo: 'Seguridad',
       items: [
-        { titulo: 'Sin compartir la contraseña', texto: 'La conexión usa OAuth: se ingresa en Rinde Plus y la IA recibe un permiso, nunca la contraseña.' },
-        { titulo: 'Consultar, o también cargar', texto: 'Consultar viene siempre; cargar y cambiar datos es una casilla aparte al conectar.' },
-        { titulo: 'Cada carga se confirma', texto: 'Antes de escribir, la IA muestra qué va a cargar; sólo se guarda al confirmarlo.' },
-        { titulo: 'Los permisos de la web', texto: 'La IA ve sólo los lotes del usuario y hace sólo lo que su rol permite en la plataforma.' },
+        { titulo: 'Sin compartir la contraseña', texto: 'La conexión usa OAuth: la IA recibe un permiso, nunca la contraseña.' },
+        { titulo: 'Los permisos de la web', texto: 'La IA ve solo los lotes del usuario y hace solo lo que su rol permite.' },
         { titulo: 'Conexión con vencimiento', texto: 'Cada conexión dura 30 días; después se vuelve a ingresar.' },
       ],
     },
@@ -109,13 +103,11 @@ const producto = {
       description:
         'Clima, balance hídrico, suelo, ambientes, monitoreo, fertilización, margen, alertas e informes: todo lo que Rinde Plus mira en cada lote.',
     },
-    kicker: 'Herramientas',
     titulo: 'Todo lo que mira Rinde Plus en cada lote',
     grupos: [
       {
         id: 'clima-agua',
         titulo: 'Clima y agua',
-        resumen: 'Lluvia, temperatura, agua útil y riego de cada lote.', // en el menú Herramientas del header
         items: [
           { icono: 'clima', titulo: 'Clima de la campaña', texto: 'Lluvia, temperatura y humedad en la ubicación del lote, con el pronóstico de los próximos días.' },
           { icono: 'agua', titulo: 'Balance hídrico', texto: 'El agua útil del perfil, día por día y por ambiente, con el origen de cada valor.' },
@@ -126,7 +118,6 @@ const producto = {
       {
         id: 'suelo',
         titulo: 'Suelo',
-        resumen: 'Análisis, laboratorios, enmiendas y carry-over.', // en el menú Herramientas del header
         items: [
           { icono: 'suelo', titulo: 'Análisis de suelo', texto: 'Química, textura, agua útil, compactación y densidad, interpretados con los rangos del método del laboratorio.' },
           { icono: 'laboratorio', titulo: 'Laboratorios conectados', texto: 'El laboratorio carga sus análisis directo en la planilla de la cuenta, con registro de cada cambio.' },
@@ -137,18 +128,16 @@ const producto = {
       {
         id: 'cultivo',
         titulo: 'Cultivo y sanidad',
-        resumen: 'Ambientes, mapas, monitoreo y estrés del cultivo.', // en el menú Herramientas del header
         items: [
           { icono: 'ambientes', titulo: 'Ambientes y ensayos', texto: 'El lote dividido en ambientes, con las franjas de ensayo de cada productor.' },
           { icono: 'satelite', titulo: 'Mapas e imágenes', texto: 'Índices satelitales Sentinel-2 y los mapas del lote en una misma vista.' },
           { icono: 'monitoreo', titulo: 'Monitoreo', texto: 'Visitas de campo con su ubicación; las del monitoreador quedan para revisar.' },
-          { icono: 'vigia', titulo: 'Estrés del cultivo', texto: 'Índice VIG IA de estrés para decidir cuándo conviene un bioinsumo.' },
+          { icono: 'vigia', titulo: 'Estrés del cultivo', texto: 'Un índice de estrés para decidir cuándo conviene un bioinsumo.' },
         ],
       },
       {
         id: 'nutricion-margen',
         titulo: 'Nutrición y margen',
-        resumen: 'Dosis, curvas de respuesta, brechas y margen.', // en el menú Herramientas del header
         items: [
           { icono: 'dosis', titulo: 'Fertilización', texto: 'La dosis óptima económica por ambiente, con los precios del lote.' },
           { icono: 'curva', titulo: 'Curvas de respuesta', texto: 'Cuánto rinde cada kilo de nutriente, con los ensayos del propio campo.' },
@@ -159,12 +148,11 @@ const producto = {
       {
         id: 'avisos',
         titulo: 'Avisos e informes',
-        resumen: 'Alertas por WhatsApp, informes en PDF y la IA.', // en el menú Herramientas del header
         items: [
           { icono: 'alerta', titulo: 'Alertas', texto: 'Hídricas, de calor, de enfermedades y de fitotoxicidad, con su severidad y las zonas del lote.' },
           { icono: 'whatsapp', titulo: 'Asistente por WhatsApp', texto: 'Un aviso diario que se puede responder, y la carga de lluvias, riegos y monitoreos desde el chat.' },
           { icono: 'informe', titulo: 'Informes en PDF', texto: 'Del lote, de fertilización, hídrico y de sanidad, listos para compartir.' },
-          { icono: 'ia', titulo: 'Rinde Plus en tu IA', texto: 'Los mismos datos en Claude, ChatGPT y Gemini.', pagina: 'ia' },
+          { icono: 'ia', titulo: 'Conector MCP', texto: 'Los mismos datos en Claude, ChatGPT, Gemini y otras IA.', pagina: 'ia' },
         ],
       },
     ],

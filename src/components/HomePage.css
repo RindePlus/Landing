@@ -614,7 +614,6 @@
 /* ============================================================
    Instalar la plataforma en el celular (PWA, iOS / Android).
    Bloque chico después del CTA final; viene de la vieja página
-  text-wrap: balance;
    de selección de plataforma.
    ============================================================ */
 .rp-install {
@@ -669,6 +668,7 @@
   line-height: var(--titulo-interlineado);
   letter-spacing: var(--titulo-tracking);
   margin: 0;
+  text-wrap: balance;
 }
 
 /* Las dos tarjetas lado a lado, del mismo alto; cada una separa sus

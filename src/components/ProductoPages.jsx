@@ -3,14 +3,12 @@ import {
   PiCheckBold,
   PiCopy,
   PiEye,
+  PiCaretDown,
   PiPencilSimple,
   PiPlayCircle,
-  PiWhatsappLogo,
-  PiPlusCircle,
 } from 'react-icons/pi';
 import { conIdioma, useI18n } from '../i18n/I18nContext';
 import { HERRAMIENTAS_PATH, IA_PATH, NOVEDADES_PATH } from '../i18n/config';
-import { whatsappUrl } from '../data/social';
 import { urlDe } from '../data/imagen';
 import rindeplusR from '../assets/rindeplus-r.webp';
 import { ChatIa } from './ChatIa';
@@ -32,7 +30,7 @@ const PAGINAS = { ia: IA_PATH, herramientas: HERRAMIENTAS_PATH, novedades: NOVED
 
 const num = (i) => String(i + 1).padStart(2, '0');
 
-// Apertura común: rótulo, título, bajada, botones y, si hay, un dibujo al
+// Apertura común: título, bajada, un enlace y, si hay, un dibujo al
 // costado. Lleva id="top": la barra de secciones aparece al dejarla atrás.
 const Apertura = ({ t, children, visual }) => (
   <section className={`rp-pr-apertura ${visual ? 'rp-pr-apertura--visual' : ''} ${t.lead ? '' : 'rp-pr-apertura--corta'}`} id="top">
@@ -47,7 +45,7 @@ const Apertura = ({ t, children, visual }) => (
 
 const Encabezado = ({ titulo, bajada, id }) => (
   <header className="rp-pr-encabezado">
-    <h2 className="rp-ab-h2" id={id}>{titulo}</h2>
+    <h2 className="rp-ab-h2 rp-titulo-marca" id={id}>{titulo}</h2>
     {bajada && <p className="rp-ab-bajada">{bajada}</p>}
   </header>
 );
@@ -63,18 +61,16 @@ const IaSection = () => {
   return (
     <>
       <Apertura t={t} visual={<ChatIa />}>
-        <a className="rp-boton rp-boton--primario" href="#conectar">
+        {/* Un solo enlace, como «Ver la plataforma» en el hero de la home:
+            el contacto ya está en «Hablemos de tus lotes», al final. */}
+        <a className="rp-home__hero-link" href="#conectar">
           {t.ctaConectar}
-          <PiCaretRight aria-hidden="true" />
-        </a>
-        <a className="rp-boton rp-boton--secundario" href={whatsappUrl(dict.whatsapp.message)} target="_blank" rel="noopener noreferrer">
-          <PiWhatsappLogo aria-hidden="true" />
-          {t.ctaHablar}
+          <PiCaretDown aria-hidden="true" />
         </a>
       </Apertura>
 
       <section className="rp-pr-bloque rp-pr-que rp-reveal" id="que" aria-labelledby="que-titulo">
-        <h2 className="rp-ab-h2" id="que-titulo">{t.que.titulo}</h2>
+        <h2 className="rp-ab-h2 rp-titulo-marca" id="que-titulo">{t.que.titulo}</h2>
         <div className="rp-pr-que__texto">
           {t.que.parrafos.map((p) => <p key={p}>{p}</p>)}
           <p className="rp-pr-que__clientes">
@@ -162,14 +158,6 @@ const IaSection = () => {
                 <p className="rp-pr-cliente__texto">{c.texto}</p>
               </div>
             ))}
-            {/* No son sólo estas tres: se van sumando más. */}
-            <div className="rp-pr-cliente rp-pr-cliente--mas">
-              <h3 className="rp-pr-cliente__nombre">
-                <PiPlusCircle aria-hidden="true" />
-                {t.conectar.mas.titulo}
-              </h3>
-              <p className="rp-pr-cliente__texto">{t.conectar.mas.texto}</p>
-            </div>
             <p className="rp-pr-clientes__nota">
               <PiPlayCircle aria-hidden="true" />
               {t.conectar.tutoriales}
@@ -199,7 +187,7 @@ const IaSection = () => {
    ============================================================ */
 
 // Cada grupo, a lo mosaico de la home: un bloque apenas teñido con el
-// título, el resumen y la pieza de la plataforma que lo muestra a la
+// título y la pieza de la plataforma que lo muestra a la
 // izquierda, y sus herramientas en tarjetas blancas a la derecha.
 const GRUPOS_HERRAMIENTAS = {
   'clima-agua': { tono: 'azul', Pieza: AguaUtil },
@@ -221,8 +209,7 @@ const HerramientasSection = () => {
           <section key={g.id} className="rp-pr-bloque rp-pr-grupo" id={g.id} aria-labelledby={`${g.id}-titulo`}>
             <div className={`rp-pr-grupo__caja rp-pr-tono--${tono} rp-reveal`} data-ancla>
               <div className="rp-pr-grupo__lado">
-                <h2 className="rp-pr-grupo__titulo" id={`${g.id}-titulo`}>{g.titulo}</h2>
-                <p className="rp-pr-grupo__resumen">{g.resumen}</p>
+                <h2 className="rp-pr-grupo__titulo rp-titulo-marca" id={`${g.id}-titulo`}>{g.titulo}</h2>
                 {Pieza && (
                   <div className="rp-pr-grupo__pieza">
                     <Pieza />

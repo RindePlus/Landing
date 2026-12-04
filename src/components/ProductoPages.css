@@ -437,27 +437,6 @@
   line-height: var(--leading-sm);
 }
 
-/* «Con la IA que prefieras»: no son sólo esos tres asistentes. Ocupa todo
-   el ancho, en tarjeta, para que no se lea como una opción más. */
-.rp-pr-cliente--mas {
-  grid-column: 1 / -1;
-  display: grid;
-  gap: var(--space-50);
-  padding: var(--space-200) var(--space-300);
-  border: 1px solid var(--gh-border);
-  border-radius: var(--gh-radius-card);
-  background: var(--gh-surface);
-}
-
-.rp-pr-cliente--mas .rp-pr-cliente__nombre {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-50);
-  margin: 0;
-}
-
-.rp-pr-cliente--mas .rp-pr-cliente__nombre svg { width: 20px; height: 20px; color: var(--gh-accent); }
-
 .rp-pr-chip--mas {
   border-style: dashed;
   background: transparent;
@@ -514,17 +493,10 @@
 }
 
 .rp-pr-grupo__titulo {
-  margin: 0 0 var(--space-100);
+  margin: 0 0 var(--space-400);
   font-size: var(--titulo-grupo);
   line-height: var(--titulo-interlineado);
   letter-spacing: var(--titulo-tracking);
-}
-
-.rp-pr-grupo__resumen {
-  margin: 0 0 var(--space-400);
-  color: var(--gh-fg-muted);
-  font-size: var(--bajada);
-  line-height: var(--bajada-interlineado);
 }
 
 .rp-pr-grupo__pieza { max-width: 26rem; }
@@ -667,7 +639,6 @@
 @media (min-width: 901px) and (max-width: 1100px) {
   .rp-pr-pasos:not(.rp-pr-pasos--3) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-
 
 /* La apertura con el aviso de WhatsApp al costado: más angosto. */
 .rp-pr-apertura__visual .rp-ui-wa { max-width: 24rem; margin-inline: auto; }
