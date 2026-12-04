@@ -324,9 +324,10 @@ img.logo-image:hover {
   cursor: pointer;
 }
 
-/* ---- Escritorio: Producto ▾, Recursos ▾ y Nosotros a la izquierda ----
-   El menú o la página actual lleva una línea debajo (azul del logo en
-   claro, amarillo en oscuro), que crece desde el centro. */
+/* ---- Escritorio: las secciones de la home a la izquierda ----
+   La sección que se está leyendo lleva una línea debajo (azul del logo en
+   claro, amarillo en oscuro), que crece desde el centro. Si no entran antes
+   del logo (Header.jsx mide), un ⋮ en su lugar las abre en un panel. */
 .header-menus,
 .header-panel,
 .header-contacto { display: none; }
@@ -341,7 +342,30 @@ img.logo-image:hover {
     justify-self: start;
     /* El texto del primer enlace (no su caja de hover) alineado al margen. */
     margin-left: calc(-1 * var(--space-100));
+    position: relative;
   }
+
+  .header-secciones {
+    display: flex;
+    align-items: center;
+    gap: var(--space-50);
+  }
+
+  /* Sin lugar: la lista sale de la vista pero se sigue midiendo, para
+     volver apenas entra. */
+  .header-menus--compacto .header-secciones {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: max-content;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .header-menus--compacto { margin-left: 0; }
+
+  #header-btn-secciones { width: var(--header-btn); padding: 0; justify-content: center; }
+  #header-btn-secciones svg { width: 22px; height: 22px; }
 
   .header-nav { display: none; }
 
@@ -448,9 +472,8 @@ img.logo-image:hover {
       transform var(--dur-base) var(--ease-fluid);
   }
 
-  /* Cada panel, una lista corta de renglones con ícono (como en el
-     celular): Producto lleva a la IA y a secciones de la home; Recursos,
-     a las partes de la sección Recursos. */
+  /* El panel del ⋮: las secciones en renglones con ícono, como en el
+     celular. */
   .header-panel__contenido { display: grid; width: 16rem; gap: 2px; }
   .header-panel__contenido[hidden] { display: none; }
 
@@ -477,6 +500,7 @@ img.logo-image:hover {
 @media (min-width: 1024px) and (max-width: 1199px) {
   .menu-item { padding-inline: var(--space-75); }
   .header-menus { margin-left: calc(-1 * var(--space-75)); }
+  .header-menus--compacto { margin-left: 0; }
   .header-contacto { padding-right: var(--space-100); }
   .header-contacto::after { right: var(--space-100); }
 }

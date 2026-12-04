@@ -9,7 +9,6 @@ import Clientes from '../components/TrustedCompanies.jsx';
 import { CampoHero } from '../components/LotesMosaic.jsx';
 import ImpactSection from '../components/ImpactSection.jsx';
 import { Destacados } from '../components/Destacados.jsx';
-import SubNav from '../components/SubNav.jsx';
 import { Mosaico } from '../components/Mosaico.jsx';
 import { Nosotros } from '../components/Nosotros.jsx';
 import { Recursos } from '../components/Recursos.jsx';
@@ -17,9 +16,6 @@ import { DICTIONARIES } from '../i18n/I18nContext.jsx';
 import { idiomaDe } from '../i18n/config';
 
 const lang = idiomaDe(Astro.currentLocale) as keyof typeof DICTIONARIES;
-// Atajos de la barra de secciones, en el orden de la página.
-const { secciones } = DICTIONARIES[lang].header;
-const atajos = (['impacto', 'plataforma', 'recursos', 'nosotros', 'contacto', 'instalar'] as const).map((id) => ({ id, label: secciones[id] }));
 ---
 
 <BaseLayout>
@@ -94,8 +90,6 @@ const atajos = (['impacto', 'plataforma', 'recursos', 'nosotros', 'contacto', 'i
        la guía para instalar la app, que queda al final, junto al footer. -->
   <CtaFinal lang={lang} />
   <InstallApp lang={lang} />
-  <!-- Barra de secciones: aparece al dejar atrás el hero. -->
-  <SubNav client:idle lang={lang} items={atajos} />
 </BaseLayout>
 
 <!-- Escenas del lote del hero (doc/ANIMACION_LOTE.md). -->

@@ -1,5 +1,5 @@
 import { irA } from '../scripts/irA';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { conIdioma, useI18n } from '../i18n/I18nContext';
 import './SubNav.css';
 
@@ -8,7 +8,9 @@ import './SubNav.css';
 // ya pasó entera por debajo del header, y se acomoda debajo del header, o
 // arriba de todo cuando el header se oculta (Header.jsx pone
 // .rp-header-oculto en <html>). Marca la sección
-// que cruza el 35 % de la ventana, como hacía antes el header.
+// que cruza el 35 % de la ventana, como hacía antes el header. La marca es
+// una sola píldora que se desliza de un atajo al otro, como las pestañas
+// de Nosotros (Nosotros.css).
 //
 // `items`: [{ id, label }] en el orden de la página.
 const SubNav = ({ items }) => {
@@ -56,6 +58,47 @@ const SubNav = ({ items }) => {
     };
   }, [items]);
 
+  // La píldora de la sección activa (SubNav.css): se le pasa dónde está el
+  // atajo y cuánto mide, y el CSS la desliza hasta ahí. Al aparecer (antes
+  // no había ninguna) o si cambia el ancho de los atajos, se ubica sin
+  // deslizarse.
+  const habiaActiva = useRef(false);
+  const ubicar = (lista, el) => {
+    lista.style.setProperty('--marca-x', `${el.offsetLeft}px`);
+    lista.style.setProperty('--marca-w', `${el.offsetWidth}px`);
+  };
+  const quieto = (lista) => {
+    lista.dataset.indicador = 'quieto';
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (lista.dataset.indicador === 'quieto') lista.dataset.indicador = 'listo';
+    }));
+  };
+  useLayoutEffect(() => {
+    const lista = listaRef.current;
+    if (!lista) return;
+    const el = activa && lista.querySelector(`[data-id="${activa}"]`);
+    if (!el) {
+      lista.dataset.indicador = 'oculto';
+      habiaActiva.current = false;
+      return;
+    }
+    ubicar(lista, el);
+    if (!habiaActiva.current) quieto(lista);
+    habiaActiva.current = true;
+  }, [activa]);
+  useEffect(() => {
+    const lista = listaRef.current;
+    if (!lista) return undefined;
+    const observer = new ResizeObserver(() => {
+      const el = lista.querySelector('[aria-current="location"]');
+      if (!el) return;
+      quieto(lista);
+      ubicar(lista, el);
+    });
+    lista.querySelectorAll('a').forEach((a) => observer.observe(a));
+    return () => observer.disconnect();
+  }, [items]);
+
   // En el celular la barra se desliza de costado: la sección activa queda a
   // la vista.
   useEffect(() => {
@@ -78,7 +121,7 @@ const SubNav = ({ items }) => {
 
   return (
     <nav className={`rp-subnav ${visible ? 'rp-subnav--visible' : ''}`} aria-label={t.subnav} aria-hidden={!visible}>
-      <ul className="rp-subnav__lista" ref={listaRef}>
+      <ul className="rp-subnav__lista" ref={listaRef} data-indicador="oculto">
         {items.map((item) => (
           <li key={item.id}>
             <a

@@ -3,6 +3,8 @@ import { LuLogIn } from 'react-icons/lu';
 import {
   PiSun,
   PiMoon,
+  PiBooks,
+  PiDotsThreeVertical,
   PiCheck,
   PiWhatsappLogo,
   PiHouse,
@@ -12,6 +14,7 @@ import {
   PiChartLineUp,
   PiListNumbers,
   PiPlayCircle,
+  PiGraduationCap,
   PiDeviceMobile,
   PiUsersThree,
 } from 'react-icons/pi';
@@ -23,6 +26,7 @@ import { urlDe } from '../data/imagen';
 import { useRpTheme } from '../hooks/useRpTheme';
 import { conIdioma, useI18n } from '../i18n/I18nContext';
 import {
+  EDUCACION_PATH,
   HERRAMIENTAS_PATH,
   HOME_PATH,
   IA_PATH,
@@ -32,12 +36,12 @@ import {
 import { irA } from '../scripts/irA';
 import './Header.css';
 
-// Header: Producto ▾ y Recursos ▾ (listas de destinos) y Nosotros a la
-// izquierda, el logo al centro, Contacto y las acciones a la derecha. Las
-// secciones de cada página no van acá sino en la barra de secciones
-// (SubNav.jsx), que aparece al bajar: así se suman páginas sin que el
-// header se quede sin lugar. Arriba de todo es vidrio; se oculta al seguir
-// bajando y vuelve al subir un tramo sostenido (no con un toque sin querer).
+// Header: las secciones de la home a la izquierda, directas (en la home se
+// marca la que se está leyendo), el logo al centro, Contacto y las acciones
+// a la derecha. Si las secciones no entran antes del logo, en su lugar va
+// un ⋮ que las abre en un panel, como el menú del celular. Arriba de todo
+// es vidrio; se oculta al seguir bajando y vuelve al subir un tramo
+// sostenido (no con un toque sin querer).
 const HIDE_DISTANCE = 120;
 const SHOW_DISTANCE = 120;
 const TOP_ZONE = 160;
@@ -65,9 +69,11 @@ const DESTINOS = {
   herramientas: { ruta: HERRAMIENTAS_PATH, icono: PiSquaresFour },
   ia: { ruta: IA_PATH, icono: PiSparkle },
   impacto: { seccion: 'impacto', icono: PiChartLineUp },
+  recursos: { seccion: 'recursos', icono: PiBooks },
   // Recursos: las partes de la sección Recursos de la home.
   pasos: { seccion: 'primeros-pasos', icono: PiListNumbers },
   tutoriales: { seccion: 'tutoriales', icono: PiPlayCircle },
+  educacion: { ruta: EDUCACION_PATH, icono: PiGraduationCap },
   instalar: { seccion: 'instalar', icono: PiDeviceMobile },
   nosotros: { seccion: 'nosotros', icono: PiUsersThree },
 };
@@ -77,15 +83,15 @@ const Icono = ({ clave }) => {
   return <I aria-hidden="true" />;
 };
 
-// Qué menú se marca en cada página. Recursos lleva sólo a secciones de la
-// home: no se marca.
-const MENU_DE_PAGINA = {
-  producto: [IA_PATH],
-};
+// Las secciones de la home en el header de escritorio, en el orden de la
+// página (Contacto va aparte, a la derecha).
+const SECCIONES = ['impacto', 'plataforma', 'recursos', 'nosotros', 'instalar'];
+// Margen mínimo entre la última sección y el logo.
+const AIRE_LOGO = 24;
 
 // Los destinos de cada lista, en el orden de la página.
 const LISTA_PRODUCTO = ['inicio', 'ia', 'impacto', 'plataforma'];
-const LISTA_RECURSOS = ['pasos', 'tutoriales', 'instalar'];
+const LISTA_RECURSOS = ['pasos', 'tutoriales', 'educacion', 'instalar'];
 
 // Selector de idioma: cada opción es un enlace a esta misma página en el
 // otro idioma. Antes de salir guarda la sección visible y cuánto se había
@@ -124,9 +130,15 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
   // translúcido pasa a casi opaco, para que se lean logo y menú.
   const [sobreOscuro, setSobreOscuro] = useState(false);
   const [isLangOpen, setIsLangOpen] = useState(false);
-  // Panel abierto en escritorio: 'producto', 'recursos' o null.
+  // Panel abierto en escritorio: 'secciones' (el ⋮) o null.
   const [panel, setPanel] = useState(null);
+  // Las secciones no entran antes del logo: va el ⋮ en su lugar.
+  const [compacto, setCompacto] = useState(false);
+  // Sección de la home que se está leyendo (sólo en la home).
+  const [activa, setActiva] = useState(null);
   const headerRef = useRef(null);
+  const menusRef = useRef(null);
+  const listaRef = useRef(null);
   const langRef = useRef(null);
   const temporizador = useRef(0);
   // Scroll que hace la página sola o un enlace del header: no muestra ni
@@ -135,7 +147,7 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
   const finNavegar = useRef(0);
 
   const aqui = rutas[locale];
-  const enPagina = (paths) => paths.some((p) => p[locale] === aqui);
+  const enHome = inicio === '';
 
   const href = (clave) => {
     const d = DESTINOS[clave];
@@ -188,6 +200,60 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
     window.addEventListener('resize', ubicar);
     return () => window.removeEventListener('resize', ubicar);
   }, [panel]);
+
+  // ¿Entran las secciones antes del logo? La lista se sigue midiendo aunque
+  // esté oculta (en compacto queda fuera de la vista, sin ocupar lugar), así
+  // vuelve a aparecer apenas hay lugar. Cambia con el ancho, el idioma y la
+  // fuente.
+  useLayoutEffect(() => {
+    const menus = menusRef.current;
+    const lista = listaRef.current;
+    const logo = headerRef.current?.querySelector('.header-logo');
+    if (!menus || !lista || !logo) return undefined;
+    const medir = () => {
+      if (!menus.offsetParent) return; // celular: no hay menú de escritorio
+      const lugar = logo.getBoundingClientRect().left - menus.getBoundingClientRect().left - AIRE_LOGO;
+      const entra = lista.scrollWidth <= lugar;
+      setCompacto(!entra);
+      if (entra) setPanel((p) => (p === 'secciones' ? null : p));
+    };
+    medir();
+    const observer = new ResizeObserver(medir);
+    observer.observe(headerRef.current);
+    observer.observe(lista);
+    document.fonts?.ready.then(medir);
+    return () => observer.disconnect();
+  }, [locale]);
+
+  // En la home se marca la sección que cruza el 35 % de la ventana.
+  useEffect(() => {
+    if (!enHome) return undefined;
+    const secciones = [...SECCIONES, 'contacto']
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const linea = window.innerHeight * 0.35;
+      const actual = secciones.findLast((el) => {
+        const r = el.getBoundingClientRect();
+        return r.top <= linea && r.bottom > linea;
+      });
+      setActiva(actual ? actual.id : null);
+    };
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(update);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    update();
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [enHome]);
 
   // Escape y click fuera cierran el panel; Escape devuelve el foco al botón.
   useEffect(() => {
@@ -401,8 +467,11 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
   // Recursos, por ahora sólo el uso de la plataforma: sus partes con los
   // nombres de esa página.
   const guia = dict.paginas.guia;
-  const tituloRecursos = (clave) =>
-    clave === 'instalar' ? t.paneles.recursos.guia.instalar : guia.secciones[clave];
+  const tituloRecursos = (clave) => {
+    if (clave === 'instalar') return t.paneles.recursos.guia.instalar;
+    if (clave === 'educacion') return t.paneles.recursos.educacion.titulo;
+    return guia.secciones[clave];
+  };
 
   // Un renglón de una lista: ícono y nombre.
   const opcion = (clave, className, titulo) =>
@@ -415,22 +484,23 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
       </>,
     );
 
-  const disparador = (nombre, label, clase = '') => (
+  const disparador = (nombre, contenido, props = {}) => (
     <button
       type="button"
       id={`header-btn-${nombre}`}
-      className={`menu-item menu-item--menu ${clase} ${MENU_DE_PAGINA[nombre] && enPagina(MENU_DE_PAGINA[nombre]) ? 'menu-item--active' : ''}`}
+      className="menu-item menu-item--menu"
       aria-expanded={panel === nombre}
       aria-controls={`header-panel-${nombre}`}
       onClick={() => setPanel((p) => (p === nombre ? null : nombre))}
       onPointerEnter={alEntrar(nombre)}
       onPointerLeave={alSalir}
+      {...props}
     >
-      {label}
+      {contenido}
     </button>
   );
 
-  const herramientasActual = HERRAMIENTAS_PATH[locale] === aqui;
+  const tituloSeccion = (clave) => t.secciones[clave];
 
   return (
     <header
@@ -445,24 +515,39 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
           <img src={urlDe(rindeplusLogoDark)} alt="" aria-hidden="true" width="344" height="121" fetchPriority="high" className="logo-image logo-image--dark" />
         </a>
 
-        {/* Escritorio: los dos menús y Nosotros. */}
-        <nav className="header-menus" aria-label={[t.nav.producto, t.nav.herramientas, t.nav.recursos].join(', ')}>
-          {disparador('producto', t.nav.producto)}
-          {/* Herramientas, sin panel: va directo a la página. */}
-          <a
-            href={HERRAMIENTAS_PATH[locale]}
-            className={`menu-item ${herramientasActual ? 'menu-item--active' : ''}`}
-            aria-current={herramientasActual ? 'page' : undefined}
-          >
-            {t.nav.herramientas}
-          </a>
-          {disparador('recursos', t.nav.recursos)}
-          {/* Nosotros: la sección del equipo, en la home. */}
-          {enlace('nosotros', 'menu-item', t.nav.about)}
+        {/* Escritorio: las secciones de la home, directas. Si no entran
+            antes del logo, el ⋮ las abre en un panel. */}
+        <nav
+          ref={menusRef}
+          className={`header-menus ${compacto ? 'header-menus--compacto' : ''}`}
+          aria-label={t.subnav}
+        >
+          <div className="header-secciones" ref={listaRef} aria-hidden={compacto || undefined}>
+            {SECCIONES.map((clave) => {
+              const marcada = enHome && activa === DESTINOS[clave].seccion;
+              return (
+                <a
+                  key={clave}
+                  href={href(clave)}
+                  className={`menu-item ${marcada ? 'menu-item--active' : ''}`}
+                  aria-current={marcada ? 'location' : undefined}
+                  tabIndex={compacto ? -1 : undefined}
+                  onClick={(event) => irASeccion(event, DESTINOS[clave].seccion)}
+                >
+                  {t.secciones[clave]}
+                </a>
+              );
+            })}
+          </div>
+          {compacto &&
+            disparador('secciones', <PiDotsThreeVertical aria-hidden="true" />, {
+              'aria-label': t.subnav,
+              title: t.subnav,
+            })}
         </nav>
 
-        {/* Paneles de escritorio: uno solo a la vista, debajo de su menú.
-            Cada uno, una lista corta de destinos. */}
+        {/* Panel de escritorio, debajo del ⋮: las secciones en una lista
+            corta, con su ícono, como en el celular. */}
         <div
           ref={panelRef}
           className={`header-panel ${panel ? 'header-panel--abierto' : ''}`}
@@ -470,23 +555,12 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
           onPointerEnter={(e) => e.pointerType === 'mouse' && alQuedarse()}
           onPointerLeave={alSalir}
         >
-          {/* Producto: la misma lista que en el celular, un renglón por
-              destino con su ícono: el inicio, la IA y las secciones de la home. */}
           <div
-            id="header-panel-producto"
+            id="header-panel-secciones"
             className="header-panel__contenido"
-            hidden={panel !== 'producto'}
+            hidden={panel !== 'secciones'}
           >
-            {LISTA_PRODUCTO.map((clave) => opcion(clave, 'header-panel__opcion', tituloProducto))}
-          </div>
-
-          {/* Recursos: las partes de la sección Recursos de la home. */}
-          <div
-            id="header-panel-recursos"
-            className="header-panel__contenido"
-            hidden={panel !== 'recursos'}
-          >
-            {LISTA_RECURSOS.map((clave) => opcion(clave, 'header-panel__opcion', tituloRecursos))}
+            {SECCIONES.map((clave) => opcion(clave, 'header-panel__opcion', tituloSeccion))}
           </div>
         </div>
 
@@ -568,7 +642,7 @@ const Header = ({ rutas = HOME_PATH, inicio = '' }) => {
           {/* Contacto baja a «Hablemos de tus lotes», al final de cada página
               (en las que no lo tienen, al de la home). */}
           <a
-            className="menu-item header-contacto"
+            className={`menu-item header-contacto ${enHome && activa === 'contacto' ? 'menu-item--active' : ''}`}
             href={`${HOME_PATH[locale]}#contacto`}
             onClick={(event) => irASeccion(event, 'contacto')}
           >

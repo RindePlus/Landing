@@ -38,6 +38,8 @@
 .rp-header-oculto .rp-subnav { transform: translate(-50%, 0); }
 
 .rp-subnav__lista {
+  position: relative;
+  isolation: isolate;
   display: flex;
   gap: 2px;
   margin: 0;
@@ -69,9 +71,36 @@
 
 .rp-subnav__item--activa,
 .rp-subnav__item--activa:hover {
-  background: var(--gh-accent-soft);
+  background: none;
   /* Sólo el color: sin cambiar el peso, los atajos no se corren. */
   color: var(--gh-accent);
+}
+
+/* La marca de la sección activa: una sola píldora que se desliza hasta el
+   atajo, como las pestañas de Nosotros (mismo ritmo). SubNav.jsx le pasa
+   la posición y el ancho (--marca-x, --marca-w). Va dentro de la lista,
+   así acompaña el scroll de costado en el celular. */
+.rp-subnav__lista::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: var(--marca-w, 0);
+  border-radius: 999px;
+  background: var(--gh-accent-soft);
+  transform: translateX(var(--marca-x, 0));
+  transition: opacity var(--dur-fast) var(--ease-fluid);
+}
+
+.rp-subnav__lista[data-indicador='oculto']::before { opacity: 0; }
+
+.rp-subnav__lista[data-indicador='listo']::before {
+  transition:
+    transform 650ms var(--ease-fluid),
+    width 650ms var(--ease-fluid),
+    opacity var(--dur-fast) var(--ease-fluid);
 }
 
 @media (max-width: 680px) {
@@ -80,7 +109,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .rp-subnav,
-  .rp-subnav--visible { transition: none; }
+  .rp-subnav--visible,
+  .rp-subnav__lista[data-indicador='listo']::before { transition: none; }
 }
 
 @supports not (backdrop-filter: blur(1px)) {
