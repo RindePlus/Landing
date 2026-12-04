@@ -1,5 +1,5 @@
 /* Conversación de ejemplo con la IA (ChatIa.jsx), como un chat cualquiera:
-   la pregunta en una burbuja gris a la derecha, la respuesta como texto
+   la pregunta en una burbuja azul suave a la derecha, la respuesta como texto
    corrido (sin burbuja), la consulta a Rinde Plus como una línea plegada y
    chica, y la caja para responder abajo. Con los tokens de la página. */
 .rp-chat {
@@ -24,10 +24,11 @@
 
 .rp-chat__usuario {
   justify-self: end;
-  max-width: 82%;
+  max-width: 88%;
   padding: var(--space-75) var(--space-200);
   border-radius: 18px;
-  background: var(--gh-surface-2);
+  background: var(--gh-accent-soft);
+  text-wrap: pretty;
   color: var(--gh-fg);
 }
 

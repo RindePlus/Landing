@@ -98,11 +98,9 @@ const en = {
       {
         id: 'ia',
         pagina: 'ia',
-        kicker: 'Rinde Plus in your AI',
         titulo: 'Your fields, in the conversation with your AI',
-        texto:
-          'With the Rinde Plus MCP connector, the AI you already use every day checks each field’s alerts, weather and seasons, and with permission logs rain, applications or scouting. Always with the account’s data, never with internet averages.',
-        puntos: ['Claude, ChatGPT and Gemini', 'Checks and logs, with confirmation', 'Sign in with your Rinde Plus account'],
+        texto: 'The AI used every day checks each field’s alerts, weather and seasons, and logs data with confirmation.',
+        compatibles: { aria: 'Works with', mas: 'and more' },
         cta: 'See how it works',
         visual: 'chat',
       },

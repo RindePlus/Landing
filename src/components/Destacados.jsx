@@ -1,13 +1,17 @@
-import { PiCaretRight, PiCheckBold } from 'react-icons/pi';
+import { PiCaretRight } from 'react-icons/pi';
 import { conIdioma, useI18n } from '../i18n/I18nContext';
 import { GUIA_PATH, HERRAMIENTAS_PATH, IA_PATH, NOVEDADES_PATH } from '../i18n/config';
 import { ChatIa } from './ChatIa';
+import claudeSvg from '../assets/ia/claude.svg?raw';
+import chatgptSvg from '../assets/ia/chatgpt.svg?raw';
+import geminiSvg from '../assets/ia/gemini.svg?raw';
 import './Destacados.css';
 
 // Destacados de la home: lo que queremos que conozca quien lee
 // (dict.destacados). No es «lo nuevo»: se lee en cualquier momento.
-// Pensado para crecer: el primero va grande, con su dibujo; los que sigan,
-// en tarjetas más chicas debajo. Para sumar uno se agrega a `items` en los
+// Pensado para crecer: el primero va grande y abierto (título, una línea,
+// botón y su dibujo, sin tarjeta alrededor); los que sigan, en tarjetas
+// más chicas debajo. Para sumar uno se agrega a `items` en los
 // diccionarios; `visual` elige el dibujo de VISUALES (o ninguno).
 // Estático: se renderiza al compilar, sin JS.
 
@@ -16,6 +20,14 @@ const PAGINAS = { ia: IA_PATH, herramientas: HERRAMIENTAS_PATH, guia: GUIA_PATH,
 const VISUALES = {
   chat: () => <ChatIa />,
 };
+
+// Las IA con las que funciona el conector, en un solo color (currentColor:
+// el gris del texto secundario, en claro y en oscuro). Tres y «y más».
+const LOGOS_IA = [
+  { nombre: 'Claude', svg: claudeSvg },
+  { nombre: 'ChatGPT', svg: chatgptSvg },
+  { nombre: 'Gemini', svg: geminiSvg },
+];
 
 const hrefDe = (item, locale) => (item.pagina ? PAGINAS[item.pagina][locale] : item.href);
 
@@ -31,20 +43,19 @@ const DestacadosSection = () => {
 
       <article className="rp-destacado rp-destacado--principal rp-reveal">
         <div className="rp-destacado__texto">
-          {principal.kicker && <p className="rp-destacado__kicker">{principal.kicker}</p>}
           <h2 className="rp-destacado__titulo">{principal.titulo}</h2>
           <p className="rp-destacado__bajada">{principal.texto}</p>
-          {principal.puntos && (
-            <ul className="rp-destacado__puntos">
-              {principal.puntos.map((p) => (
-                <li key={p}>
-                  <PiCheckBold aria-hidden="true" />
-                  {p}
+          {principal.compatibles && (
+            <ul className="rp-destacado__logos" aria-label={principal.compatibles.aria}>
+              {LOGOS_IA.map((l) => (
+                <li key={l.nombre} className={`rp-destacado__logo rp-destacado__logo--${l.nombre.toLowerCase()}`}>
+                  <span role="img" aria-label={l.nombre} dangerouslySetInnerHTML={{ __html: l.svg }} />
                 </li>
               ))}
+              <li className="rp-destacado__logos-mas">{principal.compatibles.mas}</li>
             </ul>
           )}
-          <a className="rp-boton rp-boton--primario" href={hrefDe(principal, locale)}>
+          <a className="rp-destacado__link" href={hrefDe(principal, locale)}>
             {principal.cta}
             <PiCaretRight aria-hidden="true" />
           </a>
@@ -60,7 +71,6 @@ const DestacadosSection = () => {
         <div className="rp-destacados__resto">
           {resto.map((item) => (
             <a key={item.id} className="rp-destacado rp-destacado--chico rp-reveal" href={hrefDe(item, locale)}>
-              {item.kicker && <p className="rp-destacado__kicker">{item.kicker}</p>}
               <h3 className="rp-destacado__titulo">{item.titulo}</h3>
               <p className="rp-destacado__bajada">{item.texto}</p>
               <span className="rp-destacado__mas">

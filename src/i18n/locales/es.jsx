@@ -101,11 +101,9 @@ const es = {
       {
         id: 'ia',
         pagina: 'ia',
-        kicker: 'Rinde Plus en tu IA',
         titulo: 'Tus lotes, en la conversación con tu IA',
-        texto:
-          'Con el conector MCP de Rinde Plus, la IA que ya se usa a diario consulta las alertas, el clima y las campañas de cada lote, y con permiso carga lluvias, aplicaciones o monitoreos. Siempre con los datos de la cuenta, nunca con promedios de internet.',
-        puntos: ['Claude, ChatGPT y Gemini', 'Consulta y carga, con confirmación', 'Ingreso con la cuenta de Rinde Plus'],
+        texto: 'La IA de todos los días consulta las alertas, el clima y las campañas de cada lote, y carga datos con confirmación.',
+        compatibles: { aria: 'Funciona con', mas: 'y más' },
         cta: 'Ver cómo funciona',
         visual: 'chat',
       },

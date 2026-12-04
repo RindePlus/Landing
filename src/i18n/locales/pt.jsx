@@ -98,11 +98,9 @@ const pt = {
       {
         id: 'ia',
         pagina: 'ia',
-        kicker: 'Rinde Plus na sua IA',
         titulo: 'Seus talhões, na conversa com a sua IA',
-        texto:
-          'Com o conector MCP da Rinde Plus, a IA que já se usa no dia a dia consulta os alertas, o clima e as safras de cada talhão e, com permissão, registra chuvas, aplicações ou monitoramentos. Sempre com os dados da conta, nunca com médias da internet.',
-        puntos: ['Claude, ChatGPT e Gemini', 'Consulta e registra, com confirmação', 'Acesso com a conta da Rinde Plus'],
+        texto: 'A IA do dia a dia consulta os alertas, o clima e as safras de cada talhão e registra dados com confirmação.',
+        compatibles: { aria: 'Funciona com', mas: 'e mais' },
         cta: 'Ver como funciona',
         visual: 'chat',
       },
