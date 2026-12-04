@@ -203,6 +203,12 @@
 /* La marca de disciplina, con el mismo aro azul que la foto. */
 .rp-equipo__grupo .rp-persona__avatar .rp-persona__area { box-shadow: 0 0 0 3px var(--aro); }
 
+/* Las fotos del equipo, un poco más grandes que las de los colaboradores.
+   No pasar de ~128 px mientras las fotos sean de 170 px, o se ven
+   blandas en pantallas retina. */
+.rp-equipo__grupo .rp-persona__foto { width: 116px; height: 116px; }
+.rp-equipo__grupo .rp-persona__area { width: 30px; height: 30px; font-size: 16px; }
+
 @media (min-width: 1180px) {
   .rp-equipo__grupo { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 

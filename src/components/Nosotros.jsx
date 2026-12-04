@@ -92,7 +92,7 @@ const Persona = ({ m, i, junto }) => {
   const avatar = (
     <span className="rp-persona__avatar">
       {foto ? (
-        <img className="rp-persona__foto" src={urlDe(foto)} alt="" width="104" height="104" loading="lazy" decoding="async" />
+        <img className="rp-persona__foto" src={urlDe(foto)} alt="" width="116" height="116" loading="lazy" decoding="async" />
       ) : (
         <span className="rp-persona__foto rp-persona__foto--vacia" aria-hidden="true">
           {iniciales(m.nombre)}
