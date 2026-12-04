@@ -108,25 +108,6 @@ const producto = {
     },
     kicker: 'Tools',
     titulo: 'Everything Rinde Plus tracks on each field',
-    // Anatomía de un aviso: va dentro del grupo de avisos (ProductoPages.jsx).
-    anatomia: {
-      titulo: 'Anatomy of an alert',
-      bajada:
-        'Every alert says what was measured, which criteria were used to read it and what to do. This one comes from the water balance, as it arrives on WhatsApp.',
-      mensaje: {
-        encabezado: 'Water stress · Early alert',
-        medido: 'Available water 52.3% · VPD 1.2 kPa',
-        criterio: 'Threshold 60% · VPD max 1.7 · three days in a row',
-        decision: 'Apply if the forecast pushes VPD up.',
-        lote: 'Field 14 · low zone',
-        hora: '7:02',
-      },
-      partes: [
-        { titulo: 'What was measured', texto: 'Available water comes from the zone’s daily water balance; VPD, from temperature and humidity at the field’s location.' },
-        { titulo: 'The criteria', texto: 'The threshold depends on the crop and its growth stage. One day isn’t enough: the alert needs three days in a row.' },
-        { titulo: 'The decision', texto: 'The level says how serious it is and what to do. If data were missing, the alert would say so instead of making it up.' },
-      ],
-    },
     grupos: [
       {
         id: 'clima-agua',
@@ -206,9 +187,14 @@ const producto = {
       { titulo: 'Share and ask', texto: 'PDF reports, and queries from Claude, ChatGPT or Gemini.' },
     ],
     tutoriales: {
-      titulo: 'Video tutorials',
-      texto: 'Short videos for each screen, inside the platform.',
-      ingresar: 'Log in to the platform',
+      titulo: 'Tutorials',
+      texto: 'A short video for each screen, available after logging in to the platform.',
+      ingresar: 'Log in to watch them',
+    },
+    educacion: {
+      titulo: 'Learn',
+      texto: 'Nine agronomic concepts and how they show up in Rinde Plus.',
+      ver: 'Go to Learn',
     },
   },
 

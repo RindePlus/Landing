@@ -209,51 +209,6 @@ const GRUPOS_HERRAMIENTAS = {
   avisos: { tono: 'naranja', Pieza: AvisoWhatsApp },
 };
 
-// Anatomía de un aviso, al pie del grupo de avisos y en su mismo tono: a
-// la izquierda (debajo de la pieza de WhatsApp) el mensaje marcado en tres
-// partes; a la derecha (debajo de la grilla) qué es cada una. Los números
-// del mensaje son los del ejemplo de la documentación del balance hídrico.
-const Anatomia = ({ a }) => {
-  const m = a.mensaje;
-  const lineas = [m.medido, m.criterio, m.decision];
-  return (
-    <div className="rp-pr-anatomia">
-      <div className="rp-pr-anatomia__mensaje">
-        <div className="rp-mensaje">
-          <p className="rp-mensaje__cabecera">
-            <span className="rp-aviso__marca" aria-hidden="true" />
-            <strong>Rinde Plus</strong>
-            <span>{m.hora}</span>
-          </p>
-          <p className="rp-mensaje__titulo">{m.encabezado}</p>
-          <p className="rp-mensaje__lote">{m.lote}</p>
-          {lineas.map((l, i) => (
-            <p key={l} className="rp-mensaje__linea">
-              <span className={`rp-marca rp-marca--${i + 1}`} aria-hidden="true">{i + 1}</span>
-              <span className={`rp-mensaje__resalte rp-mensaje__resalte--${i + 1}`}>{l}</span>
-            </p>
-          ))}
-        </div>
-      </div>
-      <div className="rp-pr-anatomia__texto">
-        <h3 className="rp-pr-anatomia__titulo" id="anatomia-titulo">{a.titulo}</h3>
-        <p className="rp-pr-anatomia__bajada">{a.bajada}</p>
-        <ol className="rp-pr-anatomia__partes">
-          {a.partes.map((p, i) => (
-            <li key={p.titulo}>
-              <span className={`rp-marca rp-marca--${i + 1}`} aria-hidden="true">{i + 1}</span>
-              <div>
-                <h4>{p.titulo}</h4>
-                <p>{p.texto}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </div>
-  );
-};
-
 const HerramientasSection = () => {
   const { locale, dict } = useI18n();
   const t = dict.paginas.herramientas;
@@ -299,7 +254,6 @@ const HerramientasSection = () => {
                   );
                 })}
               </ul>
-              {g.id === 'avisos' && <Anatomia a={t.anatomia} />}
             </div>
           </section>
         );

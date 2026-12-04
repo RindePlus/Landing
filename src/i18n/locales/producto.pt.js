@@ -109,25 +109,6 @@ const producto = {
     },
     kicker: 'Ferramentas',
     titulo: 'Tudo o que a Rinde Plus acompanha em cada talhão',
-    // Anatomía de un aviso: va dentro del grupo de avisos (ProductoPages.jsx).
-    anatomia: {
-      titulo: 'Anatomia de um aviso',
-      bajada:
-        'Cada aviso diz o que foi medido, com que critério foi lido e o que convém fazer. Este é um do balanço hídrico, como chega pelo WhatsApp.',
-      mensaje: {
-        encabezado: 'Estresse hídrico · Alerta antecipado',
-        medido: 'Água disponível 52,3 % · DPV 1,2 kPa',
-        criterio: 'Limiar 60 % · DPV máx. 1,7 · três dias seguidos',
-        decision: 'Aplicar se a previsão subir o DPV.',
-        lote: 'Talhão 14 · ambiente baixo',
-        hora: '7:02',
-      },
-      partes: [
-        { titulo: 'O que foi medido', texto: 'A água disponível vem do balanço hídrico diário do ambiente; o DPV, da temperatura e da umidade na localização do talhão.' },
-        { titulo: 'O critério', texto: 'O limiar depende da cultura e do estádio em que está. Um dia isolado não basta: o alerta pede três dias seguidos.' },
-        { titulo: 'A decisão', texto: 'O nível diz quão grave é e o que convém fazer. Se faltasse um dado, o aviso diria em vez de inventá-lo.' },
-      ],
-    },
     grupos: [
       {
         id: 'clima-agua',
@@ -207,9 +188,14 @@ const producto = {
       { titulo: 'Compartilhar e perguntar', texto: 'Relatórios em PDF e consultas pelo Claude, ChatGPT ou Gemini.' },
     ],
     tutoriales: {
-      titulo: 'Tutoriais em vídeo',
-      texto: 'Vídeos curtos de cada tela, dentro da plataforma.',
-      ingresar: 'Entrar na plataforma',
+      titulo: 'Tutoriais',
+      texto: 'Um vídeo curto de cada tela, disponível ao entrar na plataforma.',
+      ingresar: 'Entrar para assistir',
+    },
+    educacion: {
+      titulo: 'Educação',
+      texto: 'Nove conceitos agronômicos e como aparecem no Rinde Plus.',
+      ver: 'Ver Educação',
     },
   },
 

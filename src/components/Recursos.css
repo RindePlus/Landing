@@ -149,16 +149,27 @@
 
 /* ---- Tutoriales ----
    Un renglón debajo de la grilla de los pasos: ícono, título y una línea,
-   y el enlace a la derecha. */
+   y el enlace a la derecha. Entra con el mismo margen que el contenido de
+   las celdas, así el ícono queda alineado con los números de los pasos; el
+   ícono, centrado respecto del título y la línea, pegado al texto. */
 .rp-recursos__tutoriales {
   display: grid;
-  grid-template-columns: 24px minmax(0, 1fr) auto;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
   align-items: center;
-  gap: var(--space-200) var(--space-300);
+  gap: var(--space-200) var(--space-200);
   margin-top: var(--space-500);
+  padding-inline: var(--space-400);
 }
 
-.rp-recursos__icono { align-self: start; width: 24px; height: 24px; color: var(--gh-accent); }
+.rp-recursos__icono { width: 32px; height: 32px; color: var(--gh-accent); }
+
+/* Educación, el segundo renglón: pegado al de los tutoriales, separado por
+   una línea fina. */
+.rp-recursos__renglon {
+  margin-top: var(--space-300);
+  padding-top: var(--space-300);
+  border-top: 1px solid var(--gh-border-muted);
+}
 
 .rp-recursos__tut-titulo {
   margin: 0 0 2px;
@@ -206,6 +217,7 @@
   .rp-recursos__num { grid-row: 1 / span 2; padding-top: 2px; }
   .rp-recursos__paso-titulo { font-size: var(--text-lg); line-height: var(--leading-lg); }
   .rp-recursos__paso-texto { font-size: var(--text-sm); line-height: var(--leading-sm); }
-  .rp-recursos__tutoriales { grid-template-columns: 24px minmax(0, 1fr); }
+  .rp-recursos__tutoriales { grid-template-columns: 32px minmax(0, 1fr); padding-inline: 0; }
+  .rp-recursos__icono { align-self: start; margin-top: 2px; }
   .rp-recursos__tutoriales .rp-recursos__mas { grid-column: 2; }
 }

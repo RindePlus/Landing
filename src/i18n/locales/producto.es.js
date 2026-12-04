@@ -111,25 +111,6 @@ const producto = {
     },
     kicker: 'Herramientas',
     titulo: 'Todo lo que mira Rinde Plus en cada lote',
-    // Anatomía de un aviso: va dentro del grupo de avisos (ProductoPages.jsx).
-    anatomia: {
-      titulo: 'Anatomía de un aviso',
-      bajada:
-        'Cada aviso dice qué se midió, con qué criterio se leyó y qué conviene hacer. Este es uno del balance hídrico, como llega por WhatsApp.',
-      mensaje: {
-        encabezado: 'Estrés hídrico · Alerta temprana',
-        medido: 'Agua útil 52,3 % · DPV 1,2 kPa',
-        criterio: 'Umbral 60 % · DPV máx. 1,7 · tres días seguidos',
-        decision: 'Aplicar si el pronóstico sube el DPV.',
-        lote: 'Lote 14 · ambiente bajo',
-        hora: '7:02',
-      },
-      partes: [
-        { titulo: 'Lo medido', texto: 'El agua útil sale del balance hídrico del ambiente, día por día; el DPV, de la temperatura y la humedad en la ubicación del lote.' },
-        { titulo: 'El criterio', texto: 'El umbral depende del cultivo y de la etapa en la que está. Un día suelto no alcanza: la alerta pide tres días seguidos.' },
-        { titulo: 'La decisión', texto: 'El nivel dice qué tan grave es y qué conviene hacer. Si faltara un dato, el aviso lo diría en lugar de inventarlo.' },
-      ],
-    },
     grupos: [
       {
         id: 'clima-agua',
@@ -209,9 +190,14 @@ const producto = {
       { titulo: 'Compartir y preguntar', texto: 'Informes en PDF y consultas desde Claude, ChatGPT o Gemini.' },
     ],
     tutoriales: {
-      titulo: 'Tutoriales en video',
-      texto: 'Videos cortos de cada pantalla, dentro de la plataforma.',
-      ingresar: 'Ingresar a la plataforma',
+      titulo: 'Tutoriales',
+      texto: 'Un video corto de cada pantalla, disponible al ingresar a la plataforma.',
+      ingresar: 'Ingresar para verlos',
+    },
+    educacion: {
+      titulo: 'Educación',
+      texto: 'Nueve conceptos agronómicos y cómo se ven en Rinde Plus.',
+      ver: 'Ver Educación',
     },
   },
 
