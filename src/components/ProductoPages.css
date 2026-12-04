@@ -19,11 +19,14 @@
   padding-bottom: var(--space-700);
 }
 
+/* La misma grilla que el bloque del conector en la home
+   (.rp-destacado--principal, Destacados.css): el texto al ancho de la
+   bajada y el chat en el resto, así la ventana mide lo mismo en las dos. */
 .rp-pr-apertura--visual {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  grid-template-columns: minmax(0, 30rem) minmax(0, 1fr);
   align-items: center;
-  gap: var(--space-700);
+  gap: var(--space-600);
 }
 
 .rp-pr-apertura__texto { max-width: 44rem; }
