@@ -1,0 +1,215 @@
+/* ============================================================
+   Recursos (Recursos.jsx), sección de la home: el uso de la plataforma.
+   Banda blanca como Nosotros. Arriba, el título y una línea; debajo, los
+   seis pasos con una línea cada uno, en una grilla de líneas. Al pie,
+   los tutoriales.
+   ============================================================ */
+
+.rp-recursos {
+  max-width: calc(var(--ancho-tarjetas) + 2 * var(--page-gutter));
+  margin: 0 auto;
+  padding: var(--space-700) var(--page-gutter);
+  /* Banda blanca de borde a borde, con la línea fina arriba (ver
+     Nosotros.css): pinta fuera de la caja sin generar scroll. */
+  border-image: linear-gradient(var(--gh-border) 1px, var(--gh-surface) 1px) fill 0 / 0 / 0 100vw;
+}
+
+/* Títulos para el lector de pantalla: a la vista ya se entiende qué es
+   cada parte. */
+.rp-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- Cabecera ---- */
+.rp-recursos__head { margin-bottom: var(--space-500); }
+
+.rp-recursos__titulo {
+  margin: 0;
+  font-size: var(--titulo-seccion);
+  line-height: var(--titulo-interlineado);
+  letter-spacing: var(--titulo-tracking);
+  text-wrap: balance;
+}
+
+.rp-recursos__mas {
+  display: inline-flex;
+  justify-self: start;
+  align-items: center;
+  gap: var(--space-50);
+  color: var(--gh-accent);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--dur-fast) var(--ease-fluid);
+}
+
+.rp-recursos__mas:hover { color: var(--gh-accent-hover); }
+.rp-recursos__mas:focus-visible { outline: 2px solid var(--gh-accent); outline-offset: 4px; border-radius: 4px; }
+.rp-recursos__mas svg { width: 16px; height: 16px; }
+
+.rp-recursos__bloque { scroll-margin-top: calc(var(--alto-header, 72px) + var(--space-500)); }
+
+/* ---- Primeros pasos ----
+   Tres por fila, en una grilla de líneas finas que se cruzan y, en el
+   borde de afuera, se pasan un poco (--sobra), como marcas de corte. Cada
+   celda pinta su línea de arriba y la de la izquierda; la lista, la de
+   abajo y la de la derecha. Sólo las celdas del borde estiran sus líneas
+   hacia afuera (--izq, --der, --arr, --aba): adentro no se pisan. */
+.rp-recursos__pasos {
+  --sobra: 12px;
+  --linea: var(--gh-border);
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: var(--space-300) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rp-recursos__pasos::before,
+.rp-recursos__pasos::after,
+.rp-recursos__paso::before,
+.rp-recursos__paso::after {
+  content: '';
+  position: absolute;
+  background: var(--linea);
+  pointer-events: none;
+}
+
+/* Abajo y a la derecha de toda la grilla. */
+.rp-recursos__pasos::before { left: calc(-1 * var(--sobra)); right: calc(-1 * var(--sobra)); bottom: 0; height: 1px; }
+.rp-recursos__pasos::after { top: calc(-1 * var(--sobra)); bottom: calc(-1 * var(--sobra)); right: 0; width: 1px; }
+
+.rp-recursos__paso {
+  --izq: 0px;
+  --der: 0px;
+  --arr: 0px;
+  --aba: 0px;
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--space-100);
+  padding: var(--space-400);
+}
+
+/* Arriba y a la izquierda de cada celda. */
+.rp-recursos__paso::before { left: calc(-1 * var(--izq)); right: calc(-1 * var(--der)); top: 0; height: 1px; }
+.rp-recursos__paso::after { top: calc(-1 * var(--arr)); bottom: calc(-1 * var(--aba)); left: 0; width: 1px; }
+
+@media (min-width: 1025px) {
+  .rp-recursos__paso:nth-child(3n + 1) { --izq: var(--sobra); }
+  .rp-recursos__paso:nth-child(3n) { --der: var(--sobra); }
+  .rp-recursos__paso:nth-child(-n + 3) { --arr: var(--sobra); }
+  .rp-recursos__paso:nth-last-child(-n + 3) { --aba: var(--sobra); }
+}
+
+.rp-recursos__num {
+  color: var(--gh-accent);
+  font-family: var(--font-data);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  font-weight: 500;
+}
+
+.rp-recursos__paso-titulo {
+  margin: 0;
+  color: var(--gh-fg);
+  font-size: var(--text-xl);
+  line-height: var(--leading-xl);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.rp-recursos__paso-texto {
+  margin: 0;
+  color: var(--gh-fg-muted);
+  font-size: var(--text-base);
+  line-height: var(--leading-base);
+  text-wrap: pretty;
+}
+
+/* ---- Tutoriales ----
+   Un renglón debajo de la grilla de los pasos: ícono, título y una línea,
+   y el enlace a la derecha. Entra con el mismo margen que el contenido de
+   las celdas, así el ícono queda alineado con los números de los pasos; el
+   ícono, centrado respecto del título y la línea, pegado al texto. */
+.rp-recursos__tutoriales {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-200) var(--space-200);
+  margin-top: var(--space-500);
+  padding-inline: var(--space-400);
+}
+
+.rp-recursos__icono { width: 32px; height: 32px; color: var(--gh-accent); }
+
+/* Educación, el segundo renglón: pegado al de los tutoriales, separado por
+   una línea fina. */
+.rp-recursos__renglon {
+  margin-top: var(--space-300);
+  padding-top: var(--space-300);
+  border-top: 1px solid var(--gh-border-muted);
+}
+
+.rp-recursos__tut-titulo {
+  margin: 0 0 2px;
+  color: var(--gh-fg);
+  font-size: var(--text-base);
+  line-height: var(--leading-base);
+  font-weight: 600;
+}
+
+.rp-recursos__tut-texto {
+  max-width: 40rem;
+  margin: 0;
+  color: var(--gh-fg-muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  text-wrap: pretty;
+}
+
+/* ---- Tablet: dos pasos por fila ---- */
+@media (max-width: 1024px) {
+  .rp-recursos__pasos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .rp-recursos__paso:nth-child(2n + 1) { --izq: var(--sobra); }
+  .rp-recursos__paso:nth-child(2n) { --der: var(--sobra); }
+  .rp-recursos__paso:nth-child(-n + 2) { --arr: var(--sobra); }
+  .rp-recursos__paso:nth-last-child(-n + 2) { --aba: var(--sobra); }
+}
+
+/* ---- Celular: un paso por renglón, sólo con las líneas de arriba y
+   abajo (sin las verticales ni lo que sobra); el enlace de tutoriales
+   debajo del texto ---- */
+@media (max-width: 640px) {
+  .rp-recursos { padding-block: var(--space-600); }
+  .rp-recursos__pasos { --sobra: 0px; grid-template-columns: minmax(0, 1fr); }
+  .rp-recursos__pasos::after,
+  .rp-recursos__paso::after { content: none; }
+  .rp-recursos__paso {
+    grid-template-columns: 2rem minmax(0, 1fr);
+    column-gap: 12px;
+    row-gap: 4px;
+    padding: var(--space-300) 0;
+  }
+  .rp-recursos__num { grid-row: 1 / span 2; padding-top: 2px; }
+  .rp-recursos__paso-titulo { font-size: var(--text-lg); line-height: var(--leading-lg); }
+  .rp-recursos__paso-texto { font-size: var(--text-sm); line-height: var(--leading-sm); }
+  .rp-recursos__tutoriales { grid-template-columns: 32px minmax(0, 1fr); padding-inline: 0; }
+  .rp-recursos__icono { align-self: start; margin-top: 2px; }
+  .rp-recursos__tutoriales .rp-recursos__mas { grid-column: 2; }
+}

@@ -1,6 +1,6 @@
 /* ============================================================
    Páginas de Producto y Recursos (ProductoPages.jsx): Rinde Plus en tu
-   IA, Herramientas, Uso de la plataforma y Novedades.
+   IA, Herramientas y Novedades.
    El lenguaje de la Plataforma: superficie con borde de 1 px, 12 px de
    radio, sin sombra; un clic se insinúa cambiando el borde. Rótulos,
    títulos y bajadas comparten las clases de InnerPages.css.
@@ -19,28 +19,47 @@
   padding-bottom: var(--space-700);
 }
 
+/* La misma grilla que el bloque del conector en la home
+   (.rp-destacado--principal, Destacados.css): el texto al ancho de la
+   bajada y el chat en el resto, así la ventana mide lo mismo en las dos. */
 .rp-pr-apertura--visual {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  grid-template-columns: minmax(0, 30rem) minmax(0, 1fr);
   align-items: center;
-  gap: var(--space-700);
+  gap: var(--space-600);
 }
 
 .rp-pr-apertura__texto { max-width: 44rem; }
 
+/* Sin pieza al costado: el título en una fila, a todo el ancho, y la
+   bajada abajo con un ancho cómodo de lectura. */
+.rp-pr-apertura:not(.rp-pr-apertura--visual) .rp-pr-apertura__texto { max-width: none; }
+.rp-pr-apertura:not(.rp-pr-apertura--visual) .rp-pr-apertura__lead { max-width: 46rem; }
+
+/* Sólo el título (Herramientas): con el mismo aire arriba y abajo que
+   Educación, para que el contenido arranque enseguida. */
+.rp-pr-apertura--corta { padding-top: calc(var(--header-reserva) + var(--space-500)); padding-bottom: var(--space-600); }
+.rp-pr-apertura--corta .rp-pr-apertura__titulo { margin: 0; }
+
+/* El título de página (--titulo-pagina), el mismo de Educación
+   (.rp-ed-intro__titulo): en la itálica de la marca y azul. */
 .rp-pr-apertura__titulo {
   margin: 0 0 var(--space-200);
-  font-size: var(--text-5xl);
-  line-height: 1.05;
-  letter-spacing: -0.035em;
+  color: var(--rp-azul);
+  font-family: var(--font-marca);
+  font-style: italic;
+  font-size: var(--titulo-pagina);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  word-spacing: 0.08em;
   text-wrap: balance;
 }
 
 .rp-pr-apertura__lead {
   margin: 0;
   color: var(--gh-fg-muted);
-  font-size: var(--text-xl);
-  line-height: var(--leading-xl);
+  font-size: var(--bajada);
+  line-height: var(--bajada-interlineado);
 }
 
 .rp-pr-apertura__ctas {
@@ -52,14 +71,23 @@
 
 @media (max-width: 900px) {
   .rp-pr-apertura { padding-top: calc(var(--header-reserva) + var(--space-500)); padding-bottom: var(--space-500); }
+  .rp-pr-apertura--corta { padding-bottom: var(--space-600); }
   .rp-pr-apertura--visual { grid-template-columns: 1fr; gap: var(--space-500); }
-  .rp-pr-apertura__titulo { font-size: var(--text-4xl); line-height: var(--leading-4xl); }
-  .rp-pr-apertura__lead { font-size: var(--text-lg); line-height: var(--leading-lg); }
 }
 
 /* ---- Bloques ---- */
 .rp-pr-bloque { padding-block: var(--space-700); }
 .rp-pr-bloque + .rp-pr-bloque { border-top: 1px solid var(--gh-border-muted); }
+
+/* Banda blanca de borde a borde (como Recursos y Nosotros en la home), con
+   la línea fina arriba: alterna con el gris de la página. El border-image
+   pinta fuera de la caja sin generar scroll. Al lado de una banda, la
+   línea entre bloques sobra. */
+.rp-pr-bloque--banda {
+  border-image: linear-gradient(var(--gh-border) 1px, var(--gh-surface) 1px) fill 0 / 0 / 0 100vw;
+}
+.rp-pr-bloque--banda + .rp-pr-bloque,
+.rp-pr-bloque + .rp-pr-bloque--banda { border-top: 0; }
 
 .rp-pr-encabezado { margin-bottom: var(--space-500); }
 
@@ -136,332 +164,135 @@
 
 .rp-pr-lista svg { width: 16px; height: 16px; margin-top: 4px; color: var(--gh-accent); }
 
-.rp-pr-chip {
-  display: inline-flex;
-  align-items: center;
-  height: 28px;
-  padding: 0 var(--space-100);
-  border: 1px solid var(--gh-border);
-  border-radius: 999px;
-  background: var(--gh-surface);
-  color: var(--gh-fg);
-  font-size: var(--text-sm);
-  font-weight: 600;
+/* ---- IA: apertura ----
+   Los logos de las IA (LogosIa, de Destacados) y debajo el enlace a los
+   pasos, uno sobre el otro. */
+.rp-pr-apertura--visual .rp-pr-apertura__ctas {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-300);
+  margin-top: var(--space-300);
 }
 
-/* ---- IA: qué es ---- */
-.rp-pr-que {
+/* ---- IA: preguntas ----
+   Burbujas de chat sueltas, en dos columnas y dos filas juntas pero
+   desparejas: cada fila corrida distinto, como si flotaran. Mismo tono y misma
+   «colita» que la pregunta del chat del hero (.rp-chat__usuario). */
+.rp-pr-preguntas {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: var(--space-600);
+  grid-template-columns: repeat(2, minmax(0, max-content));
+  /* El grupo centrado en la sección; las corridas van adentro. */
+  justify-content: center;
+  column-gap: var(--space-300);
+  row-gap: var(--space-200);
+  margin: 0;
+  padding: var(--space-200) 0;
+  list-style: none;
 }
 
-.rp-pr-que__texto { display: grid; gap: var(--space-200); }
+.rp-pr-preguntas li {
+  align-self: start;
+  max-width: 26rem;
+  padding: var(--space-100) var(--space-200);
+  border-radius: 20px 20px 4px 20px;
+  background: var(--gh-accent-soft);
+  color: var(--gh-fg);
+  font-size: var(--text-lg);
+  line-height: var(--leading-lg);
+  text-wrap: pretty;
+}
 
-.rp-pr-que__texto p {
-  margin: 0;
-  color: var(--gh-fg-muted);
+/* Las corridas: ninguna burbuja alineada con su vecina. */
+.rp-pr-preguntas li { justify-self: start; }
+.rp-pr-preguntas li:nth-child(1) { margin-left: var(--space-600); }
+.rp-pr-preguntas li:nth-child(2) { margin-top: var(--space-400); }
+.rp-pr-preguntas li:nth-child(3) { margin-top: calc(-1 * var(--space-300)); }
+.rp-pr-preguntas li:nth-child(4) { margin-top: var(--space-200); margin-left: var(--space-700); }
+
+/* ---- IA: seguridad ----
+   La grilla de líneas de «Cómo conectarla» (Recursos.css), con cuatro
+   celdas por fila en escritorio y sin número: sólo título y texto. Las
+   variables de lo que sobra de las líneas se recalculan para 4 columnas. */
+
+.rp-pr-seguridad.rp-recursos__pasos .rp-recursos__paso-titulo {
   font-size: var(--text-lg);
   line-height: var(--leading-lg);
 }
 
-.rp-pr-que__texto .rp-pr-que__clientes {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-75);
-  font-size: var(--text-sm);
+@media (min-width: 1025px) {
+  .rp-pr-seguridad.rp-recursos__pasos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .rp-pr-seguridad.rp-recursos__pasos .rp-recursos__paso { --izq: 0px; --der: 0px; padding: var(--space-300); }
+  .rp-pr-seguridad.rp-recursos__pasos .rp-recursos__paso:nth-child(4n + 1) { --izq: var(--sobra); }
+  .rp-pr-seguridad.rp-recursos__pasos .rp-recursos__paso:nth-child(4n) { --der: var(--sobra); }
+  .rp-pr-seguridad.rp-recursos__pasos .rp-recursos__paso:nth-child(-n + 4) { --arr: var(--sobra); }
+  .rp-pr-seguridad.rp-recursos__pasos .rp-recursos__paso:nth-last-child(-n + 4) { --aba: var(--sobra); }
 }
 
-/* ---- IA: ejemplos ----
-   Tarjetas iguales y teñidas, a lo mosaico: la pregunta grande arriba y,
-   abajo, chico, lo que la IA consulta en Rinde Plus. */
-.rp-pr-ejemplos {
+/* Con más de una columna, cada punto ocupa dos filas compartidas (título
+   y texto, con subgrid): los textos arrancan a la misma altura aunque un
+   título ocupe un renglón y otro dos. */
+@media (min-width: 641px) {
+  .rp-pr-seguridad.rp-recursos__pasos .rp-recursos__paso {
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+  }
+}
+
+/* En celular el paso deja una columna para el número: acá no hay. */
+@media (max-width: 640px) {
+  .rp-pr-seguridad.rp-recursos__pasos .rp-recursos__paso { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---- IA: qué puede hacer ----
+   Dos columnas sobrias: un título chico, la condición y la lista con
+   líneas finas, sin cajas; cada renglón con un ícono chico y apagado. */
+.rp-pr-puede {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-200);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-600);
 }
 
-.rp-pr-ejemplo {
-  display: grid;
-  grid-template-rows: 1fr auto;
-  gap: var(--space-300);
-  min-height: 11rem;
-  padding: var(--space-300);
-  border-radius: calc(var(--gh-radius-card) + 8px);
-  background: var(--tono-bg);
-}
-
-.rp-pr-ejemplo__pregunta {
+.rp-pr-puede__titulo {
   margin: 0;
   color: var(--gh-fg);
-  font-size: var(--text-xl);
-  line-height: var(--leading-xl);
-  letter-spacing: -0.01em;
-  text-wrap: pretty;
+  font-size: var(--text-lg);
+  line-height: var(--leading-lg);
+  font-weight: 600;
 }
 
-.rp-pr-ejemplo__usa {
-  display: inline-flex;
-  align-items: center;
-  justify-self: start;
-  gap: var(--space-75);
-  margin: 0;
-  padding: 4px var(--space-100);
-  border-radius: 999px;
-  background: var(--gh-surface);
+.rp-pr-puede__nota {
+  margin: 2px 0 var(--space-200);
   color: var(--gh-fg-muted);
   font-size: var(--text-sm);
   line-height: var(--leading-sm);
 }
 
-.rp-pr-ejemplo__usa .rp-logo-r { height: 13px; }
-
-@media (max-width: 1000px) { .rp-pr-ejemplos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 640px) { .rp-pr-ejemplos { grid-template-columns: 1fr; } .rp-pr-ejemplo { min-height: 0; } }
-
-/* ---- IA: seguridad ----
-   Renglón por renglón dentro de una tarjeta, como «Nuestros compromisos». */
-.rp-pr-filas {
-  margin: 0;
-  padding: var(--space-75) var(--space-400);
-  border: 1px solid var(--gh-border);
-  border-radius: var(--gh-radius-card);
-  background: var(--gh-surface);
-  list-style: none;
-}
-
-.rp-pr-filas li { display: grid; gap: var(--space-50); padding: var(--space-300) 0; }
-.rp-pr-filas li + li { border-top: 1px solid var(--gh-border-muted); }
-
-@media (min-width: 900px) {
-  .rp-pr-filas li {
-    grid-template-columns: 20rem minmax(0, 1fr);
-    gap: var(--space-400);
-    align-items: baseline;
-  }
-}
-
-.rp-pr-filas h3 {
-  margin: 0;
-  font-size: var(--text-xl);
-  line-height: var(--leading-xl);
-  letter-spacing: -0.015em;
-}
-
-.rp-pr-filas p {
-  margin: 0;
-  color: var(--gh-fg-muted);
-  font-size: var(--text-base);
-  line-height: var(--leading-base);
-  text-wrap: pretty;
-}
-
-/* ---- IA: qué puede hacer ----
-   Lo más importante de la página: dos bloques grandes y teñidos. */
-.rp-pr-puede {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-200);
-}
-
-.rp-pr-puede__bloque {
-  display: grid;
-  align-content: start;
-  gap: var(--space-100);
-  padding: clamp(28px, 3.5vw, 48px);
-  border-radius: calc(var(--gh-radius-card) + 12px);
-  background: var(--tono-bg);
-}
-
-.rp-pr-puede__titulo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 0;
-  font-size: var(--text-3xl);
-  line-height: var(--leading-3xl);
-  letter-spacing: -0.03em;
-}
-
-.rp-pr-puede__titulo svg { flex-shrink: 0; width: 30px; height: 30px; color: var(--gh-accent); }
-
-.rp-pr-puede__nota {
-  margin: 0 0 var(--space-200);
-  color: var(--gh-fg-muted);
-  font-size: var(--text-base);
-  line-height: var(--leading-base);
-}
-
-.rp-pr-puede__lista { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.rp-pr-puede__lista { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--gh-border); }
 
 .rp-pr-puede__lista li {
-  display: grid;
-  grid-template-columns: auto 1fr;
+  display: flex;
+  align-items: flex-start;
   gap: var(--space-100);
-  padding: 12px var(--space-200);
-  border-radius: var(--gh-radius-card);
-  background: var(--gh-surface);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--gh-border);
   color: var(--gh-fg);
-  font-size: var(--text-lg);
-  line-height: var(--leading-lg);
-}
-
-.rp-pr-puede__lista svg { width: 18px; height: 18px; margin-top: 0.3em; color: var(--gh-accent); }
-
-/* ---- Pasos numerados (IA: conectar; Uso de la plataforma) ---- */
-.rp-pr-pasos {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-200);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.rp-pr-paso {
-  display: grid;
-  align-content: start;
-  justify-items: start;
-  gap: var(--space-75);
-  padding: var(--space-300);
-  border: 1px solid var(--gh-border);
-  border-radius: var(--gh-radius-card);
-  background: var(--gh-surface);
-}
-
-.rp-pr-paso__num {
-  color: var(--gh-accent);
-  font-family: var(--font-data);
-  font-size: var(--text-sm);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-}
-
-.rp-pr-paso__titulo {
-  margin: 0;
-  color: var(--gh-fg);
-  font-size: var(--text-lg);
-  line-height: var(--leading-lg);
-}
-
-.rp-pr-paso__texto {
-  margin: 0;
-  color: var(--gh-fg-muted);
   font-size: var(--text-base);
   line-height: var(--leading-base);
 }
 
-/* ---- Uso de la plataforma: el recorrido de los primeros pasos ----
-   Dos columnas: el título fijo a la izquierda y los pasos a la derecha,
-   unidos por una línea vertical. El número va grande, en un círculo: el
-   primero lleno (por ahí se empieza), el resto en azul suave. */
-.rp-pr-recorrido {
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: var(--space-700);
-  align-items: start;
-}
-
-.rp-pr-recorrido__lado {
-  position: sticky;
-  top: calc(var(--alto-header, 72px) + 80px);
-  display: grid;
-  justify-items: start;
-  gap: var(--space-200);
-}
-
-.rp-pr-recorrido__lado .rp-ab-h2 { margin: 0; }
-
-.rp-pr-recorrido__bajada {
-  max-width: 26rem;
-  margin: 0;
+/* El ícono acompaña sin competir con el texto: chico y en el gris de las
+   notas, centrado en la primera línea. */
+.rp-pr-puede__ico {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
   color: var(--gh-fg-muted);
-  font-size: var(--text-lg);
-  line-height: var(--leading-lg);
 }
 
-.rp-pr-recorrido__lista {
-  display: grid;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.rp-pr-recorrido__paso {
-  position: relative;
-  display: grid;
-  grid-template-columns: 48px minmax(0, 1fr);
-  gap: var(--space-300);
-  padding-bottom: var(--space-300);
-}
-
-/* La línea que une un número con el siguiente. */
-.rp-pr-recorrido__paso:not(:last-child)::before {
-  content: '';
-  position: absolute;
-  top: 52px;
-  bottom: 4px;
-  left: 23px;
-  width: 2px;
-  border-radius: 1px;
-  background: var(--gh-border);
-}
-
-.rp-pr-recorrido__num {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: var(--gh-accent-soft);
-  color: var(--gh-accent);
-  font-family: var(--font-heading);
-  font-size: var(--text-xl);
-  font-weight: 700;
-}
-
-.rp-pr-recorrido__paso:first-child .rp-pr-recorrido__num { background: var(--gh-accent); color: #ffffff; }
-
-.rp-pr-recorrido__cuerpo {
-  display: grid;
-  justify-items: start;
-  gap: var(--space-75);
-  padding: var(--space-200) var(--space-300);
-  border: 1px solid var(--gh-border);
-  border-radius: var(--gh-radius-card);
-  background: var(--gh-surface);
-}
-
-.rp-pr-recorrido__titulo {
-  margin: 0;
-  color: var(--gh-fg);
-  font-size: var(--text-xl);
-  line-height: var(--leading-xl);
-  letter-spacing: -0.015em;
-}
-
-.rp-pr-recorrido__texto {
-  margin: 0;
-  color: var(--gh-fg-muted);
-  font-size: var(--text-base);
-  line-height: var(--leading-base);
-  text-wrap: pretty;
-}
-
-@media (max-width: 900px) {
-  .rp-pr-recorrido { grid-template-columns: 1fr; gap: var(--space-400); }
-  .rp-pr-recorrido__lado { position: static; }
-  .rp-pr-recorrido__paso { grid-template-columns: 40px minmax(0, 1fr); gap: var(--space-200); }
-  .rp-pr-recorrido__num { width: 40px; height: 40px; font-size: var(--text-lg); }
-  .rp-pr-recorrido__paso:not(:last-child)::before { top: 44px; left: 19px; }
-  .rp-pr-recorrido__cuerpo { padding: var(--space-200); }
-}
-
+/* ---- IA: conectar ----
+   Los pasos usan la grilla de Recursos.css; acá, la dirección para copiar
+   dentro del primero. */
 .rp-pr-url {
   display: flex;
   align-items: center;
@@ -503,74 +334,21 @@
 
 .rp-pr-url__copiar:hover { background: #1749b0; }
 .rp-pr-url__copiar svg { width: 16px; height: 16px; }
+.rp-pr-url__ico--ok,
+.rp-pr-url__copiar[data-estado='copiado'] .rp-pr-url__ico:not(.rp-pr-url__ico--ok) { display: none; }
+.rp-pr-url__copiar[data-estado='copiado'] .rp-pr-url__ico--ok { display: block; }
 
-.rp-pr-conectar { display: grid; gap: var(--space-200); }
-
-.rp-pr-clientes {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-300);
-  padding: var(--space-300);
-  border-radius: var(--gh-radius-card);
-  background: var(--gh-surface-2);
+@media (max-width: 640px) {
+  /* En celular, una columna: las burbujas se alternan de lado. */
+  .rp-pr-preguntas { grid-template-columns: 1fr; row-gap: var(--space-100); }
+  .rp-pr-preguntas li { max-width: 85%; margin: 0 !important; font-size: var(--text-base); line-height: var(--leading-base); }
+  .rp-pr-preguntas li:nth-child(odd) { justify-self: start; }
+  .rp-pr-preguntas li:nth-child(even) { justify-self: end; }
+  .rp-pr-puede { grid-template-columns: 1fr; gap: var(--space-500); }
+  #conectar .rp-recursos__tutoriales .rp-recursos__mas { grid-column: 2; }
+  /* En celular el paso tiene dos columnas (número y texto): la dirección va con el texto. */
+  .rp-recursos__paso .rp-pr-url { grid-column: 2; }
 }
-
-.rp-pr-cliente__nombre {
-  margin: 0 0 var(--space-50);
-  color: var(--gh-fg);
-  font-size: var(--text-base);
-  line-height: var(--leading-base);
-}
-
-.rp-pr-cliente__texto {
-  margin: 0;
-  color: var(--gh-fg-muted);
-  font-size: var(--text-sm);
-  line-height: var(--leading-sm);
-}
-
-/* «Con la IA que prefieras»: no son sólo esos tres asistentes. Ocupa todo
-   el ancho, en tarjeta, para que no se lea como una opción más. */
-.rp-pr-cliente--mas {
-  grid-column: 1 / -1;
-  display: grid;
-  gap: var(--space-50);
-  padding: var(--space-200) var(--space-300);
-  border: 1px solid var(--gh-border);
-  border-radius: var(--gh-radius-card);
-  background: var(--gh-surface);
-}
-
-.rp-pr-cliente--mas .rp-pr-cliente__nombre {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-50);
-  margin: 0;
-}
-
-.rp-pr-cliente--mas .rp-pr-cliente__nombre svg { width: 20px; height: 20px; color: var(--gh-accent); }
-
-.rp-pr-chip--mas {
-  border-style: dashed;
-  background: transparent;
-  color: var(--gh-fg-muted);
-  font-weight: 500;
-}
-
-.rp-pr-clientes__nota {
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-  gap: var(--space-75);
-  margin: 0;
-  padding-top: var(--space-200);
-  border-top: 1px solid var(--gh-border);
-  color: var(--gh-fg-muted);
-  font-size: var(--text-sm);
-  line-height: var(--leading-sm);
-}
-
-.rp-pr-clientes__nota svg { flex-shrink: 0; width: 18px; height: 18px; color: var(--gh-accent); }
 
 /* ---- Herramientas ----
    Cada grupo es un bloque apenas teñido (los tonos del mosaico de la
@@ -590,49 +368,75 @@
 [data-rp-theme='dark'] .rp-pr-tono--tierra { --tono-bg: #29241c; }
 [data-rp-theme='dark'] .rp-pr-tono--celeste { --tono-bg: #122a30; }
 
-/* Los grupos, uno debajo del otro, sin la línea entre bloques. */
-.rp-pr-grupo { padding-block: 12px; }
+/* Los grupos, uno debajo del otro, como bandas de borde a borde: el tono
+   de cada una los separa, sin recuadro ni línea entre bloques. El
+   contenido queda en el ancho de siempre. */
+.rp-pr-bloque.rp-pr-grupo { max-width: none; padding: 0; }
 .rp-pr-grupo + .rp-pr-grupo { border-top: 0; }
-/* El último grupo, con aire antes de la banda de contacto. */
-.rp-pr-grupo:not(:has(+ .rp-pr-grupo)) { padding-bottom: var(--space-800); }
 
 .rp-pr-grupo__caja {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   gap: var(--space-500);
   align-items: center;
-  padding: clamp(24px, 3.5vw, 48px);
-  border-radius: calc(var(--gh-radius-card) + 12px);
+  padding: var(--space-800) max(var(--page-gutter), (100% - var(--ancho-tarjetas)) / 2);
   background: var(--tono-bg);
 }
 
 .rp-pr-grupo__titulo {
-  margin: 0 0 var(--space-100);
-  font-size: var(--text-3xl);
-  line-height: var(--leading-3xl);
-  letter-spacing: -0.03em;
-}
-
-.rp-pr-grupo__resumen {
   margin: 0 0 var(--space-400);
-  color: var(--gh-fg-muted);
-  font-size: var(--text-lg);
-  line-height: var(--leading-lg);
+  font-size: var(--titulo-grupo);
+  line-height: var(--titulo-interlineado);
+  letter-spacing: var(--titulo-tracking);
 }
 
 .rp-pr-grupo__pieza { max-width: 26rem; }
 
+/* Las herramientas del grupo, sin tarjetas: una grilla de líneas finas,
+   como dibujada con regla en una hoja, con las líneas pasándose un poco
+   en los bordes. Cada celda traza sus cuatro lados (arriba y abajo con
+   ::before, los costados con ::after), estirados `--pasa` hacia afuera; el
+   lado de abajo y el derecho caen 1px afuera, justo sobre el de arriba y
+   el izquierdo de la vecina, así adentro no se ven dobles. */
 .rp-pr-grupo__lista {
+  --pasa: var(--space-200);
+  --regla: color-mix(in srgb, var(--gh-fg) 20%, var(--tono-bg, var(--gh-canvas)));
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin: 0;
+  gap: 0;
+  margin: var(--pasa);
   padding: 0;
   list-style: none;
 }
 
-.rp-pr-grupo__lista .rp-pr-tarjeta { border-color: transparent; }
-.rp-pr-grupo__lista .rp-pr-tarjeta--enlace:hover { border-color: var(--gh-accent); }
+.rp-pr-grupo__lista > li { position: relative; }
+
+.rp-pr-grupo__lista > li::before,
+.rp-pr-grupo__lista > li::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+
+.rp-pr-grupo__lista > li::before {
+  inset: 0 calc(-1 * var(--pasa)) -1px;
+  border-block: 1px solid var(--regla);
+}
+
+.rp-pr-grupo__lista > li::after {
+  inset: calc(-1 * var(--pasa)) -1px calc(-1 * var(--pasa)) 0;
+  border-inline: 1px solid var(--regla);
+}
+
+.rp-pr-grupo__lista .rp-pr-tarjeta {
+  padding: var(--space-300);
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.rp-pr-grupo__lista .rp-pr-tarjeta--enlace { transition: background-color var(--dur-fast) var(--ease-fluid); }
+.rp-pr-grupo__lista .rp-pr-tarjeta--enlace:hover { background: color-mix(in srgb, var(--gh-fg) 5%, transparent); }
 
 @media (max-width: 1000px) {
   .rp-pr-grupo__caja { grid-template-columns: 1fr; }
@@ -641,17 +445,8 @@
 
 @media (max-width: 600px) {
   .rp-pr-grupo__lista { grid-template-columns: 1fr; }
-  .rp-pr-grupo__caja { padding: var(--space-300) var(--space-200); }
+  .rp-pr-grupo__caja { padding-block: var(--space-600); }
 }
-
-/* ---- Uso de la plataforma ---- */
-.rp-pr-dos {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-200);
-}
-
-.rp-pr-dos .rp-boton { margin-top: var(--space-100); }
 
 /* ---- Novedades: una línea de tiempo con la fecha a la izquierda ---- */
 .rp-pr-novedades {
@@ -723,20 +518,9 @@
 /* ---- Angostas ---- */
 @media (max-width: 900px) {
   .rp-pr-bloque { padding-block: var(--space-500); }
-  .rp-pr-que,
-  .rp-pr-puede,
-  .rp-pr-pasos,
-  .rp-pr-clientes,
-  .rp-pr-dos { grid-template-columns: 1fr; }
-  .rp-pr-que { gap: var(--space-200); }
   .rp-pr-tarjeta--grande { padding: var(--space-300); }
   .rp-pr-novedad { grid-template-columns: 1fr; gap: var(--space-75); }
 }
-
-@media (min-width: 901px) and (max-width: 1100px) {
-  .rp-pr-pasos:not(.rp-pr-pasos--3) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
 
 /* La apertura con el aviso de WhatsApp al costado: más angosto. */
 .rp-pr-apertura__visual .rp-ui-wa { max-width: 24rem; margin-inline: auto; }

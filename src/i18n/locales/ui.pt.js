@@ -4,8 +4,25 @@
 export default {
   ui: {
     ventana: 'cloud.rindeplus.com',
-    // La tarjeta de la plataforma donde se ve cada momento de «Qué hace».
-    momentos: { planificar: 'Ambientes e ensaios', preparar: 'Herbicidas', fertilizar: 'Curvas de resposta', acompanar: 'Clima da safra', cerrar: 'Lacunas de produtividade' },
+    // Gráficos da safra no mosaico (Graficos.jsx): o título do cartão da
+    // plataforma onde aparecem e o que cada um mede.
+    graficos: {
+      carryover: {
+        titulo: 'Herbicidas',
+        lote: 'Talhão 3',
+        proximo: 'Próxima cultura: soja',
+        siembra: 'Semeadura',
+        activos: ['Atrazina', 'Picloram', 'Metsulfurom'],
+      },
+      brecha: {
+        titulo: 'Lacunas de produtividade',
+        cultivo: 'Milho',
+        lote: 'Talhão 9',
+        brecha: 'Lacuna',
+        unidad: 'kg/ha',
+        rindes: ['Potencial', 'Adubada', 'Colhida', 'Base'],
+      },
+    },
     agua: {
       titulo: 'Balanço hídrico',
       etiqueta: 'Água útil',
@@ -22,16 +39,16 @@ export default {
       titulo: 'Alertas',
       accion: 'Ação recomendada:',
       items: [
-        { nivel: 'critico', rotulo: 'Crítico', titulo: 'Estresse hídrico severo', lote: 'Talhão 14 · La Esperanza', texto: 'avaliar a irrigação no ambiente baixo.', seccion: 'Balanço hídrico' },
+        { nivel: 'critico', rotulo: 'Crítico', titulo: 'Estresse hídrico alto', lote: 'Talhão 14 · La Esperanza', texto: 'aplicar um bioinsumo para manejo de estresse.', seccion: 'Balanço hídrico' },
         { nivel: 'alerta', rotulo: 'Alerta', titulo: 'Período crítico próximo', lote: 'Talhão 9 · San Carlos', texto: 'revisar a água útil antes da floração.', seccion: 'Ciclo' },
-        { nivel: 'info', rotulo: 'Info', titulo: 'Risco de carry-over', lote: 'Talhão 3 · Santa Rosa', texto: 'Atrazina, próxima cultura milho.', seccion: 'Herbicidas' },
+        { nivel: 'info', rotulo: 'Info', titulo: 'Risco de carry-over', lote: 'Talhão 3 · Santa Rosa', texto: 'esperar mais 15 dias para semear.', seccion: 'Herbicidas' },
       ],
     },
     whatsapp: {
-      contacto: 'Rinde Plus',
+      contacto: 'RindePlus',
       hora: '7:02',
       saludo: 'Olá 👋 Compartilhamos o estado atual dos seus talhões:',
-      campo: 'Em *San Carlos*:',
+      campo: 'Em *La Esperanza*:',
       lineas: [
         'Previsão de 42,5 mm em 14 dias',
         'Temperatura máxima: 33 °C em 12/11',
@@ -46,7 +63,7 @@ export default {
         lote: '_Talhão 14_ · La Esperanza (Soja)',
         lineas: [
         'Estresse hídrico: água útil 31 % (limiar 50 %)',
-        'Risco de carry-over: Atrazina, próxima cultura milho',
+        'Risco de carry-over: esperar mais 15 dias para semear',
         ],
         hora: '7:03',
       },
@@ -91,34 +108,27 @@ export default {
       ],
       ganancia: { rotulo: 'Lucro estimado', valor: 'USD 56/ha' },
     },
-    lote: {
-      nombre: 'Talhão 14',
-      detalle: 'La Esperanza · Soja · 86 ha',
-      ambiente: 'Ambiente alto',
-      rinde: '4.200 kg/ha potencial',
-    },
-    tablero: {
-      titulo: 'Talhões',
-      resumen: '12 talhões · 3 com alertas',
-      filas: [
-        { lote: 'Talhão 14', cultivo: 'Soja', nivel: 'critico', agua: 31 },
-        { lote: 'Talhão 9', cultivo: 'Milho', nivel: 'alerta', agua: 48 },
-        { lote: 'Talhão 3', cultivo: 'Soja', nivel: 'ok', agua: 66 },
-        { lote: 'Talhão 7', cultivo: 'Girassol', nivel: 'ok', agua: 71 },
+    monitoreo: {
+      titulo: 'Monitoramento',
+      lotes: [
+        { lote: 'Talhão 14', campo: 'La Esperanza · Soja', nivel: 'critico', estado: 'Pede aplicação', visita: 'Última visita 27/11 · R3', bloques: [{ nivel: 'critico', texto: 'Plantas daninhas · Aplicar' }, { nivel: 'alerta', texto: 'Pragas · Ver em 2-3 dias' }] },
+        { lote: 'Talhão 9', campo: 'San Carlos · Milho', nivel: 'info', estado: 'Para revisar', visita: 'Última visita 26/11 · V6', bloques: [{ nivel: 'ok', texto: 'Pragas · Sem problemas' }] },
       ],
     },
   },
   mosaico: {
     titulo: 'Todo o talhão, em um só lugar',
-    bajada: 'Clima, solo, mapas e margem cruzados para cada talhão. É assim que algumas das ferramentas aparecem.',
     cta: 'Ver todas as ferramentas',
     tarjetas: {
+      carryover: { rotulo: 'Carryover de herbicidas', texto: 'O resíduo que resta conforme chuva, irrigação e data, e o risco para a próxima cultura.' },
+      brecha: { rotulo: 'Potencial e lacuna', texto: 'Quanto cada ambiente pode produzir e quanto produziu: onde se perdeu produtividade.' },
       agua: { rotulo: 'Balanço hídrico', texto: 'A água útil de cada talhão e de cada ambiente, com o limiar da sua fase.' },
       whatsapp: { rotulo: 'Aviso por WhatsApp', texto: 'Um resumo diário dos talhões, que pode ser respondido para pedir o detalhe.' },
       alertas: { rotulo: 'Alertas', texto: 'Qual talhão precisa de atenção hoje e o que convém fazer.' },
       mapa: { rotulo: 'Mapas do talhão', texto: 'Índices de satélite e ambientes na mesma visão.' },
       clima: { rotulo: 'Clima', texto: 'Chuva, temperatura e previsão na localização do talhão.' },
       fert: { rotulo: 'Análise econômica', texto: 'Se a dose se paga, com os preços cadastrados no talhão.' },
+      monitoreo: { rotulo: 'Monitoramento', texto: 'As visitas a campo de cada talhão e se pedem aplicação.' },
     },
   },
 };

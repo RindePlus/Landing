@@ -53,11 +53,10 @@ const pt = {
       producto: {
         // Va a la izquierda, en el orden de la página principal.
         inicio: {
-          titulo: 'Página inicial',
+          titulo: 'Início',
           items: {
             impacto: { titulo: 'Impacto', texto: 'Hectares, grão e carbono da última safra.' },
-            campania: { titulo: 'Como acompanha a safra', texto: 'Do planejamento ao fechamento, em cinco momentos.' },
-            beneficios: { titulo: 'Por que Rinde Plus', texto: 'O talhão e não a média, com recomendações independentes.' },
+            plataforma: { titulo: 'Plataforma', texto: 'As ferramentas de cada talhão, do planejamento ao fechamento.' },
           },
         },
         ia: { titulo: 'Rinde Plus na sua IA', texto: 'Seus talhões no Claude, ChatGPT e Gemini, com um conector MCP.', cta: 'Ver como funciona' },
@@ -73,10 +72,10 @@ const pt = {
     subnav: 'Seções desta página',
     secciones: {
       impacto: 'Impacto',
-      funcionalidades: 'Plataforma',
-      herramientas: 'Ferramentas',
-      beneficios: 'Vantagens',
-      instalar: 'App',
+      plataforma: 'Plataforma',
+      recursos: 'Recursos',
+      instalar: 'Instalar',
+      nosotros: 'Sobre nós',
       contacto: 'Contato',
     },
     themeDark: 'Modo escuro',
@@ -100,11 +99,9 @@ const pt = {
       {
         id: 'ia',
         pagina: 'ia',
-        kicker: 'Rinde Plus na sua IA',
         titulo: 'Seus talhões, na conversa com a sua IA',
-        texto:
-          'Com o conector MCP da Rinde Plus, a IA que já se usa no dia a dia consulta os alertas, o clima e as safras de cada talhão e, com permissão, registra chuvas, aplicações ou monitoramentos. Sempre com os dados da conta, nunca com médias da internet.',
-        puntos: ['Claude, ChatGPT e Gemini', 'Consulta e registra, com confirmação', 'Acesso com a conta da Rinde Plus'],
+        texto: 'A IA do dia a dia consulta os alertas, o clima e as safras de cada talhão e registra dados com confirmação.',
+        compatibles: { aria: 'Funciona com', mas: 'e mais' },
         cta: 'Ver como funciona',
         visual: 'chat',
       },
@@ -114,6 +111,8 @@ const pt = {
   // Conversa de exemplo (desenho do destaque, do painel Produto e da
   // página da IA): como fica qualquer chat, sem marca.
   chatIa: {
+    titulo: 'Seu assistente de IA',
+    conectado: 'Rinde Plus conectado',
     aria: 'Exemplo de conversa com uma IA conectada à Rinde Plus',
     pregunta: 'Quais talhões têm alerta de estresse hídrico esta semana?',
     herramienta: 'Consultou a Rinde Plus',
@@ -133,22 +132,23 @@ const pt = {
     subtitle: (
       <>
         A Rinde Plus integra o clima, o solo, os ambientes e o histórico de
-        cada talhão e transforma tudo em <strong>decisões</strong>: o que fazer,
-        quando e se vale a pena.
+        cada talhão e transforma tudo em <strong>decisões</strong>.
       </>
     ),
-    ctaTalk: 'Vamos falar dos seus talhões',
     ctaCampaign: 'Ver a plataforma',
     mapAria: 'Talhão desenhado com seu mapa de vigor por ambiente, linhas de plantio e curvas de nível',
     // Notificações das cenas do talhão do hero (doc/ANIMACION_LOTE.md).
+    avisoApp: { lote: 'Talhão 7', ahora: 'agora' },
+    ambientes: { alto: 'ALTA', medio: 'MÉDIA', bajo: 'BAIXA' },
     avisos: {
-            planificar: { titulo: 'Planejamento', texto: 'Produtividade potencial por ambiente, pronta.' },
-      preparar: { titulo: 'Solo', texto: 'Análise de solo interpretada.' },
-      fertilizar: { titulo: 'Adubação', texto: 'Dose de máxima eficiência econômica por ambiente.' },
-      sequia: { titulo: 'Alerta hídrico', texto: 'Irrigação necessária para atingir a produtividade-alvo.' },
-      calor: { titulo: 'Alerta de calor', texto: 'Estresse térmico previsto para os próximos dias.' },
-      lluvia: { titulo: 'Alerta sanitário', texto: 'Risco de doenças fúngicas depois da chuva.' },
-      cerrar: { titulo: 'Fechamento da safra', texto: 'Lacuna de produtividade por ambiente, calculada.' },
+      planificar: { titulo: 'Ambientes prontos', texto: 'Produtividade potencial de 8,6 a 10,4 t/ha por ambiente.' },
+      preparar: { titulo: 'Análise de solo', texto: '9 amostras interpretadas, 3 por ambiente.' },
+      ndvi: { titulo: 'NDVI atualizado', texto: 'Nova imagem de satélite: vigor uniforme, menor no ambiente BAIXA.' },
+      humedad: { titulo: 'Umidade do solo', texto: 'Água disponível: 68 % no talhão e 52 % no ambiente BAIXA.' },
+      sequia: { titulo: 'Alerta hídrico', texto: 'Ambiente BAIXA com 32 % de água disponível. Irrigação necessária para a produtividade-alvo.' },
+      calor: { titulo: 'Alerta de calor', texto: 'Máximas de 36 °C na quinta e na sexta, em plena floração.' },
+      lluvia: { titulo: 'Alerta sanitário', texto: '48 mm em dois dias: risco de doenças fúngicas no ambiente ALTA.' },
+      cerrar: { titulo: 'Fechamento da safra', texto: 'Lacuna de produtividade de 1,1 t/ha no ambiente BAIXA.' },
     },
   },
 
@@ -195,113 +195,31 @@ const pt = {
     },
   },
 
-  fx: {
-    title: 'O que a Rinde Plus faz',
-    subtitle:
-      'Uma só ferramenta que acompanha cada talhão durante toda a safra, do planejamento ao fechamento.',
-    momentos: 'Momentos da safra',
-    siguiente: 'Próximo',
-    anterior: 'Anterior',
-    volverInicio: 'Voltar ao início',
-    charts: {
-      zones: ['Alto', 'Médio', 'Baixo'],
-      potentialCaption: 'Produtividade base e potencial por ambiente',
-      residueCaption: 'Resíduo e risco de fitotoxicidade',
-      doseCaption: 'Dose de máxima eficiência econômica',
-      today: 'Hoje',
-      forecastCaption: 'Clima e previsão do talhão',
-      fourYields: ['Potencial', 'Adubada', 'Colhida', 'Base'],
-      gapCaption: 'Lacuna de produtividade',
-    },
-    panels: {
-      planificar: {
-        tag: 'Planejar',
-        name: 'A produtividade que cada talhão pode alcançar',
-        description:
-          'Quanto cada ambiente do talhão pode produzir, segundo o solo, a análise própria e a água da safra.',
-        bullets: [
-          'Solo de referência e análise própria',
-          'Irrigação necessária para a produtividade-alvo',
-          'Produtividade base e potencial de cada ambiente',
-        ],
-      },
-      preparar: {
-        tag: 'Preparar o talhão',
-        name: 'A água do perfil e o resíduo de herbicidas',
-        description:
-          'A água que a planta de cobertura usa frente a um pousio, e quanto herbicida resta conforme chuva, irrigação e data.',
-        bullets: [
-          'Alerta de fitotoxicidade para a próxima cultura',
-          'Aplicações da safra anterior incluídas',
-          'Análise de solo e plano de correção',
-        ],
-      },
-      fertilizar: {
-        tag: 'Adubar',
-        name: 'A dose que se paga',
-        description:
-          'Simulação por produto e dose com o balanço de nutrientes, a curva de resposta e os preços cadastrados no talhão.',
-        bullets: [
-          'Dose de máxima eficiência econômica',
-          'Produtividade adubada, sem passar do potencial',
-          'Margem bruta por talhão e por ambiente',
-        ],
-      },
-      acompanar: {
-        tag: 'Acompanhar a cultura',
-        name: 'Avisos do que vem em cada talhão',
-        description:
-          'Clima e previsão por talhão, e monitoramento a campo com catálogos de plantas daninhas, pragas e doenças.',
-        bullets: [
-          'Alertas de estresse térmico e doenças',
-          'Recomendação que vai ao plano de aplicações',
-          'Avisos diários pelo WhatsApp, com resposta',
-        ],
-      },
-      cerrar: {
-        tag: 'Fechar e aprender',
-        name: 'Onde se perdeu produtividade',
-        description:
-          'O que cada talhão podia produzir contra o que foi colhido, e o planejado contra o realizado, em produtividade e em margem.',
-        bullets: [
-          'Lacuna de produtividade por talhão e ambiente',
-          'Mapa de análise entre talhões e safras',
-          'Visão consolidada por empresa',
-        ],
-      },
-    },
-  },
-
-  benefits: {
-    aria: 'Por que Rinde Plus',
-    roledesc: 'carrossel',
-    slideRoledesc: 'item',
-    slideLabel: (i, n) => `${i} de ${n}`,
-    prev: 'Item anterior',
-    next: 'Próximo item',
-    dotLabel: (i, title) => `Item ${i}: ${title}`,
-    items: [
-      {
-        title: 'O seu talhão, não a média',
-        copy: 'Cada decisão parte do clima, do solo e do histórico daquele talhão, não do que é típico da região.',
-        detail: 'Desenhado sobre imagem de satélite com seus ambientes. Dois talhões vizinhos podem pedir decisões diferentes.',
-      },
-      {
-        title: 'Mais talhões, sem perder detalhe',
-        copy: 'Clima, solo, ambientes, monitoramento e histórico já cruzados num só lugar, sem montar planilhas.',
-        detail: 'O tempo que ia em juntar dados fica para percorrer o campo e decidir.',
-      },
-      {
-        title: 'O que fazer e quando',
-        copy: 'Não só ver o talhão num mapa: saber o que vale fazer e em que momento.',
-        detail: 'Alertas de clima, doenças e fitotoxicidade, e um aviso diário pelo WhatsApp que pode ser respondido.',
-      },
-      {
-        title: 'Independente',
-        copy: 'A Rinde Plus não vende insumos: às\u00a0vezes a melhor decisão é não aplicar.',
-        detail: 'Antes de aplicar, a simulação com os preços do talhão mostra se a dose se paga.',
-      },
+  // Sobre nós, como seção da home (Nosotros.jsx): a equipe e os
+  // colaboradores externos, cada um com sua instituição ou empresa.
+  equipo: {
+    titulo: 'Agronomia e software, uma mesma equipe',
+    // Pestañas (un grupo a la vez): la del equipo; la otra usa colaboradores.titulo.
+    pestana: 'Equipe',
+    miembros: [
+      { nombre: 'Marcos Flesia', rol: 'Direção geral', profesion: 'Eng. agrônomo, mestre em Ciência de Dados', area: 'agro' },
+      { nombre: 'Diego Chiaraviglio', rol: 'Validação do produto', profesion: 'Eng. agrônomo, Esp. em Ciência do Solo', area: 'agro' },
+      { nombre: 'Santiago Quesada', rol: 'Direção técnica', profesion: 'Eng. de sistemas de informação', area: 'sis' },
+      { nombre: 'Manuel Frías', rol: 'Integração de IA', profesion: 'Eng. de sistemas de informação', area: 'sis' },
+      { nombre: 'Ángeles Sanz', rol: 'Ensaios a campo', profesion: 'Engenheira\nagrônoma', area: 'agro' },
+      { nombre: 'Tomás Abrate', rol: 'Melhoria do produto', profesion: 'Eng. de sistemas de informação', area: 'sis' },
     ],
+    colaboradores: {
+      titulo: 'Colaboradores externos',
+      junto: 'Com a equipe da',
+      miembros: [
+        { nombre: 'Marcelo Cantarero', rol: 'Validação teórica e acadêmica', profesion: 'Eng. agrônomo, mestre', cargo: 'Prof. Culturas Extensivas', org: 'fca' },
+        { nombre: 'Sergio Luque', rol: 'Validação teórica e acadêmica', profesion: 'Eng. agrônomo, doutor', cargo: 'Prof. Culturas Extensivas', org: 'fca' },
+        { nombre: 'Emiliano Ferace', rol: 'Validação a campo e manejo do solo', profesion: 'Eng. agrônomo, Esp. em Ambiente', org: 'aas' },
+        { nombre: "Juan Dall'Orso", rol: 'Ensaios de insumos e manejo de culturas', profesion: 'Eng. agrônomo', org: 'agroconsultor' },
+        { nombre: 'Lucas Andreoni', rol: 'Bioinsumos e agricultura regenerativa', profesion: 'Eng. agrônomo, Esp. em Agronegócios', org: 'biored' },
+      ],
+    },
   },
 
   cta: {
@@ -313,9 +231,7 @@ const pt = {
   },
 
   install: {
-    titleA: 'A Rinde Plus no celular,',
-    titleB: 'como um app',
-    subtitle: 'Instale pelo navegador em quatro passos, sem passar por nenhuma loja.',
+    title: 'A Rinde Plus no celular, como um app',
     ios: {
       name: 'iPhone',
       steps: [
@@ -334,17 +250,6 @@ const pt = {
         <>Tocar em <strong>Instalar</strong> para confirmar.</>,
       ],
     },
-  },
-
-  credits: {
-    lead: 'Fotos',
-    via: 'via Wikimedia Commons',
-    photos: [
-      'Talhões do pampa vistos do avião, Murray Foubister',
-      'Plantação de soja na Argentina, Alfonso',
-      'Girassol do pampa, Emilio Küffer',
-      'Colheita de soja, Clasonsf',
-    ],
   },
 
   footer: {

@@ -53,11 +53,10 @@ const en = {
       producto: {
         // Va a la izquierda, en el orden de la página principal.
         inicio: {
-          titulo: 'Home page',
+          titulo: 'Home',
           items: {
             impacto: { titulo: 'Impact', texto: 'Hectares, grain and carbon from the latest season.' },
-            campania: { titulo: 'How it follows the season', texto: 'From plan to close, in five moments.' },
-            beneficios: { titulo: 'Why Rinde Plus', texto: 'The field, not the average, with independent recommendations.' },
+            plataforma: { titulo: 'Platform', texto: 'The tools for each field, from plan to harvest.' },
           },
         },
         ia: { titulo: 'Rinde Plus in your AI', texto: 'Your fields in Claude, ChatGPT and Gemini, with an MCP connector.', cta: 'See how it works' },
@@ -73,10 +72,10 @@ const en = {
     subnav: 'Sections on this page',
     secciones: {
       impacto: 'Impact',
-      funcionalidades: 'Platform',
-      herramientas: 'Tools',
-      beneficios: 'Benefits',
-      instalar: 'App',
+      plataforma: 'Platform',
+      recursos: 'Resources',
+      instalar: 'Install',
+      nosotros: 'About',
       contacto: 'Contact',
     },
     themeDark: 'Dark mode',
@@ -100,11 +99,9 @@ const en = {
       {
         id: 'ia',
         pagina: 'ia',
-        kicker: 'Rinde Plus in your AI',
         titulo: 'Your fields, in the conversation with your AI',
-        texto:
-          'With the Rinde Plus MCP connector, the AI you already use every day checks each field’s alerts, weather and seasons, and with permission logs rain, applications or scouting. Always with the account’s data, never with internet averages.',
-        puntos: ['Claude, ChatGPT and Gemini', 'Checks and logs, with confirmation', 'Sign in with your Rinde Plus account'],
+        texto: 'The AI used every day checks each field’s alerts, weather and seasons, and logs data with confirmation.',
+        compatibles: { aria: 'Works with', mas: 'and more' },
         cta: 'See how it works',
         visual: 'chat',
       },
@@ -114,6 +111,8 @@ const en = {
   // Sample conversation (highlight, Product panel and AI page illustration):
   // how any chat looks, unbranded.
   chatIa: {
+    titulo: 'Your AI assistant',
+    conectado: 'Rinde Plus connected',
     aria: 'Sample conversation with an AI connected to Rinde Plus',
     pregunta: 'Which fields have a water stress alert this week?',
     herramienta: 'Checked Rinde Plus',
@@ -133,22 +132,23 @@ const en = {
     subtitle: (
       <>
         Rinde Plus brings together the weather, soil, management zones and
-        history of every field and turns them into <strong>decisions</strong>:
-        what to do, when, and whether it pays.
+        history of every field and turns them into <strong>decisions</strong>.
       </>
     ),
-    ctaTalk: "Let's talk about your fields",
     ctaCampaign: 'See the platform',
     mapAria: 'A field drawn with its vigor map by management zone, crop rows and contour lines',
     // Hero field scene notifications (doc/ANIMACION_LOTE.md).
+    avisoApp: { lote: 'Field 7', ahora: 'now' },
+    ambientes: { alto: 'HIGH', medio: 'MEDIUM', bajo: 'LOW' },
     avisos: {
-            planificar: { titulo: 'Planning', texto: 'Potential yield by zone, ready.' },
-      preparar: { titulo: 'Soil', texto: 'Soil test interpreted.' },
-      fertilizar: { titulo: 'Fertilization', texto: 'Economic optimum rate by zone.' },
-      sequia: { titulo: 'Water alert', texto: 'Irrigation needed to reach the target yield.' },
-      calor: { titulo: 'Heat alert', texto: 'Heat stress expected in the coming days.' },
-      lluvia: { titulo: 'Disease alert', texto: 'Fungal disease risk after the rain.' },
-      cerrar: { titulo: 'Season close', texto: 'Yield gap by zone, calculated.' },
+      planificar: { titulo: 'Zones ready', texto: 'Potential yield from 8.6 to 10.4 t/ha by zone.' },
+      preparar: { titulo: 'Soil test', texto: '9 samples interpreted, 3 per zone.' },
+      ndvi: { titulo: 'NDVI updated', texto: 'New satellite image: even vigor, lower in the LOW zone.' },
+      humedad: { titulo: 'Soil moisture', texto: 'Available water: 68% across the field, 52% in the LOW zone.' },
+      sequia: { titulo: 'Water alert', texto: 'LOW zone at 32% available water. Irrigation needed for the target yield.' },
+      calor: { titulo: 'Heat alert', texto: 'Highs of 36 °C on Thursday and Friday, right at flowering.' },
+      lluvia: { titulo: 'Disease alert', texto: '48 mm in two days: fungal disease risk in the HIGH zone.' },
+      cerrar: { titulo: 'Season close', texto: 'Yield gap of 1.1 t/ha in the LOW zone.' },
     },
   },
 
@@ -195,113 +195,31 @@ const en = {
     },
   },
 
-  fx: {
-    title: 'What Rinde Plus does',
-    subtitle:
-      'One tool that follows every field through the whole season, from plan to close.',
-    momentos: 'Moments of the season',
-    siguiente: 'Next',
-    anterior: 'Previous',
-    volverInicio: 'Back to the start',
-    charts: {
-      zones: ['High', 'Mid', 'Low'],
-      potentialCaption: 'Base and potential yield by zone',
-      residueCaption: 'Residue and crop injury risk',
-      doseCaption: 'Economic optimum rate',
-      today: 'Today',
-      forecastCaption: 'Field weather and forecast',
-      fourYields: ['Potential', 'Fertilized', 'Harvested', 'Base'],
-      gapCaption: 'Yield gap',
-    },
-    panels: {
-      planificar: {
-        tag: 'Plan',
-        name: 'The yield each field can reach',
-        description:
-          'How much each management zone can yield, based on its soil, its own soil test and the season’s water.',
-        bullets: [
-          'Reference soil and own soil analysis',
-          'Irrigation needed for the target yield',
-          'Base and potential yield for each zone',
-        ],
-      },
-      preparar: {
-        tag: 'Prepare the field',
-        name: 'Soil water and herbicide residue',
-        description:
-          'Cover crop water use against a fallow, and how much herbicide remains based on rain, irrigation and date.',
-        bullets: [
-          'Phytotoxicity alert for the next crop',
-          'Last season’s applications included',
-          'Soil analysis and amendment plan',
-        ],
-      },
-      fertilizar: {
-        tag: 'Fertilize',
-        name: 'The rate that pays',
-        description:
-          'Simulation by product and rate with the nutrient balance, the response curve and the prices set for the field.',
-        bullets: [
-          'Economic optimum dose per field',
-          'Fertilized yield, capped at potential',
-          'Gross margin per field and zone',
-        ],
-      },
-      acompanar: {
-        tag: 'Follow the crop',
-        name: 'Notices on what is coming for each field',
-        description:
-          'Field-level weather and forecast, and field scouting with catalogs of weeds, pests and diseases.',
-        bullets: [
-          'Heat stress and disease alerts',
-          'Recommendations that go to the spray plan',
-          'Daily WhatsApp notices that can be answered',
-        ],
-      },
-      cerrar: {
-        tag: 'Close and learn',
-        name: 'Where yield was lost',
-        description:
-          'What each field could have yielded against what was harvested, and the plan against what was done, in yield and in margin.',
-        bullets: [
-          'Yield gap per field and zone',
-          'Analysis map across fields and seasons',
-          'Consolidated view per company',
-        ],
-      },
-    },
-  },
-
-  benefits: {
-    aria: 'Why Rinde Plus',
-    roledesc: 'carousel',
-    slideRoledesc: 'slide',
-    slideLabel: (i, n) => `${i} of ${n}`,
-    prev: 'Previous point',
-    next: 'Next point',
-    dotLabel: (i, title) => `Point ${i}: ${title}`,
-    items: [
-      {
-        title: 'Your field, not the average',
-        copy: 'Every decision starts from that field’s weather, soil and history, not from what is typical for the area.',
-        detail: 'Drawn on satellite imagery with its management zones. Two neighboring fields can call for different decisions.',
-      },
-      {
-        title: 'More fields, no less detail',
-        copy: 'Weather, soil, zones, scouting and history already combined in one place, with no spreadsheets to build.',
-        detail: 'The time that went into gathering data goes back to walking the fields and deciding.',
-      },
-      {
-        title: 'What to do and when',
-        copy: 'Not just seeing the field on a map: knowing what is worth doing and when.',
-        detail: 'Weather, disease and crop injury alerts, and a daily WhatsApp notice you can reply to.',
-      },
-      {
-        title: 'Independent',
-        copy: 'Rinde Plus does not sell inputs: sometimes the best decision is not to apply.',
-        detail: 'Before applying, a simulation with the field’s prices shows whether the rate pays off.',
-      },
+  // About, as a home section (Nosotros.jsx): the team and the external
+  // collaborators, each with their institution or company.
+  equipo: {
+    titulo: 'Agronomy and software, one team',
+    // Pestañas (un grupo a la vez): la del equipo; la otra usa colaboradores.titulo.
+    pestana: 'Team',
+    miembros: [
+      { nombre: 'Marcos Flesia', rol: 'General management', profesion: 'Agronomist, MSc in Data Science', area: 'agro' },
+      { nombre: 'Diego Chiaraviglio', rol: 'Product validation', profesion: 'Agronomist, specialist in Soil Science', area: 'agro' },
+      { nombre: 'Santiago Quesada', rol: 'Technical direction', profesion: 'Information systems engineer', area: 'sis' },
+      { nombre: 'Manuel Frías', rol: 'AI integration', profesion: 'Information systems engineer', area: 'sis' },
+      { nombre: 'Ángeles Sanz', rol: 'Field trials', profesion: 'Agronomist', area: 'agro' },
+      { nombre: 'Tomás Abrate', rol: 'Product improvement', profesion: 'Information systems engineer', area: 'sis' },
     ],
+    colaboradores: {
+      titulo: 'External collaborators',
+      junto: 'With the team at',
+      miembros: [
+        { nombre: 'Marcelo Cantarero', rol: 'Theoretical and academic validation', profesion: 'Agronomist, MSc', cargo: 'Field Crops professor', org: 'fca' },
+        { nombre: 'Sergio Luque', rol: 'Theoretical and academic validation', profesion: 'Agronomist, PhD', cargo: 'Field Crops professor', org: 'fca' },
+        { nombre: 'Emiliano Ferace', rol: 'Field validation and soil management', profesion: 'Agronomist, specialist in Environment', org: 'aas' },
+        { nombre: "Juan Dall'Orso", rol: 'Input and crop management trials', profesion: 'Agronomist', org: 'agroconsultor' },
+        { nombre: 'Lucas Andreoni', rol: 'Biologicals and regenerative agriculture', profesion: 'Agronomist, specialist in Agribusiness', org: 'biored' },
+      ],
+    },
   },
 
   cta: {
@@ -313,9 +231,7 @@ const en = {
   },
 
   install: {
-    titleA: 'Rinde Plus on your phone,',
-    titleB: 'just like an app',
-    subtitle: 'Install it from the browser in four steps, no app store needed.',
+    title: 'Rinde Plus on your phone, just like an app',
     ios: {
       name: 'iPhone',
       steps: [
@@ -334,17 +250,6 @@ const en = {
         <>Tap <strong>Install</strong> to confirm.</>,
       ],
     },
-  },
-
-  credits: {
-    lead: 'Photos',
-    via: 'via Wikimedia Commons',
-    photos: [
-      'Pampas fields from the air, Murray Foubister',
-      'Soybean field in Argentina, Alfonso',
-      'Pampas sunflower, Emilio Küffer',
-      'Soybean harvest, Clasonsf',
-    ],
   },
 
   footer: {

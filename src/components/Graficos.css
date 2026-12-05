@@ -1,0 +1,180 @@
+/* Gráficos de la campaña del mosaico (Graficos.jsx). Cada gráfico toma una
+   paleta con significado (azul = la marca, ámbar = la brecha); los tonos
+   -1 son los fuertes y los -2 los de trazos secundarios y rellenos. */
+.rp-graf {
+  --fx-grid: var(--gh-border-muted);
+  --fx-dot-fill: var(--ui-sup, var(--gh-canvas));
+}
+
+.rp-graf--blue {
+  --fx-c1: #1a56cc;
+  --fx-c2: #6f97e6;
+  /* Una curva por principio activo (carry-over). */
+  --fx-l1: #1a56cc;
+  --fx-l2: #7c3aed;
+  --fx-l3: #0f8a7e;
+}
+.rp-graf--amber { --fx-c1: #8a6d00; --fx-c2: #d4b42a; }
+
+[data-rp-theme='dark'] .rp-graf { --fx-grid: var(--gh-border); }
+[data-rp-theme='dark'] .rp-graf--blue {
+  --fx-c1: #8fb0ef;
+  --fx-c2: #5890f0;
+  --fx-l1: #8fb0ef;
+  --fx-l2: #b89af5;
+  --fx-l3: #5fcfc2;
+}
+[data-rp-theme='dark'] .rp-graf--amber { --fx-c1: #e3c24a; --fx-c2: #b8961f; }
+
+.rp-graf__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: var(--gh-fg);
+  overflow: visible;
+}
+
+.rp-graf .fx-s1 { stroke: var(--fx-c1); }
+.rp-graf .fx-s2 { stroke: var(--fx-c2); }
+.rp-graf .fx-grid { stroke: var(--fx-grid); }
+.rp-graf .fx-dot { fill: var(--fx-dot-fill); }
+.rp-graf .fx-f1 { fill: var(--fx-c1); }
+.rp-graf .fx-f-neutral { fill: var(--gh-fg-subtle); }
+.rp-graf .fx-l1 { stroke: var(--fx-l1); }
+.rp-graf .fx-l2 { stroke: var(--fx-l2); }
+.rp-graf .fx-l3 { stroke: var(--fx-l3); }
+
+/* El renglón de arriba: de qué lote es (y el cultivo) a la izquierda; a la
+   derecha, el dato que importa (la brecha, en rojo como su tramo). */
+.rp-graf__cab {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+  margin-bottom: 10px;
+  color: var(--ui-muted);
+  font-size: 12px;
+}
+
+.rp-graf__cab b { color: var(--ui-texto); font-weight: 600; }
+.rp-graf__dato { color: var(--ui-texto); font-weight: 500; }
+
+.rp-graf__chip {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--ui-critico-bg);
+  color: #dc2626;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+[data-rp-theme='dark'] .rp-graf__chip { color: #f87171; }
+
+/* Franjas de riesgo de fitotoxicidad: tokens gh que ya cambian en oscuro,
+   con poca opacidad para que queden como lavados de fondo. */
+.rp-graf .fx-band-risk { fill: var(--gh-danger); opacity: 0.1; }
+.rp-graf .fx-band-warn { fill: var(--gh-detail-yellow-strong); opacity: 0.12; }
+.rp-graf .fx-band-safe { fill: var(--gh-detail-green); opacity: 0.16; }
+.rp-graf .fx-band-risk--strong { opacity: 0.55; }
+
+/* El caption de abajo nombra lo que se mide; fx-label rotula filas o
+   marcas. Unidades del viewBox (200 de ancho). */
+.rp-graf .fx-caption {
+  fill: currentColor;
+  font-family: var(--font-heading);
+  font-size: 8px;
+  font-weight: 700;
+}
+
+.rp-graf .fx-label {
+  fill: currentColor;
+  font-family: var(--font-body);
+  font-size: 7px;
+  font-weight: 500;
+}
+
+.rp-graf .fx-label--fuerte { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+
+/* Referencia de colores debajo del gráfico: un trazo corto del color de
+   cada curva y el nombre del principio activo. */
+.rp-graf__leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 14px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ui-texto);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.rp-graf__ref {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rp-graf__ref::before {
+  content: '';
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--ref);
+}
+
+.rp-graf__ref--1 { --ref: var(--fx-l1); }
+.rp-graf__ref--2 { --ref: var(--fx-l2); }
+.rp-graf__ref--3 { --ref: var(--fx-l3); }
+
+/* ---- Dibujo ----
+   Con JS (.rp-reveal-on) las piezas esperan quietas hasta que la tarjeta
+   aparece (.rp-is-visible) y ahí se dibujan: las curvas se trazan, las
+   barras crecen desde su base, las líneas punteadas bajan y los rellenos
+   aparecen. Todo termina en unos 2 s. */
+.rp-reveal-on .rp-graf [class*='fx-a-'] {
+  animation-duration: 0.7s;
+  animation-timing-function: cubic-bezier(0.33, 0, 0.2, 1);
+  animation-fill-mode: both;
+  animation-delay: calc(var(--d, 0s) + 0.25s);
+  animation-play-state: paused;
+}
+
+.rp-reveal-on .rp-is-visible .rp-graf [class*='fx-a-'] { animation-play-state: running; }
+
+.rp-reveal-on .rp-graf .fx-a-trazo { animation-name: fx-trazo; animation-duration: 1.4s; }
+.rp-reveal-on .rp-graf .fx-a-crece-y { animation-name: fx-crece-y; animation-duration: 0.8s; }
+.rp-reveal-on .rp-graf .fx-a-crece-x { animation-name: fx-crece-x; animation-duration: 0.9s; }
+.rp-reveal-on .rp-graf .fx-a-baja { animation-name: fx-baja; }
+.rp-reveal-on .rp-graf .fx-a-aparece { animation-name: fx-aparece; }
+.rp-reveal-on .rp-graf .fx-a-punto {
+  animation-name: fx-punto;
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.rp-graf :is(.fx-a-crece-y, .fx-a-crece-x, .fx-a-baja, .fx-a-punto) { transform-box: fill-box; }
+.rp-graf .fx-a-crece-y { transform-origin: 50% 100%; }
+.rp-graf .fx-a-crece-x { transform-origin: 0 50%; }
+.rp-graf .fx-a-baja { transform-origin: 50% 0; }
+.rp-graf .fx-a-punto { transform-origin: 50% 50%; }
+
+@keyframes fx-trazo {
+  from { stroke-dasharray: 1 2; stroke-dashoffset: 1; opacity: 0; }
+  8% { opacity: 1; }
+  to { stroke-dasharray: 1 2; stroke-dashoffset: 0; opacity: 1; }
+}
+
+@keyframes fx-crece-y { from { transform: scaleY(0); } }
+@keyframes fx-crece-x { from { transform: scaleX(0); } }
+@keyframes fx-baja { from { transform: scaleY(0); opacity: 0; } }
+@keyframes fx-aparece { from { opacity: 0; } }
+@keyframes fx-punto { from { transform: scale(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .rp-graf [class*='fx-a-'] { animation: none !important; }
+}

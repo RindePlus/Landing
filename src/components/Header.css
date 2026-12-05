@@ -148,16 +148,6 @@ img.logo-image:hover {
   font-weight: 600;
 }
 
-.header-lang__caret {
-  width: 12px;
-  height: 12px;
-  transition: transform var(--dur-base) var(--ease-fluid);
-}
-
-.header-lang__btn[aria-expanded='true'] .header-lang__caret {
-  transform: rotate(180deg);
-}
-
 .header-lang__menu {
   position: absolute;
   top: calc(100% + var(--space-75));
@@ -233,8 +223,7 @@ img.logo-image:hover {
 
 @media (prefers-reduced-motion: reduce) {
   .header-lang__menu,
-  .header-lang__menu--open,
-  .header-lang__caret { transition: none; }
+  .header-lang__menu--open { transition: none; }
 }
 
 /* ---- Ingresar: la única puerta a la plataforma (LOGIN_URL) ----
@@ -335,12 +324,12 @@ img.logo-image:hover {
   cursor: pointer;
 }
 
-/* ---- Escritorio: Producto ▾, Recursos ▾ y Nosotros a la izquierda ----
-   El menú o la página actual lleva una línea debajo (azul del logo en
-   claro, amarillo en oscuro), que crece desde el centro. */
+/* ---- Escritorio: las secciones de la home a la izquierda ----
+   La sección que se está leyendo lleva una línea debajo (azul del logo en
+   claro, amarillo en oscuro), que crece desde el centro. Si no entran antes
+   del logo (Header.jsx mide), un ⋮ en su lugar las abre en un panel. */
 .header-menus,
-.header-panel,
-.header-contacto { display: none; }
+.header-panel { display: none; }
 
 @media (min-width: 1024px) {
   .header-menus {
@@ -352,7 +341,30 @@ img.logo-image:hover {
     justify-self: start;
     /* El texto del primer enlace (no su caja de hover) alineado al margen. */
     margin-left: calc(-1 * var(--space-100));
+    position: relative;
   }
+
+  .header-secciones {
+    display: flex;
+    align-items: center;
+    gap: var(--space-50);
+  }
+
+  /* Sin lugar: la lista sale de la vista pero se sigue midiendo, para
+     volver apenas entra. */
+  .header-menus--compacto .header-secciones {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: max-content;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .header-menus--compacto { margin-left: 0; }
+
+  #header-btn-secciones { width: var(--header-btn); padding: 0; justify-content: center; }
+  #header-btn-secciones svg { width: 22px; height: 22px; }
 
   .header-nav { display: none; }
 
@@ -375,14 +387,6 @@ img.logo-image:hover {
     color: var(--gh-fg);
   }
 
-  .menu-item__caret {
-    width: 12px;
-    height: 12px;
-    transition: transform var(--dur-base) var(--ease-fluid);
-  }
-
-  .menu-item--menu[aria-expanded='true'] .menu-item__caret { transform: rotate(180deg); }
-
   .menu-item::after {
     content: '';
     position: absolute;
@@ -401,29 +405,10 @@ img.logo-image:hover {
   .menu-item--active { color: var(--gh-fg); }
   .menu-item--active::after { transform: scaleX(1); }
 
-  /* Contacto, antes de las acciones, separado de ellas por una línea fina. */
-  .header-contacto {
-    display: inline-flex;
-    margin-right: var(--space-75);
-    padding-right: var(--space-200);
-  }
-
-  .header-contacto::before {
-    content: '';
-    position: absolute;
-    right: 0;
-    top: 8px;
-    bottom: 8px;
-    width: 1px;
-    background: var(--gh-border);
-  }
-
-  .header-contacto::after { right: var(--space-200); }
-
-  /* ---- Paneles (a lo Notion) ----
+  /* ---- Paneles ----
      Uno solo a la vista, debajo de su menú y alineado a la izquierda con él
-     (Header.jsx calcula --panel-x; Contacto, que está a la derecha, se
-     corre para entrar). Crecen a lo ancho, no a lo alto. Al pasar de un
+     (Header.jsx calcula --panel-x; si no entra a la derecha, se corre
+     para entrar). Al pasar de un
      menú al otro el panel se desliza de costado. Flota sobre el contenido:
      es lo único con sombra, como en la Plataforma (--shadow-float). */
   .header-panel {
@@ -467,258 +452,35 @@ img.logo-image:hover {
       transform var(--dur-base) var(--ease-fluid);
   }
 
-  .header-panel__contenido { display: grid; gap: var(--space-300); }
+  /* El panel del ⋮: las secciones en renglones con ícono, como en el
+     celular. */
+  .header-panel__contenido { display: grid; width: 16rem; gap: 2px; }
   .header-panel__contenido[hidden] { display: none; }
 
-  /* Todos con el mismo formato: arriba el enlace a la página (con
-     flecha) y debajo renglones con título y una línea. Producto suma a la
-     derecha lo importante del momento (hoy, la IA). */
-  .header-panel__contenido--producto { grid-template-columns: 17rem 19rem; }
-  /* En tres columnas (dos renglones de grupos): más cuadrado, como los demás. */
-  .header-panel__contenido--herramientas { grid-template-columns: repeat(3, 13rem); gap: var(--space-50) var(--space-200); }
-  .header-panel__contenido--recursos { grid-template-columns: 14rem 14rem; }
-
-  /* Herramientas: la cabecera ocupa todo el ancho, arriba. */
-  .header-panel__arriba { grid-column: 1 / -1; }
-
-  /* Cabecera: el enlace a la página del panel o de la columna. Más grande
-     que los renglones y con flecha, para que se lea como un botón. */
-  .header-panel__ir {
-    display: inline-flex;
-    align-items: center;
-    justify-self: start;
-    gap: var(--space-75);
-    margin-bottom: var(--space-50);
-    padding: var(--space-75) var(--space-100);
-    border-radius: var(--gh-radius-btn);
-    color: var(--gh-fg);
-    font-family: var(--font-heading);
-    font-size: var(--text-base);
-    line-height: var(--leading-base);
-    font-weight: 600;
-    transition: background var(--dur-fast) var(--ease-fluid), color var(--dur-fast) var(--ease-fluid);
-  }
-
-  .header-panel__ir svg {
-    width: 16px;
-    height: 16px;
-    color: var(--gh-accent);
-    transition: transform var(--dur-fast) var(--ease-fluid);
-  }
-
-  .header-panel__ir:hover { background: var(--gh-surface-2); color: var(--gh-accent); }
-  .header-panel__ir:hover svg { transform: translateX(3px); }
-
-  /* Renglón: título que se lee como enlace y, debajo, una línea chica. */
-  .header-panel__fila {
-    display: grid;
-    align-content: start;
-    gap: 2px;
-    padding: var(--space-75) var(--space-100);
-    border-radius: var(--gh-radius-btn);
-    color: var(--gh-fg);
-    transition: background var(--dur-fast) var(--ease-fluid);
-  }
-
-  .header-panel__fila:hover,
-  .header-panel__fila[aria-current='page'] { background: var(--gh-surface-2); }
-
-  .header-panel__fila-titulo {
-    font-size: var(--text-sm);
-    line-height: var(--leading-sm);
-    font-weight: 600;
-  }
-
-  .header-panel__fila:hover .header-panel__fila-titulo { color: var(--gh-accent); }
-
-  .header-panel__fila-texto {
-    color: var(--gh-fg-muted);
-    font-size: var(--text-xs);
-    line-height: var(--leading-xs);
-  }
-  /* Pie de una columna (Educación: las fuentes): separado por una línea,
-     más chico y con ícono, para que no se lea como un renglón más. */
-  .header-panel__pie {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-75);
-    margin-top: var(--space-100);
-    padding: 12px var(--space-100) var(--space-50);
-    border-top: 1px solid var(--gh-border-muted);
-    color: var(--gh-fg-muted);
-    font-size: var(--text-xs);
-    line-height: var(--leading-xs);
-    font-weight: 500;
-    transition: color var(--dur-fast) var(--ease-fluid);
-  }
-
-  .header-panel__pie:hover { color: var(--gh-accent); }
-  .header-panel__pie svg { flex-shrink: 0; width: 16px; height: 16px; }
-
-  .header-panel__contenido--contacto { width: 21rem; gap: var(--space-100); }
-
-  .header-panel__columna { display: grid; align-content: start; gap: 2px; }
-
-  .header-panel__pie {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-50);
-    margin-top: var(--space-75);
-    padding: var(--space-50) var(--space-100);
-    color: var(--gh-accent);
-    font-size: var(--text-sm);
-    line-height: var(--leading-sm);
-    font-weight: 600;
-  }
-
-  .header-panel__pie svg { transition: transform var(--dur-fast) var(--ease-fluid); }
-  .header-panel__pie:hover svg,
-  .header-panel__destacado:hover .header-panel__pie svg { transform: translateX(3px); }
-
-  /* La IA: la tarjeta destacada, con su conversación de ejemplo. */
-  .header-panel__destacado {
-    display: grid;
-    align-content: start;
-    gap: var(--space-75);
-    padding: var(--space-200);
-    border: 1px solid var(--gh-border);
-    border-radius: var(--gh-radius-card);
-    color: var(--gh-fg);
-    transition: border-color var(--dur-fast) var(--ease-fluid);
-  }
-
-  .header-panel__destacado { background: var(--gh-accent-soft); }
-  .header-panel__destacado:hover { border-color: var(--gh-border-strong); }
-
-  .header-panel__destacado .header-panel__pie { margin-top: 0; padding: 0; }
-
-  .header-panel__destacado-titulo {
-    display: flex;
-    align-items: center;
-    gap: var(--space-75);
-    font-family: var(--font-heading);
-    font-size: var(--text-base);
-    line-height: var(--leading-base);
-    font-weight: 600;
-  }
-
-  .header-panel__destacado-texto {
-    color: var(--gh-fg-muted);
-    font-size: var(--text-sm);
-    line-height: var(--leading-sm);
-  }
-
-  .header-panel__destacado-visual { margin-block: var(--space-50); }
-
-  /* Contacto: WhatsApp primero, después los otros canales. */
-  .header-panel__contacto-titulo {
-    margin: 0;
-    font-family: var(--font-heading);
-    font-size: var(--text-base);
-    line-height: var(--leading-base);
-    font-weight: 600;
-  }
-
-  .header-panel__contacto-texto {
-    margin: 0 0 var(--space-50);
-    color: var(--gh-fg-muted);
-    font-size: var(--text-sm);
-    line-height: var(--leading-sm);
-  }
-
-  .header-panel__whatsapp {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-75);
-    height: 40px;
-    border-radius: var(--gh-radius-btn);
-    background: var(--rp-whatsapp);
-    color: #ffffff;
-    font-size: var(--text-sm);
-    font-weight: 600;
-    transition: background var(--dur-fast) var(--ease-fluid);
-  }
-
-  .header-panel__whatsapp:hover { background: var(--rp-whatsapp-hover); }
-  .header-panel__whatsapp svg { width: 18px; height: 18px; }
-
-  .header-panel__canales {
-    display: grid;
-    gap: 2px;
-    margin: var(--space-75) 0 0;
-    padding: var(--space-75) 0 0;
-    border-top: 1px solid var(--gh-border-muted);
-    list-style: none;
-  }
-
-  .header-panel__canales a {
+  .header-panel__opcion {
     display: flex;
     align-items: center;
     gap: var(--space-100);
-    padding: var(--space-75) var(--space-100);
+    padding: var(--space-100);
     border-radius: var(--gh-radius-btn);
     color: var(--gh-fg);
     font-size: var(--text-sm);
     line-height: var(--leading-sm);
-    transition: background var(--dur-fast) var(--ease-fluid);
-  }
-
-  .header-panel__canales a:hover { background: var(--gh-surface-2); }
-  .header-panel__canales svg { flex-shrink: 0; width: 18px; height: 18px; color: var(--gh-accent); }
-
-  /* El mail: el texto se puede seleccionar (no es un enlace que se
-     arrastra); el sobre abre el correo y el botón lo copia. */
-  .header-panel__mail {
-    display: flex;
-    align-items: center;
-    gap: 2px;
-  }
-
-  .header-panel__canales .header-panel__mail-icono { padding: var(--space-75) var(--space-100); }
-
-  .header-panel__mail-texto {
-    flex: 1;
-    min-width: 0;
-    color: var(--gh-fg);
-    font-size: var(--text-sm);
-    line-height: var(--leading-sm);
-    user-select: all;
-    cursor: text;
-  }
-
-  .header-panel__copiar {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-50);
-    height: 32px;
-    padding: 0 var(--space-100);
-    border: 0;
-    border-radius: var(--gh-radius-btn);
-    background: transparent;
-    color: var(--gh-fg-muted);
-    font: inherit;
-    font-size: var(--text-xs);
-    cursor: pointer;
+    font-weight: 600;
     transition: background var(--dur-fast) var(--ease-fluid), color var(--dur-fast) var(--ease-fluid);
   }
 
-  .header-panel__copiar:hover { background: var(--gh-surface-2); color: var(--gh-fg); }
-  .header-panel__copiar svg { width: 16px; height: 16px; color: currentColor; }
-  .header-panel__copiar--ok { color: var(--gh-accent); }
-}
+  .header-panel__opcion svg { flex-shrink: 0; width: 20px; height: 20px; color: var(--gh-accent); }
 
-/* Paneles en escritorio angosto: Herramientas pasa a tres columnas. */
-@media (min-width: 1024px) and (max-width: 1240px) {
-  .header-panel__contenido--herramientas { grid-template-columns: repeat(3, 13rem); }
+  .header-panel__opcion:hover,
+  .header-panel__opcion[aria-current='page'] { background: var(--gh-surface-2); color: var(--gh-accent); }
 }
 
 /* Escritorio angosto: el menú se apreta un poco para no tocar el logo. */
 @media (min-width: 1024px) and (max-width: 1199px) {
   .menu-item { padding-inline: var(--space-75); }
   .header-menus { margin-left: calc(-1 * var(--space-75)); }
-  .header-contacto { padding-right: var(--space-100); }
-  .header-contacto::after { right: var(--space-100); }
+  .header-menus--compacto { margin-left: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -800,31 +562,12 @@ img.logo-image:hover {
   /* Arriba, los 20px de antes más los 11px del padding de la barra (el
      menú ahora arranca dentro de ella); abajo, ese padding ya suma 11px. */
   .header-nav--open {
-    /* Con todos los grupos puede pasar el alto de la pantalla: scroll
+    /* En un celular apaisado puede pasar el alto de la pantalla: scroll
        propio dentro del drawer. */
     max-height: calc(100svh - 64px);
     overflow-y: auto;
     opacity: 1;
     padding: 20px 12px 5px;
-  }
-
-  /* Título de cada grupo del drawer (Producto, Recursos). */
-  .header-nav__grupo {
-    margin: var(--space-100) 0 var(--space-25);
-    padding: 0 24px;
-    color: var(--gh-fg-subtle);
-    font-size: var(--text-xs);
-    line-height: var(--leading-xs);
-    font-weight: 500;
-  }
-
-  .header-nav__grupo:first-child { margin-top: 0; }
-
-  /* Nosotros, fuera de los grupos: separado por una línea. */
-  .menu-item--suelto {
-    margin-top: var(--space-100);
-    border-top: 1px solid var(--gh-border-muted);
-    border-radius: 0;
   }
 
   .menu-item--drawer {
@@ -835,9 +578,11 @@ img.logo-image:hover {
 
   .menu-item--drawer svg { width: 20px; height: 20px; color: var(--gh-accent); flex-shrink: 0; }
 
+  /* Íconos, tema y WhatsApp arrancan donde la X del menú (10px dentro del
+     renglón, que suma su fondo al pasar el mouse). */
   .menu-item {
     width: 100%;
-    padding: 11px 24px;
+    padding: 11px 10px;
     color: var(--gh-fg);
     opacity: 0;
     transform: translateY(-6px);
@@ -872,7 +617,7 @@ img.logo-image:hover {
     justify-content: space-between;
     gap: 14px;
     margin-top: 6px;
-    padding: 16px 24px 4px;
+    padding: 16px 10px 4px;
     border-top: 1px solid var(--gh-border);
   }
 
@@ -918,7 +663,7 @@ img.logo-image:hover {
     align-items: center;
     justify-content: center;
     gap: var(--space-75);
-    margin: var(--space-200) var(--space-300) var(--space-50);
+    margin: var(--space-200) 10px var(--space-50);
     height: 44px;
     border-radius: var(--gh-radius-btn);
     background: var(--rp-whatsapp);

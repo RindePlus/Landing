@@ -1,79 +1,108 @@
-/* Destacados de la home (Destacados.jsx). Tarjetas como
-   las de la Plataforma: superficie, borde de 1 px, 12 px de radio, sin
-   sombra; al pasar el mouse cambia el borde, no se levantan. */
+/* Destacados de la home (Destacados.jsx). El principal va abierto,
+   sobre el fondo de la página: título, una línea, botón y el chat como
+   única superficie con borde. Los chicos, tarjetas como las de la
+   Plataforma: borde de 1 px, 12 px de radio, sin sombra; al pasar el
+   mouse cambia el borde, no se levantan. */
 
 .rp-destacados {
   max-width: calc(var(--ancho-tarjetas) + 2 * var(--page-gutter));
   margin: 0 auto;
   padding: var(--space-800) var(--page-gutter);
+  /* Banda blanca de borde a borde, con una línea fina arriba: separa la
+     sección de la anterior (gris). El border-image pinta fuera de la caja
+     sin agrandar la página (no genera scroll horizontal). */
+  border-image: linear-gradient(var(--gh-border) 1px, var(--gh-surface) 1px) fill 0 / 0 / 0 100vw;
 }
 
-.rp-destacado__kicker {
-  margin: 0;
-  color: var(--gh-accent);
-  font-size: var(--text-base);
-  line-height: var(--leading-base);
-  font-weight: 600;
-}
-
-.rp-destacado {
-  border: 1px solid var(--gh-border);
-  border-radius: var(--gh-radius-card);
-  background: var(--gh-surface);
-  color: var(--gh-fg);
-}
+.rp-destacado { color: var(--gh-fg); }
 
 .rp-destacado--principal {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
-  align-items: center;
+  /* El texto, al ancho de la bajada; el chat ocupa el resto, cerca. */
+  grid-template-columns: minmax(0, 30rem) minmax(0, 1fr);
+  align-items: stretch;
   gap: var(--space-600);
-  padding: var(--space-600);
 }
 
 .rp-destacado__texto {
   display: grid;
+  align-content: center;
   justify-items: start;
   gap: var(--space-200);
 }
 
+/* «Ver cómo funciona»: link de texto, no botón (lleva a leer más; los
+   botones llenos quedan para el hero). Al pasar el mouse, solo el color. */
+.rp-destacado__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-50);
+  margin-top: var(--space-100);
+  color: var(--gh-accent);
+  font-size: var(--text-base);
+  line-height: var(--leading-base);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease-fluid);
+}
+
+.rp-destacado__link:hover { color: var(--gh-accent-hover); }
+.rp-destacado__link svg { width: 16px; height: 16px; }
+
 .rp-destacado__titulo {
   margin: 0;
-  color: var(--rp-marino);
-  font-size: var(--text-4xl);
-  line-height: var(--leading-4xl);
-  letter-spacing: -0.03em;
+  font-size: var(--titulo-seccion);
+  line-height: var(--titulo-interlineado);
+  letter-spacing: var(--titulo-tracking);
   text-wrap: balance;
 }
 
 .rp-destacado__bajada {
-  max-width: 36rem;
+  max-width: 30rem;
   margin: 0;
   color: var(--gh-fg-muted);
-  font-size: var(--text-lg);
-  line-height: var(--leading-lg);
+  font-size: var(--bajada);
+  line-height: var(--bajada-interlineado);
 }
 
-.rp-destacado__puntos {
-  display: grid;
-  gap: var(--space-75);
-  margin: 0;
+/* Las IA compatibles: logos en el gris del texto secundario, sin cajas. */
+.rp-destacado__logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-200) var(--space-300);
+  margin: var(--space-100) 0 0;
   padding: 0;
   list-style: none;
-  color: var(--gh-fg);
+  color: var(--gh-fg-muted);
+}
+
+.rp-destacado__logo span { display: block; }
+
+/* Los tres del mismo tamaño a la vista: misma altura de minúscula (--x).
+   El alto de cada SVG es --x dividido por la parte del dibujo que ocupa
+   una minúscula (medida sobre cada archivo: a de Claude 0,555; a de
+   ChatGPT 0,4325; e de Gemini 0,565). ChatGPT va un 8 % más chico porque
+   su letra es bold y su ícono, grande: a igual medida se ve más grande. */
+.rp-destacado__logos { --x: 11px; }
+.rp-destacado__logo svg {
+  display: block;
+  width: auto;
+  height: calc(var(--x) / var(--x-ratio) * var(--optico, 1));
+}
+.rp-destacado__logo--claude { --x-ratio: 0.555; }
+.rp-destacado__logo--chatgpt { --x-ratio: 0.4325; --optico: 0.92; }
+.rp-destacado__logo--gemini { --x-ratio: 0.565; }
+
+.rp-destacado__logos-mas {
   font-size: var(--text-base);
   line-height: var(--leading-base);
 }
 
-.rp-destacado__puntos li { display: flex; align-items: center; gap: var(--space-75); }
-.rp-destacado__puntos svg { flex-shrink: 0; width: 16px; height: 16px; color: var(--gh-accent); }
-
-/* El dibujo: la ventana de chat sobre el fondo de la página. */
-.rp-destacado__visual {
-  padding: var(--space-300);
-  border-radius: calc(var(--gh-radius-card) - 2px);
-  background: var(--gh-canvas);
-}
+/* El chat, al alto del texto: la conversación arriba y la caja para
+   responder abajo, como una ventana de chat. */
+.rp-destacado__visual { display: flex; }
+.rp-destacado__visual .rp-chat { grid-template-rows: auto 1fr auto; }
 
 .rp-destacados__resto {
   display: grid;
@@ -83,6 +112,9 @@
 }
 
 .rp-destacado--chico {
+  border: 1px solid var(--gh-border);
+  border-radius: var(--gh-radius-card);
+  background: var(--gh-surface);
   display: grid;
   align-content: start;
   justify-items: start;
@@ -109,10 +141,9 @@
   .rp-destacado--principal {
     grid-template-columns: 1fr;
     gap: var(--space-400);
-    padding: var(--space-300);
   }
-  .rp-destacado__titulo { font-size: var(--text-3xl); line-height: var(--leading-3xl); }
-  .rp-destacado__visual { padding: var(--space-200); }
+  .rp-destacado__logos { --x: 9.5px; column-gap: var(--space-200); }
+  .rp-destacado__logos-mas { font-size: var(--text-sm); }
 }
 
 /* ---- Botones de las páginas (la forma de .btn de la Plataforma) ---- */
@@ -135,8 +166,7 @@
     color var(--dur-fast) var(--ease-fluid);
 }
 
-.rp-boton svg { width: 18px; height: 18px; transition: transform var(--dur-fast) var(--ease-fluid); }
-.rp-boton:hover svg { transform: translateX(3px); }
+.rp-boton svg { width: 18px; height: 18px; }
 
 /* Primario: el azul de la marca, como Ingresar (igual en claro y oscuro). */
 .rp-boton--primario { background: #1a56cc; color: #ffffff; }

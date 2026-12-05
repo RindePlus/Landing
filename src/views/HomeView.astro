@@ -4,21 +4,18 @@
 // compilar, sin JS en el cliente; las que tienen estado se hidratan como
 // islas cuando llegan a la pantalla.
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { Hero, Benefits, CtaFinal, InstallApp } from '../components/HomePage.jsx';
+import { Hero, CtaFinal, InstallApp } from '../components/HomePage.jsx';
 import Clientes from '../components/TrustedCompanies.jsx';
 import { CampoHero } from '../components/LotesMosaic.jsx';
 import ImpactSection from '../components/ImpactSection.jsx';
-import Functionalities from '../components/Functionalities.jsx';
 import { Destacados } from '../components/Destacados.jsx';
-import SubNav from '../components/SubNav.jsx';
 import { Mosaico } from '../components/Mosaico.jsx';
+import { Nosotros } from '../components/Nosotros.jsx';
+import { Recursos } from '../components/Recursos.jsx';
 import { DICTIONARIES } from '../i18n/I18nContext.jsx';
 import { idiomaDe } from '../i18n/config';
 
 const lang = idiomaDe(Astro.currentLocale) as keyof typeof DICTIONARIES;
-// Atajos de la barra de secciones, en el orden de la página.
-const { secciones } = DICTIONARIES[lang].header;
-const atajos = (['impacto', 'funcionalidades', 'herramientas', 'beneficios', 'instalar', 'contacto'] as const).map((id) => ({ id, label: secciones[id] }));
 ---
 
 <BaseLayout>
@@ -79,27 +76,126 @@ const atajos = (['impacto', 'funcionalidades', 'herramientas', 'beneficios', 'in
   <!-- Lo que hoy se quiere dar a conocer (hoy, Rinde Plus en tu IA).
        Estático, sin JS. -->
   <Destacados lang={lang} />
-  <!-- client:load por lo mismo que Functionalities (abajo): al hidratarse,
-       Impacto fija su alto (--alto-impacto, el de la tabla más alta) y crece.
-       Si pasa en medio de un salto del menú, Contacto queda más abajo. -->
+  <!-- client:load: cada indicador abre su tabla por cultivo en un modal. -->
   <ImpactSection client:load lang={lang} />
-  <!-- client:load y no client:visible: al hidratarse, el carrusel fijo
-       calcula su alto (el tramo de scroll de los paneles) y empuja todo lo
-       que viene después. Si se hidrata a mitad de un scroll o de un salto
-       del menú, la página cambia de alto en el medio y se llega a otro lado
-       (y "Por qué Rinde Plus" queda fuera de pantalla sin activarse). -->
-  <Functionalities client:load lang={lang} />
-  <!-- Mosaico de herramientas, con piezas de la plataforma. -->
+  <!-- La plataforma: mosaico de herramientas, cada una con su pieza o su
+       gráfico, del plan al cierre de la campaña. Estático. -->
   <Mosaico lang={lang} />
-  <Benefits client:visible lang={lang} />
-  <InstallApp lang={lang} />
-  <!-- El contacto cierra todas las páginas. -->
+  <!-- Recursos: el uso de la plataforma (los primeros pasos, con su
+       detalle, y los tutoriales). Estático. -->
+  <Recursos lang={lang} />
+  <!-- El contacto: en las demás páginas las cierra; en la home le siguen
+       Nosotros y la guía para instalar la app, que queda al final, junto
+       al footer. -->
   <CtaFinal lang={lang} />
-  <!-- Barra de secciones: aparece al dejar atrás el hero. -->
-  <SubNav client:idle lang={lang} items={atajos} />
+  <!-- Nosotros: el equipo y los colaboradores externos. Estático. -->
+  <Nosotros lang={lang} />
+  <InstallApp lang={lang} />
 </BaseLayout>
 
 <!-- Escenas del lote del hero (doc/ANIMACION_LOTE.md). -->
 <script>
   import '../scripts/escenasLote.js';
+</script>
+
+<!-- Pestañas de Nosotros (Nosotros.jsx): un grupo por vez. Se muestran
+     recién acá; sin JS quedan los dos grupos a la vista. Los dos ocupan el
+     mismo lugar (CSS, data-pestanas="on"): el que no está elegido queda
+     inerte (sin foco ni lector de pantalla) e invisible. Flechas, Inicio y
+     Fin mueven entre pestañas, como en cualquier tablist.
+     Al cambiar, los dos grupos se deslizan de costado, juntos, como una
+     cinta: hacia la izquierda si la pestaña nueva está a la derecha, y al
+     revés. Si se cambia a mitad de camino, siguen desde donde estaban. Con
+     movimiento reducido, el cambio es directo. -->
+<script>
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+
+  document.querySelectorAll<HTMLElement>('[data-pestanas]').forEach((seccion) => {
+    const lista = seccion.querySelector<HTMLElement>('[role="tablist"]');
+    const tabs = [...seccion.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    if (!lista || !tabs.length) return;
+    const panelDe = (t: HTMLButtonElement) => document.getElementById(t.getAttribute('aria-controls') ?? '');
+    let actual = -1;
+
+    // Dónde está un panel ahora (en px): si se está deslizando, su
+    // posición del momento; si no, la de reposo que se le pasa.
+    const posicion = (panel: HTMLElement, reposo: number) =>
+      panel.getAnimations().length ? new DOMMatrixReadOnly(getComputedStyle(panel).transform).m41 : reposo;
+
+    // `dir` 1: la nueva entra por la derecha; -1: por la izquierda. El
+    // recorrido es el ancho de la caja con sus márgenes, así cada grupo
+    // sale del todo antes de desaparecer.
+    const deslizar = (sale: HTMLElement, entra: HTMLElement, dir: number) => {
+      const ancho = (sale.parentElement as HTMLElement).clientWidth;
+      const desdeSale = posicion(sale, 0);
+      const desdeEntra = posicion(entra, dir * ancho);
+      [sale, entra].forEach((p) => p.getAnimations().forEach((a) => a.cancel()));
+      const raiz = getComputedStyle(document.documentElement);
+      const opciones = {
+        duration: 650,
+        easing: raiz.getPropertyValue('--ease-fluid').trim() || 'cubic-bezier(0.32, 0.72, 0, 1)',
+      };
+      seccion.dataset.deslizando = '';
+      // El que sale sigue a la vista mientras se va (el CSS ya lo ocultó).
+      sale.animate(
+        [
+          { transform: `translateX(${desdeSale}px)`, opacity: 1, visibility: 'visible' },
+          { transform: `translateX(${-dir * ancho}px)`, opacity: 1, visibility: 'visible' },
+        ],
+        opciones,
+      );
+      entra
+        .animate([{ transform: `translateX(${desdeEntra}px)` }, { transform: 'translateX(0)' }], opciones)
+        .finished.then(() => delete seccion.dataset.deslizando, () => {});
+    };
+
+    // La píldora azul de la pestaña elegida (Nosotros.css): se le pasa
+    // dónde está la pestaña y cuánto mide, y el CSS la desliza hasta ahí.
+    const ubicar = (tab: HTMLButtonElement) => {
+      lista.style.setProperty('--pestana-x', `${tab.offsetLeft}px`);
+      lista.style.setProperty('--pestana-w', `${tab.offsetWidth}px`);
+    };
+
+    const elegir = (tab: HTMLButtonElement, foco = false) => {
+      const nueva = tabs.indexOf(tab);
+      const anterior = actual;
+      ubicar(tab);
+      tabs.forEach((t) => {
+        const activa = t === tab;
+        t.setAttribute('aria-selected', String(activa));
+        t.tabIndex = activa ? 0 : -1;
+        const panel = panelDe(t);
+        if (panel) panel.inert = !activa;
+      });
+      actual = nueva;
+      if (foco) tab.focus();
+      if (anterior < 0 || anterior === nueva || quieto.matches) return;
+      const sale = panelDe(tabs[anterior]);
+      const entra = panelDe(tab);
+      if (sale && entra) deslizar(sale, entra, nueva > anterior ? 1 : -1);
+    };
+    lista.hidden = false;
+    seccion.dataset.pestanas = 'on';
+    elegir(tabs[0]);
+    // La píldora se acomoda sin deslizarse al aparecer y cuando cambia el
+    // ancho de las pestañas (fuente que termina de cargar, giro del
+    // celular); sólo se desliza al elegir otra pestaña.
+    const acomodar = () => {
+      lista.dataset.indicador = 'quieto';
+      ubicar(tabs[actual]);
+      requestAnimationFrame(() => requestAnimationFrame(() => (lista.dataset.indicador = 'listo')));
+    };
+    acomodar();
+    new ResizeObserver(acomodar).observe(lista);
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => elegir(tab));
+      tab.addEventListener('keydown', (e) => {
+        const n = tabs.length;
+        const destino = { ArrowRight: i + 1, ArrowLeft: i - 1 + n, Home: 0, End: n - 1 }[e.key];
+        if (destino === undefined) return;
+        e.preventDefault();
+        elegir(tabs[destino % n], true);
+      });
+    });
+  });
 </script>

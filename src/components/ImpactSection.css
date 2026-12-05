@@ -1,8 +1,6 @@
 /* ============================================================
-   Impacto — cuatro indicadores grandes y centrados, sin caja. Cada uno
-   abre su tabla en un panel debajo (de a uno), con una flecha al
-   indicador de origen; al cambiar de tabla el contenido se desliza como un
-   carrusel.
+   Impacto — cuatro indicadores grandes y centrados, en una grilla de
+   líneas. Cada uno abre su tabla por cultivo en un modal.
    Diseño portado de la landing de VigIA, con los tokens --gh-* de la home.
    Banda azul marino a todo el ancho con letras blancas, en claro y en
    oscuro: los tokens se redefinen acá adentro para ese fondo.
@@ -31,11 +29,9 @@
   /* Análisis de suelo: un turquesa claro, distinto del tierra del carbono. */
   --imp-suelo: #8fd6cb;
   --imp-dur: 0.45s;
-  /* El despliegue del panel, más lento que el resto: al mismo ritmo que el
-     título que se pliega, para que no sea brusco. */
-  --imp-despliegue: 0.8s;
   --imp-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  max-width: 62.5rem;
+  /* Del ancho de la grilla de Recursos y de las tarjetas de la home. */
+  max-width: calc(var(--ancho-tarjetas) + 48px);
   margin: 0 auto;
   /* Del alto de las otras bandas (--alto-banda), con el contenido
      centrado. */
@@ -46,10 +42,8 @@
   padding: clamp(56px, 8vw, 104px) 24px clamp(48px, 7vw, 88px);
   scroll-margin-top: var(--alto-header, 72px);
   color: var(--gh-fg);
-  /* Fondo a todo el ancho aunque el contenido mida 62.5rem: la sombra lo
-     extiende a los costados y el recorte la deja sólo a lo ancho. El
-     recorte también evita el scroll lateral del contenido que se desliza
-     entre tablas. */
+  /* Fondo a todo el ancho aunque el contenido sea más angosto: la sombra lo
+     extiende a los costados y el recorte la deja sólo a lo ancho. */
   background: var(--imp-fondo);
   box-shadow: 0 0 0 100vmax var(--imp-fondo);
   clip-path: inset(0 -100vmax);
@@ -63,103 +57,78 @@
 }
 
 .rp-impact__title {
-  font-family: var(--font-heading);
-  /* Mismo tamaño que el de «Hablemos de tus lotes»; azul marino de la marca
-     (en oscuro, --rp-marino pasa a crema). */
-  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1.08;
+  /* El título de sección de siempre (--titulo-seccion), centrado como
+     toda la banda; azul marino de la marca (en oscuro, crema). */
+  font-size: var(--titulo-seccion);
+  line-height: var(--titulo-interlineado);
+  letter-spacing: var(--titulo-tracking);
   color: var(--rp-marino);
-  margin: 0 0 18px;
+  margin: 0 0 var(--space-100);
   text-wrap: balance;
 }
 
 .rp-impact__subtitle {
-  font-size: clamp(0.95rem, 1.1vw, 1.05rem);
-  line-height: 1.6;
+  font-size: var(--bajada);
+  line-height: var(--bajada-interlineado);
   color: var(--gh-fg-muted);
   margin: 0;
   text-wrap: balance;
 }
 
-/* ---- Tabla abierta (.is-tabla): el título se pliega ----
-   En pantallas horizontales donde entra, la sección tiene alto fijo
-   (--alto-impacto, lo mide ImpactSection.jsx: el que ocupa con la tabla más
-   alta abierta). Cerrada, título e indicadores quedan centrados en ese
-   alto; al abrir una tabla el título y la bajada se pliegan (alto a 0), los
-   indicadores suben y la tabla entra en el lugar que dejan. La sección no
-   cambia de alto y el scroll no se mueve (sin el anclaje del navegador,
-   que lo corría al plegarse el título). Como en VigIA. */
-.rp-impact__pliegue {
-  display: grid;
-  grid-template-rows: 1fr;
-}
-
-.rp-impact__pliegue > div {
-  min-height: 0;
-  overflow: hidden;
-}
-
-@media (min-width: 900px) and (min-height: 560px) and (orientation: landscape) {
-  .rp-impacto {
-    overflow-anchor: none;
-    min-height: max(var(--alto-impacto, 0px), var(--alto-banda));
-    /* Margen chico, como en VigIA: con la tabla abierta, indicadores, tabla
-       y pie entran en la pantalla. */
-    padding-block: var(--space-500);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-
-  .rp-impact__pliegue {
-    transition:
-      grid-template-rows var(--dur-slow) var(--ease-fluid),
-      opacity var(--dur-base) var(--ease-fluid);
-  }
-
-  .rp-impacto .rp-impact__inds {
-    transition: margin-top var(--dur-slow) var(--ease-fluid);
-  }
-
-  .rp-impacto.is-tabla .rp-impact__pliegue {
-    grid-template-rows: 0fr;
-    opacity: 0;
-  }
-
-  /* Abierta: la tabla se pega a los indicadores (la medida del alto
-     cuenta estos mismos márgenes). */
-  .rp-impacto.is-tabla .rp-impact__inds { margin-top: 0; }
-  .rp-impacto.is-tabla .rp-impact__panel-inner { margin-top: 0; }
-}
-
-/* Cierre fuera de la vista (ImpactSection.jsx): sin animación, para
-   corregir el scroll de una sola vez. */
-.rp-impacto.is-quieto,
-.rp-impacto.is-quieto * { transition: none !important; }
-
-@media (prefers-reduced-motion: reduce) {
-  .rp-impact__pliegue,
-  .rp-impacto .rp-impact__inds,
-  .rp-impact__pie { transition: none; }
-}
-
 /* ---- Indicadores ---- */
 .rp-impact__box { position: relative; }
 
+/* En una grilla de líneas finas, como los primeros pasos (Recursos.css):
+   se cruzan y, en el borde de afuera, se pasan un poco (--sobra). Cada
+   celda pinta su línea de arriba y la de la izquierda; la lista, la de
+   abajo y la de la derecha. Sólo las celdas del borde estiran sus líneas
+   hacia afuera, así adentro no se pisan. */
 .rp-impact__inds {
+  --sobra: 12px;
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   margin: clamp(36px, 5vw, 56px) 0 0;
   padding: 0;
   list-style: none;
 }
 
 .rp-impact__cell {
+  --izq: 0px;
+  --der: 0px;
+  --arr: 0px;
+  --aba: 0px;
   position: relative;
   display: flex;
+  padding: 8px;
+}
+
+.rp-impact__inds::before,
+.rp-impact__inds::after,
+.rp-impact__cell::before,
+.rp-impact__cell::after {
+  content: '';
+  position: absolute;
+  background: var(--gh-border);
+  pointer-events: none;
+}
+
+.rp-impact__inds::before { left: calc(-1 * var(--sobra)); right: calc(-1 * var(--sobra)); bottom: 0; height: 1px; }
+.rp-impact__inds::after { top: calc(-1 * var(--sobra)); bottom: calc(-1 * var(--sobra)); right: 0; width: 1px; }
+.rp-impact__cell::before { left: calc(-1 * var(--izq)); right: calc(-1 * var(--der)); top: 0; height: 1px; }
+.rp-impact__cell::after { top: calc(-1 * var(--arr)); bottom: calc(-1 * var(--aba)); left: 0; width: 1px; }
+
+@media (min-width: 861px) {
+  .rp-impact__cell:first-child { --izq: var(--sobra); }
+  .rp-impact__cell:last-child { --der: var(--sobra); }
+  .rp-impact__cell { --arr: var(--sobra); --aba: var(--sobra); }
+}
+
+@media (max-width: 860px) {
+  .rp-impact__cell:nth-child(2n + 1) { --izq: var(--sobra); }
+  .rp-impact__cell:nth-child(2n) { --der: var(--sobra); }
+  .rp-impact__cell:nth-child(-n + 2) { --arr: var(--sobra); }
+  .rp-impact__cell:nth-last-child(-n + 2) { --aba: var(--sobra); }
 }
 
 .rp-impact__ind {
@@ -169,9 +138,10 @@
   flex-direction: column;
   align-items: center;
   gap: 6px;
-  padding: 16px 8px;
+  position: relative;
+  padding: clamp(28px, 3.4vw, 40px) 8px;
   border: 0;
-  border-radius: var(--gh-radius-card, 10px);
+  border-radius: 0;
   background: transparent;
   color: inherit;
   font: inherit;
@@ -219,27 +189,14 @@
 
 .rp-impact__ind--boton { cursor: pointer; }
 
-.rp-impact__ind--boton:hover strong,
-.rp-impact__ind--boton.is-active strong { color: var(--tono); }
+.rp-impact__ind--boton:hover strong { color: var(--tono); }
 
+/* El foco marca la celda entera: recto, sobre las líneas de la grilla
+   (la celda tiene 8px de padding alrededor del botón). */
 .rp-impact__ind--boton:focus-visible {
   outline: 2px solid var(--tono);
-  outline-offset: 2px;
+  outline-offset: 7px;
 }
-
-.rp-impact__caret {
-  margin-top: auto;
-  width: 18px;
-  height: 18px;
-  color: var(--gh-fg-subtle);
-  transition: transform var(--imp-dur) var(--imp-ease), color var(--imp-dur) var(--imp-ease);
-}
-
-.rp-impact__ind--boton:hover .rp-impact__caret { color: var(--tono); transform: translateY(2px); }
-/* El indicador desplegado no lleva flecha: ya lo señala la del panel. */
-.rp-impact__ind--boton.is-active .rp-impact__caret { opacity: 0; }
-
-.rp-impact__caret { transition: transform var(--imp-dur) var(--imp-ease), color var(--imp-dur) var(--imp-ease), opacity var(--imp-dur) var(--imp-ease); }
 
 /* Aviso de una sola vez, debajo de los indicadores que se despliegan (los
    del medio). Absoluto, para no mover nada al desaparecer. */
@@ -247,7 +204,8 @@
   position: absolute;
   top: 100%;
   left: 50%;
-  margin: 4px 0 0;
+  /* Debajo de lo que sobran las líneas de la grilla. */
+  margin: 20px 0 0;
   color: var(--gh-fg-muted);
   font-size: 0.85rem;
   white-space: nowrap;
@@ -262,92 +220,56 @@
   transform: translate(-50%, 0);
 }
 
-/* ---- Panel: se despliega (alto de 0 a su contenido) ---- */
-.rp-impact__panel {
+/* ---- Modal con la tabla de un indicador ----
+   Flota sobre la página con la sombra de lo que flota; el fondo, oscuro.
+   Hereda los colores de la banda (es hijo de la sección): azul marino con
+   letras blancas, y el título y el total en el color de su dato. Entra con
+   un fundido y una subida corta. */
+html:has(.rp-impact__dialog[open]) { overflow: hidden; }
+
+.rp-impact__dialog {
   --tono: var(--imp-grano);
-  --flecha-x: 50%;
-  display: grid;
-  grid-template-rows: 0fr;
-  opacity: 0;
-  transition:
-    grid-template-rows var(--imp-despliegue) var(--ease-fluid),
-    opacity var(--imp-despliegue) var(--ease-fluid);
-}
-
-.rp-impact__panel[data-tono='hectareas'] { --tono: var(--imp-hectareas); }
-.rp-impact__panel[data-tono='carbono'] { --tono: var(--imp-carbono); }
-.rp-impact__panel[data-tono='suelo'] { --tono: var(--imp-suelo); }
-
-.rp-impact__panel.is-open {
-  grid-template-rows: 1fr;
-  opacity: 1;
-}
-
-.rp-impact__panel-inner {
-  position: relative;
-  min-height: 0;
-  overflow: hidden;
-  margin-top: 16px;
-  padding-top: 10px;
-}
-
-.rp-impact__panel.is-open .rp-impact__panel-inner { overflow: visible; }
-
-/* Flecha: la punta de un globo de diálogo bajo el indicador. Un cuadrado
-   girado del fondo del panel y con su mismo borde fino; la mitad de abajo
-   tapa el borde del panel, así la punta sale de la caja sin cortes. */
-.rp-impact__flecha {
-  position: absolute;
-  top: 3px;
-  left: var(--flecha-x);
-  z-index: 1;
-  width: 16px;
-  height: 16px;
-  border-top: 1px solid var(--gh-border);
-  border-left: 1px solid var(--gh-border);
-  border-top-left-radius: 3px;
-  background: var(--gh-surface);
-  transform: translateX(-50%) rotate(45deg);
-  transition: left var(--imp-dur) var(--imp-ease);
-}
-
-/* El recuadro queda fijo; adentro las tablas comparten la celda como un
-   carrusel: la activa al centro y las otras fuera de cuadro a su lado. */
-.rp-impact__items {
-  display: grid;
-  overflow: hidden;
+  width: min(100% - 32px, 46rem);
+  max-height: min(100% - 32px, 44rem);
+  margin: auto;
   padding: clamp(24px, 3vw, 36px) clamp(24px, 3.4vw, 40px);
   border: 1px solid var(--gh-border);
-  border-radius: var(--gh-radius-card, 10px);
+  border-radius: calc(var(--gh-radius-card, 10px) + 4px);
   background: var(--gh-surface);
-  box-shadow: var(--gh-shadow-card);
+  color: var(--gh-fg);
+  box-shadow: 0 24px 64px rgb(0 0 0 / 0.35);
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity var(--dur-fast) ease-out,
+    transform var(--dur-fast) ease-out,
+    overlay var(--dur-fast) ease-out allow-discrete,
+    display var(--dur-fast) ease-out allow-discrete;
 }
 
-.rp-impact__item {
-  grid-area: 1 / 1;
-  min-width: 0;
-  transition: transform var(--imp-dur) var(--imp-ease), visibility 0s linear var(--imp-dur);
+.rp-impact__dialog[open] { opacity: 1; transform: none; }
+
+@starting-style {
+  .rp-impact__dialog[open] { opacity: 0; transform: translateY(8px); }
 }
 
-.rp-impact__item[data-pos='antes'] { transform: translateX(calc(-100% - 28px)); visibility: hidden; }
-.rp-impact__item[data-pos='despues'] { transform: translateX(calc(100% + 28px)); visibility: hidden; }
-
-.rp-impact__item[data-pos='activo'] {
-  transform: none;
-  visibility: visible;
-  transition-delay: 0s;
+.rp-impact__dialog::backdrop {
+  background: rgb(2 8 23 / 0);
+  transition:
+    background var(--dur-fast) ease-out,
+    overlay var(--dur-fast) ease-out allow-discrete,
+    display var(--dur-fast) ease-out allow-discrete;
 }
 
-/* Recién abierto: sin deslizamiento (solo se despliega el panel). */
-.rp-impact__panel.is-instant .rp-impact__item,
-.rp-impact__panel.is-instant .rp-impact__items,
-.rp-impact__panel.is-instant .rp-impact__flecha { transition: none; }
+.rp-impact__dialog[open]::backdrop { background: rgb(2 8 23 / 0.6); }
 
-/* Cada tabla con su color: no cambia mientras sale. */
-.rp-impact__item--hectareas { --tono: var(--imp-hectareas); }
-.rp-impact__item--grano { --tono: var(--imp-grano); }
-.rp-impact__item--suelo { --tono: var(--imp-suelo); }
-.rp-impact__item--carbono { --tono: var(--imp-carbono); }
+@starting-style {
+  .rp-impact__dialog[open]::backdrop { background: rgb(2 8 23 / 0); }
+}
+
+.rp-impact__dialog[data-tono='hectareas'] { --tono: var(--imp-hectareas); }
+.rp-impact__dialog[data-tono='carbono'] { --tono: var(--imp-carbono); }
+.rp-impact__dialog[data-tono='suelo'] { --tono: var(--imp-suelo); }
 
 .rp-impact__item-head {
   display: flex;
@@ -383,99 +305,76 @@
 .rp-impact__cerrar:hover { background: var(--gh-surface-2); color: var(--gh-fg); }
 .rp-impact__cerrar:focus-visible { outline: 2px solid var(--gh-accent); outline-offset: 1px; }
 
-/* ---- Tabla por cultivo (panel) ---- */
+/* ---- Tabla por cultivo (modal) ----
+   Grilla completa: líneas en filas y columnas, todas las columnas del mismo
+   ancho (table-layout: fixed), encabezado y total sobre un fondo apenas
+   más claro. Las cuatro tablas ocupan el mismo alto: el encabezado, con
+   lugar para dos líneas, y el cuerpo de seis filas (la más larga),
+   repartido entre las --n filas de cada una. */
 .rp-impact__tabla {
+  --cabeza: 60px;
+  --fila: 46px;
+  --n: 6;
   min-width: 0;
   overflow-x: auto;
+  border: 1px solid var(--gh-border);
+  border-radius: 8px;
 }
 
 .rp-impact__tabla table {
   width: 100%;
   border-collapse: collapse;
+  table-layout: fixed;
   font-size: 0.9rem;
-  line-height: 1.4;
+  line-height: 1.35;
   font-variant-numeric: tabular-nums;
 }
 
+.rp-impact__tabla thead tr { height: var(--cabeza); }
+.rp-impact__tabla tbody tr { height: calc(6 * var(--fila) / var(--n)); }
+
 .rp-impact__tabla th,
 .rp-impact__tabla td {
-  padding: 11px 12px;
+  padding: 10px 16px;
+  border-right: 1px solid var(--gh-border-muted);
   border-bottom: 1px solid var(--gh-border-muted);
   text-align: right;
-  white-space: nowrap;
+  vertical-align: middle;
 }
 
-.rp-impact__tabla th:first-child { padding-left: 0; text-align: left; }
+.rp-impact__tabla th:first-child { text-align: left; }
 .rp-impact__tabla th:last-child,
-.rp-impact__tabla td:last-child { padding-right: 0; }
+.rp-impact__tabla td:last-child { border-right: 0; }
 
 .rp-impact__tabla thead th {
-  padding-top: 0;
   border-bottom-color: var(--gh-border);
-  color: var(--gh-fg-subtle);
+  background: rgb(255 255 255 / 0.04);
+  color: var(--gh-fg-muted);
   font-size: 0.8rem;
-  font-weight: 500;
+  font-weight: 600;
 }
 
-.rp-impact__tabla tbody th { color: var(--gh-fg); font-weight: 600; }
-.rp-impact__tabla td { color: var(--gh-fg-muted); }
+.rp-impact__tabla tbody th { color: var(--gh-fg); font-weight: 500; }
+.rp-impact__tabla td { color: var(--gh-fg); }
 
 .rp-impact__total th,
 .rp-impact__total td {
   border-top: 1px solid var(--gh-border);
   border-bottom: 0;
+  background: rgb(255 255 255 / 0.04);
   color: var(--gh-fg);
   font-weight: 700;
 }
 
-/* Barra de la parte del total: una pista fija y, adentro, la parte de la
-   fila en el color de la tabla. Va a la izquierda del número, así las
-   barras arrancan todas en el mismo lugar y se comparan de un vistazo. */
-.rp-impact__barra {
-  display: inline-block;
-  width: clamp(56px, 10vw, 140px);
-  height: 6px;
-  margin-right: 14px;
-  vertical-align: middle;
-  border-radius: 999px;
-  background:
-    linear-gradient(var(--tono), var(--tono)) left / calc(var(--parte) * 100%) 100% no-repeat,
-    var(--gh-border-muted);
-}
+.rp-impact__dialog .rp-impact__total td:last-child { color: var(--tono); }
 
-.rp-impact__con-barra { color: var(--gh-fg); }
-
-/* El número al lado de la barra, de ancho fijo: las barras arrancan y
-   terminan en la misma columna aunque los números tengan largos distintos. */
-.rp-impact__valor {
-  display: inline-block;
-  min-width: 7.5ch;
-}
-
-.rp-impact__item .rp-impact__total td:last-child { color: var(--tono); }
-
-/* ---- Pie: historia destacada pero secundaria ----
-   Con una tabla abierta se pliega (en todos los tamaños), como el título. */
+/* ---- Pie: historia destacada pero secundaria ---- */
 .rp-impact__pie {
-  display: grid;
-  grid-template-rows: 1fr;
   margin-top: clamp(40px, 6vw, 64px);
   text-align: center;
-  transition:
-    grid-template-rows var(--dur-slow) var(--ease-fluid),
-    opacity var(--dur-base) var(--ease-fluid),
-    margin-top var(--dur-slow) var(--ease-fluid);
-}
-
-.rp-impacto.is-tabla .rp-impact__pie {
-  grid-template-rows: 0fr;
-  margin-top: 0;
-  opacity: 0;
 }
 
 .rp-impact__pie-linea {
-  min-height: 0;
-  overflow: hidden;
   margin: 0;
   color: var(--gh-fg);
   font-size: clamp(1rem, 1.4vw, 1.15rem);
@@ -485,32 +384,31 @@
 
 /* ---- Responsive ---- */
 @media (max-width: 860px) {
-  .rp-impact__inds { grid-template-columns: repeat(2, 1fr); row-gap: 28px; }
+  .rp-impact__inds { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 480px) {
   .rp-impacto { padding-left: 16px; padding-right: 16px; }
-  .rp-impact__inds { gap: 12px; }
+  .rp-impact__inds { --sobra: 8px; }
+  .rp-impact__cell { padding: 4px; }
   /* en 320px "+90.000 t" no entra en media columna a 1.85rem */
   .rp-impact__ind strong { font-size: clamp(1.5rem, 8vw, 1.85rem); }
-  .rp-impact__items { padding: 22px 14px; }
+  /* «Otros cultivos» pasa a dos líneas y estira su tabla unos px: el
+     piso iguala el alto de los cuatro modales también acá. */
+  .rp-impact__dialog { padding: 22px 14px; min-height: min(100% - 32px, 462px); }
   /* área táctil de 40px, con el margen negativo la cruz no se mueve */
   .rp-impact__cerrar { padding: 11px; margin: -5px -5px -5px 0; }
   /* cinco columnas en 360px: encabezados en dos líneas y letra más chica */
   .rp-impact__tabla table { font-size: 0.8rem; }
+  .rp-impact__tabla { --cabeza: 72px; --fila: 44px; }
   .rp-impact__tabla th,
-  .rp-impact__tabla td { padding: 8px 5px; }
-  .rp-impact__barra { display: none; }
-  .rp-impact__tabla thead th { white-space: normal; vertical-align: bottom; line-height: 1.25; }
+  .rp-impact__tabla td { padding: 8px; }
   .rp-impact__pista { white-space: normal; width: 100%; text-align: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rp-impact__panel,
-  .rp-impact__flecha,
-  .rp-impact__items,
-  .rp-impact__item,
+  .rp-impact__dialog,
+  .rp-impact__dialog::backdrop,
   .rp-impact__pista,
-  .rp-impact__ind strong,
-  .rp-impact__caret { transition: none; }
+  .rp-impact__ind strong { transition: none; }
 }

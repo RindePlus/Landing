@@ -11,6 +11,8 @@ import {
 } from 'react-icons/pi';
 import { useId } from 'react';
 import { useI18n } from '../i18n/I18nContext';
+import { urlDe } from '../data/imagen';
+import rindeplusAvatar from '../assets/rindeplus-avatar.webp';
 import './PlataformaUI.css';
 
 // Piezas de la plataforma para la landing, a lo Notion: pedazos chicos de
@@ -163,7 +165,7 @@ export const AvisoWhatsApp = ({ activa, completo }) => {
   return (
     <div className={`rp-ui rp-ui-wa ${activa ? 'is-on' : ''}`} aria-hidden="true">
       <div className="rp-ui-wa__barra">
-        <span className="rp-ui-wa__avatar">R</span>
+        <img className="rp-ui-wa__avatar" src={urlDe(rindeplusAvatar)} alt="" width="28" height="28" />
         <span className="rp-ui-wa__contacto">{t.contacto}</span>
       </div>
       <div className="rp-ui-wa__chat">
@@ -295,6 +297,34 @@ export const Fertilizacion = ({ activa, sinVentana }) => {
   return <Ventana titulo={t.titulo} activa={activa}>{cuerpo}</Ventana>;
 };
 
+/* ---- Monitoreo: las últimas visitas, como la pantalla de monitoreo de
+   la plataforma (el estado del lote y el diagnóstico de cada bloque). ---- */
+
+export const Monitoreo = ({ activa }) => {
+  const t = useI18n().dict.ui.monitoreo;
+  return (
+    <Ventana titulo={t.titulo} activa={activa}>
+      <div className="rp-ui-monitoreo">
+        {t.lotes.map((l, i) => (
+          <div key={l.lote} className="rp-ui-monitoreo__lote rp-ui-a" style={a(0.1 + i * 0.14)}>
+            <p className="rp-ui-monitoreo__cabeza">
+              <strong>{l.lote}</strong>
+              <span>{l.campo}</span>
+              <span className={`rp-ui-chip rp-ui-chip--${l.nivel}`}>{l.estado}</span>
+            </p>
+            <p className="rp-ui-monitoreo__visita">{l.visita}</p>
+            <p className="rp-ui-monitoreo__bloques">
+              {l.bloques.map((b) => (
+                <span key={b.texto} className={`rp-ui-chip rp-ui-chip--${b.nivel} rp-ui-chip--borde`}>{b.texto}</span>
+              ))}
+            </p>
+          </div>
+        ))}
+      </div>
+    </Ventana>
+  );
+};
+
 /* ---- Análisis de suelo: cada valor con su interpretación (el semáforo
    de la plataforma). ---- */
 
@@ -339,42 +369,5 @@ export const Clima = ({ activa }) => {
         })}
       </div>
     </Ventana>
-  );
-};
-
-/* ---- Tablero: la lista de lotes con su estado ---- */
-
-export const Tablero = ({ activa }) => {
-  const t = useI18n().dict.ui.tablero;
-  return (
-    <div className={`rp-ui rp-ui-tablero ${activa ? 'is-on' : ''}`} aria-hidden="true">
-      <p className="rp-ui-tablero__titulo rp-ui-a" style={a(0.05)}>
-        {t.titulo}
-        <span>{t.resumen}</span>
-      </p>
-      {t.filas.map((f, i) => (
-        <div key={f.lote} className={`rp-ui-tablero__fila rp-ui-tablero__fila--${f.nivel} rp-ui-a`} style={a(0.15 + i * 0.1)}>
-          <b>{f.lote}</b>
-          <span>{f.cultivo}</span>
-          <span className="rp-ui-tablero__agua"><i style={{ '--v': `${f.agua}%` }} />{f.agua} %</span>
-        </div>
-      ))}
-    </div>
-  );
-};
-
-/* ---- Lote: la ficha chica (nombre, detalle y ambiente) ---- */
-
-export const FichaLote = ({ activa }) => {
-  const t = useI18n().dict.ui.lote;
-  return (
-    <div className={`rp-ui rp-ui-ficha ${activa ? 'is-on' : ''}`} aria-hidden="true">
-      <p className="rp-ui-ficha__nombre rp-ui-a" style={a(0.05)}>{t.nombre}</p>
-      <p className="rp-ui-ficha__detalle rp-ui-a" style={a(0.15)}>{t.detalle}</p>
-      <p className="rp-ui-ficha__ambiente rp-ui-a" style={a(0.3)}>
-        <i />
-        {t.ambiente} · <b>{t.rinde}</b>
-      </p>
-    </div>
   );
 };

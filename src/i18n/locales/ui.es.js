@@ -5,8 +5,25 @@
 export default {
   ui: {
     ventana: 'cloud.rindeplus.com',
-    // La tarjeta de la plataforma donde se ve cada momento de «Qué hace».
-    momentos: { planificar: 'Ambientes y ensayos', preparar: 'Herbicidas', fertilizar: 'Curvas de Respuesta', acompanar: 'Clima de la campaña', cerrar: 'Brechas de rendimiento' },
+    // Gráficos de la campaña del mosaico (Graficos.jsx): el título de la
+    // tarjeta de la plataforma donde se ven y lo que mide cada uno.
+    graficos: {
+      carryover: {
+        titulo: 'Herbicidas',
+        lote: 'Lote 3',
+        proximo: 'Próximo cultivo: soja',
+        siembra: 'Siembra',
+        activos: ['Atrazina', 'Picloram', 'Metsulfurón'],
+      },
+      brecha: {
+        titulo: 'Brechas de rendimiento',
+        cultivo: 'Maíz',
+        lote: 'Lote 9',
+        brecha: 'Brecha',
+        unidad: 'kg/ha',
+        rindes: ['Potencial', 'Fertilizando', 'Cosechado', 'Base'],
+      },
+    },
     agua: {
       titulo: 'Balance hídrico',
       etiqueta: 'Agua útil',
@@ -23,16 +40,16 @@ export default {
       titulo: 'Alertas',
       accion: 'Acción recomendada:',
       items: [
-        { nivel: 'critico', rotulo: 'Crítico', titulo: 'Estrés hídrico severo', lote: 'Lote 14 · La Esperanza', texto: 'evaluar el riego en el ambiente bajo.', seccion: 'Balance hídrico' },
+        { nivel: 'critico', rotulo: 'Crítico', titulo: 'Estrés hídrico alto', lote: 'Lote 14 · La Esperanza', texto: 'aplicar un bioinsumo de manejo de estrés.', seccion: 'Balance hídrico' },
         { nivel: 'alerta', rotulo: 'Alerta', titulo: 'Período crítico próximo', lote: 'Lote 9 · San Carlos', texto: 'revisar el agua útil antes de la floración.', seccion: 'Ciclo' },
-        { nivel: 'info', rotulo: 'Info', titulo: 'Riesgo de carry-over', lote: 'Lote 3 · Santa Rosa', texto: 'Atrazina, próximo cultivo maíz.', seccion: 'Herbicidas' },
+        { nivel: 'info', rotulo: 'Info', titulo: 'Riesgo de carry-over', lote: 'Lote 3 · Santa Rosa', texto: 'esperar 15 días más para sembrar.', seccion: 'Herbicidas' },
       ],
     },
     whatsapp: {
-      contacto: 'Rinde Plus',
+      contacto: 'RindePlus',
       hora: '7:02',
       saludo: 'Hola 👋 Te compartimos el estado actual de tus lotes:',
-      campo: 'En *San Carlos*:',
+      campo: 'En *La Esperanza*:',
       lineas: [
         'Se esperan 42,5 mm en 14 días',
         'Temperatura máxima: 33 °C el 12/11',
@@ -47,7 +64,7 @@ export default {
         lote: '_Lote 14_ · La Esperanza (Soja)',
         lineas: [
         'Estrés hídrico: agua útil 31 % (umbral 50 %)',
-        'Riesgo de carry-over: Atrazina, próximo cultivo maíz',
+        'Riesgo de carry-over: esperar 15 días más para sembrar',
         ],
         hora: '7:03',
       },
@@ -92,34 +109,29 @@ export default {
       ],
       ganancia: { rotulo: 'Ganancia estimada', valor: 'USD 56/ha' },
     },
-    lote: {
-      nombre: 'Lote 14',
-      detalle: 'La Esperanza · Soja · 86 ha',
-      ambiente: 'Ambiente alto',
-      rinde: '4.200 kg/ha potencial',
-    },
-    tablero: {
-      titulo: 'Lotes',
-      resumen: '12 lotes · 3 con alertas',
-      filas: [
-        { lote: 'Lote 14', cultivo: 'Soja', nivel: 'critico', agua: 31 },
-        { lote: 'Lote 9', cultivo: 'Maíz', nivel: 'alerta', agua: 48 },
-        { lote: 'Lote 3', cultivo: 'Soja', nivel: 'ok', agua: 66 },
-        { lote: 'Lote 7', cultivo: 'Girasol', nivel: 'ok', agua: 71 },
+    // Monitoreo: las últimas visitas de la pantalla de monitoreo de la
+    // plataforma (estado del lote y el diagnóstico de cada bloque).
+    monitoreo: {
+      titulo: 'Monitoreo',
+      lotes: [
+        { lote: 'Lote 14', campo: 'La Esperanza · Soja', nivel: 'critico', estado: 'Pide aplicar', visita: 'Última visita 27/11 · R3', bloques: [{ nivel: 'critico', texto: 'Malezas · Aplicar' }, { nivel: 'alerta', texto: 'Plagas · Ver en 2-3 días' }] },
+        { lote: 'Lote 9', campo: 'San Carlos · Maíz', nivel: 'info', estado: 'Por revisar', visita: 'Última visita 26/11 · V6', bloques: [{ nivel: 'ok', texto: 'Plagas · Sin problemas' }] },
       ],
     },
   },
   mosaico: {
     titulo: 'Todo el lote, en un solo lugar',
-    bajada: 'Clima, suelo, mapas y margen cruzados para cada lote. Así se ven algunas de las herramientas.',
     cta: 'Ver todas las herramientas',
     tarjetas: {
+      carryover: { rotulo: 'Carry-over de herbicidas', texto: 'El residuo que queda según lluvia, riego y fecha, y el riesgo para el próximo cultivo.' },
+      brecha: { rotulo: 'Rinde potencial y brecha', texto: 'Cuánto puede rendir cada ambiente y cuánto rindió: dónde se perdió rinde.' },
       agua: { rotulo: 'Balance hídrico', texto: 'El agua útil de cada lote y de cada ambiente, con el umbral de su etapa.' },
       whatsapp: { rotulo: 'Aviso por WhatsApp', texto: 'Un resumen diario de los lotes, que se puede responder para pedir el detalle.' },
       alertas: { rotulo: 'Alertas', texto: 'Qué lote necesita atención hoy y qué conviene hacer.' },
       mapa: { rotulo: 'Mapas del lote', texto: 'Índices satelitales y ambientes en una misma vista.' },
       clima: { rotulo: 'Clima', texto: 'Lluvia, temperatura y pronóstico en la ubicación del lote.' },
       fert: { rotulo: 'Análisis económico', texto: 'Si la dosis se paga, con los precios cargados en el lote.' },
+      monitoreo: { rotulo: 'Monitoreo', texto: 'Las recorridas de cada lote y si piden aplicar.' },
     },
   },
 };

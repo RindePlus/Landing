@@ -9,8 +9,6 @@ import {
   DiagramaNdvi,
   DiagramaBrecha,
 } from './LearnDiagramas';
-import { urlDe } from '../data/imagen';
-import rindeplusR from '../assets/rindeplus-r.webp';
 import { BIBLIOGRAFIA } from '../data/bibliografia';
 import './InnerPages.css';
 
@@ -30,35 +28,15 @@ const DIAGRAMAS = {
   brecha: DiagramaBrecha,
 };
 
-// La R del logo, chica, para marcar lo que aparece en la plataforma.
-const LogoR = () => <img className="rp-logo-r" src={urlDe(rindeplusR)} alt="" width="17" height="16" />;
-
-// Apertura e índice: los nueve conceptos como una lista de enlaces (no son
-// pasos: sin números ni colores), cada uno con dónde aparece en Rinde Plus.
+// Apertura: sólo el título, como Herramientas. Los atajos a cada concepto están en la barra
+// de secciones (SubNav).
 const Intro = () => {
   const t = useI18n().dict.paginas.educacion;
   return (
     <section className="rp-ed-intro" id="top">
       <div className="rp-ed-intro__texto">
         <h1 className="rp-ed-intro__titulo rp-fade-in rp-d-1">{t.title}</h1>
-        <p className="rp-ed-intro__lead rp-fade-in rp-d-3">{t.lead}</p>
       </div>
-
-      <nav className="rp-indice rp-fade-in rp-d-4" aria-label={t.mapa}>
-        <ul className="rp-indice__lista">
-          {t.lecciones.map((l) => (
-            <li key={l.id} className="rp-indice__item">
-              <a href={`#${l.id}`}>
-                <span className="rp-indice__termino">{l.termino}</span>
-                <span className="rp-indice__donde">
-                  <LogoR />
-                  {l.plataforma.donde}
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
     </section>
   );
 };
@@ -66,26 +44,17 @@ const Intro = () => {
 const Texto = ({ i }) => {
   const t = useI18n().dict.paginas.educacion;
   const l = t.lecciones[i];
-  const momento = t.momentos.find((m) => m.id === l.momento)?.nombre;
   return (
     <div className="rp-ficha__texto">
-      <p className="rp-ficha__meta">{l.demo ? t.probar : momento}</p>
-      <h2 className="rp-ficha__titulo" id={`${l.id}-titulo`}>
+      <h2 className="rp-ficha__titulo rp-titulo-marca" id={`${l.id}-titulo`}>
         <a href={`#${l.id}`}>{l.termino}</a>
       </h2>
       <p className="rp-ficha__definicion">{l.definicion}</p>
-      <div className="rp-ficha__lectura">
-        <p className="rp-ficha__lectura-titulo">{t.comoSeLee}</p>
+      {/* Una nota sin recuadro, con una línea fina arriba: qué tener en
+          cuenta al leer el número. */}
+      <div className="rp-ficha__nota">
+        <p className="rp-ficha__nota-titulo">{t.comoSeLee}</p>
         <p>{l.lectura}</p>
-      </div>
-      {/* Cómo se ve en la plataforma: la sección y qué muestra. */}
-      <div className="rp-ficha__plataforma">
-        <p className="rp-ficha__plataforma-titulo">
-          <LogoR />
-          {t.enPlataforma}
-          <span className="rp-ficha__seccion">{l.plataforma.donde}</span>
-        </p>
-        <p>{l.plataforma.texto}</p>
       </div>
     </div>
   );
@@ -99,20 +68,19 @@ const Diagrama = ({ i }) => {
 
 // De dónde sale la información: el trabajo propio y la bibliografía de
 // terceros, cada cita con los conceptos que respalda. Al pie, los datos.
-const Fuentes = () => {
+const Fuentes = ({ banda }) => {
   const ed = useI18n().dict.paginas.educacion;
   const t = ed.fuentes;
   const termino = (id) => ed.lecciones.find((l) => l.id === id)?.termino;
   return (
-    <section className="rp-ed-fuentes" id="fuentes" aria-labelledby="fuentes-titulo">
+    <section className={`rp-ed-fuentes ${banda ? 'rp-banda' : ''}`} id="fuentes" aria-labelledby="fuentes-titulo">
       <header className="rp-ed-fuentes__head rp-reveal">
-        <h2 className="rp-ab-h2" id="fuentes-titulo">{t.titulo}</h2>
-        <p className="rp-ab-bajada">{t.bajada}</p>
+        <h2 className="rp-ab-h2 rp-titulo-marca" id="fuentes-titulo">{t.titulo}</h2>
       </header>
 
       <div className="rp-ed-fuentes__grid">
-        <div className="rp-ed-fuentes__bloque rp-reveal">
-          <h3>{t.propio}</h3>
+        {/* El trabajo propio, sin título: el de la sección ya lo dice. */}
+        <div className="rp-ed-fuentes__bloque rp-ed-fuentes__bloque--propio rp-reveal">
           <ul className="rp-ed-propio">
             {t.propios.map((p) => (
               <li key={p.titulo}>
@@ -137,22 +105,19 @@ const Fuentes = () => {
                     </>
                   )}
                 </p>
+                {/* Los conceptos que respalda, como enlaces de texto. */}
                 <p className="rp-ed-biblio__conceptos">
-                  {b.conceptos.map((c) => (
-                    <a key={c} href={`#${c}`}>{termino(c)}</a>
+                  {b.conceptos.map((c, k) => (
+                    <span key={c}>
+                      {k > 0 && ' · '}
+                      <a href={`#${c}`}>{termino(c)}</a>
+                    </span>
                   ))}
                 </p>
               </li>
             ))}
           </ol>
         </div>
-      </div>
-
-      {/* Lo que viene: un lugar con los trabajos y las fuentes. */}
-      <div className="rp-ed-proximo rp-reveal">
-        <span className="rp-ed-proximo__etiqueta">{t.proximamente.etiqueta}</span>
-        <h3>{t.proximamente.titulo}</h3>
-        <p>{t.proximamente.texto}</p>
       </div>
 
       <p className="rp-ed-fuentes__datos rp-reveal">

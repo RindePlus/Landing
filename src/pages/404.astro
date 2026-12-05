@@ -15,7 +15,15 @@
     <title>Rinde Plus</title>
     <script is:inline>
       (function () {
-        var m = location.pathname.match(/^\/(en|pt)(\/|$)/);
+        var p = location.pathname;
+        // /mcp/, /en/learn/…: las páginas sueltas no llevan barra final
+        // (salen como mcp.html). Se prueba sin la barra; si tampoco existe,
+        // ese segundo 404 ya no termina en barra y va a la home.
+        if (p.length > 1 && p.slice(-1) === '/') {
+          location.replace(p.slice(0, -1) + location.search + location.hash);
+          return;
+        }
+        var m = p.match(/^\/(en|pt)(\/|$)/);
         location.replace((m ? '/' + m[1] + '/' : '/') + location.search + location.hash);
       })();
     </script>

@@ -1,5 +1,5 @@
 /* Conversación de ejemplo con la IA (ChatIa.jsx), como un chat cualquiera:
-   la pregunta en una burbuja gris a la derecha, la respuesta como texto
+   la pregunta en una burbuja azul suave a la derecha, la respuesta como texto
    corrido (sin burbuja), la consulta a Rinde Plus como una línea plegada y
    chica, y la caja para responder abajo. Con los tokens de la página. */
 .rp-chat {
@@ -20,14 +20,55 @@
 .rp-chat p,
 .rp-chat ul { margin: 0; }
 
+/* Header de la ventana: «Tu asistente de IA» (sin marca: puede
+   ser cualquiera) y el conector activo. Va de borde a borde de la
+   tarjeta, separado por una línea. */
+.rp-chat__header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-25) var(--space-200);
+  margin: calc(-1 * var(--space-300)) calc(-1 * var(--space-300)) 0;
+  padding: var(--space-100) var(--space-300);
+  border-bottom: 1px solid var(--gh-border);
+}
+
+/* En pantallas angostas, si no entran los dos, el conector baja. */
+.rp-chat__titulo {
+  color: var(--gh-fg);
+  font-weight: 600;
+}
+
+.rp-chat__conector {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+  color: var(--gh-fg-subtle);
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
+}
+
+.rp-chat__conector::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gh-detail-green);
+}
+
 .rp-chat__hilo { display: grid; gap: var(--space-200); }
 
 .rp-chat__usuario {
   justify-self: end;
-  max-width: 82%;
+  max-width: 88%;
   padding: var(--space-75) var(--space-200);
-  border-radius: 18px;
-  background: var(--gh-surface-2);
+  /* La esquina de abajo a la derecha casi recta: la «colita» del mensaje
+     propio, como en los chats. */
+  border-radius: 18px 18px 4px 18px;
+  background: var(--gh-accent-soft);
+  text-wrap: pretty;
   color: var(--gh-fg);
 }
 
@@ -92,4 +133,4 @@
 }
 
 .rp-chat--compacto .rp-chat__hilo { gap: var(--space-100); }
-.rp-chat--compacto .rp-chat__usuario { max-width: 90%; padding: 6px var(--space-100); border-radius: 14px; }
+.rp-chat--compacto .rp-chat__usuario { max-width: 90%; padding: 6px var(--space-100); border-radius: 14px 14px 4px 14px; }

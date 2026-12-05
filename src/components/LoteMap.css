@@ -2,70 +2,57 @@
    Escenas del lote del hero (LoteMap.jsx). Qué representa cada una y
    cómo cambiarlas: doc/ANIMACION_LOTE.md.
 
-   src/scripts/escenasLote.js pone en la figura:
-   - data-escena="planificar|preparar|fertilizar|acompanar|cerrar"
-     (y data-clima="sequia|calor|lluvia" con acompanar) durante 10 s;
-   - data-viento durante una ráfaga, en la calma entre escenas.
-   Cada escena dura --esc-dur y sigue la misma línea de tiempo:
-     0 – 2,2 s   la condición: lo que pasa en el lote
-     2,2 – 3,3 s el análisis: un barrido azul recorre el lote
-     3,3 – 9,5 s la respuesta: la notificación de Rinde Plus, con el lote
-                 en su estado final (5,5 s a la vista, para leerla)
-     8,8 – 9,6 s todo se desvanece y el lote vuelve a quedar quieto
-   Sólo opacidad y transform (y el trazo de las líneas), una vez por
-   escena. Con prefers-reduced-motion no corre nada.
+   src/scripts/escenasLote.js pone en la figura
+   data-escena="planificar|preparar|ndvi|humedad|acompanar|cerrar"
+   (y data-clima="sequia|calor|lluvia" con acompanar) durante --esc-dur.
+   Cada escena es una capa del lote, como en la plataforma, y una
+   notificación:
+     0 – 0,6 s   la capa aparece (fundido)
+     1,1 – 1,5 s llega la notificación
+     8,0 – 8,5 s la notificación se va
+     8,2 – 8,8 s la capa se funde y queda el lote de base
+   Sólo opacidad (y 4 px de corrimiento en la notificación). Nada de
+   barridos ni efectos que se repiten. Con prefers-reduced-motion no
+   corre nada.
    ============================================================ */
 
 .rp-lote {
   position: relative;
-  --esc-dur: 10s;
+  --esc-dur: 9s;
 }
 
 /* Todas las capas arrancan ocultas. */
 .rp-esc,
-.rp-esc__barrido,
 .rp-lote__aviso {
   opacity: 0;
 }
 
-/* ---- Envolvente: la escena activa aparece y se va ---- */
+/* ---- La capa activa aparece y se va ---- */
 .rp-lote[data-escena='planificar'] .rp-esc--planificar,
 .rp-lote[data-escena='preparar'] .rp-esc--preparar,
-.rp-lote[data-escena='fertilizar'] .rp-esc--fertilizar,
+.rp-lote[data-escena='ndvi'] .rp-esc--ndvi,
+.rp-lote[data-escena='humedad'] .rp-esc--humedad,
 .rp-lote[data-escena='acompanar'][data-clima='sequia'] .rp-esc--sequia,
 .rp-lote[data-escena='acompanar'][data-clima='calor'] .rp-esc--calor,
 .rp-lote[data-escena='acompanar'][data-clima='lluvia'] .rp-esc--lluvia,
 .rp-lote[data-escena='cerrar'] .rp-esc--cerrar {
-  animation: rp-esc-envolvente var(--esc-dur) linear both;
+  animation: rp-esc-capa var(--esc-dur) ease-in-out both;
 }
 
-@keyframes rp-esc-envolvente {
+@keyframes rp-esc-capa {
   0% { opacity: 0; }
-  4% { opacity: 1; }
-  88% { opacity: 1; }
-  96%, 100% { opacity: 0; }
+  7% { opacity: 1; }
+  91% { opacity: 1; }
+  98%, 100% { opacity: 0; }
 }
 
-/* ---- Análisis: el barrido, igual en todas las escenas ---- */
-.rp-lote__barrido-borde { stop-color: var(--rp-azul); stop-opacity: 0; }
-.rp-lote__barrido-centro { stop-color: var(--rp-azul); stop-opacity: 0.28; }
-
-.rp-lote[data-escena] .rp-esc__barrido {
-  animation: rp-esc-barrido var(--esc-dur) linear both;
-}
-
-@keyframes rp-esc-barrido {
-  0%, 22% { opacity: 0; transform: translateX(0); }
-  23.5% { opacity: 1; }
-  33% { opacity: 1; transform: translateX(640px); }
-  34.5%, 100% { opacity: 0; transform: translateX(640px); }
-}
-
-/* ---- Respuesta: la notificación de Rinde Plus ---- */
+/* ---- La notificación de Rinde Plus ---- */
 .rp-lote__avisos {
   position: absolute;
-  right: -6%;
-  top: 6%;
+  /* asoma por arriba a la derecha, tapando lo menos posible del lote */
+  right: -12%;
+  top: -11%;
+  width: 288px;
   pointer-events: none;
 }
 
@@ -73,23 +60,53 @@
   position: absolute;
   right: 0;
   top: 0;
+  box-sizing: border-box;
   display: grid;
   gap: var(--space-25);
-  width: max-content;
-  max-width: 280px;
-  padding: var(--space-100) var(--space-200) var(--space-100) var(--space-100);
-  border-radius: var(--gh-radius-card);
-  background: var(--gh-surface);
+  width: 100%;
+  padding: 10px 14px 12px;
+  border: 1px solid var(--gh-border);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--gh-surface) 94%, transparent);
   box-shadow: var(--gh-shadow-overlay);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   font-family: var(--font-body);
   text-align: left;
 }
 
-/* Título del aviso: de qué es (alerta hídrica, suelo…). */
-.rp-lote__aviso-titulo {
-  color: var(--gh-fg);
+.rp-lote__aviso-cabeza {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+  color: var(--gh-fg-muted);
   font-size: var(--text-xs);
   line-height: var(--leading-xs);
+}
+
+.rp-lote__aviso-icono {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+}
+
+.rp-lote__aviso-app {
+  color: var(--gh-fg);
+  font-weight: 600;
+}
+
+.rp-lote__aviso-lote::before {
+  content: '·';
+  margin-right: 6px;
+}
+
+.rp-lote__aviso-hora { margin-left: auto; }
+
+.rp-lote__aviso-titulo {
+  color: var(--gh-fg);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
   font-weight: 600;
 }
 
@@ -97,338 +114,112 @@
   color: var(--gh-fg);
   font-size: var(--text-sm);
   line-height: var(--leading-sm);
-  font-weight: 500;
 }
 
 .rp-lote[data-escena='planificar'] .rp-lote__aviso--planificar,
 .rp-lote[data-escena='preparar'] .rp-lote__aviso--preparar,
-.rp-lote[data-escena='fertilizar'] .rp-lote__aviso--fertilizar,
+.rp-lote[data-escena='ndvi'] .rp-lote__aviso--ndvi,
+.rp-lote[data-escena='humedad'] .rp-lote__aviso--humedad,
 .rp-lote[data-escena='acompanar'][data-clima='sequia'] .rp-lote__aviso--sequia,
 .rp-lote[data-escena='acompanar'][data-clima='calor'] .rp-lote__aviso--calor,
 .rp-lote[data-escena='acompanar'][data-clima='lluvia'] .rp-lote__aviso--lluvia,
 .rp-lote[data-escena='cerrar'] .rp-lote__aviso--cerrar {
-  animation: rp-esc-aviso var(--esc-dur) var(--ease-fluid) both;
+  animation: rp-esc-aviso var(--esc-dur) ease-out both;
 }
 
 @keyframes rp-esc-aviso {
-  0%, 33% { opacity: 0; transform: translateY(-10px); }
-  37% { opacity: 1; transform: none; }
-  88% { opacity: 1; transform: none; }
-  95%, 100% { opacity: 0; transform: translateY(4px); }
+  0%, 12% { opacity: 0; transform: translateY(-4px); }
+  17% { opacity: 1; transform: none; }
+  89% { opacity: 1; transform: none; }
+  94%, 100% { opacity: 0; transform: none; }
 }
 
+/* Sin columna al lado: la notificación va sobre el lote, centrada. */
 @media (max-width: 1023px) {
-  .rp-lote__avisos { right: 4%; }
+  .rp-lote__avisos { right: 50%; transform: translateX(50%); top: 6%; }
 }
 
-/* ---- Planificar: los ambientes se marcan uno por uno ---- */
-.rp-esc__ambiente {
-  fill: #ffffff;
-  opacity: 0;
+@media (max-width: 767px) {
+  .rp-lote__avisos { width: min(264px, 92vw); top: -8%; }
+}
+
+/* ---- Líneas comunes ---- */
+.rp-esc__borde,
+.rp-esc__zona-borde {
+  fill: none;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
 }
 
 .rp-esc__borde {
-  fill: none;
   stroke: #ffffff;
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
+  stroke-width: 1.5;
 }
 
-.rp-esc__ambiente--1, .rp-esc__borde--1 { --k: 0; }
-.rp-esc__ambiente--2, .rp-esc__borde--2 { --k: 1; }
-.rp-esc__ambiente--3, .rp-esc__borde--3 { --k: 2; }
-
-.rp-lote[data-escena='planificar'] .rp-esc__ambiente {
-  animation: rp-esc-destello 6s ease-out both;
-  animation-delay: calc(0.3s + var(--k) * 0.6s);
+/* ---- Planificar: bordes y rótulos de los ambientes ---- */
+.rp-esc__rotulo {
+  fill: #1f2328;
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-anchor: middle;
+  dominant-baseline: central;
+  paint-order: stroke;
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-width: 3px;
+  stroke-linejoin: round;
 }
 
-.rp-lote[data-escena='planificar'] .rp-esc__borde {
-  animation: rp-esc-trazo 6s var(--ease-fluid) both;
-  animation-delay: calc(0.3s + var(--k) * 0.6s);
-}
+/* ---- Preparar el lote: puntos de muestreo ---- */
+.rp-esc--preparar .rp-esc__borde { stroke-opacity: 0.9; }
 
-@keyframes rp-esc-destello {
-  0% { opacity: 0; }
-  7% { opacity: 0.4; }
-  20%, 100% { opacity: 0.14; }
-}
-
-@keyframes rp-esc-trazo {
-  0% { stroke-dashoffset: 1; }
-  14%, 100% { stroke-dashoffset: 0; }
-}
-
-/* ---- Preparar el lote: puntos de muestreo de suelo ---- */
-.rp-esc__muestra-punto {
+.rp-esc__muestra {
   fill: #ffffff;
-  stroke: var(--gh-fg);
+  stroke: #1f2328;
   stroke-width: 1.5;
   vector-effect: non-scaling-stroke;
 }
 
-.rp-esc__muestra-anillo {
-  fill: none;
-  stroke: #ffffff;
-  stroke-width: 2;
-  vector-effect: non-scaling-stroke;
-}
+/* ---- Índices satelitales ----
+   El raster se pinta en escenasLote.js con las paletas de loteMapa.js
+   (NDVI de Sentinel Hub; NDMI de ocre a azul). Iguales en los dos temas. */
+.rp-esc__raster { image-rendering: pixelated; }
 
-.rp-esc__muestra-punto,
-.rp-esc__muestra-anillo {
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
-}
+/* ---- Acompañar: la zona de la alerta, rayada y con borde ---- */
+/* Los patrones no heredan variables de quien los usa: un color por patrón. */
+.rp-esc__raya { stroke-width: 1.5; }
+.rp-esc__raya--seco { stroke: #b54708; }
+.rp-esc__raya--sano { stroke: #5b3fb8; }
+.rp-esc__zona-borde { stroke: var(--rp-alerta); stroke-width: 2; }
+.rp-esc__zona-borde--lote { stroke-width: 4; }
 
-.rp-lote[data-escena='preparar'] .rp-esc__muestra-punto {
-  animation: rp-esc-muestra 6s var(--ease-fluid) both;
-  animation-delay: calc(0.25s + var(--i) * 0.18s);
-}
+.rp-esc--sequia,
+.rp-esc--calor { --rp-alerta: #b54708; }
+.rp-esc--lluvia { --rp-alerta: #5b3fb8; }
 
-.rp-lote[data-escena='preparar'] .rp-esc__muestra-anillo {
-  animation: rp-esc-onda 6s ease-out both;
-  animation-delay: calc(0.25s + var(--i) * 0.18s);
-}
+/* Calor: el lote entero, con una veladura cálida en vez de rayado. */
+.rp-esc--calor .rp-esc__zona { fill: #e8590c; fill-opacity: 0.22; }
 
-@keyframes rp-esc-muestra {
-  0% { opacity: 0; transform: scale(0.2); }
-  6%, 100% { opacity: 1; transform: none; }
-}
-
-@keyframes rp-esc-onda {
-  0% { opacity: 0; transform: scale(0.4); }
-  4% { opacity: 0.9; }
-  14%, 100% { opacity: 0; transform: scale(1.6); }
-}
-
-/* ---- Fertilizar: mapa de prescripción en celdas ----
-   Celdas sobre un fondo claro, como una prescripción de dosis variable:
-   una grilla con tres azules (más oscuro, más dosis) en vez de un lavado
-   celeste parejo. Se cargan de a columnas, como pasadas. */
-.rp-esc__celdas-fondo { fill: #ffffff; opacity: 0; }
-[data-rp-theme='dark'] .rp-esc__celdas-fondo { fill: #161b22; }
-
-.rp-lote[data-escena='fertilizar'] .rp-esc__celdas-fondo {
-  animation: rp-esc-celdas-fondo 6s ease-out 0.2s both;
-}
-
-@keyframes rp-esc-celdas-fondo {
-  0% { opacity: 0; }
-  6%, 100% { opacity: 0.9; }
-}
-
-.rp-esc__celda {
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-.rp-esc__celda--1 { fill: #c3d6f7; }
-.rp-esc__celda--2 { fill: #7ea6ec; }
-.rp-esc__celda--3 { fill: #2f62cf; }
-
-.rp-lote[data-escena='fertilizar'] .rp-esc__celda {
-  animation: rp-esc-celda 6s var(--ease-fluid) both;
-  animation-delay: calc(0.2s + var(--c) * 0.12s);
-}
-
-@keyframes rp-esc-celda {
-  0% { opacity: 0; transform: scale(0.5); }
-  6%, 100% { opacity: 1; transform: none; }
-}
-
-/* ---- Acompañar, sequía: el terreno se pone anaranjado ---- */
-.rp-esc__seco { fill: #c8742a; opacity: 0; }
-
-.rp-lote[data-clima='sequia'] .rp-esc__seco--bajo {
-  animation: rp-esc-seco-bajo 6s ease-in-out both;
-}
-
-.rp-lote[data-clima='sequia'] .rp-esc__seco--todo {
-  animation: rp-esc-seco-todo 6s ease-in-out both;
-}
-
-@keyframes rp-esc-seco-bajo {
-  0% { opacity: 0; }
-  18%, 100% { opacity: 0.55; }
-}
-
-@keyframes rp-esc-seco-todo {
-  0%, 8% { opacity: 0; }
-  32%, 100% { opacity: 0.32; }
-}
-
-/* ---- Acompañar, calor: sol fuerte y el aire que reverbera ---- */
-.rp-esc__calido { fill: #f2a23c; opacity: 0; }
-.rp-esc__sol-disco { fill: var(--rp-amarillo); }
-
-/* Los rayos giran alrededor del sol (el centro de su propia caja). */
-.rp-esc__rayos {
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-.rp-esc__rayo {
-  stroke: var(--rp-amarillo);
-  stroke-width: 3;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-}
-
-.rp-esc__vaho {
-  fill: none;
-  stroke: #ffffff;
-  stroke-width: 2;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-  opacity: 0;
-}
-
-.rp-lote[data-clima='calor'] .rp-esc__calido {
-  animation: rp-esc-calido 6s ease-in-out both;
-}
-
-.rp-lote[data-clima='calor'] .rp-esc__rayos {
-  animation: rp-esc-rayos 7s linear both;
-}
-
-.rp-lote[data-clima='calor'] .rp-esc__vaho {
-  animation: rp-esc-vaho 2.2s ease-in-out 2 both;
-  animation-delay: calc(0.4s + var(--i) * 0.35s);
-}
-
-@keyframes rp-esc-calido {
-  0% { opacity: 0; }
-  25%, 100% { opacity: 0.2; }
-}
-
-@keyframes rp-esc-rayos {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(40deg); }
-}
-
-@keyframes rp-esc-vaho {
-  0% { opacity: 0; transform: translateY(12px); }
-  40% { opacity: 0.6; }
-  100% { opacity: 0; transform: translateY(-24px); }
-}
-
-/* ---- Acompañar, lluvia: cruza una llovizna y el verde se aviva ---- */
-.rp-esc__nublado { fill: #5d6b78; opacity: 0; }
-.rp-esc__verdor { fill: var(--rp-mapa-high2); opacity: 0; }
-
-.rp-esc__gota {
-  stroke: #ffffff;
-  stroke-width: 2;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-  opacity: 0;
-}
-
-.rp-lote[data-clima='lluvia'] .rp-esc__nublado {
-  animation: rp-esc-nublado 6s ease-in-out both;
-}
-
-.rp-lote[data-clima='lluvia'] .rp-esc__verdor {
-  animation: rp-esc-verdor 6s ease-in-out both;
-}
-
-.rp-lote[data-clima='lluvia'] .rp-esc__gota {
-  animation: rp-esc-gota 0.55s linear 4 both;
-  animation-delay: var(--d);
-}
-
-@keyframes rp-esc-nublado {
-  0% { opacity: 0; }
-  10% { opacity: 0.16; }
-  36% { opacity: 0.16; }
-  50%, 100% { opacity: 0; }
-}
-
-@keyframes rp-esc-verdor {
-  0%, 26% { opacity: 0; }
-  42%, 100% { opacity: 0.28; }
-}
-
-@keyframes rp-esc-gota {
-  0% { opacity: 0; transform: translate(6px, -36px); }
-  20% { opacity: 0.85; }
-  100% { opacity: 0; transform: translate(-6px, 36px); }
-}
-
-/* ---- Cerrar: la cosechadora pasa y deja el mapa de rinde ---- */
-/* Colores de mapa de rinde, de rojo (bajo) a verde (alto), más saturados
-   que los del mapa de ambientes para que se note que es otro mapa: el de
-   la cosecha, en bloques como los datos del monitor de rinde. Iguales en
-   los dos temas. */
+/* ---- Cerrar: el mapa de rinde de la cosecha ----
+   Más saturado que la ambientación para que se note que es otro mapa: el
+   de la cosechadora, en bloques como los datos del monitor de rinde.
+   Iguales en los dos temas. */
 .rp-lote__rinde--low2 { fill: #c8412f; }
 .rp-lote__rinde--low { fill: #e0782f; }
 .rp-lote__rinde--mid { fill: #e2cc3e; }
 .rp-lote__rinde--high { fill: #8cc152; }
 .rp-lote__rinde--high2 { fill: #2e7d32; }
 
-/* Cada pasada descubre su franja del mapa (clip-path, así el mapa no se
-   estira) con una línea fina, como el rastro de la cosechadora. */
-.rp-esc__pasada {
-  opacity: 0.95;
-  stroke: rgba(255, 255, 255, 0.35);
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-  clip-path: inset(0 100% 0 0);
-}
-
-/* Las pasadas van y vuelven, como la cosechadora. */
-.rp-esc__pasada--vuelta { clip-path: inset(0 0 0 100%); }
-
-.rp-lote[data-escena='cerrar'] .rp-esc__pasada {
-  animation: rp-esc-pasada 0.4s linear both;
-  animation-delay: calc(0.15s + var(--i) * 0.17s);
-}
-
-@keyframes rp-esc-pasada {
-  to { clip-path: inset(0 0 0 0); }
-}
-
-/* ---- Viento de ambiente: ráfagas que cruzan, sin respuesta ----
-   Trazos finos y tenues: el viento se intuye, no se marca. */
-.rp-lote__rafaga {
-  fill: none;
-  stroke: #ffffff;
-  stroke-width: 1.25;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
-  stroke-dasharray: 0.22 1.3;
-  stroke-dashoffset: 0.25;
-  opacity: 0;
-}
-
-.rp-lote[data-viento] .rp-lote__rafaga {
-  animation: rp-esc-rafaga 2.6s ease-in-out both;
-  animation-delay: calc(var(--i) * 0.35s);
-}
-
-@keyframes rp-esc-rafaga {
-  0% { opacity: 0; stroke-dashoffset: 0.25; }
-  15% { opacity: 0.45; }
-  85% { opacity: 0.45; }
-  100% { opacity: 0; stroke-dashoffset: -1.05; }
-}
-
-/* ---- Oscuro: los blancos de las escenas, más suaves ---- */
-[data-rp-theme='dark'] .rp-esc__ambiente { fill: #e6edf3; }
-[data-rp-theme='dark'] .rp-esc__borde,
-[data-rp-theme='dark'] .rp-esc__muestra-anillo,
-[data-rp-theme='dark'] .rp-esc__vaho,
-[data-rp-theme='dark'] .rp-esc__gota,
-[data-rp-theme='dark'] .rp-lote__rafaga { stroke: #e6edf3; }
+/* ---- Oscuro ---- */
+[data-rp-theme='dark'] .rp-esc__borde { stroke: #e6edf3; }
+[data-rp-theme='dark'] .rp-esc--sequia,
+[data-rp-theme='dark'] .rp-esc--calor { --rp-alerta: #f0883e; }
+[data-rp-theme='dark'] .rp-esc--lluvia { --rp-alerta: #b39dfa; }
+[data-rp-theme='dark'] .rp-esc__raya--seco { stroke: #f0883e; }
+[data-rp-theme='dark'] .rp-esc__raya--sano { stroke: #b39dfa; }
 
 @media (prefers-reduced-motion: reduce) {
   .rp-esc,
-  .rp-esc__barrido,
-  .rp-lote__viento,
   .rp-lote__avisos { display: none; }
 }

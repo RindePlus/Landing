@@ -189,6 +189,22 @@
   --space-900: 96px;
   --page-gutter: var(--space-300);
 
+  /* Títulos: una sola escala en todo el sitio (en celular, un escalón
+     menos; ver el @media de 680px). Todos a la izquierda, salvo las bandas
+     azules (Impacto y «Hablemos de tus lotes»), que van centradas.
+     - Página: el h1 de las páginas internas, en la itálica de la marca.
+     - Sección: el h2 de cada sección.
+     - Grupo: los h2 que se repiten dentro de una página (grupos de
+       Herramientas, fichas de Educación).
+     - Bajada: la línea debajo de cualquier título, salvo el del hero. */
+  --titulo-pagina: 2.5rem;
+  --titulo-seccion: var(--text-4xl);
+  --titulo-grupo: var(--text-3xl);
+  --titulo-interlineado: 1.1;
+  --titulo-tracking: -0.025em;
+  --bajada: var(--text-lg);
+  --bajada-interlineado: var(--leading-lg);
+
   /* ============================================================
      Pantallas grandes (doc/ADR-001-pantallas-grandes.md)
      Anchos máximos de la página, compartidos por secciones, header y
@@ -263,7 +279,12 @@
 }
 
 @media (max-width: 680px) {
-  :root { --page-gutter: var(--space-200); }
+  :root {
+    --page-gutter: var(--space-200);
+    --titulo-pagina: 2rem;
+    --titulo-seccion: var(--text-3xl);
+    --titulo-grupo: var(--text-2xl);
+  }
 }
 
 /* Escalones por ANCHO de ventana, no por resolución: con el escalado de
@@ -308,7 +329,7 @@ html {
 html,
 body {
   /* `clip` (not `hidden`) so these don't become scroll containers, which would
-     break `position: sticky` used by the Functionalities pinned section. */
+     break `position: sticky` (header and section bar). */
   overflow-x: clip;
   width: 100%;
   max-width: 100%;
@@ -334,6 +355,30 @@ h6 {
   font-weight: 600;
   color: var(--rp-marino);
   text-wrap: pretty;
+}
+
+/* Títulos de sección de la home en la itálica de la marca (como «Hablemos
+   de tus lotes» y los h1 de las páginas internas). Aileron: el espaciado
+   negativo de Inter le junta las palabras. */
+.rp-titulo-marca {
+  --titulo-tracking: -0.01em;
+  font-family: var(--font-marca);
+  font-style: italic;
+  word-spacing: 0.08em;
+}
+
+/* Rótulo arriba del título de las secciones claras de la home
+   (RotuloSeccion.jsx): el nombre de la sección en el header, chico, en
+   mayúsculas y en azul. Sin líneas a los costados. Las bandas azules
+   (Impacto, «Hablemos de tus lotes») no lo llevan. */
+.rp-rotulo-seccion {
+  margin: 0 0 var(--space-100);
+  color: var(--gh-accent);
+  font-size: var(--text-sm);
+  line-height: var(--leading-sm);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 p,

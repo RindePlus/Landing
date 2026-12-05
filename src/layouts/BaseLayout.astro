@@ -19,7 +19,7 @@ interface Props {
   /** Imagen al compartir el link: la de la home o la de una página
       (public/og/rindeplus-{og}-{idioma}.png). Se generan con
       scripts/og/generar.py. */
-  og?: 'nosotros' | 'educacion';
+  og?: 'educacion';
 }
 
 const { noindex = false, title, description, paths = HOME_PATH, og } = Astro.props;

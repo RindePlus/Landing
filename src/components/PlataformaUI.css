@@ -76,16 +76,16 @@
   animation-delay: 0.35s;
 }
 
-.rp-reveal-on .rp-ui :is(.rp-ui-zona, .rp-ui-tablero__agua) i::after {
+.rp-reveal-on .rp-ui .rp-ui-zona i::after {
   animation: rp-ui-barra 1s cubic-bezier(0.22, 1, 0.36, 1) both paused;
   animation-delay: calc(var(--a, 0s) + 0.3s);
 }
 
 /* Corren cuando la pieza está a la vista (sección estática) o activa (isla). */
 :is(.rp-is-visible, .is-on) .rp-ui :is(.rp-ui-a, .rp-ui-mapa__celda, .rp-ui-medidor__aguja),
-:is(.rp-is-visible, .is-on) .rp-ui :is(.rp-ui-zona, .rp-ui-tablero__agua) i::after,
+:is(.rp-is-visible, .is-on) .rp-ui .rp-ui-zona i::after,
 .rp-ui.is-on :is(.rp-ui-a, .rp-ui-mapa__celda, .rp-ui-medidor__aguja),
-.rp-ui.is-on :is(.rp-ui-zona, .rp-ui-tablero__agua) i::after,
+.rp-ui.is-on .rp-ui-zona i::after,
 .rp-is-visible.rp-ui :is(.rp-ui-a, .rp-ui-mapa__celda, .rp-ui-medidor__aguja) {
   animation-play-state: running;
 }
@@ -199,8 +199,7 @@
 
 .rp-ui-zona strong { font-weight: 700; }
 
-.rp-ui-zona i,
-.rp-ui-tablero__agua i {
+.rp-ui-zona i {
   position: relative;
   grid-column: 1 / -1;
   height: 4px;
@@ -209,8 +208,7 @@
   background: var(--ui-borde);
 }
 
-.rp-ui-zona i::after,
-.rp-ui-tablero__agua i::after {
+.rp-ui-zona i::after {
   content: '';
   position: absolute;
   inset: 0 auto 0 0;
@@ -219,17 +217,20 @@
   background: var(--nivel, var(--ui-ok));
 }
 
-.rp-ui-zona--ok, .rp-ui-tablero__fila--ok { --nivel: var(--ui-ok); }
-.rp-ui-zona--alerta, .rp-ui-tablero__fila--alerta { --nivel: var(--ui-alerta); }
-.rp-ui-zona--critico, .rp-ui-tablero__fila--critico { --nivel: var(--ui-critico); }
+.rp-ui-zona--ok { --nivel: var(--ui-ok); }
+.rp-ui-zona--alerta { --nivel: var(--ui-alerta); }
+.rp-ui-zona--critico { --nivel: var(--ui-critico); }
 
 /* ---- Alertas ---- */
 .rp-ui-alertas { display: grid; gap: 8px; }
 
+/* La sección (Ciclo ›, Herbicidas ›) comparte sólo el renglón del título:
+   el lote y la acción usan todo el ancho, sin cortarse antes de tiempo.
+   Por eso los textos son celdas de la misma grilla (display: contents). */
 .rp-ui-alerta {
   display: grid;
   grid-template-columns: 30px minmax(0, 1fr) auto;
-  gap: 10px;
+  column-gap: 10px;
   align-items: start;
   padding: 10px;
   border-radius: 12px;
@@ -252,6 +253,12 @@
 }
 
 .rp-ui-alerta__icono svg { width: 16px; height: 16px; }
+.rp-ui-alerta__icono { grid-row: 1 / span 3; }
+.rp-ui-alerta__texto { display: contents; }
+.rp-ui-alerta__titulo { grid-column: 2; grid-row: 1; }
+.rp-ui-alerta__seccion { grid-column: 3; grid-row: 1; }
+.rp-ui-alerta__lote,
+.rp-ui-alerta__accion { grid-column: 2 / -1; }
 .rp-ui-alerta__titulo { font-weight: 600; }
 .rp-ui-alerta__lote { color: var(--ui-muted); font-size: 11.5px; }
 .rp-ui-alerta__accion { margin-top: 2px !important; font-size: 11.5px; }
@@ -291,18 +298,13 @@
 
 [data-rp-theme='dark'] .rp-ui-wa__barra { background: #202c33; }
 
+/* El ícono de la app (la R sobre azul), redondo como en WhatsApp. */
 .rp-ui-wa__avatar {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
+  flex: none;
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: #f2cd00;
-  color: #0f172a;
-  font-family: var(--font-marca);
-  font-style: italic;
-  font-weight: 800;
 }
 
 .rp-ui-wa__chat { display: grid; justify-items: start; gap: 6px; padding: 14px; }
@@ -408,88 +410,6 @@
 .rp-ui-fert__fila--total strong { color: #15803d; }
 [data-rp-theme='dark'] .rp-ui-fert__fila--total :is(span, strong) { color: #4ade80; }
 
-/* ---- Tablero ---- */
-.rp-ui-tablero {
-  display: grid;
-  gap: 4px;
-  padding: 12px;
-  border: 1px solid var(--ui-borde);
-  border-radius: 12px;
-  background: var(--ui-sup);
-  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.12);
-}
-
-.rp-ui-tablero__titulo {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 4px !important;
-  font-weight: 600;
-}
-
-.rp-ui-tablero__titulo span { color: var(--ui-muted); font-size: 11px; font-weight: 500; }
-
-.rp-ui-tablero__fila {
-  position: relative;
-  display: grid;
-  grid-template-columns: 4.5rem 1fr 6.5rem;
-  gap: 8px;
-  align-items: center;
-  padding: 6px 8px 6px 12px;
-  border-radius: 6px;
-  background: var(--ui-sup-2);
-  font-size: 12px;
-}
-
-.rp-ui-tablero__fila::before {
-  content: '';
-  position: absolute;
-  inset: 4px auto 4px 0;
-  width: 3px;
-  border-radius: 2px;
-  background: var(--nivel);
-}
-
-.rp-ui-tablero__fila span { color: var(--ui-muted); }
-
-.rp-ui-tablero__agua {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 6px;
-  align-items: center;
-}
-
-.rp-ui-tablero__agua i { grid-column: auto; }
-
-/* ---- Ficha del lote ---- */
-.rp-ui-ficha {
-  display: grid;
-  gap: 2px;
-  padding: 10px 14px;
-  border: 1px solid var(--ui-borde);
-  border-radius: 12px;
-  background: var(--ui-sup);
-  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
-}
-
-.rp-ui-ficha__nombre { font-size: 15px; font-weight: 700; }
-.rp-ui-ficha__detalle { color: var(--ui-muted); font-size: 11.5px; }
-
-.rp-ui-ficha__ambiente {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 4px !important;
-  font-size: 12px;
-}
-
-.rp-ui-ficha__ambiente i { width: 10px; height: 10px; border-radius: 3px; background: #359792; }
-
-@media (prefers-reduced-motion: reduce) {
-  .rp-ui * { animation: none !important; }
-}
-
 /* ---- Clima ---- */
 .rp-ui-clima { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
 
@@ -515,6 +435,54 @@
 .rp-ui-clima__temp b { color: var(--ui-texto); }
 .rp-ui-clima__mm { color: var(--ui-info); font-weight: 600; white-space: nowrap; }
 .rp-ui-clima__mm.is-cero { color: var(--ui-muted); font-weight: 400; }
+
+/* ---- Monitoreo ---- */
+.rp-ui-monitoreo { display: grid; gap: 6px; }
+
+.rp-ui-monitoreo__lote {
+  display: grid;
+  gap: 4px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--ui-sup-2);
+  font-size: 12px;
+}
+
+.rp-ui-monitoreo__cabeza { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.rp-ui-monitoreo__cabeza strong { font-weight: 700; white-space: nowrap; }
+.rp-ui-monitoreo__cabeza > span:not(.rp-ui-chip) {
+  overflow: hidden;
+  color: var(--ui-muted);
+  font-size: 11px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.rp-ui-monitoreo__cabeza .rp-ui-chip { margin-left: auto; }
+.rp-ui-monitoreo__visita { color: var(--ui-muted); font-size: 11px; }
+.rp-ui-monitoreo__bloques { display: flex; flex-wrap: wrap; gap: 4px; }
+
+/* El chip de estado de la plataforma: el semáforo, y azul para lo que
+   espera revisión. Con borde, el diagnóstico de cada bloque. */
+.rp-ui-chip {
+  flex: none;
+  padding: 1px 7px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.rp-ui-chip--critico { background: var(--ui-critico-bg); color: #b91c1c; }
+.rp-ui-chip--alerta { background: var(--ui-alerta-bg); color: #b45309; }
+.rp-ui-chip--ok { background: var(--ui-ok-bg); color: #15803d; }
+.rp-ui-chip--info { background: var(--ui-info-bg); color: #1d4ed8; }
+.rp-ui-chip--borde { border-color: color-mix(in srgb, currentColor 30%, transparent); }
+
+[data-rp-theme='dark'] .rp-ui-chip--critico { color: #fca5a5; }
+[data-rp-theme='dark'] .rp-ui-chip--alerta { color: #fcd34d; }
+[data-rp-theme='dark'] .rp-ui-chip--ok { color: #86efac; }
+[data-rp-theme='dark'] .rp-ui-chip--info { color: #93c5fd; }
 
 /* ---- Análisis de suelo ---- */
 .rp-ui-suelo { display: grid; gap: 6px; }
