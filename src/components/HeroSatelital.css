@@ -79,6 +79,31 @@
   line-height: 1.4;
 }
 
+/* ---- Celular y tablet: la notificación va arriba del lote, no encima
+   (en el hero dibujado lo tapa). El lote baja para dejarle lugar, dentro de
+   la banda de la foto, y la notificación se ensancha (dos renglones). ---- */
+@media (max-width: 1023px) {
+  .rp-home__hero--satelital .rp-home__hero-visual { margin-top: 168px; }
+
+  .rp-sat .rp-lote__avisos {
+    top: auto;
+    bottom: calc(100% + 14px);
+    right: 50%;
+    transform: translateX(50%);
+    width: min(360px, calc(100vw - 2 * var(--page-gutter)));
+  }
+
+  /* Cada notificación apoyada abajo, contra el lote. */
+  .rp-sat .rp-lote__aviso { top: auto; bottom: 0; }
+
+  /* Clientes: más cerca del lote y menos aire abajo (sólo la atribución). */
+  .rp-home__hero--satelital .rp-home__hero-clientes {
+    margin-top: 28px;
+    padding-top: var(--space-100);
+    padding-bottom: 32px;
+  }
+}
+
 /* ---- El fondo: una banda a todo el ancho, con cortes rectos ----
    La foto entera va corrida para que su lote caiga debajo de la figura
    (script en HomeView.astro), que también fija la banda: en escritorio,

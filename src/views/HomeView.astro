@@ -124,9 +124,9 @@ const satelital = HERO_MODO === 'satelital';
       var banda = hero && hero.querySelector('.rp-home__bg');
       var fondo = hero && hero.querySelector('[data-sat-fondo]');
       var marco = hero && hero.querySelector('.rp-sat__marco');
-      var figura = marco && marco.parentElement;
       var inner = hero && hero.querySelector('.rp-home__hero-inner');
-      if (!banda || !fondo || !marco || !inner) return;
+      var texto = hero && hero.querySelector('.rp-home__hero-text');
+      if (!banda || !fondo || !marco || !inner || !texto) return;
       var escritorio = window.matchMedia('(min-width: 1024px)');
       var arriba = function (nodo) {
         var y = 0;
@@ -138,10 +138,11 @@ const satelital = HERO_MODO === 'satelital';
         for (var el = marco; el && el !== hero; el = el.offsetParent) x += el.offsetLeft;
         var y = arriba(marco);
         // La banda: en escritorio, desde arriba de todo (pasa por debajo del
-        // header); en celular y tablet, desde un poco arriba del lote (entre
-        // el enlace y el lote). Llega hasta el final del hero: el carrusel
-        // de clientes también va sobre la foto.
-        var desde = escritorio.matches ? 0 : arriba(figura) - 24;
+        // header); en celular y tablet, desde un poco debajo del texto (el
+        // lote y su notificación, arriba de él, van sobre la foto). Llega
+        // hasta el final del hero: el carrusel de clientes también va sobre
+        // la foto.
+        var desde = escritorio.matches ? 0 : arriba(texto) + texto.offsetHeight + 24;
         var hasta = hero.offsetHeight;
         banda.style.top = desde + 'px';
         banda.style.bottom = 'auto';
