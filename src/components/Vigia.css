@@ -1,0 +1,184 @@
+/* ============================================================
+   VigIA (Vigia.jsx), sección corta de la home entre Plataforma y
+   Recursos. Sobre el fondo de la página, con una línea fina arriba que la
+   separa del mosaico, del ancho del contenido (de margen a margen). Arriba, el rótulo, el título y una línea, con el
+   logo a la derecha; debajo, tres celdas en una grilla de líneas finas
+   (como los pasos de Recursos) y el enlace a la landing de VigIA.
+   ============================================================ */
+
+.rp-vigia {
+  max-width: calc(var(--ancho-tarjetas) + 2 * var(--page-gutter));
+  margin: 0 auto;
+  position: relative;
+  padding: var(--space-700) var(--page-gutter);
+}
+
+/* La línea de arriba, entre los márgenes de la página. */
+.rp-vigia::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: var(--page-gutter);
+  right: var(--page-gutter);
+  height: 1px;
+  background: var(--gh-border);
+}
+
+/* ---- Cabecera: texto a la izquierda, logo a la derecha ---- */
+.rp-vigia__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-300) var(--space-600);
+  margin-bottom: var(--space-500);
+}
+
+.rp-vigia__titulo {
+  margin: 0;
+  font-size: var(--titulo-seccion);
+  line-height: var(--titulo-interlineado);
+  letter-spacing: var(--titulo-tracking);
+  text-wrap: balance;
+}
+
+.rp-vigia__texto {
+  max-width: 42rem;
+  margin: var(--space-200) 0 0;
+  color: var(--gh-fg-muted);
+  font-size: var(--text-lg);
+  line-height: var(--leading-lg);
+  text-wrap: pretty;
+}
+
+.rp-vigia__logo {
+  display: flex;
+  border-radius: 4px;
+  transition: opacity var(--dur-fast) var(--ease-fluid);
+}
+
+/* En escritorio, arriba y subido un poco: la parte pesada del logo
+   («Vig iA») queda a la altura del título y «BioEstrés», de la bajada. El
+   arco de arriba es fino y casi no pesa. */
+@media (min-width: 1025px) {
+  .rp-vigia__logo { align-self: start; margin-top: -8px; }
+}
+
+/* Al pasar el mouse sólo se aclara apenas: nada se mueve. */
+.rp-vigia__logo:hover { opacity: 0.85; }
+.rp-vigia__logo:focus-visible { outline: 2px solid var(--gh-accent); outline-offset: 6px; }
+
+.rp-vigia__logo-img {
+  display: block;
+  width: auto;
+  height: 132px;
+}
+
+/* Una versión del logo por tema: se ve la del tema activo. */
+[data-rp-theme='dark'] .rp-vigia__logo-img--light,
+:root:not([data-rp-theme='dark']) .rp-vigia__logo-img--dark {
+  display: none;
+}
+
+/* ---- Las tres celdas ----
+   Una fila de tres en una grilla de líneas finas que, en el borde de
+   afuera, se pasan un poco (--sobra), como marcas de corte. Cada celda
+   pinta su línea de arriba y la de la izquierda; la lista, la de abajo y
+   la de la derecha. */
+.rp-vigia__puntos {
+  --sobra: 12px;
+  --linea: var(--gh-border);
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rp-vigia__puntos::before,
+.rp-vigia__puntos::after,
+.rp-vigia__punto::before,
+.rp-vigia__punto::after {
+  content: '';
+  position: absolute;
+  background: var(--linea);
+  pointer-events: none;
+}
+
+.rp-vigia__puntos::before { left: calc(-1 * var(--sobra)); right: calc(-1 * var(--sobra)); bottom: 0; height: 1px; }
+.rp-vigia__puntos::after { top: calc(-1 * var(--sobra)); bottom: calc(-1 * var(--sobra)); right: 0; width: 1px; }
+
+.rp-vigia__punto {
+  --izq: 0px;
+  --der: 0px;
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--space-100);
+  padding: var(--space-400);
+}
+
+.rp-vigia__punto:first-child { --izq: var(--sobra); }
+.rp-vigia__punto:last-child { --der: var(--sobra); }
+
+.rp-vigia__punto::before { left: calc(-1 * var(--izq)); right: calc(-1 * var(--der)); top: 0; height: 1px; }
+.rp-vigia__punto::after { top: calc(-1 * var(--sobra)); bottom: calc(-1 * var(--sobra)); left: 0; width: 1px; }
+
+.rp-vigia__punto-titulo {
+  margin: 0;
+  color: var(--gh-fg);
+  font-size: var(--text-xl);
+  line-height: var(--leading-xl);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.rp-vigia__punto-texto {
+  margin: 0;
+  color: var(--gh-fg-muted);
+  font-size: var(--text-base);
+  line-height: var(--leading-base);
+  text-wrap: pretty;
+}
+
+/* ---- El acceso a la landing de VigIA ----
+   Texto azul con chevron, sin caja, como los demás enlaces de la home.
+   Alineado a la izquierda con el título. */
+.rp-vigia__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-50);
+  margin-top: var(--space-400);
+  color: var(--gh-accent);
+  font-size: var(--text-base);
+  line-height: var(--leading-base);
+  font-weight: 600;
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease-fluid);
+}
+
+.rp-vigia__link:hover { color: var(--gh-accent-hover); }
+.rp-vigia__link:focus-visible { outline: 2px solid var(--gh-accent); outline-offset: 4px; border-radius: 4px; }
+.rp-vigia__link svg { width: 16px; height: 16px; }
+
+/* ---- Tablet: el logo más chico ---- */
+@media (max-width: 1024px) {
+  .rp-vigia__logo-img { height: 104px; }
+}
+
+/* ---- Celular: el logo debajo del texto; una celda por renglón, sólo
+   con las líneas de arriba y abajo ---- */
+@media (max-width: 640px) {
+  .rp-vigia { padding-block: var(--space-600); }
+  .rp-vigia__head { grid-template-columns: minmax(0, 1fr); }
+  .rp-vigia__logo-img { height: 84px; }
+  .rp-vigia__texto { font-size: var(--text-base); line-height: var(--leading-base); }
+  .rp-vigia__puntos { --sobra: 0px; grid-template-columns: minmax(0, 1fr); }
+  .rp-vigia__puntos::after,
+  .rp-vigia__punto::after { content: none; }
+  .rp-vigia__punto { gap: 4px; padding: var(--space-300) 0; }
+  .rp-vigia__punto-titulo { font-size: var(--text-lg); line-height: var(--leading-lg); }
+  .rp-vigia__punto-texto { font-size: var(--text-sm); line-height: var(--leading-sm); }
+  .rp-vigia__link { margin-top: var(--space-300); }
+}
