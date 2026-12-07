@@ -519,9 +519,14 @@
 .rp-pr-grupo__caja {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: var(--space-500);
+  column-gap: var(--space-500);
+  /* El título solo arriba; debajo, la pieza y la grilla en la misma fila,
+     la grilla centrada con la pieza (alineada con el título quedaba
+     corrida hacia arriba cuando la pieza es alta). */
+  grid-template-areas: 'titulo .' 'pieza lista';
   align-items: center;
-  padding: var(--space-800) max(var(--page-gutter), (100% - var(--ancho-tarjetas)) / 2);
+  /* El aire de las secciones de la home (--pad-seccion, 64 → 112 px). */
+  padding: var(--pad-seccion) max(var(--page-gutter), (100% - var(--ancho-tarjetas)) / 2);
   background: var(--tono-bg);
 }
 
@@ -549,7 +554,16 @@
   letter-spacing: var(--titulo-tracking);
 }
 
-.rp-pr-grupo__pieza { max-width: 26rem; }
+/* El lado (título y pieza) no arma caja propia: sus hijos se ubican en la
+   grilla del grupo. */
+.rp-pr-grupo__lado { display: contents; }
+.rp-pr-grupo__titulo { grid-area: titulo; }
+.rp-pr-grupo__pieza { grid-area: pieza; max-width: 26rem; }
+.rp-pr-grupo__lista { grid-area: lista; }
+
+/* Sin la barra del navegador (cloud.rindeplus.com): repetida en cada
+   grupo ensuciaba, como en el mosaico de la home. */
+.rp-pr-grupo__pieza .rp-ui-ventana__barra { display: none; }
 
 /* Las herramientas del grupo, sin tarjetas: una grilla de líneas finas,
    como dibujada con regla en una hoja, con las líneas pasándose un poco
@@ -558,7 +572,9 @@
    lado de abajo y el derecho caen 1px afuera, justo sobre el de arriba y
    el izquierdo de la vecina, así adentro no se ven dobles. */
 .rp-pr-grupo__lista {
-  --pasa: var(--space-200);
+  /* Lo que se pasan las líneas en los bordes: los 12 px del resto del
+     sitio (--sobra en Recursos, Impacto, VigIA). */
+  --pasa: 12px;
   --regla: color-mix(in srgb, var(--gh-fg) 20%, var(--tono-bg, var(--gh-canvas)));
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -598,13 +614,16 @@
 .rp-pr-grupo__lista .rp-pr-tarjeta--enlace:hover { background: color-mix(in srgb, var(--gh-fg) 5%, transparent); }
 
 @media (max-width: 1000px) {
-  .rp-pr-grupo__caja { grid-template-columns: 1fr; }
+  .rp-pr-grupo__caja { grid-template-columns: 1fr; grid-template-areas: 'titulo' 'pieza' 'lista'; row-gap: var(--space-400); }
+  .rp-pr-grupo__titulo { margin-bottom: 0; }
   .rp-pr-grupo__pieza { max-width: 30rem; }
 }
 
 @media (max-width: 600px) {
   .rp-pr-grupo__lista { grid-template-columns: 1fr; }
   .rp-pr-grupo__caja { padding-block: var(--space-600); }
+  /* La pieza, achicada: antes de la lista ocupaba casi una pantalla. */
+  .rp-pr-grupo__pieza > * { zoom: 0.8; }
 }
 
 /* ---- Novedades: una línea de tiempo con la fecha a la izquierda ---- */
