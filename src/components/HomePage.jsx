@@ -2,6 +2,7 @@ import { FaAndroid, FaApple, FaWhatsapp } from 'react-icons/fa';
 import { PiCaretDown } from 'react-icons/pi';
 import Reveal from './Reveal';
 import LoteMap from './LoteMap';
+import { LoteSatelital } from './HeroSatelital';
 import { CampoInstalar } from './LotesMosaic';
 import { whatsappUrl } from '../data/social';
 import { conIdioma, useI18n } from '../i18n/I18nContext';
@@ -13,8 +14,11 @@ import './HomePage.css';
 /* ---------------- Subcomponents ---------------- */
 
 // Contenido del hero: título, bajada, botones y el lote resaltado. La
-// sección (fondo y carrusel de clientes) la arma HomeView.astro.
-const HeroSection = () => {
+// sección (fondo y carrusel de clientes) la arma HomeView.astro. `modo`:
+// 'lote' (dibujado) o 'satelital' (foto real), de HERO_MODO en
+// src/data/hero.js; 'ambos' sólo con `pnpm dev`, para elegir con ?hero=
+// (HomeView.astro saca el que no va).
+const HeroSection = ({ modo = 'lote' }) => {
   const { dict } = useI18n();
   const t = dict.hero;
   return (
@@ -37,9 +41,22 @@ const HeroSection = () => {
         </div>
       </div>
 
-      <div className="rp-home__hero-visual rp-fade-in rp-d-3">
-        <LoteMap aria={t.mapAria} avisos={t.avisos} ambientes={t.ambientes} app={t.avisoApp} />
-      </div>
+      {(modo === 'lote' || modo === 'ambos') && (
+        <div className="rp-home__hero-visual rp-fade-in rp-d-3" data-hero-variante="lote">
+          <LoteMap aria={t.mapAria} avisos={t.avisos} ambientes={t.ambientes} app={t.avisoApp} />
+        </div>
+      )}
+      {(modo === 'satelital' || modo === 'ambos') && (
+        <div className="rp-home__hero-visual rp-fade-in rp-d-3" data-hero-variante="satelital">
+          <LoteSatelital
+            aria={t.satelital.aria}
+            credito={t.satelital.credito}
+            avisos={t.avisos}
+            ambientes={t.ambientes}
+            app={t.avisoApp}
+          />
+        </div>
+      )}
     </div>
   );
 };

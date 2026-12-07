@@ -7,6 +7,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { Hero, CtaFinal, InstallApp } from '../components/HomePage.jsx';
 import Clientes from '../components/TrustedCompanies.jsx';
 import { CampoHero } from '../components/LotesMosaic.jsx';
+import { FondoSatelital } from '../components/HeroSatelital.jsx';
+import { HERO_MODO, HERO_MODOS } from '../data/hero.js';
 import ImpactSection from '../components/ImpactSection.jsx';
 import { Destacados } from '../components/Destacados.jsx';
 import { Mosaico } from '../components/Mosaico.jsx';
@@ -17,18 +19,45 @@ import { DICTIONARIES } from '../i18n/I18nContext.jsx';
 import { idiomaDe } from '../i18n/config';
 
 const lang = idiomaDe(Astro.currentLocale) as keyof typeof DICTIONARIES;
+
+// Visual del hero: HERO_MODO (src/data/hero.js). Con `pnpm dev` se
+// renderizan los dos y el script de abajo deja el que pida ?hero=lote o
+// ?hero=satelital (Astro no pasa la query a las páginas estáticas). En el
+// build va sólo el de la constante.
+const conmutable = import.meta.env.DEV;
+const heroModo = conmutable ? 'ambos' : HERO_MODO;
+const satelital = HERO_MODO === 'satelital';
 ---
 
 <BaseLayout>
   <!-- Hero: en escritorio la primera pantalla es el título y el lote; el
        carrusel de clientes va debajo, a la vista desde el inicio. -->
-  <section class="rp-home__hero" id="top">
-    <div class="rp-home__bg" aria-hidden="true"><CampoHero /></div>
-    <Hero lang={lang} />
+  <section class:list={['rp-home__hero', { 'rp-home__hero--satelital': satelital }]} id="top">
+    <div class="rp-home__bg" aria-hidden="true">
+      {(conmutable || !satelital) && <div class="rp-home__bg-variante" data-hero-variante="lote"><CampoHero /></div>}
+      {(conmutable || satelital) && <div class="rp-home__bg-variante" data-hero-variante="satelital"><FondoSatelital /></div>}
+    </div>
+    <Hero lang={lang} modo={heroModo} />
     <div class="rp-home__hero-clientes">
       <Clientes client:visible lang={lang} />
     </div>
   </section>
+  <!-- Sólo con `pnpm dev`: deja el visual del hero que pide ?hero= (o el de
+       HERO_MODO) y saca el otro, antes del primer paint y de los scripts
+       que alinean el fondo. -->
+  {conmutable && (
+    <script is:inline define:vars={{ porDefecto: HERO_MODO, modos: HERO_MODOS }}>
+      (function () {
+        var pedido = new URLSearchParams(location.search).get('hero');
+        var modo = modos.indexOf(pedido) >= 0 ? pedido : porDefecto;
+        var hero = document.querySelector('.rp-home__hero');
+        hero.classList.toggle('rp-home__hero--satelital', modo === 'satelital');
+        hero.querySelectorAll('[data-hero-variante]').forEach(function (el) {
+          if (el.getAttribute('data-hero-variante') !== modo) el.remove();
+        });
+      })();
+    </script>
+  )}
   <!-- El lote resaltado del hero es uno de los potreros del fondo: se corre
        el viewBox del fondo para que ese potrero quede justo debajo del
        dibujo, a la misma escala. Inline y pegado al hero: corre antes del
@@ -70,6 +99,45 @@ const lang = idiomaDe(Astro.currentLocale) as keyof typeof DICTIONARIES;
         observer.observe(hero);
         observer.observe(visual);
         var inner = visual.closest('.rp-home__hero-inner');
+        if (inner) observer.observe(inner);
+      }
+    })();
+  </script>
+  <!-- Hero satelital (HERO_MODO = 'satelital'): la foto de fondo se corre y
+       se escala para que su lote caiga justo debajo de la figura, que
+       muestra el mismo cuadro (.rp-sat__marco). Como el script del mosaico:
+       inline y pegado al hero, mide con offsetLeft/offsetTop (sin la
+       subida de entrada) y se recalcula si cambia el tamaño. Sin JS el
+       fondo queda recortado al centro. -->
+  <script is:inline>
+    (function () {
+      var hero = document.querySelector('.rp-home__hero--satelital');
+      var fondo = hero && hero.querySelector('[data-sat-fondo]');
+      var marco = hero && hero.querySelector('.rp-sat__marco');
+      if (!fondo || !marco) return;
+      var alinear = function () {
+        var x = 0;
+        var y = 0;
+        for (var el = marco; el && el !== hero; el = el.offsetParent) {
+          x += el.offsetLeft;
+          y += el.offsetTop;
+        }
+        // El ancho con decimales: con offsetWidth la foto se correría hasta
+        // medio píxel en los bordes del lote.
+        var caja = marco.getBoundingClientRect();
+        if (!caja.width) return;
+        fondo.style.left = x + 'px';
+        fondo.style.top = y + 'px';
+        fondo.style.width = caja.width + 'px';
+        fondo.style.height = caja.height + 'px';
+        fondo.setAttribute('data-alineado', '');
+      };
+      alinear();
+      if ('ResizeObserver' in window) {
+        var observer = new ResizeObserver(alinear);
+        observer.observe(hero);
+        observer.observe(marco);
+        var inner = marco.closest('.rp-home__hero-inner');
         if (inner) observer.observe(inner);
       }
     })();
