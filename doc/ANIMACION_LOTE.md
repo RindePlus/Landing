@@ -18,6 +18,13 @@ El lote dibujado a la derecha del hero no es sólo una ilustración: cada tanto 
 2. **Una escena por vez**, con calma entre medio: nunca dos animaciones a la vez ni el lote siempre en movimiento.
 3. **Sólo con el hero en pantalla y la pestaña visible.** Con `prefers-reduced-motion` no corre nada y el lote queda quieto.
 
+## Hero satelital (`HERO_MODO = 'satelital'`)
+
+El hero publicado usa un lote real sobre la imagen satelital (`src/components/HeroSatelital.jsx`, `src/data/loteSatelital.js`) con las mismas escenas, tiempos, notificaciones y script (`escenasLote.js`, `LoteMap.css`). Cada escena es una capa PNG de `src/assets/lote-demo/` (3840 × 2160, mismo encuadre): ambientes (planificar, y más tenue en preparar), NDVI, humedad y rinde (cerrar); los bordes de los ambientes, las muestras y las zonas de las alertas se dibujan en SVG desde los GeoJSON. Los datos de las capas son de ejemplo; la foto y el contorno, reales.
+
+- **Humedad:** la capa de `lote-demo` seguía al relieve (el agua juntándose en el bajo) y contradecía a las notificaciones. El hero usa `src/assets/hero-satelital/capa-humedad.png`, que sale del NDVI (el agua del canopeo acompaña al vigor): BAJA es lo más seco, como dicen la humedad (52 % contra 68 %), la alerta de sequía y la brecha de rinde. En el centro de Córdoba, semiárido, lo que rinde menos es lo que tiene menos agua. Se regenera con `scripts/hero-satelital/capa-humedad.py`; `medir.py` da el valor medio de cada capa por ambiente.
+- El hero dibujado (`'lote'`) todavía tiene la humedad que sigue al relieve (`loteMapa.js`).
+
 ## Las escenas
 
 | Escena (`data-escena`) | Capa | Notificación (es) |

@@ -23,7 +23,7 @@ const producto = {
       seguridad: 'Segurança',
     },
     ejemplos: {
-      titulo: 'Perguntas que você pode fazer',
+      titulo: 'Perguntas de exemplo',
       items: [
         'Quais talhões têm alertas críticos hoje?',
         'Quanto choveu no Talhão 14 nesta quinzena e o que diz a previsão?',
@@ -74,7 +74,7 @@ const producto = {
         { titulo: 'Sem compartilhar a senha', texto: 'A conexão usa OAuth: a IA recebe uma permissão, nunca a senha.' },
         { titulo: 'As mesmas permissões da web', texto: 'A IA vê só os talhões do usuário e faz só o que o seu perfil permite.' },
         { titulo: 'Nada é registrado sem confirmar', texto: 'Antes de mudar um dado, a IA mostra o que vai registrar e espera a confirmação.' },
-        { titulo: 'Vence em 30 dias', texto: 'Depois é preciso entrar de novo com a Rinde Plus.' },
+        { titulo: 'A permissão dura 30 dias', texto: 'Depois é preciso entrar de novo com a Rinde Plus.' },
       ],
     },
   },
@@ -138,7 +138,7 @@ const producto = {
         ],
       },
     ],
-    verMas: 'Ver mais',
+    verMas: 'Mais detalhes',
   },
 
   // Uso de la plataforma: la sección Recursos de la home (Recursos.jsx) y
@@ -241,7 +241,7 @@ const producto = {
       },
     ],
     tipos: { nuevo: 'Novo', mejora: 'Melhoria' },
-    ver: 'Ver mais',
+    ver: 'Mais detalhes',
   },
 };
 

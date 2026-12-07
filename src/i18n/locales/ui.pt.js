@@ -118,7 +118,7 @@ export default {
   },
   mosaico: {
     titulo: 'Do plano de plantio ao fechamento da safra',
-    cta: 'Ver todas as ferramentas',
+    cta: 'Todas as ferramentas',
     tarjetas: {
       carryover: { rotulo: 'Carryover de herbicidas', texto: 'Quando semear sem risco de resíduo de herbicidas.' },
       brecha: { rotulo: 'Potencial e lacuna', texto: 'Quanto cada ambiente produziu frente ao seu potencial.' },

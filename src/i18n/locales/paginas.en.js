@@ -17,7 +17,7 @@ const paginas = {
         termino: 'Management zones',
         definicion: 'Areas of a field that behave alike because of their soil, relief and history. They yield differently and call for different management.',
         lectura: 'Before comparing numbers, check which zone each one comes from: a low yield in the low zone can be a good result.',
-        etiquetas: { alto: 'High', medio: 'Medium', bajo: 'Low' },
+        etiquetas: { alto: 'HIGH', medio: 'MEDIUM', bajo: 'LOW' },
       },
       {
         id: 'ley-del-minimo',
@@ -104,7 +104,7 @@ const paginas = {
         { titulo: 'Each field’s own trials', texto: 'Response curves use the strips and zones each grower loads.' },
       ],
       terceros: 'Literature',
-      ver: 'View',
+      ver: 'Source',
       datos: 'Data',
       datosTexto: 'Our own reference soil data, with GeoINTA, IDECOR and SoilGrids, adjusted with each field’s soil test. Weather from several selected providers. Sentinel-2 imagery: contains modified Copernicus Sentinel data.',
     },

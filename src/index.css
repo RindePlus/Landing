@@ -188,6 +188,9 @@
   --space-800: 80px;
   --space-900: 96px;
   --page-gutter: var(--space-300);
+  /* Aire arriba y abajo de cada sección de la home: uno solo para todas
+     (las bandas con foto, Impacto y el contacto, se rigen por su alto). */
+  --pad-seccion: clamp(64px, 8vw, 112px);
 
   /* Títulos: una sola escala en todo el sitio (en celular, un escalón
      menos; ver el @media de 680px). Todos a la izquierda, salvo las bandas

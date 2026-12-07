@@ -21,7 +21,7 @@ const paginas = {
         termino: 'Ambientes',
         definicion: 'Zonas del lote que se comportan parecido por su suelo, su relieve y su historia. Rinden distinto y piden manejos distintos.',
         lectura: 'Antes de comparar números, mirar de qué ambiente es cada uno: un rinde bajo en el ambiente bajo puede ser un buen resultado.',
-        etiquetas: { alto: 'Alto', medio: 'Medio', bajo: 'Bajo' },
+        etiquetas: { alto: 'ALTA', medio: 'MEDIA', bajo: 'BAJA' },
       },
       {
         id: 'ley-del-minimo',
@@ -108,7 +108,7 @@ const paginas = {
         { titulo: 'Los ensayos de cada lote', texto: 'Las curvas de respuesta usan las franjas y los ambientes que carga cada productor.' },
       ],
       terceros: 'Bibliografía',
-      ver: 'Ver',
+      ver: 'Fuente',
       datos: 'Datos',
       datosTexto: 'Suelo de referencia propio, con GeoINTA, IDECOR y SoilGrids, ajustado con el análisis de cada lote. Clima de varios proveedores meteorológicos seleccionados. Imágenes Sentinel-2: contiene datos modificados de Copernicus Sentinel.',
     },

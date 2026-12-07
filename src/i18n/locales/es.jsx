@@ -62,7 +62,7 @@ const es = {
             plataforma: { titulo: 'Plataforma', texto: 'Las herramientas de cada lote, del plan al cierre.' },
           },
         },
-        ia: { titulo: 'Rinde Plus en tu IA', texto: 'Tus lotes en Claude, ChatGPT y Gemini, con un conector MCP.', cta: 'Ver cómo funciona' },
+        ia: { titulo: 'Rinde Plus en tu IA', texto: 'Tus lotes en Claude, ChatGPT y Gemini, con un conector MCP.', cta: 'Cómo funciona' },
       },
       herramientas: { ver: 'Todas las herramientas' },
       recursos: {
@@ -108,7 +108,7 @@ const es = {
         titulo: 'Rinde Plus también responde desde tu IA',
         texto: 'La IA de todos los días consulta las alertas, el clima y las campañas de cada lote, y carga datos con confirmación.',
         compatibles: { aria: 'Funciona con', mas: 'y más' },
-        cta: 'Ver cómo funciona',
+        cta: 'Cómo funciona',
         visual: 'chat',
       },
     ],
@@ -144,8 +144,8 @@ const es = {
       { titulo: 'Nivel de estrés', texto: 'Sin estrés, leve, moderado o alto, según el agua útil y el DPV.' },
       { titulo: 'Recomendaciones accionables', texto: 'Aplicar un bioinsumo, regar si el lote tiene riego o monitorear enfermedades si hay riesgo fúngico.' },
     ],
-    cta: 'Conocer VigIA BioEstrés',
-    ctaAria: 'Conocer VigIA BioEstrés (se abre en otra pestaña)',
+    cta: 'Más sobre VigIA BioEstrés',
+    ctaAria: 'Más sobre VigIA BioEstrés (se abre en otra pestaña)',
   },
 
   hero: {
@@ -154,11 +154,18 @@ const es = {
     subtitle: (
       <>
         Rinde Plus integra el clima, el suelo, los ambientes y la historia de
-        cada lote y los convierte en <strong>decisiones</strong>.
+        cada lote y los convierte en decisiones.
       </>
     ),
     ctaCampaign: 'Ver la plataforma',
     mapAria: 'Lote dibujado con su mapa de vigor por ambientes, surcos de siembra y curvas de nivel',
+    // Hero con la foto satelital (HERO_MODO = 'satelital', HeroSatelital.jsx).
+    // La atribución de Esri va como texto cerca de la imagen: lo mínimo que
+    // piden sus términos de mapas estáticos (Esri y sus proveedores).
+    satelital: {
+      aria: 'Imagen satelital de un lote de 89 ha en el centro de Córdoba, rodeado de otros lotes, con sus capas de ambientes, NDVI, humedad y rinde',
+      credito: '© Esri, Vantor, Earthstar Geographics',
+    },
     // Notificaciones de las escenas del lote del hero (doc/ANIMACION_LOTE.md):
     // una por momento de la campaña; Acompañar tiene una por clima. Como las
     // de la app: título y un dato concreto.
@@ -275,6 +282,18 @@ const es = {
         <>Tocar <strong>Instalar</strong> para confirmar.</>,
       ],
     },
+  },
+
+  credits: {
+    lead: 'Fotos',
+    via: 'vía Wikimedia Commons',
+    photos: [
+      'Lotes de la pampa desde el avión, Murray Foubister',
+      'Sembrado de soja en Argentina, Alfonso',
+      'Maíz en siembra directa, Tiago Firmino Boaventura',
+      'Maíz con estrés por sequía, CraneStation',
+      'Pulverizadora sobre soja, United Soybean Board / Soybean Checkoff',
+    ],
   },
 
   footer: {

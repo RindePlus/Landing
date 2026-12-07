@@ -18,7 +18,7 @@ const paginas = {
         termino: 'Ambientes',
         definicion: 'Zonas do talhão que se comportam de forma parecida pelo solo, relevo e histórico. Produzem diferente e pedem manejos diferentes.',
         lectura: 'Antes de comparar números, ver de que ambiente é cada um: uma produtividade baixa no ambiente baixo pode ser um bom resultado.',
-        etiquetas: { alto: 'Alto', medio: 'Médio', bajo: 'Baixo' },
+        etiquetas: { alto: 'ALTA', medio: 'MÉDIA', bajo: 'BAIXA' },
       },
       {
         id: 'ley-del-minimo',
@@ -105,7 +105,7 @@ const paginas = {
         { titulo: 'Os ensaios de cada talhão', texto: 'As curvas de resposta usam as faixas e os ambientes que cada produtor carrega.' },
       ],
       terceros: 'Bibliografia',
-      ver: 'Ver',
+      ver: 'Fonte',
       datos: 'Dados',
       datosTexto: 'Solo de referência próprio, com GeoINTA, IDECOR e SoilGrids, ajustado com a análise de cada talhão. Clima de vários provedores meteorológicos selecionados. Imagens Sentinel-2: contém dados modificados do Copernicus Sentinel.',
     },

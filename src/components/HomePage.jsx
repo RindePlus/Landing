@@ -2,17 +2,23 @@ import { FaAndroid, FaApple, FaWhatsapp } from 'react-icons/fa';
 import { PiCaretDown } from 'react-icons/pi';
 import Reveal from './Reveal';
 import LoteMap from './LoteMap';
+import { BandaSatelital, LoteSatelital } from './HeroSatelital';
 import { CampoInstalar } from './LotesMosaic';
 import { whatsappUrl } from '../data/social';
 import { conIdioma, useI18n } from '../i18n/I18nContext';
 import { RotuloSeccion } from './RotuloSeccion';
+import { FotoBanda } from './FotoCampo';
+import { FOTO_SOJA } from '../data/fotos';
 import './HomePage.css';
 
 /* ---------------- Subcomponents ---------------- */
 
 // Contenido del hero: título, bajada, botones y el lote resaltado. La
-// sección (fondo y carrusel de clientes) la arma HomeView.astro.
-const HeroSection = () => {
+// sección (fondo y carrusel de clientes) la arma HomeView.astro. `modo`:
+// 'lote' (dibujado) o 'satelital' (foto real), de HERO_MODO en
+// src/data/hero.js; 'ambos' sólo con `pnpm dev`, para elegir con ?hero=
+// (HomeView.astro saca el que no va).
+const HeroSection = ({ modo = 'lote' }) => {
   const { dict } = useI18n();
   const t = dict.hero;
   return (
@@ -35,9 +41,21 @@ const HeroSection = () => {
         </div>
       </div>
 
-      <div className="rp-home__hero-visual rp-fade-in rp-d-3">
-        <LoteMap aria={t.mapAria} avisos={t.avisos} ambientes={t.ambientes} app={t.avisoApp} />
-      </div>
+      {(modo === 'lote' || modo === 'ambos') && (
+        <div className="rp-home__hero-visual rp-fade-in rp-d-3" data-hero-variante="lote">
+          <LoteMap aria={t.mapAria} avisos={t.avisos} ambientes={t.ambientes} app={t.avisoApp} />
+        </div>
+      )}
+      {(modo === 'satelital' || modo === 'ambos') && (
+        <div className="rp-home__hero-visual rp-fade-in rp-d-3" data-hero-variante="satelital">
+          <LoteSatelital
+            aria={t.satelital.aria}
+            avisos={t.avisos}
+            ambientes={t.ambientes}
+            app={t.avisoApp}
+          />
+        </div>
+      )}
     </div>
   );
 };
@@ -47,9 +65,10 @@ const FinalCta = () => {
   const t = dict.cta;
   return (
     <section className="rp-home__cta" id="contacto" data-fondo-oscuro>
-      {/* Banda azul marino a todo el ancho, como Impacto; centrados, el
-          título, la visión y el botón. data-fondo-oscuro: el header se
-          ajusta encima. */}
+      {/* Banda a todo el ancho sobre una foto de soja al atardecer con el
+          velo marino, como Impacto; centrados, el título, la visión y el
+          botón. data-fondo-oscuro: el header se ajusta encima. */}
+      <FotoBanda foto={FOTO_SOJA} foco="50% 62%" />
       <Reveal className="rp-home__cta-panel">
         <h2 className="rp-home__cta-title">{t.title}</h2>
         <p className="rp-home__cta-vision">{t.vision}</p>
@@ -75,11 +94,18 @@ const INSTALL_GUIDES = [
   { id: 'android', icon: <FaAndroid /> },
 ];
 
-const InstallAppSection = () => {
+// `modo`, como en el hero (HERO_MODO): con el hero satelital, Instalar
+// lleva la misma foto de fondo; con el dibujado, el mosaico de lotes.
+const InstallAppSection = ({ modo = 'lote' }) => {
   const t = useI18n().dict.install;
   return (
     <section className="rp-install" id="instalar">
-      <div className="rp-install__bg" aria-hidden="true"><CampoInstalar /></div>
+      {(modo === 'lote' || modo === 'ambos') && (
+        <div className="rp-install__bg" aria-hidden="true" data-hero-variante="lote"><CampoInstalar /></div>
+      )}
+      {(modo === 'satelital' || modo === 'ambos') && (
+        <div className="rp-home__bg-variante" data-hero-variante="satelital"><BandaSatelital /></div>
+      )}
       <div className="rp-install__inner">
         <Reveal className="rp-install__header">
           <RotuloSeccion clave="instalar" />
@@ -97,9 +123,8 @@ const InstallAppSection = () => {
                 <ol className="rp-install__steps">
                   {t[id].steps.map((step, n) => (
                     <li key={n}>
-                      {/* El orden ya lo da la lista (<ol>): en pantalla, un
-                          punto al final de la rama que baja del ícono. */}
-                      <span className="rp-install__punto" aria-hidden="true" />
+                      {/* El orden ya lo da la lista (<ol>): en pantalla, la
+                          rama que baja del ícono dobla hacia cada paso. */}
                       <div className="rp-install__step-text">{step}</div>
                     </li>
                   ))}

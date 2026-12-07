@@ -1,4 +1,3 @@
-import { PiCodeBold, PiPlantBold } from 'react-icons/pi';
 import { conIdioma, useI18n } from '../i18n/I18nContext';
 import { urlDe } from '../data/imagen';
 import fotoMarcos from '../assets/equipo/marcos-flesia.webp';
@@ -56,20 +55,6 @@ const ORGS = Object.fromEntries(
   }).map(([id, o]) => [id, { ...o, h: altoLogo(o.logo, o.escala) }]),
 );
 
-// La marca de disciplina, en la esquina de la foto: una planta en verde
-// para agronomía y el código en azul para software. Sólo el equipo (los
-// colaboradores no llevan `area`).
-const AREAS = { agro: PiPlantBold, sis: PiCodeBold };
-
-const Area = ({ area }) => {
-  const Icono = AREAS[area];
-  return Icono ? (
-    <span className={`rp-persona__area rp-persona__area--${area}`} aria-hidden="true">
-      <Icono />
-    </span>
-  ) : null;
-};
-
 const iniciales = (nombre) =>
   nombre
     .split(/\s+/)
@@ -77,7 +62,7 @@ const iniciales = (nombre) =>
     .map((p) => p[0])
     .join('');
 
-// Una tarjeta por persona: foto (o ícono), nombre, el rol (qué hace en
+// Una tarjeta por persona: foto (o sus iniciales), nombre, el rol (qué hace en
 // Rinde Plus o con nosotros) y el título. Los colaboradores van con la
 // foto chica al costado y suman al pie, en mayúscula chica y en una sola
 // línea, «Junto al equipo de» y debajo el logo de su institución o
@@ -98,7 +83,6 @@ const Persona = ({ m, i, junto }) => {
           {iniciales(m.nombre)}
         </span>
       )}
-      <Area area={m.area} />
     </span>
   );
   const nombre = <h3 className="rp-persona__nombre">{m.nombre}</h3>;

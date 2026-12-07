@@ -20,8 +20,6 @@ import './ProductoPages.css';
 
 const PAGINAS = { ia: IA_PATH, herramientas: HERRAMIENTAS_PATH, novedades: NOVEDADES_PATH };
 
-const num = (i) => String(i + 1).padStart(2, '0');
-
 // Un ícono por renglón de «Qué puede hacer», en el orden de los items de
 // producto.*.js (el mismo en los tres idiomas): primero Consultar, después
 // Cargar. Si se agrega o reordena un item allá, se acompaña acá.
@@ -70,7 +68,8 @@ const IaSection = () => {
         </a>
       </Apertura>
 
-      {/* Las preguntas como burbujas de chat sueltas, en dos columnas desparejas. */}
+      {/* Las preguntas como burbujas de chat sueltas, en dos columnas
+          desparejas (se probó la grilla de líneas y se prefirieron así). */}
       <section className="rp-pr-bloque rp-pr-bloque--banda" id="ejemplos" aria-labelledby="ejemplos-titulo">
         <Encabezado id="ejemplos-titulo" titulo={t.ejemplos.titulo} />
         <ul className="rp-pr-preguntas rp-reveal">
@@ -105,14 +104,16 @@ const IaSection = () => {
         </div>
       </section>
 
-      {/* Los pasos en la grilla de líneas de «Uso de la plataforma» (home)
-          y, debajo, el renglón de los tutoriales. */}
+      {/* Los pasos como recorrido, el de «Uso de la plataforma» en la home:
+          puntos numerados unidos por una línea (en el celular, bajando) y,
+          debajo, el renglón de los tutoriales. Sin grilla: la de Seguridad
+          va justo después. */}
       <section className="rp-pr-bloque rp-pr-bloque--banda" id="conectar" aria-labelledby="conectar-titulo">
         <Encabezado id="conectar-titulo" titulo={t.conectar.titulo} />
-        <ol className="rp-recursos__pasos rp-reveal">
+        <ol className="rp-pr-camino rp-reveal">
           {t.conectar.pasos.map((p, i) => (
-            <li key={p.titulo} className="rp-recursos__paso">
-              <span className="rp-recursos__num" aria-hidden="true">{num(i)}</span>
+            <li key={p.titulo} className="rp-pr-camino__paso">
+              <span className="rp-pr-camino__punto" aria-hidden="true">{i + 1}</span>
               <h3 className="rp-recursos__paso-titulo">{p.titulo}</h3>
               <p className="rp-recursos__paso-texto">{p.texto}</p>
               {i === 0 && (
@@ -146,7 +147,7 @@ const IaSection = () => {
 
       <section className="rp-pr-bloque" id="seguridad" aria-labelledby="seguridad-titulo">
         <Encabezado id="seguridad-titulo" titulo={t.seguridad.titulo} />
-        {/* La grilla de líneas de «Cómo conectarla», sin números ni íconos. */}
+        {/* La grilla de líneas de Recursos.css, sin números ni íconos. */}
         <ul className="rp-recursos__pasos rp-pr-seguridad rp-reveal">
           {t.seguridad.items.map((s) => (
             <li key={s.titulo} className="rp-recursos__paso">

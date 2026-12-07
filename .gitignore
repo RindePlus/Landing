@@ -27,3 +27,7 @@ dist-ssr
 
 # Astro
 .astro/
+
+# Python
+__pycache__/
+*.pyc

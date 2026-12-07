@@ -59,7 +59,7 @@ const pt = {
             plataforma: { titulo: 'Plataforma', texto: 'As ferramentas de cada talhão, do planejamento ao fechamento.' },
           },
         },
-        ia: { titulo: 'Rinde Plus na sua IA', texto: 'Seus talhões no Claude, ChatGPT e Gemini, com um conector MCP.', cta: 'Ver como funciona' },
+        ia: { titulo: 'Rinde Plus na sua IA', texto: 'Seus talhões no Claude, ChatGPT e Gemini, com um conector MCP.', cta: 'Como funciona' },
       },
       herramientas: { ver: 'Todas as ferramentas' },
       recursos: {
@@ -105,7 +105,7 @@ const pt = {
         titulo: 'A Rinde Plus também responde pela sua IA',
         texto: 'A IA do dia a dia consulta os alertas, o clima e as safras de cada talhão e registra dados com confirmação.',
         compatibles: { aria: 'Funciona com', mas: 'e mais' },
-        cta: 'Ver como funciona',
+        cta: 'Como funciona',
         visual: 'chat',
       },
     ],
@@ -139,8 +139,8 @@ const pt = {
       { titulo: 'Nível de estresse', texto: 'Sem estresse, leve, moderado ou alto, segundo a água útil e o DPV.' },
       { titulo: 'Recomendações acionáveis', texto: 'Aplicar um bioinsumo, irrigar se o talhão tem irrigação ou monitorar doenças se há risco fúngico.' },
     ],
-    cta: 'Conhecer o VigIA BioEstrés',
-    ctaAria: 'Conhecer o VigIA BioEstrés (abre em outra aba)',
+    cta: 'Mais sobre o VigIA BioEstrés',
+    ctaAria: 'Mais sobre o VigIA BioEstrés (abre em outra aba)',
   },
 
   hero: {
@@ -149,11 +149,18 @@ const pt = {
     subtitle: (
       <>
         A Rinde Plus integra o clima, o solo, os ambientes e o histórico de
-        cada talhão e transforma tudo em <strong>decisões</strong>.
+        cada talhão e transforma tudo em decisões.
       </>
     ),
     ctaCampaign: 'Ver a plataforma',
     mapAria: 'Talhão desenhado com seu mapa de vigor por ambiente, linhas de plantio e curvas de nível',
+    // Hero con la foto satelital (HERO_MODO = 'satelital', HeroSatelital.jsx).
+    // La atribución de Esri va como texto cerca de la imagen: lo mínimo que
+    // piden sus términos de mapas estáticos (Esri y sus proveedores).
+    satelital: {
+      aria: 'Imagem de satélite de um talhão de 89 ha no centro de Córdoba, Argentina, cercado por outros talhões, com suas camadas de ambientes, NDVI, umidade e produtividade',
+      credito: '© Esri, Vantor, Earthstar Geographics',
+    },
     // Notificações das cenas do talhão do hero (doc/ANIMACION_LOTE.md).
     avisoApp: { lote: 'Talhão 7', ahora: 'agora' },
     ambientes: { alto: 'ALTA', medio: 'MÉDIA', bajo: 'BAIXA' },
@@ -267,6 +274,18 @@ const pt = {
         <>Tocar em <strong>Instalar</strong> para confirmar.</>,
       ],
     },
+  },
+
+  credits: {
+    lead: 'Fotos',
+    via: 'via Wikimedia Commons',
+    photos: [
+      'Talhões do pampa vistos do avião, Murray Foubister',
+      'Plantação de soja na Argentina, Alfonso',
+      'Milho em plantio direto, Tiago Firmino Boaventura',
+      'Milho com estresse por seca, CraneStation',
+      'Pulverizador sobre soja, United Soybean Board / Soybean Checkoff',
+    ],
   },
 
   footer: {

@@ -59,7 +59,7 @@ const en = {
             plataforma: { titulo: 'Platform', texto: 'The tools for each field, from plan to harvest.' },
           },
         },
-        ia: { titulo: 'Rinde Plus in your AI', texto: 'Your fields in Claude, ChatGPT and Gemini, with an MCP connector.', cta: 'See how it works' },
+        ia: { titulo: 'Rinde Plus in your AI', texto: 'Your fields in Claude, ChatGPT and Gemini, with an MCP connector.', cta: 'How it works' },
       },
       herramientas: { ver: 'All tools' },
       recursos: {
@@ -105,7 +105,7 @@ const en = {
         titulo: 'Rinde Plus also answers from your AI',
         texto: 'The AI used every day checks each field’s alerts, weather and seasons, and logs data with confirmation.',
         compatibles: { aria: 'Works with', mas: 'and more' },
-        cta: 'See how it works',
+        cta: 'How it works',
         visual: 'chat',
       },
     ],
@@ -139,8 +139,8 @@ const en = {
       { titulo: 'Stress level', texto: 'No stress, mild, moderate or high, based on available water and VPD.' },
       { titulo: 'Actionable recommendations', texto: 'Apply a biological input, irrigate if the field has irrigation, or scout for diseases when there is fungal risk.' },
     ],
-    cta: 'Discover VigIA BioEstrés',
-    ctaAria: 'Discover VigIA BioEstrés (opens in a new tab)',
+    cta: 'More about VigIA BioEstrés',
+    ctaAria: 'More about VigIA BioEstrés (opens in a new tab)',
   },
 
   hero: {
@@ -149,11 +149,18 @@ const en = {
     subtitle: (
       <>
         Rinde Plus brings together the weather, soil, management zones and
-        history of every field and turns them into <strong>decisions</strong>.
+        history of every field and turns them into decisions.
       </>
     ),
     ctaCampaign: 'See the platform',
     mapAria: 'A field drawn with its vigor map by management zone, crop rows and contour lines',
+    // Hero con la foto satelital (HERO_MODO = 'satelital', HeroSatelital.jsx).
+    // La atribución de Esri va como texto cerca de la imagen: lo mínimo que
+    // piden sus términos de mapas estáticos (Esri y sus proveedores).
+    satelital: {
+      aria: 'Satellite image of an 89 ha field in central Córdoba, Argentina, surrounded by other fields, with its management zone, NDVI, moisture and yield layers',
+      credito: '© Esri, Vantor, Earthstar Geographics',
+    },
     // Hero field scene notifications (doc/ANIMACION_LOTE.md).
     avisoApp: { lote: 'Field 7', ahora: 'now' },
     ambientes: { alto: 'HIGH', medio: 'MEDIUM', bajo: 'LOW' },
@@ -267,6 +274,18 @@ const en = {
         <>Tap <strong>Install</strong> to confirm.</>,
       ],
     },
+  },
+
+  credits: {
+    lead: 'Photos',
+    via: 'via Wikimedia Commons',
+    photos: [
+      'Pampas fields from the air, Murray Foubister',
+      'Soybean field in Argentina, Alfonso',
+      'No-till corn, Tiago Firmino Boaventura',
+      'Drought-stressed corn, CraneStation',
+      'Sprayer on soybeans, United Soybean Board / Soybean Checkoff',
+    ],
   },
 
   footer: {

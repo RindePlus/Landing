@@ -304,6 +304,9 @@
    ============================================================ */
 .rp-home__cta {
   position: relative;
+  /* La foto de fondo (FotoBanda) va detrás del contenido. */
+  isolation: isolate;
+  overflow: hidden;
   /* Banda azul marino a todo el ancho, como la de Impacto (mismo azul):
      cierra la página con el mismo peso. */
   /* Del alto de las otras bandas (--alto-banda), con el llamado centrado. */
@@ -626,7 +629,7 @@
   display: grid;
   align-content: center;
   min-height: var(--alto-banda);
-  padding: clamp(48px, 6vw, 72px) var(--page-gutter);
+  padding: var(--pad-seccion) var(--page-gutter);
 }
 
 /* Fondo: otro mosaico de lotes (CampoInstalar), que sale de abajo y se
@@ -698,7 +701,7 @@
    y con desenfoque, sin borde. Sólo backdrop-filter, sin la versión con
    prefijo (ver Header.css). */
 .rp-install__card {
-  border-radius: var(--gh-radius-card);
+  border-radius: 0;
   background: var(--rp-vidrio);
   backdrop-filter: blur(12px);
   padding: clamp(28px, 3.2vw, 44px);
@@ -742,10 +745,10 @@
 
 .rp-install__steps {
   /* Árbol de pasos: una línea baja desde el centro del ícono y, en cada
-     paso, se abre con una curva hacia la derecha hasta un punto. Todo
+     paso, se abre con una curva hacia la derecha hasta el texto. Todo
      medido desde el renglón del texto (--centro: mitad del primero). */
   --tronco: 16px; /* centro del ícono */
-  --punto: 40px; /* centro del punto */
+  --punto: 40px; /* donde termina la rama */
   --curva: 12px;
   --gap: 22px;
   /* Opaco: donde el tronco y la curva se pisan no se oscurece. */
@@ -774,10 +777,10 @@
 
 .rp-install__steps li {
   position: relative;
-  padding-left: calc(var(--punto) + 18px);
+  padding-left: calc(var(--punto) + 12px);
 }
 
-/* La rama: baja y dobla hacia el punto. */
+/* La rama: baja y dobla hacia el paso. */
 .rp-install__steps li::before {
   content: '';
   position: absolute;
@@ -801,17 +804,6 @@
      dejar un corte entre los dos. */
   bottom: calc(-1 * (var(--gap) + var(--centro) - var(--curva) + 2px));
   width: 2px;
-  background: var(--linea);
-}
-
-.rp-install__punto {
-  position: absolute;
-  /* Chico y del color de la línea: el final de la rama. */
-  left: calc(var(--punto) - 3.5px);
-  top: calc(var(--centro) - 3.5px);
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
   background: var(--linea);
 }
 

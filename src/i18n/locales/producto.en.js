@@ -22,7 +22,7 @@ const producto = {
       seguridad: 'Security',
     },
     ejemplos: {
-      titulo: 'Questions you can ask',
+      titulo: 'Example questions',
       items: [
         'Which fields have critical alerts today?',
         'How much did it rain on Field 14 these two weeks, and what does the forecast say?',
@@ -73,7 +73,7 @@ const producto = {
         { titulo: 'No password sharing', texto: 'The connection uses OAuth: the AI gets a permission, never the password.' },
         { titulo: 'The same permissions as the web', texto: 'The AI sees only the user’s fields and does only what their role allows.' },
         { titulo: 'Nothing saved without confirmation', texto: 'Before changing any data, the AI shows what it will record and waits for confirmation.' },
-        { titulo: 'Expires after 30 days', texto: 'After that, sign in again with Rinde Plus.' },
+        { titulo: 'The permission lasts 30 days', texto: 'After that, sign in again with Rinde Plus.' },
       ],
     },
   },
@@ -137,7 +137,7 @@ const producto = {
         ],
       },
     ],
-    verMas: 'Learn more',
+    verMas: 'More detail',
   },
 
   // Uso de la plataforma: la sección Recursos de la home (Recursos.jsx) y
@@ -240,7 +240,7 @@ const producto = {
       },
     ],
     tipos: { nuevo: 'New', mejora: 'Improved' },
-    ver: 'Learn more',
+    ver: 'More detail',
   },
 };
 

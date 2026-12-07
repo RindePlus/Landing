@@ -40,6 +40,9 @@
   justify-content: center;
   min-height: var(--alto-banda);
   padding: clamp(56px, 8vw, 104px) 24px clamp(48px, 7vw, 88px);
+  /* La foto de fondo (FotoBanda) va detrás del contenido. */
+  position: relative;
+  isolation: isolate;
   scroll-margin-top: var(--alto-header, 72px);
   color: var(--gh-fg);
   /* Fondo a todo el ancho aunque el contenido sea más angosto: la sombra lo

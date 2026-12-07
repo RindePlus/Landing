@@ -17,12 +17,20 @@ import biozelenLogo from '../assets/related companies/biozelen.webp';
 import speedagroLogo from '../assets/related companies/speedagro.webp';
 import './TrustedCompanies.css';
 
-// Tamaño general de los logos (sobre las alturas `h` de cada uno).
-const ESCALA = 1.12;
-
-// Alto con que se muestra cada logo y el ancho que le corresponde por su
-// proporción (los WebP están a 2× ese alto, para pantallas densas).
-const altoDe = (company) => Math.round(company.h * ESCALA);
+// Alto de cada logo según su proporción, para que todos ocupen más o menos
+// la misma superficie (el mismo «peso» en la fila): los anchos (Aapresid,
+// SpeedAgro) más bajos y los compactos (Munira, BioRed) más altos, con un
+// tope a cada lado. AREA es el alto de un logo de proporción 1:1; `ajuste`
+// corrige uno puntual (trazo muy fino o muy pesado).
+const AREA = 74;
+const ALTO_MIN = 34;
+const ALTO_MAX = 64;
+const altoDe = (company) => {
+  const { width, height } = company.logo ?? {};
+  if (!width || !height) return ALTO_MIN;
+  const alto = (AREA / Math.sqrt(width / height)) * (company.ajuste ?? 1);
+  return Math.round(Math.min(ALTO_MAX, Math.max(ALTO_MIN, alto)));
+};
 const anchoDe = (company) => {
   const { width, height } = company.logo ?? {};
   return width && height ? Math.round((altoDe(company) * width) / height) : undefined;
@@ -35,25 +43,23 @@ const TrustedCompanies = () => {
   // `mono: true` → single-color artwork with no brand-color version; on
   // hover it goes to full black (light mode) / full white (dark mode)
   // instead of revealing colors.
-  // `h` → rendered height in px. Assets are trimmed to their artwork, so
-  // these values equalise the *visual area* of each logo (taller for
-  // stacked/square marks, shorter for wide wordmarks). ESCALA agranda todos
-  // por igual sin perder esa proporción entre ellos.
+  // El alto sale de la proporción de cada archivo (altoDe): los WebP están
+  // recortados a su dibujo.
   const companies = [
-    { id: 0, logo: altinaLogo, name: 'Altina', h: 41 },
-    { id: 1, logo: chiaraviglioLogo, name: 'Chiaraviglio Hnos', h: 46 },
-    { id: 2, logo: promeLogo, name: 'Prome AgroNegocios', h: 54 },
-    { id: 3, logo: muniraLogo, name: 'Munira Foods', mono: true, h: 64 },
-    { id: 4, logo: chiaratechLogo, name: 'Chiara Tech', h: 57 },
-    { id: 5, logo: aaasLogo, name: 'Agro Assistance Service', h: 47 },
-    { id: 6, logo: kimzzaLogo, name: 'Kimzza', h: 42 },
-    { id: 7, logo: conciLogo, name: 'Conci Riego', mono: true, h: 45 },
-    { id: 8, logo: AapresidLogo, name: 'Aapresid', h: 40 },
-    { id: 10, logo: halconLogo, name: 'Halcón', h: 50 },
-    { id: 11, logo: bioredLogo, name: 'BioRed', h: 66 },
-    { id: 12, logo: agroconsultorLogo, name: 'Agroconsultor', h: 40 },
-    { id: 13, logo: biozelenLogo, name: 'Bio Zelen', h: 74 },
-    { id: 14, logo: speedagroLogo, name: 'SpeedAgro', h: 34 },
+    { id: 0, logo: altinaLogo, name: 'Altina' },
+    { id: 1, logo: chiaraviglioLogo, name: 'Chiaraviglio Hnos' },
+    { id: 2, logo: promeLogo, name: 'Prome AgroNegocios' },
+    { id: 3, logo: muniraLogo, name: 'Munira Foods', mono: true },
+    { id: 4, logo: chiaratechLogo, name: 'Chiara Tech' },
+    { id: 5, logo: aaasLogo, name: 'Agro Assistance Service' },
+    { id: 6, logo: kimzzaLogo, name: 'Kimzza' },
+    { id: 7, logo: conciLogo, name: 'Conci Riego', mono: true },
+    { id: 8, logo: AapresidLogo, name: 'Aapresid' },
+    { id: 10, logo: halconLogo, name: 'Halcón' },
+    { id: 11, logo: bioredLogo, name: 'BioRed' },
+    { id: 12, logo: agroconsultorLogo, name: 'Agroconsultor' },
+    { id: 13, logo: biozelenLogo, name: 'Bio Zelen' },
+    { id: 14, logo: speedagroLogo, name: 'SpeedAgro' },
   ];
 
   // Duplicate companies for seamless loop

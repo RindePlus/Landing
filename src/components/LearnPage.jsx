@@ -10,6 +10,8 @@ import {
   DiagramaBrecha,
 } from './LearnDiagramas';
 import { BIBLIOGRAFIA } from '../data/bibliografia';
+// La grilla de líneas del trabajo propio es la de la home.
+import './Recursos.css';
 import './InnerPages.css';
 
 // Piezas de la página Educación. LearnView.astro arma cada ficha con el
@@ -81,9 +83,9 @@ const Fuentes = ({ banda }) => {
       <div className="rp-ed-fuentes__grid">
         {/* El trabajo propio, sin título: el de la sección ya lo dice. */}
         <div className="rp-ed-fuentes__bloque rp-ed-fuentes__bloque--propio rp-reveal">
-          <ul className="rp-ed-propio">
+          <ul className="rp-recursos__pasos rp-ed-propio">
             {t.propios.map((p) => (
-              <li key={p.titulo}>
+              <li key={p.titulo} className="rp-recursos__paso">
                 <h4>{p.titulo}</h4>
                 <p>{p.texto}</p>
               </li>

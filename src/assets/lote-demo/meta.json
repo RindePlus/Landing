@@ -1,0 +1,235 @@
+{
+  "bbox_4326": [
+    -63.7023146,
+    -31.2842213,
+    -63.6531143,
+    -31.2605672
+  ],
+  "bbox_3857": [
+    -7091309.218,
+    -3669715.966,
+    -7085832.272,
+    -3666635.184
+  ],
+  "tamano_px": [
+    3840,
+    2160
+  ],
+  "metros_por_pixel": 1.219,
+  "metros_por_pixel_mercator": 1.426,
+  "hectareas": 89.0,
+  "cultivo": "maíz",
+  "campana": "2026/27",
+  "fecha_ndvi": "2027-01-20",
+  "fecha_ndvi_anterior": "2026-12-21",
+  "fecha_humedad": "2027-01-20",
+  "fecha_rinde": "2027-04-15",
+  "satelital": {
+    "proveedor": "Esri World Imagery (ArcGIS Location Platform, el mapa base del visor); imagen de Vantor (ex Maxar), Vivid Standard, 0,34 m",
+    "atribucion": "Powered by Esri · Fuente: Esri, Vantor, Earthstar Geographics. La imagen del mapa es propiedad intelectual de Esri y se usa bajo licencia. Copyright © 2026 Esri y sus licenciantes. Todos los derechos reservados.",
+    "uso_en_marketing": "permitido, con la atribución cerca de la imagen: los términos de mapas estáticos de Esri incluyen «on a company website to promote your own products and services». No se permite la reventa ni la monetización directa de la imagen. Ver doc.esri.com/en/arcgis-online/latest/reference/static-maps.html",
+    "fecha_imagen": "2026-01-21",
+    "zoom_tiles": 18
+  },
+  "satelital_s2": {
+    "archivo": "satelital-s2.jpg",
+    "proveedor": "Copernicus Sentinel-2 L2A (Earth Search, AWS), color verdadero, 10 m",
+    "escena": "S2C_T20JML_20260202T141324_L2A",
+    "fecha_imagen": "2026-02-02",
+    "atribucion": "Contiene datos modificados de Copernicus Sentinel 2026",
+    "uso_en_marketing": "permitido (licencia de datos de Copernicus: uso libre, también comercial, con la cita)"
+  },
+  "capas": {
+    "capa-ambientes.png": {
+      "leyenda": [
+        [
+          "ALTA",
+          "#5fa552",
+          "#a6cf69"
+        ],
+        [
+          "MEDIA",
+          "#e6dc7a",
+          "#edc965"
+        ],
+        [
+          "BAJA",
+          "#eba872",
+          "#d98a5f"
+        ]
+      ],
+      "nota": "Los seis tonos del hero actual (HomePage.css, .rp-lote__tono--0…5): dos por ambiente, el primero es la mitad que más rinde.",
+      "hectareas": {
+        "ALTA": 50.2,
+        "MEDIA": 20.4,
+        "BAJA": 18.4
+      }
+    },
+    "capa-ambientes-plataforma.png": {
+      "leyenda": [
+        [
+          "ALTA",
+          "#399d57"
+        ],
+        [
+          "MEDIA",
+          "#bd9121"
+        ],
+        [
+          "BAJA",
+          "#3a84ca"
+        ]
+      ],
+      "nota": "Los colores por defecto de la plataforma (serie de los gráficos por orden de tab, chartTheme.ts). Un tono por ambiente."
+    },
+    "capa-ndvi.png": {
+      "rango": [
+        0.4,
+        0.85
+      ],
+      "paleta": [
+        [
+          0,
+          "#d8c46a"
+        ],
+        [
+          0.25,
+          "#b5c858"
+        ],
+        [
+          0.45,
+          "#86b84a"
+        ],
+        [
+          0.65,
+          "#579c3c"
+        ],
+        [
+          0.82,
+          "#357c2e"
+        ],
+        [
+          1,
+          "#1b5a22"
+        ]
+      ],
+      "pixel_m": 10,
+      "nota": "Estirado al rango del lote, como el hero actual (loteMapa.js); píxeles de 10 m alineados al norte, sin suavizar."
+    },
+    "capa-ndvi-anterior.png": {
+      "rango": [
+        0.4,
+        0.85
+      ],
+      "paleta": [
+        [
+          0,
+          "#d8c46a"
+        ],
+        [
+          0.25,
+          "#b5c858"
+        ],
+        [
+          0.45,
+          "#86b84a"
+        ],
+        [
+          0.65,
+          "#579c3c"
+        ],
+        [
+          0.82,
+          "#357c2e"
+        ],
+        [
+          1,
+          "#1b5a22"
+        ]
+      ],
+      "pixel_m": 10,
+      "fecha": "2026-12-21"
+    },
+    "capa-humedad.png": {
+      "indice": "NDMI",
+      "rango": [
+        -0.1,
+        0.5
+      ],
+      "paleta": [
+        [
+          0,
+          "#b8894f"
+        ],
+        [
+          0.3,
+          "#e6dcc0"
+        ],
+        [
+          0.5,
+          "#b9d5e2"
+        ],
+        [
+          0.75,
+          "#5f9fcf"
+        ],
+        [
+          1,
+          "#1d5aa3"
+        ]
+      ],
+      "pixel_m": 10
+    },
+    "capa-rinde.png": {
+      "unidad": "t/ha",
+      "rango": [
+        6.6,
+        10.4
+      ],
+      "paleta": [
+        [
+          "muy bajo",
+          "#c8412f",
+          6.6
+        ],
+        [
+          "bajo",
+          "#e0782f",
+          7.4
+        ],
+        [
+          "medio",
+          "#e2cc3e",
+          8.6
+        ],
+        [
+          "alto",
+          "#8cc152",
+          9.6
+        ],
+        [
+          "muy alto",
+          "#2e7d32",
+          10.4
+        ]
+      ],
+      "nota": "Cinco niveles del hero (LoteMap.css), en bloques de 18 m por pasadas de 10,5 m paralelas al lado norte (1.14°).",
+      "rinde_medio_por_ambiente_t_ha": {
+        "ALTA": 9.9,
+        "MEDIA": 8.7,
+        "BAJA": 7.5
+      }
+    }
+  },
+  "valores": {
+    "rinde_potencial_por_ambiente_t_ha": {
+      "ALTA": 10.4,
+      "MEDIA": 9.5,
+      "BAJA": 8.6
+    },
+    "agua_util_lote_pct": 68,
+    "agua_util_baja_pct": 52,
+    "brecha_baja_t_ha": 1.1
+  },
+  "notas": "Lote real (89 ha, centro de Córdoba), con autorización del productor según el pedido; sin nombres en los archivos. La satelital es real. Ambientes, NDVI, humedad, rinde y muestras son ILUSTRATIVOS: salen de la misma receta que el hero actual (Landing/src/data/loteMapa.js) aplicada al contorno real, no de mediciones. Por eso las fechas, el cultivo y los valores están puestos para que cuadren con los textos de la landing. El lote cargado en la plataforma no tiene polígonos de ambientes, mapa de rinde ni muestras georreferenciadas. En la plataforma el NDVI se pinta con escala fija 0–1 y la rampa pardo→verde→azul petróleo; acá se usó la paleta del hero, estirada al lote, porque un cultivo cerrado en escala fija sale casi parejo. muestras.geojson: 9 puntos de ejemplo (ejemplo: true), 3 por ambiente, fuera de la esquina NE que tapa la notificación en escritorio."
+}
