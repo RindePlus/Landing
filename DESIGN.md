@@ -147,7 +147,11 @@ La página se lee como un buen informe agronómico: papel neutro, tinta oscura, 
 - **Tarjetas:** superficie, borde de 1 px, 12 px de radio, **sin sombra**; si se puede tocar, al pasar el mouse cambia el borde. Sólo lo que flota (paneles, menús, la barra de secciones) lleva sombra (`--gh-shadow-overlay`).
 
 ### Lote del hero (Signature Component)
-- **Qué es:** uno de los potreros del mosaico de fondo, resaltado con sus ambientes y alineado con el fondo (muchas hectáreas, una remarcada).
+- **Qué es:** un lote real de 89 ha del centro de Córdoba visto desde el satélite (imagen de Esri / Vantor), nítido, sobre la misma foto de fondo con un velo (muchas hectáreas, una remarcada). Se elige con `HERO_MODO` en `src/data/hero.js`: `'satelital'` (el de ahora, `HeroSatelital.jsx`) o `'lote'` (el dibujado en SVG sobre el mosaico de lotes, `LoteMap.jsx`). Con `pnpm dev` se fuerza con `?hero=lote` o `?hero=satelital`.
+- **La foto:** de fondo en una banda con cortes rectos, sin difuminados: en escritorio todo el hero (texto, lote y clientes encima); en celular y tablet, desde debajo del texto. Velo parejo del color de la página: 60 % en claro y 55 % en oscuro en escritorio (el mínimo con el que el título, la bajada y el enlace pasan AA; la bajada va en la tinta principal y, en claro, el enlace en el azul de hover), 40 % en celular. Del lado del texto la foto no alcanza: se completa con la misma foto espejada. La foto está ajustada (`scripts/hero-satelital/satelital.py`): el maíz se ve estresado donde el vigor es bajo (ambiente BAJA) y el campo, un poco más verde. La de `src/assets/lote-demo/` no se toca.
+- **Atribución:** «© Esri, Vantor, Earthstar Geographics», en la esquina de abajo a la derecha de la banda, sin recuadro. Esri la pide como texto cerca de la imagen: no puede ir al footer.
+- **En celular** la notificación va arriba del lote, no encima.
+- **Instalar** lleva la misma foto (la esquina de los pivotes) con el velo al 76 % en claro, con `HERO_MODO = 'satelital'`; con `'lote'`, el mosaico dibujado.
 - **Escenas:** cada tanto pasa un momento de la campaña (planificar, preparar, fertilizar, acompañar con una condición de clima, cerrar), Rinde Plus lo analiza (un barrido azul) y responde con una notificación. Una por vez, con calma entre medio; el viento cruza en la calma, sin respuesta. Todo en [`doc/ANIMACION_LOTE.md`](doc/ANIMACION_LOTE.md).
 
 ## Pantallas grandes
