@@ -25,7 +25,7 @@ const producto = {
       seguridad: 'Seguridad',
     },
     ejemplos: {
-      titulo: 'Preguntas que puedes hacer',
+      titulo: 'Preguntas de ejemplo',
       items: [
         '¿Qué lotes tienen alertas críticas hoy?',
         '¿Cuánto llovió en el Lote 14 esta quincena y qué dice el pronóstico?',
@@ -76,7 +76,7 @@ const producto = {
         { titulo: 'Sin compartir la contraseña', texto: 'La conexión usa OAuth: la IA recibe un permiso, nunca la contraseña.' },
         { titulo: 'Los mismos permisos que en la web', texto: 'La IA ve solo los lotes del usuario y hace solo lo que su rol permite.' },
         { titulo: 'Nada se carga sin confirmar', texto: 'Antes de cambiar un dato, la IA muestra qué va a cargar y espera la confirmación.' },
-        { titulo: 'Vence a los 30 días', texto: 'Después se vuelve a ingresar con Rinde Plus.' },
+        { titulo: 'El permiso dura 30 días', texto: 'Después se vuelve a ingresar con Rinde Plus.' },
       ],
     },
   },

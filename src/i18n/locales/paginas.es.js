@@ -21,7 +21,7 @@ const paginas = {
         termino: 'Ambientes',
         definicion: 'Zonas del lote que se comportan parecido por su suelo, su relieve y su historia. Rinden distinto y piden manejos distintos.',
         lectura: 'Antes de comparar números, mirar de qué ambiente es cada uno: un rinde bajo en el ambiente bajo puede ser un buen resultado.',
-        etiquetas: { alto: 'Alto', medio: 'Medio', bajo: 'Bajo' },
+        etiquetas: { alto: 'ALTA', medio: 'MEDIA', bajo: 'BAJA' },
       },
       {
         id: 'ley-del-minimo',

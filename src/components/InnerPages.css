@@ -77,18 +77,16 @@
   text-wrap: balance;
 }
 
-/* ---- Fichas: abiertas; el dibujo cambia de lado de una a la otra y
-   alternan el gris de la página con una banda blanca (.rp-banda). ---- */
+/* ---- Fichas: abiertas; el dibujo cambia de lado de una a la otra y cada
+   una es una banda de borde a borde en su tono (ver al final). ---- */
 .rp-ficha {
   display: grid;
   gap: var(--space-400);
   align-items: stretch;
-  padding: var(--space-700) 0;
+  /* El aire de las secciones de la home (--pad-seccion, 64 → 112 px). */
+  padding: var(--pad-seccion) 0;
   scroll-margin-top: var(--alto-header, 80px);
 }
-
-/* La primera, gris como la apertura: una línea fina las separa. */
-.rp-ficha:first-child { border-top: 1px solid var(--gh-border); }
 
 /* Banda blanca de borde a borde con la línea fina arriba, como Recursos y
    Nosotros en la home: el border-image pinta fuera de la caja sin generar
@@ -101,7 +99,6 @@
   .rp-ficha {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
     gap: var(--space-700);
-    padding: var(--space-800) 0;
   }
 
   .rp-ficha--invertida .rp-ficha__texto { order: 2; }
@@ -155,9 +152,9 @@
   place-items: center;
   min-height: 240px;
   padding: var(--space-400) var(--space-300);
-  border-radius: var(--space-200);
-  background: var(--gh-surface);
-  box-shadow: var(--gh-shadow-card);
+  /* Sin caja: el dibujo va sobre el tono de la banda. */
+  border-radius: 0;
+  background: none;
 }
 
 /* La ley de Liebig, para tocar: la demo más ancha que el texto, con el
@@ -180,7 +177,7 @@
    tarjetas, separados por una línea fina; los datos al pie. En escritorio,
    el contenido va en columnas. */
 .rp-ed-fuentes {
-  padding-block: var(--space-700) var(--space-800);
+  padding-block: var(--pad-seccion);
   scroll-margin-top: var(--alto-header, 80px);
 }
 
@@ -189,12 +186,11 @@
 .rp-ed-fuentes__grid { display: grid; gap: var(--space-300); }
 
 
-.rp-ed-fuentes__bloque {
-  padding-top: var(--space-300);
-  border-top: 1px solid var(--gh-border);
-}
+/* La grilla del trabajo propio ya cierra con su línea: la bibliografía
+   va debajo, con aire y sin otra línea. */
+.rp-ed-fuentes__bloque { padding-top: var(--space-300); }
 
-.rp-ed-fuentes__bloque--propio { padding-top: 0; border-top: 0; }
+.rp-ed-fuentes__bloque--propio { padding-top: 0; }
 
 .rp-ed-fuentes__bloque h3 {
   margin: 0 0 var(--space-200);
@@ -203,22 +199,39 @@
   line-height: var(--leading-lg);
 }
 
-.rp-ed-propio,
-.rp-ed-biblio { display: grid; gap: var(--space-200); margin: 0; padding: 0; list-style: none; }
-
-.rp-ed-propio li + li,
-.rp-ed-biblio li + li { padding-top: var(--space-200); border-top: 1px solid var(--gh-border-muted); }
-
-@media (min-width: 900px) {
-  .rp-ed-propio { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-400); }
-  .rp-ed-propio li + li { padding-top: 0; border-top: 0; }
+/* El trabajo propio, en la grilla de líneas de la home (Recursos.css):
+   tres celdas en una fila desde tablet; en el celular, renglones. */
+@media (min-width: 641px) {
+  .rp-ed-propio.rp-recursos__pasos { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 0; }
+  .rp-ed-propio.rp-recursos__pasos .rp-recursos__paso { --izq: 0px; --der: 0px; --arr: var(--sobra); --aba: var(--sobra); }
+  .rp-ed-propio.rp-recursos__pasos .rp-recursos__paso:first-child { --izq: var(--sobra); }
+  .rp-ed-propio.rp-recursos__pasos .rp-recursos__paso:last-child { --der: var(--sobra); }
 }
 
+@media (max-width: 1024px) {
+  .rp-ed-propio.rp-recursos__pasos .rp-recursos__paso { padding: var(--space-300); }
+}
+
+@media (max-width: 640px) {
+  .rp-ed-propio.rp-recursos__pasos { margin-top: 0; }
+  .rp-ed-propio.rp-recursos__pasos .rp-recursos__paso { grid-template-columns: minmax(0, 1fr); padding: var(--space-200) 0; }
+}
+
+.rp-ed-propio .rp-recursos__paso { gap: var(--space-50); }
+
 .rp-ed-propio h4 {
-  margin: 0 0 var(--space-50);
+  margin: 0;
+  color: var(--gh-fg);
   font-size: var(--text-base);
   line-height: var(--leading-base);
 }
+
+/* La bibliografía: una sola columna (se probaron dos y se volvió a una),
+   cada entrada con una línea fina arriba y el mismo aire. */
+.rp-ed-biblio { display: grid; margin: 0; padding: 0; list-style: none; }
+
+.rp-ed-biblio li { padding-block: var(--space-200); border-top: 1px solid var(--gh-border-muted); }
+.rp-ed-biblio li:first-child { padding-top: 0; border-top: 0; }
 
 .rp-ed-propio p,
 .rp-ed-biblio__cita {
@@ -476,17 +489,36 @@
 
 
 /* ============================================================
-   Toques del mosaico de la home (fondos apenas teñidos, sin sombra):
-   el dibujo de cada lección de Educación, con el tono de su momento, el mismo de «Qué hace» en la home.
+   El fondo de cada ficha, como los grupos de Herramientas
+   (ProductoPages.css): la primera, sin tono, sobre el mismo fondo que el
+   título y separada por una línea fina al ancho del contenido; las demás,
+   una banda de borde a borde con los tonos de esos grupos (tierra, verde
+   y amarillo), en rueda, así dos fichas seguidas nunca repiten. El dibujo
+   va sin caja, sobre la banda. El border-image pinta fuera de la caja sin
+   generar scroll. Las fichas entran con .rp-reveal-hijos: se mueven el
+   texto y el dibujo, no la banda.
    ============================================================ */
 
-.rp-ficha__visual { --ficha-tono: #eef3fc; box-shadow: none; background: var(--ficha-tono); }
-.rp-ficha--m-preparar .rp-ficha__visual { --ficha-tono: #edf4ea; }
-.rp-ficha--m-fertilizar .rp-ficha__visual { --ficha-tono: #faf5e4; }
-.rp-ficha--m-acompanar .rp-ficha__visual { --ficha-tono: #e8f3f3; }
+.rp-ficha { border-image: linear-gradient(var(--tono) 0 0) fill 0 / 0 / 0 100vw; }
+.rp-ficha:nth-child(3n + 2) { --tono: #f3ede3; }
+.rp-ficha:nth-child(3n) { --tono: #e6f4ea; }
+.rp-ficha:nth-child(3n + 4) { --tono: #fef7e0; }
 
-[data-rp-theme='dark'] .rp-ficha__visual { --ficha-tono: #111a2b; }
-[data-rp-theme='dark'] .rp-ficha--m-preparar .rp-ficha__visual { --ficha-tono: #121f17; }
-[data-rp-theme='dark'] .rp-ficha--m-fertilizar .rp-ficha__visual { --ficha-tono: #1f1b10; }
-[data-rp-theme='dark'] .rp-ficha--m-acompanar .rp-ficha__visual { --ficha-tono: #0f1f22; }
+[data-rp-theme='dark'] .rp-ficha:nth-child(3n + 2) { --tono: #29241c; }
+[data-rp-theme='dark'] .rp-ficha:nth-child(3n) { --tono: #13291c; }
+[data-rp-theme='dark'] .rp-ficha:nth-child(3n + 4) { --tono: #2b2513; }
 
+.rp-ficha:first-child {
+  border-image: none;
+  border-top: 1px solid var(--gh-border);
+}
+
+/* Sin caja, en el celular el dibujo se alinea con el texto. */
+@media (max-width: 899px) {
+  .rp-ficha__visual,
+  .rp-ficha--demo .rp-ficha__visual { padding-inline: 0; }
+}
+
+[data-rp-theme='dark'] .rp-ficha:nth-child(3n + 1) { --tono: #151b24; }
+[data-rp-theme='dark'] .rp-ficha:nth-child(3n + 2) { --tono: #1d1b16; }
+[data-rp-theme='dark'] .rp-ficha:nth-child(3n) { --tono: #141d19; }

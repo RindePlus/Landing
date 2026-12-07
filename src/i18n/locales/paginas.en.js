@@ -17,7 +17,7 @@ const paginas = {
         termino: 'Management zones',
         definicion: 'Areas of a field that behave alike because of their soil, relief and history. They yield differently and call for different management.',
         lectura: 'Before comparing numbers, check which zone each one comes from: a low yield in the low zone can be a good result.',
-        etiquetas: { alto: 'High', medio: 'Medium', bajo: 'Low' },
+        etiquetas: { alto: 'HIGH', medio: 'MEDIUM', bajo: 'LOW' },
       },
       {
         id: 'ley-del-minimo',

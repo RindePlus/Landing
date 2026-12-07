@@ -225,8 +225,6 @@
   /* El logo arriba de todo, como presentación de la sección. */
   .rp-vigia__head { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-300); }
   .rp-vigia__logo { order: -1; justify-self: start; }
-  /* Con el logo arriba, el rótulo «VIGIA» repetiría el nombre. */
-  .rp-vigia .rp-rotulo-seccion { display: none; }
   .rp-vigia__logo-img { height: 60px; }
   .rp-vigia__texto { font-size: var(--text-base); line-height: var(--leading-base); }
   .rp-vigia__puntos { --sobra: 0px; grid-template-columns: minmax(0, 1fr); }

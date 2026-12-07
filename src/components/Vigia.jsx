@@ -3,7 +3,6 @@ import vigiaLogo from '../assets/vigia/vigia-logo-light.webp';
 import vigiaLogoDark from '../assets/vigia/vigia-logo-dark.webp';
 import { urlDe } from '../data/imagen';
 import { conIdioma, useI18n } from '../i18n/I18nContext';
-import { RotuloSeccion } from './RotuloSeccion';
 import { FOTOS_VIGIA } from '../data/fotos';
 import './Vigia.css';
 
@@ -27,7 +26,6 @@ const VigiaSection = () => {
     <section className="rp-vigia" id="vigia" aria-labelledby="vigia-titulo">
       <header className="rp-vigia__head rp-reveal">
         <div className="rp-vigia__intro">
-          <RotuloSeccion clave="vigia" />
           <h2 className="rp-vigia__titulo rp-titulo-marca" id="vigia-titulo">{t.titulo}</h2>
           <p className="rp-vigia__texto">{t.texto}</p>
         </div>

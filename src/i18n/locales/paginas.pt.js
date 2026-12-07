@@ -18,7 +18,7 @@ const paginas = {
         termino: 'Ambientes',
         definicion: 'Zonas do talhão que se comportam de forma parecida pelo solo, relevo e histórico. Produzem diferente e pedem manejos diferentes.',
         lectura: 'Antes de comparar números, ver de que ambiente é cada um: uma produtividade baixa no ambiente baixo pode ser um bom resultado.',
-        etiquetas: { alto: 'Alto', medio: 'Médio', bajo: 'Baixo' },
+        etiquetas: { alto: 'ALTA', medio: 'MÉDIA', bajo: 'BAIXA' },
       },
       {
         id: 'ley-del-minimo',

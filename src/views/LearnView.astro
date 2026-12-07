@@ -1,8 +1,8 @@
 ---
 // Educación, igual en los tres idiomas. Estática salvo la demo de la ley
 // de Liebig (isla). Cada lección es una ficha abierta con el texto y su
-// dibujo, que cambia de lado de una a la otra; las fichas alternan el gris
-// de la página con una banda blanca de borde a borde (.rp-banda).
+// dibujo, que cambia de lado de una a la otra; cada ficha es una banda de
+// borde a borde en uno de los tres tonos del mosaico de la home, en rueda.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { LearnIntro, LeccionTexto, LeccionDiagrama, LearnFuentes } from '../components/LearnPage.jsx';
 import LiebigDemo from '../components/LiebigDemo.jsx';
@@ -25,7 +25,7 @@ const atajos = [...lecciones.map((l) => ({ id: l.id, label: l.termino })), { id:
     {lecciones.map((l, i) => (
       <article
         id={l.id}
-        class:list={['rp-ficha', `rp-ficha--m-${l.momento}`, 'rp-reveal', { 'rp-ficha--demo': l.demo, 'rp-ficha--invertida': i % 2 === 1, 'rp-banda': i % 2 === 1 }]}
+        class:list={['rp-ficha', 'rp-reveal-hijos', { 'rp-ficha--demo': l.demo, 'rp-ficha--invertida': i % 2 === 1 }]}
         aria-labelledby={`${l.id}-titulo`}
       >
         <LeccionTexto lang={lang} i={i} />
@@ -34,8 +34,8 @@ const atajos = [...lecciones.map((l) => ({ id: l.id, label: l.termino })), { id:
         </div>
       </article>
     ))}
-    {/* Fuentes sigue la alternancia gris / blanco de las fichas. */}
-    <LearnFuentes lang={lang} banda={lecciones.length % 2 === 1} />
+    {/* Fuentes, en la banda blanca: cierra la rueda de tonos de las fichas. */}
+    <LearnFuentes lang={lang} banda />
   </div>
 
   <SubNav client:idle lang={lang} items={atajos} />

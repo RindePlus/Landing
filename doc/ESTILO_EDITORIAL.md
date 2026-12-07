@@ -45,7 +45,8 @@
 
 ## Celular
 
-- Logos de marca que acompañan a una sección (VigIA) van **arriba de todo**, y entonces el rótulo de la sección no se repite.
+- Logos de marca que acompañan a una sección (VigIA) van **arriba de todo**.
+- VigIA va **sin el rótulo «VIGIA»** en ningún ancho (2026-12-07, a pedido del usuario): el logo ya nombra la sección.
 - Nada de acordeones para esconder piezas: la idea es que se vean. Si una sección queda muy larga, se achican las piezas (zoom 0,7) antes que esconderlas.
 
 ## Personas
@@ -64,10 +65,12 @@
 ## Pendiente en las páginas internas
 
 ### /mcp (Rinde Plus en tu IA)
-- [ ] Pasar el aire entre secciones a `--pad-seccion`.
-- [ ] «Preguntas que puedes hacer»: hoy son burbujas azules sueltas; revisar si van en la grilla de líneas (una por celda) o como lista con líneas finas.
-- [ ] «De la consulta a la carga» y «Cómo conectarla»: unificar en la grilla de líneas con las marcas de corte (Seguridad ya la usa).
-- [ ] Revisar radios: el chat ya va con el marco de líneas cruzadas; los bloques de código quedan en 12 px (son piezas); el resto, rectos o 6 px.
+- [x] ~~Pasar el aire entre secciones a `--pad-seccion`.~~ Los bloques y el cierre de la apertura (la del chat) usan `--pad-seccion`; se mantiene la alternancia de banda blanca y fondo gris.
+- [x] ~~«Preguntas que puedes hacer»: burbujas azules sueltas.~~ **Se quedan las burbujas** (dos columnas desparejas; en el celular, alternadas de lado): se probó la grilla de líneas, una pregunta por celda, y el usuario prefirió las burbujas. No volver a proponer la grilla acá. Título: «Preguntas de ejemplo» (en/pt igual), sin el verbo en segunda persona.
+- [x] ~~«De la consulta a la carga» y «Cómo conectarla»: unificar en la grilla de líneas.~~ No se unificaron en la grilla: con «Cómo conectarla» y Seguridad, quedaban tres grillas seguidas. Quedó: **burbujas** (Preguntas) → **renglones con líneas** (De la consulta a la carga, como estaba) → **recorrido** (Cómo conectarla) → **grilla** (Seguridad, la única de la página).
+- [x] ~~«Cómo conectarla»~~ es un recorrido como el de «Uso de la plataforma» en la home, en una fila y centrado como en la home: cada punto numerado centrado sobre su texto (y la dirección para copiar, al ancho de su contenido, centrada debajo), con la línea pasando por detrás de centro a centro (sin cortes alrededor de cada punto), que se dibuja al entrar; antes del 1 entra punteada y después del 3 sale punteada, desvaneciéndose, como el 1 y el 6 de la home. En tablet angosta y celular (hasta 820 px), uno debajo del otro con la línea bajando por detrás y sin punta, como en la home. Resuelve el paso 03 que en tablet quedaba solo en una grilla de dos columnas.
+- [x] Seguridad: «Vence a los 30 días» pasó a «El permiso dura 30 días» (en: «The permission lasts 30 days»; pt: «A permissão dura 30 dias»), que retoma el permiso de «Sin compartir la contraseña».
+- [x] ~~Revisar radios.~~ Las burbujas de las preguntas conservan su forma de burbuja (es un chat); el resto, recto (chat con su marco, grilla); el campo para copiar la dirección sigue en 10 px (es un control). El azul del botón «Copiar» (#1a56cc) es el mismo, escrito igual, de Ingresar y los botones primarios: se deja.
 
 ### /tools (Herramientas)
 - [ ] Los grupos van en bandas teñidas de cuatro colores (beige, verde, amarillo, celeste): en la home se descartaron los tonos por tema; probar un solo tono o bandas alternadas con el fondo, y sin radio.
@@ -75,10 +78,11 @@
 - [ ] Pasar el aire entre secciones a `--pad-seccion`.
 
 ### /learn (Educación)
-- [ ] Los dibujos de cada ficha van en cajas redondeadas con un tinte pastel por momento de la campaña: pasar a esquinas rectas (o 6 px) y revisar si el tinte se queda o va un fondo neutro.
-- [ ] Las fichas alternan dibujo a la izquierda y a la derecha: está bien (no son fotos), pero revisar que no se lea como «media pantalla».
-- [ ] Bibliografía: ya usa «Fuente»; revisar el espacio entre entradas y alinearla con la grilla.
-- [ ] Pasar el aire entre secciones a `--pad-seccion`.
+- [x] ~~Los dibujos en cajas redondeadas con un tinte pastel por momento de la campaña.~~ **Los dibujos van sin caja** y el color va en **la banda de la ficha**, de borde a borde, como los grupos de /tools: la primera ficha, sin tono, sobre el mismo fondo que el título y separada por una línea fina al ancho del contenido; las demás, con los tonos de los grupos de /tools (tierra #f3ede3, verde #e6f4ea, amarillo #fef7e0; en oscuro #29241c, #13291c, #2b2513) en rueda, así dos seguidas nunca repiten. «De dónde sale la información» cierra en la banda blanca. Historial: se probó el tono en una caja recta detrás del dibujo (el usuario prefirió teñir la sección) y después los tres tonos del mosaico de la home (gris azulado, arena, verde gris), que para bandas enteras tenían **poco contraste** entre sí: para bandas, los de /tools. El tinte por momento de la campaña se sacó. Las fichas entran con `.rp-reveal-hijos` (se mueven el texto y el dibujo, no la banda).
+- [x] ~~Las fichas alternan dibujo a la izquierda y a la derecha.~~ Se queda: son diagramas en su caja, al alto del texto; no se leen como «media pantalla».
+- [x] ~~Bibliografía.~~ El trabajo propio (tres puntos) va en la grilla de líneas, tres celdas desde tablet y renglones en el celular; la bibliografía, debajo y sin otra línea, **en una sola columna** (se probaron dos y el usuario prefirió una), con el mismo aire entre entradas (16 px) y una línea fina arriba de cada una. «Fuente» y los enlaces a los conceptos, igual.
+- [x] ~~Pasar el aire entre secciones a `--pad-seccion`.~~ Cada ficha y «De dónde sale la información» usan `--pad-seccion` (cada ficha es una banda de su tono).
+- [x] Etiquetas del dibujo de Ambientes en mayúsculas: ALTA / MEDIA / BAJA (en: HIGH / MEDIUM / LOW; pt: ALTA / MÉDIA / BAIXA). El texto de «Qué tener en cuenta» («un rinde bajo en el ambiente bajo») quedó como estaba.
 
 ### Todas
 - [ ] Revisar en escritorio, tablet (768–1100) y celular (390), y en modo oscuro.
