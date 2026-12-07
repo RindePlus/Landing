@@ -71,6 +71,8 @@ const hreflang = noindex
          (@font-face en src/index.css): se precarga para que el primer texto
          ya salga con ella. -->
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- Precargas propias de cada página (la home: la foto del hero). -->
+    <slot name="head" />
     <!-- Resuelve el tema antes del primer paint para evitar el flash
          claro→oscuro. Misma clave y criterio que src/hooks/useRpTheme.js. -->
     <script is:inline>

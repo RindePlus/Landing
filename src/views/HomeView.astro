@@ -7,7 +7,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { Hero, CtaFinal, InstallApp } from '../components/HomePage.jsx';
 import Clientes from '../components/TrustedCompanies.jsx';
 import { CampoHero } from '../components/LotesMosaic.jsx';
-import { CreditoSatelital, FondoSatelital } from '../components/HeroSatelital.jsx';
+import { CreditoSatelital, FondoSatelital, FOTO_SIZES, FOTO_SRCSET } from '../components/HeroSatelital.jsx';
 import { HERO_MODO, HERO_MODOS } from '../data/hero.js';
 import ImpactSection from '../components/ImpactSection.jsx';
 import { Destacados } from '../components/Destacados.jsx';
@@ -30,6 +30,12 @@ const satelital = HERO_MODO === 'satelital';
 ---
 
 <BaseLayout>
+  <!-- La foto satelital es el elemento más grande de la primera pantalla
+       (el LCP) y su <img> queda a ~120 KB del principio del HTML: precargada
+       desde el <head>, el navegador la pide apenas llega el documento. -->
+  {satelital && (
+    <link slot="head" rel="preload" as="image" imagesrcset={FOTO_SRCSET} imagesizes={FOTO_SIZES} fetchpriority="high" />
+  )}
   <!-- Hero: en escritorio la primera pantalla es el título y el lote; el
        carrusel de clientes va debajo, a la vista desde el inicio. -->
   <section class:list={['rp-home__hero', { 'rp-home__hero--satelital': satelital }]} id="top">

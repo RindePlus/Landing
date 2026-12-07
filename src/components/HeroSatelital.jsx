@@ -33,7 +33,7 @@ import './HeroSatelital.css';
    (y data-clima) en la figura (.rp-lote) y LoteMap.css funde la capa y la
    notificación. Qué muestra cada una: doc/ANIMACION_LOTE.md. */
 
-const FOTO_SRCSET = [
+export const FOTO_SRCSET = [
   [satelital1280, 1280],
   [satelital1920, 1920],
   [satelital2560, 2560],
@@ -44,7 +44,11 @@ const FOTO_SRCSET = [
 // La foto se ve unas 3,8 veces más ancha que la figura (el lote es un
 // cuarto de la foto): ~1070 px en el celular, ~1900 en escritorio. El fondo
 // y la figura usan el mismo srcset y sizes, así se baja una sola.
-const FOTO_SIZES = '(max-width: 767px) 1070px, 1900px';
+// En el celular se declara 720 px y no 1070: con pantallas de densidad 2 o
+// 3 pedía la de 2560 o la de 3840 (hasta 300 KB) para una foto que va de
+// fondo bajo el velo; así baja la de 1920 o la de 2560. HomeView.astro la
+// precarga en el <head> con este mismo srcset y sizes.
+export const FOTO_SIZES = '(max-width: 767px) 720px, 1900px';
 
 const pct = (n) => `${n.toFixed(4)}%`;
 // El cuadro de la foto entera, relativo a la figura (que es la caja del lote).
@@ -68,7 +72,9 @@ const CAPAS = [
 const BORDES = Object.values(AMB).join('');
 const AVISOS = ['planificar', 'preparar', 'ndvi', 'humedad', 'sequia', 'calor', 'lluvia', 'cerrar'];
 
-const Foto = ({ className, style }) => (
+// Sólo la foto principal va con prioridad alta: los espejos son la misma
+// URL y no suman un pedido.
+const Foto = ({ className, style, prioridad = false }) => (
   <img
     className={className}
     src={urlDe(satelital1920)}
@@ -78,7 +84,7 @@ const Foto = ({ className, style }) => (
     height={IMAGEN.alto}
     alt=""
     decoding="async"
-    fetchPriority="high"
+    fetchPriority={prioridad ? 'high' : undefined}
     style={style}
   />
 );
@@ -110,7 +116,7 @@ export const BandaSatelital = () => (
 export const FondoSatelital = () => (
   <div className="rp-sat-fondo" data-sat-fondo>
     <Foto className="rp-sat-fondo__espejo rp-sat-fondo__espejo--izq" />
-    <Foto className="rp-sat-fondo__foto" />
+    <Foto className="rp-sat-fondo__foto" prioridad />
     <Foto className="rp-sat-fondo__espejo rp-sat-fondo__espejo--der" />
     <Foto className="rp-sat-fondo__espejo rp-sat-fondo__espejo--arr" />
     <Foto className="rp-sat-fondo__espejo rp-sat-fondo__espejo--aba" />

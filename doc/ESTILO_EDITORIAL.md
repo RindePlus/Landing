@@ -73,9 +73,12 @@
 - [x] ~~Revisar radios.~~ Las burbujas de las preguntas conservan su forma de burbuja (es un chat); el resto, recto (chat con su marco, grilla); el campo para copiar la dirección sigue en 10 px (es un control). El azul del botón «Copiar» (#1a56cc) es el mismo, escrito igual, de Ingresar y los botones primarios: se deja.
 
 ### /tools (Herramientas)
-- [ ] Los grupos van en bandas teñidas de cuatro colores (beige, verde, amarillo, celeste): en la home se descartaron los tonos por tema; probar un solo tono o bandas alternadas con el fondo, y sin radio.
-- [ ] Sacar la barra del navegador de las piezas, como en el mosaico.
-- [ ] Pasar el aire entre secciones a `--pad-seccion`.
+- [x] ~~Los grupos van en bandas teñidas de cuatro colores: probar un solo tono.~~ **Se quedan los cuatro colores** (tierra, verde, amarillo, azul; el primero sin tono con una línea debajo del título): el contraste entre bandas es lo que ordena la página, y son los mismos que se eligieron para /learn.
+- [x] ~~Sacar la barra del navegador de las piezas.~~ Fuera, como en el mosaico.
+- [x] ~~Pasar el aire entre secciones a `--pad-seccion`.~~ Cada banda usa `--pad-seccion` (en el celular, hasta 600 px, sigue en 48 px).
+- [x] El título de cada grupo va solo arriba y, debajo, la pieza y la grilla de líneas en la misma fila, **la grilla centrada con la pieza** (antes iba centrada con título + pieza; se probó alinearla con el título y quedaba corrida hacia arriba cuando la pieza es alta). Las líneas se pasan 12 px como en el resto del sitio (eran 16).
+- [x] En el celular las piezas van achicadas (zoom 0,8): antes de la lista ocupaban casi una pantalla.
+- **Excepción aceptada:** las cinco bandas llevan la grilla de líneas, una seguida de la otra. No rompe la regla de «nunca en dos secciones seguidas» porque cada banda tiene su color y no se lee como repetición. No «arreglarla».
 
 ### /learn (Educación)
 - [x] ~~Los dibujos en cajas redondeadas con un tinte pastel por momento de la campaña.~~ **Los dibujos van sin caja** y el color va en **la banda de la ficha**, de borde a borde, como los grupos de /tools: la primera ficha, sin tono, sobre el mismo fondo que el título y separada por una línea fina al ancho del contenido; las demás, con los tonos de los grupos de /tools (tierra #f3ede3, verde #e6f4ea, amarillo #fef7e0; en oscuro #29241c, #13291c, #2b2513) en rueda, así dos seguidas nunca repiten. «De dónde sale la información» cierra en la banda blanca. Historial: se probó el tono en una caja recta detrás del dibujo (el usuario prefirió teñir la sección) y después los tres tonos del mosaico de la home (gris azulado, arena, verde gris), que para bandas enteras tenían **poco contraste** entre sí: para bandas, los de /tools. El tinte por momento de la campaña se sacó. Las fichas entran con `.rp-reveal-hijos` (se mueven el texto y el dibujo, no la banda).
