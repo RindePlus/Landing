@@ -701,7 +701,7 @@
    y con desenfoque, sin borde. Sólo backdrop-filter, sin la versión con
    prefijo (ver Header.css). */
 .rp-install__card {
-  border-radius: var(--gh-radius);
+  border-radius: 0;
   background: var(--rp-vidrio);
   backdrop-filter: blur(12px);
   padding: clamp(28px, 3.2vw, 44px);

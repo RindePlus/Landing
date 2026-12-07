@@ -23,7 +23,7 @@
 | Qué | Radio |
 |---|---|
 | Fotos, baldosas de foto, mosaico de piezas | 0 (esquinas rectas) |
-| Tarjetas sueltas (Instalar) | 6 px (`--gh-radius`) |
+| Tarjetas sueltas (Instalar) | 0 (esquinas rectas; los pasos siguen con el árbol de líneas, que el usuario prefirió a una lista numerada) |
 | Botones | 10 px |
 | El chat de la IA (home y /mcp) | 0: marco de líneas finas con las esquinas cruzadas, como Impacto (la caja de «Responder…» sigue redonda) |
 | Piezas de la plataforma, paneles, menús | 12 px (copian la app) |
