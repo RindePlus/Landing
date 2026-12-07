@@ -17,9 +17,9 @@ import './HeroSatelital.css';
    dibujado (LoteMap.jsx) sigue intacto.
 
    Dos piezas, como el hero dibujado:
-   - <FondoSatelital>: la foto entera, de fondo del hero, con un velo del
-     color de la página del lado del texto. HomeView.astro la corre para que
-     su lote caiga justo debajo de la figura.
+   - <FondoSatelital>: la foto entera, de fondo del hero, en una banda con
+     cortes rectos y un velo parejo del color de la página. HomeView.astro
+     la corre para que su lote caiga justo debajo de la figura.
    - <LoteSatelital>: la figura (a la derecha en escritorio, abajo en el
      celular). Es una ventana a la misma foto, del tamaño del lote: adentro,
      la foto recortada con el alambrado (sin velo: el lote remarcado) y una
@@ -83,7 +83,9 @@ const Foto = ({ className, style }) => (
 
 export const FondoSatelital = () => (
   <div className="rp-sat-fondo" data-sat-fondo>
+    <Foto className="rp-sat-fondo__espejo rp-sat-fondo__espejo--izq" />
     <Foto className="rp-sat-fondo__foto" />
+    <Foto className="rp-sat-fondo__espejo rp-sat-fondo__espejo--der" />
   </div>
 );
 
