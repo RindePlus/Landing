@@ -166,13 +166,15 @@ const IaSection = () => {
 
 // Cada grupo, a lo mosaico de la home: un bloque apenas teñido con el
 // título y la pieza de la plataforma que lo muestra a la
-// izquierda, y sus herramientas en tarjetas blancas a la derecha.
+// izquierda, y sus herramientas en tarjetas blancas a la derecha. El
+// primero, justo debajo del título de la página, va sin tono: sobre el
+// mismo fondo que el título, separado por una línea fina.
 const GRUPOS_HERRAMIENTAS = {
-  'clima-agua': { tono: 'azul', Pieza: AguaUtil },
+  'clima-agua': { tono: null, Pieza: AguaUtil },
   suelo: { tono: 'tierra', Pieza: AnalisisSuelo },
   cultivo: { tono: 'verde', Pieza: MapaNdvi },
   'nutricion-margen': { tono: 'amarillo', Pieza: Fertilizacion },
-  avisos: { tono: 'naranja', Pieza: AvisoWhatsApp },
+  avisos: { tono: 'azul', Pieza: AvisoWhatsApp },
 };
 
 const HerramientasSection = () => {
@@ -185,7 +187,7 @@ const HerramientasSection = () => {
         const { tono, Pieza } = GRUPOS_HERRAMIENTAS[g.id] ?? { tono: 'azul', Pieza: null };
         return (
           <section key={g.id} className="rp-pr-bloque rp-pr-grupo" id={g.id} aria-labelledby={`${g.id}-titulo`}>
-            <div className={`rp-pr-grupo__caja rp-pr-tono--${tono} rp-reveal`} data-ancla>
+            <div className={`rp-pr-grupo__caja ${tono ? `rp-pr-tono--${tono}` : 'rp-pr-grupo__caja--plana'} rp-reveal`} data-ancla>
               <div className="rp-pr-grupo__lado">
                 <h2 className="rp-pr-grupo__titulo rp-titulo-marca" id={`${g.id}-titulo`}>{g.titulo}</h2>
                 {Pieza && (
