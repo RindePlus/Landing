@@ -102,7 +102,7 @@ const en = {
       {
         id: 'ia',
         pagina: 'ia',
-        titulo: 'Your fields, in the conversation with your AI',
+        titulo: 'Rinde Plus also answers from your AI',
         texto: 'The AI used every day checks each field’s alerts, weather and seasons, and logs data with confirmation.',
         compatibles: { aria: 'Works with', mas: 'and more' },
         cta: 'See how it works',
@@ -248,7 +248,7 @@ const en = {
   },
 
   install: {
-    title: 'Rinde Plus on your phone, just like an app',
+    title: 'Rinde Plus on your phone',
     ios: {
       name: 'iPhone',
       steps: [

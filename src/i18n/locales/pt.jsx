@@ -102,7 +102,7 @@ const pt = {
       {
         id: 'ia',
         pagina: 'ia',
-        titulo: 'Seus talhões, na conversa com a sua IA',
+        titulo: 'A Rinde Plus também responde pela sua IA',
         texto: 'A IA do dia a dia consulta os alertas, o clima e as safras de cada talhão e registra dados com confirmação.',
         compatibles: { aria: 'Funciona com', mas: 'e mais' },
         cta: 'Ver como funciona',
@@ -248,7 +248,7 @@ const pt = {
   },
 
   install: {
-    title: 'A Rinde Plus no celular, como um app',
+    title: 'A Rinde Plus no seu celular',
     ios: {
       name: 'iPhone',
       steps: [

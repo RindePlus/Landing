@@ -117,7 +117,7 @@ export default {
     },
   },
   mosaico: {
-    titulo: 'The whole field, in one place',
+    titulo: 'From the planting plan to the end of the season',
     cta: 'See all tools',
     tarjetas: {
       carryover: { rotulo: 'Herbicide carryover', texto: 'When to plant without herbicide residue risk.' },

@@ -105,7 +105,7 @@ const es = {
       {
         id: 'ia',
         pagina: 'ia',
-        titulo: 'Tus lotes, en la conversación con tu IA',
+        titulo: 'Rinde Plus también responde desde tu IA',
         texto: 'La IA de todos los días consulta las alertas, el clima y las campañas de cada lote, y carga datos con confirmación.',
         compatibles: { aria: 'Funciona con', mas: 'y más' },
         cta: 'Ver cómo funciona',
@@ -256,7 +256,7 @@ const es = {
   },
 
   install: {
-    title: 'Rinde Plus en el celular, como una app',
+    title: 'Rinde Plus en tu celular',
     ios: {
       name: 'iPhone',
       steps: [

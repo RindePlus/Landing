@@ -120,7 +120,7 @@ export default {
     },
   },
   mosaico: {
-    titulo: 'Todo el lote, en un solo lugar',
+    titulo: 'Del plan de siembra al cierre de la campaña',
     cta: 'Ver todas las herramientas',
     tarjetas: {
       carryover: { rotulo: 'Carry-over de herbicidas', texto: 'Cuándo sembrar sin riesgo por residuo de herbicidas.' },

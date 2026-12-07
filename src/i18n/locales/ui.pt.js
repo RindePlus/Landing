@@ -117,7 +117,7 @@ export default {
     },
   },
   mosaico: {
-    titulo: 'Todo o talhão, em um só lugar',
+    titulo: 'Do plano de plantio ao fechamento da safra',
     cta: 'Ver todas as ferramentas',
     tarjetas: {
       carryover: { rotulo: 'Carryover de herbicidas', texto: 'Quando semear sem risco de resíduo de herbicidas.' },
