@@ -139,6 +139,252 @@
   text-wrap: pretty;
 }
 
+/* ---- Recorrido de los primeros pasos (la home) ----
+   Seis puntos numerados unidos por una línea, las dos filas de izquierda
+   a derecha. En la primera fila el texto va arriba del punto y en la
+   segunda, abajo: las dos líneas quedan juntas en el medio y las vueltas,
+   cortas, sin pasar al lado de ningún texto. Al final de la primera, la
+   línea sigue a la derecha del 3, baja hasta la mitad del espacio entre
+   filas, vuelve hacia la izquierda y entra al 4 desde su izquierda. Cada tramo lo dibuja un paso:
+   · 1, 2, 4 y 5 (::after): una recta hasta el punto de la derecha;
+   · 3 (::after): la vuelta de la derecha, hasta debajo de su punto;
+   · 3 (::before): la recta de vuelta, entre las filas, hasta encima del 4;
+   · 4 (::before): la vuelta de la izquierda, que entra a su punto.
+   Con movimiento permitido, la línea se dibuja de corrido al entrar la
+   sección: cada tramo arranca cuando termina el anterior, a velocidad
+   pareja (--dura, --espera). (.rp-recursos__pasos queda para las grillas
+   de otras páginas.) */
+.rp-recorrido {
+  --punto: 36px;
+  --grosor: 2px;
+  /* El camino, en el azul de los puntos pero suave: los puntos son las
+     paradas; la línea, lo que las une. */
+  --linea: color-mix(in srgb, var(--gh-accent) 45%, var(--gh-border));
+  --col-gap: var(--space-300);
+  --fila-gap: var(--space-700);
+  /* Las vueltas, en el borde de la columna: el texto (con su margen a los
+     costados) nunca llega hasta ahí. */
+  --curva-ancho: 50%;
+  /* Radio de sobra: el navegador lo ajusta a la mitad del alto de cada
+     vuelta, así queda un medio círculo justo. */
+  --curva: 999px;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--fila-gap) var(--col-gap);
+  margin: var(--space-400) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rp-recorrido__paso {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: var(--space-100);
+  padding-inline: var(--space-200);
+  text-align: center;
+}
+
+.rp-recorrido__punto {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--punto);
+  height: var(--punto);
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: var(--gh-accent);
+  color: var(--gh-accent-fg);
+  font-family: var(--font-data);
+  font-size: var(--text-sm);
+  line-height: 1;
+  font-weight: 600;
+}
+
+/* Primera fila: el texto arriba y el punto abajo, al pie de la fila. */
+.rp-recorrido__paso:nth-child(-n + 3) { align-content: end; }
+.rp-recorrido__paso:nth-child(-n + 3) .rp-recorrido__punto { order: 2; }
+
+.rp-recorrido__texto {
+  max-width: 19rem;
+  margin: 0;
+  color: var(--gh-fg-muted);
+  font-size: var(--text-base);
+  line-height: var(--leading-base);
+  text-wrap: balance;
+}
+
+/* Los tramos. */
+.rp-recorrido__paso::before,
+.rp-recorrido__paso::after {
+  position: absolute;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+/* Rectas: del centro del punto al centro del de la derecha. */
+.rp-recorrido__paso:is(:nth-child(1), :nth-child(2), :nth-child(4), :nth-child(5))::after {
+  content: '';
+  top: calc(var(--punto) / 2 - var(--grosor) / 2);
+  left: 50%;
+  width: calc(100% + var(--col-gap));
+  height: var(--grosor);
+  background: var(--linea);
+  transform-origin: left center;
+}
+
+/* En la primera fila, el punto está al pie. */
+.rp-recorrido__paso:is(:nth-child(1), :nth-child(2))::after {
+  top: calc(100% - var(--punto) / 2 - var(--grosor) / 2);
+}
+
+/* La vuelta de la derecha: sale del 3, baja con las puntas redondas y
+   termina debajo de su punto, a mitad del espacio entre filas. */
+.rp-recorrido__paso:nth-child(3)::after {
+  content: '';
+  top: calc(100% - var(--punto) / 2 - var(--grosor) / 2);
+  left: 50%;
+  width: var(--curva-ancho);
+  height: calc(var(--punto) / 2 + var(--fila-gap) / 2 + var(--grosor));
+  border: var(--grosor) solid var(--linea);
+  border-left: 0;
+  border-radius: 0 var(--curva) var(--curva) 0;
+}
+
+/* La recta de vuelta, entre las filas: de debajo del 3 a encima del 4
+   (el centro de la primera columna, dos columnas a la izquierda). */
+.rp-recorrido__paso:nth-child(3)::before {
+  content: '';
+  top: calc(100% + var(--fila-gap) / 2 - var(--grosor) / 2);
+  /* Se pasa 2 px de cada lado sobre las vueltas, así no se ve la unión. */
+  left: calc(-150% - 2 * var(--col-gap) - 2px);
+  width: calc(200% + 2 * var(--col-gap) + 4px);
+  height: var(--grosor);
+  background: var(--linea);
+  transform-origin: right center;
+}
+
+/* La vuelta de la izquierda: baja desde la recta de vuelta y entra al 4. */
+.rp-recorrido__paso:nth-child(4)::before {
+  content: '';
+  top: calc(-1 * var(--fila-gap) / 2 - var(--grosor) / 2);
+  left: calc(50% - var(--curva-ancho));
+  width: var(--curva-ancho);
+  height: calc(var(--fila-gap) / 2 + var(--punto) / 2 + var(--grosor));
+  border: var(--grosor) solid var(--linea);
+  border-right: 0;
+  border-radius: var(--curva) 0 0 var(--curva);
+}
+
+/* Las puntas: una línea punteada que entra al 1 desde el borde izquierdo
+   y sale del 6 hacia el borde derecho, desvaneciéndose, para que el
+   recorrido se lea como parte de algo que sigue. */
+.rp-recorrido__paso:nth-child(1)::before,
+.rp-recorrido__paso:nth-child(6)::after {
+  content: '';
+  width: 50%;
+  height: var(--grosor);
+  background: repeating-linear-gradient(var(--sentido), var(--linea) 0 5px, transparent 5px 10px);
+}
+
+.rp-recorrido__paso:nth-child(1)::before {
+  --sentido: to left;
+  top: calc(100% - var(--punto) / 2 - var(--grosor) / 2);
+  left: 0;
+  mask-image: linear-gradient(to right, transparent, #000 70%);
+  transform-origin: left center;
+}
+
+.rp-recorrido__paso:nth-child(6)::after {
+  --sentido: to right;
+  top: calc(var(--punto) / 2 - var(--grosor) / 2);
+  left: 50%;
+  mask-image: linear-gradient(to left, transparent, #000 70%);
+  transform-origin: left center;
+}
+
+/* El dibujo de la línea (rp-reveal-on: JS y movimiento permitido). */
+.rp-recorrido__paso:nth-child(1)::before { --dura: 0.1s; --espera: 0s; }
+.rp-recorrido__paso:nth-child(6)::after { --dura: 0.1s; --espera: 1.21s; }
+.rp-recorrido__paso:nth-child(1)::after { --dura: 0.16s; --espera: 0.1s; }
+.rp-recorrido__paso:nth-child(2)::after { --dura: 0.16s; --espera: 0.26s; }
+.rp-recorrido__paso:nth-child(3)::after { --dura: 0.12s; --espera: 0.42s; }
+.rp-recorrido__paso:nth-child(3)::before { --dura: 0.28s; --espera: 0.54s; }
+.rp-recorrido__paso:nth-child(4)::before { --dura: 0.07s; --espera: 0.82s; }
+.rp-recorrido__paso:nth-child(4)::after { --dura: 0.16s; --espera: 0.89s; }
+.rp-recorrido__paso:nth-child(5)::after { --dura: 0.16s; --espera: 1.05s; }
+
+.rp-reveal-on .rp-recorrido__paso::before,
+.rp-reveal-on .rp-recorrido__paso::after {
+  transition:
+    transform var(--dura, 0s) linear var(--espera, 0s),
+    clip-path var(--dura, 0s) linear var(--espera, 0s);
+}
+
+.rp-reveal-on .rp-recorrido:not(.rp-is-visible) .rp-recorrido__paso::before,
+.rp-reveal-on .rp-recorrido:not(.rp-is-visible) .rp-recorrido__paso::after { transform: scaleX(0); }
+
+/* Las vueltas se destapan de arriba hacia abajo. */
+.rp-recorrido__paso:nth-child(3)::after,
+.rp-recorrido__paso:nth-child(4)::before { clip-path: inset(0 0 0 0); }
+.rp-reveal-on .rp-recorrido:not(.rp-is-visible) .rp-recorrido__paso:nth-child(3)::after,
+.rp-reveal-on .rp-recorrido:not(.rp-is-visible) .rp-recorrido__paso:nth-child(4)::before {
+  transform: none;
+  clip-path: inset(0 0 100% 0);
+}
+
+/* Celular y tablet angosta: un paso debajo del otro, el punto a la
+   izquierda y la línea bajando de punto a punto. */
+@media (max-width: 820px) {
+  .rp-recorrido {
+    --fila-gap: var(--space-400);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rp-recorrido__paso {
+    grid-template-columns: var(--punto) minmax(0, 1fr);
+    align-items: center;
+    justify-items: start;
+    column-gap: var(--space-200);
+    padding-inline: 0;
+    text-align: left;
+  }
+
+  .rp-recorrido__texto { max-width: none; }
+
+  .rp-recorrido__paso:nth-child(-n + 3) { align-content: start; }
+  .rp-recorrido__paso:nth-child(-n + 3) .rp-recorrido__punto { order: 0; margin: 0; }
+
+  .rp-recorrido__paso:nth-child(n)::before { content: none; }
+
+  .rp-recorrido__paso:nth-child(n)::after {
+    content: '';
+    top: calc(var(--punto) / 2);
+    left: calc(var(--punto) / 2 - var(--grosor) / 2);
+    width: var(--grosor);
+    height: calc(100% + var(--fila-gap));
+    border: 0;
+    border-radius: 0;
+    background: var(--linea);
+    clip-path: none;
+    transform-origin: center top;
+  }
+
+  .rp-recorrido__paso:last-child::after { content: none; }
+
+  .rp-recorrido__paso:nth-child(3)::after { --dura: 0.16s; --espera: 0.42s; }
+  .rp-recorrido__paso:nth-child(4)::after { --dura: 0.16s; --espera: 0.58s; }
+  .rp-recorrido__paso:nth-child(5)::after { --dura: 0.16s; --espera: 0.74s; }
+
+  .rp-reveal-on .rp-recorrido:not(.rp-is-visible) .rp-recorrido__paso:nth-child(n)::after {
+    transform: scaleY(0);
+    clip-path: none;
+  }
+}
+
 /* ---- Tutoriales ----
    Un renglón debajo de la grilla de los pasos: ícono, título y una línea,
    y el enlace a la derecha. Entra con el mismo margen que el contenido de

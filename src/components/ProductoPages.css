@@ -383,6 +383,23 @@
   background: var(--tono-bg);
 }
 
+/* Sin tono (el primer grupo): el fondo de la página, como el título de
+   arriba, y una línea fina al ancho del contenido que los separa. */
+.rp-pr-grupo__caja--plana {
+  position: relative;
+  background: none;
+}
+
+.rp-pr-grupo__caja--plana::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: max(var(--page-gutter), (100% - var(--ancho-tarjetas)) / 2);
+  right: max(var(--page-gutter), (100% - var(--ancho-tarjetas)) / 2);
+  height: 1px;
+  background: var(--gh-border);
+}
+
 .rp-pr-grupo__titulo {
   margin: 0 0 var(--space-400);
   font-size: var(--titulo-grupo);

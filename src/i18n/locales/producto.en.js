@@ -150,12 +150,12 @@ const producto = {
     },
     pasosTitulo: 'Getting started',
     pasos: [
-      { titulo: 'Sign in', texto: 'From a computer or a phone, as an app.' },
-      { titulo: 'Load farms and fields', texto: 'One by one, or every boundary at once.' },
-      { titulo: 'Add the soil', texto: 'The lab itself can load it.' },
-      { titulo: 'Follow each field', texto: 'Weather, available water, scouting and alerts on one screen.' },
-      { titulo: 'Get the alerts', texto: 'On WhatsApp, for the fields each user picks.' },
-      { titulo: 'Share and ask', texto: 'PDF reports, and queries from Claude, ChatGPT or Gemini.' },
+      'Access from a computer or a phone, as an app.',
+      'Farms and fields, loaded one by one or all at once.',
+      'Soil analysis, which the lab itself can load.',
+      'Weather, available water and alerts for each field on one screen.',
+      'WhatsApp alerts for the fields each user picks.',
+      'PDF reports and questions from Claude, ChatGPT or Gemini.',
     ],
     tutoriales: {
       titulo: 'Tutorials',
