@@ -3,18 +3,41 @@
    corrido (sin burbuja), la consulta a Rinde Plus como una línea plegada y
    chica, y la caja para responder abajo. Con los tokens de la página. */
 .rp-chat {
+  --sobra: 12px;
+  position: relative;
   display: grid;
   gap: var(--space-300);
   width: 100%;
   padding: var(--space-300);
-  border: 1px solid var(--gh-border);
-  border-radius: var(--gh-radius-card);
+  /* Marco de líneas finas con las esquinas cruzadas (marcas de corte), como
+     la grilla de Impacto y del mosaico: esquinas rectas, sin caja. */
+  border: 0;
+  border-radius: 0;
   background: var(--gh-surface);
   color: var(--gh-fg);
   font-family: var(--font-body);
   font-size: var(--text-sm);
   line-height: 1.55;
   text-align: left;
+}
+
+.rp-chat::before,
+.rp-chat::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+
+/* Arriba y abajo, pasándose a los costados; a izquierda y derecha,
+   pasándose arriba y abajo. */
+.rp-chat::before {
+  inset: 0 calc(-1 * var(--sobra));
+  border-block: 1px solid var(--gh-border);
+}
+
+.rp-chat::after {
+  inset: calc(-1 * var(--sobra)) 0;
+  border-inline: 1px solid var(--gh-border);
 }
 
 .rp-chat p,

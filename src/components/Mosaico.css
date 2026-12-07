@@ -1,5 +1,6 @@
-/* Mosaico de herramientas (Mosaico.jsx): tarjetas pegadas, sin fondo,
-   separadas por la grilla de líneas finas de la home y alineadas arriba:
+/* Mosaico de herramientas (Mosaico.jsx): tarjetas pegadas, en tres tonos
+   suaves sin repetir entre vecinas, separadas por la grilla de líneas
+   finas de la home:
    el rótulo, la pieza de la plataforma y debajo su epígrafe. Al pasar el
    mouse solo se oscurece apenas el fondo: nada se mueve. */
 .rp-mosaico {
@@ -64,7 +65,8 @@
    columnas van de a dos en dos mitades (.rp-mosaico__mitad): en tablet
    cada mitad es una columna. */
 .rp-mosaico__grilla {
-  --linea: var(--gh-border);
+  /* El borde fuerte: sobre el tono de las tarjetas, el suave no se ve. */
+  --linea: var(--gh-border-strong);
   --sobra: 12px;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -96,6 +98,9 @@
   width: 1px;
   background: var(--linea);
   pointer-events: none;
+  /* Encima de las tarjetas: la animación de entrada (transform) las pinta
+     por encima de las líneas. */
+  z-index: 1;
 }
 
 .rp-mosaico__col::before { left: 0; }
@@ -112,18 +117,63 @@
   align-content: start;
   gap: var(--space-75);
   padding: var(--space-400);
-  /* Sin fondo propio: el color lo ponen las piezas de la plataforma. Al
-     pasar el mouse, un tinte apenas azul (nada se mueve). */
   border-radius: 0;
   border-inline: 0;
-  background: transparent;
   color: var(--gh-fg);
   text-align: left;
   transition: background var(--dur-base) var(--ease-fluid);
 }
 
-.rp-mosaico__tarjeta:hover { background: rgb(26 86 204 / 0.04); }
-[data-rp-theme='dark'] .rp-mosaico__tarjeta:hover { background: rgb(143 176 239 / 0.06); }
+/* Tres tonos suaves, de la misma claridad (gris azulado, arena y verde
+   gris), repartidos para que ninguna tarjeta toque a otra del mismo tono,
+   ni arriba ni abajo ni en la columna de al lado. Como los vecinos cambian
+   con el ancho (cuatro columnas, dos, una), hay un reparto por ancho;
+   cada tarjeta lleva su número en el orden de la página (--n0 a --n8).
+   Muchos tonos distintos tapaban las líneas: tres, y apagados. Al pasar el
+   mouse, un punto más oscuro (nada se mueve). */
+.rp-mosaico__grilla {
+  --tono-a: #eef2f8;
+  --tono-b: #f3f0e9;
+  --tono-c: #ebf3ee;
+}
+
+[data-rp-theme='dark'] .rp-mosaico__grilla {
+  --tono-a: #151b24;
+  --tono-b: #1d1b16;
+  --tono-c: #141d19;
+}
+
+.rp-mosaico__tarjeta { --tono: var(--tono-a); background: var(--tono); }
+.rp-mosaico__tarjeta:hover { background: color-mix(in srgb, var(--tono) 94%, #0f172a); }
+[data-rp-theme='dark'] .rp-mosaico__tarjeta:hover { background: color-mix(in srgb, var(--tono) 92%, #ffffff); }
+
+/* Cuatro columnas. */
+@media (min-width: 1101px) {
+  .rp-mosaico__tarjeta--n1,
+  .rp-mosaico__tarjeta--n5,
+  .rp-mosaico__tarjeta--n6 { --tono: var(--tono-b); }
+  .rp-mosaico__tarjeta--n2,
+  .rp-mosaico__tarjeta--n7 { --tono: var(--tono-c); }
+}
+
+/* Dos columnas, anchas, y una columna (celular). */
+@media (min-width: 801px) and (max-width: 1100px), (max-width: 600px) {
+  .rp-mosaico__tarjeta--n1,
+  .rp-mosaico__tarjeta--n3,
+  .rp-mosaico__tarjeta--n7 { --tono: var(--tono-b); }
+  .rp-mosaico__tarjeta--n4,
+  .rp-mosaico__tarjeta--n6,
+  .rp-mosaico__tarjeta--n8 { --tono: var(--tono-c); }
+}
+
+/* Dos columnas, angostas: cambian los vecinos. */
+@media (min-width: 601px) and (max-width: 800px) {
+  .rp-mosaico__tarjeta--n1,
+  .rp-mosaico__tarjeta--n7 { --tono: var(--tono-b); }
+  .rp-mosaico__tarjeta--n3,
+  .rp-mosaico__tarjeta--n4,
+  .rp-mosaico__tarjeta--n6 { --tono: var(--tono-c); }
+}
 
 /* La pieza entera, un poco achicada (zoom) para que la tarjeta sea chica,
    entre el rótulo y su epígrafe. */
@@ -182,6 +232,7 @@
     width: 1px;
     background: var(--linea);
     pointer-events: none;
+    z-index: 1;
   }
   .rp-mosaico__mitad::before { left: 0; }
   .rp-mosaico__mitad:last-child::after { right: 0; }
@@ -209,6 +260,7 @@
     width: 1px;
     background: var(--linea);
     pointer-events: none;
+    z-index: 1;
   }
   .rp-mosaico__mitad:first-child > .rp-mosaico__col:last-child > .rp-mosaico__tarjeta:last-of-type { border-bottom: 0; }
   .rp-mosaico__tarjeta { padding: var(--space-300); }

@@ -11,7 +11,7 @@
 
 ## Fotos
 
-- **Sí:** de fondo a todo el ancho de una banda, con el velo marino (`FotoBanda`, `FotoCampo.css`): Impacto y «Hablemos de tus lotes». Y como fondo de una celda de grilla, oscurecida, con el texto en blanco encima (las baldosas de VigIA).
+- **Sí:** de fondo a todo el ancho de una banda, con el velo marino (`FotoBanda`, `FotoCampo.css`): Impacto y «Hablemos de tus lotes». Y como fondo de una baldosa, oscurecida, con el texto en blanco encima (las tres de VigIA, separadas por un espacio).
 - **No:** fotos a media pantalla, fotos al costado de un bloque de texto ni fotos detrás de un componente (el chat de la IA, por ejemplo): lo descentran. Se probó y se descartó.
 - **Contenido:** revisar que la foto muestre lo del texto (el estrés de VigIA es un maizal con sequía, no una tormenta ni un cultivo sano).
 - **Velo:** marino, más denso donde va el texto; el blanco tiene que pasar AA sobre cualquier parte de la foto.
@@ -25,14 +25,15 @@
 | Fotos, baldosas de foto, mosaico de piezas | 0 (esquinas rectas) |
 | Tarjetas sueltas (Instalar) | 6 px (`--gh-radius`) |
 | Botones | 10 px |
+| El chat de la IA (home y /mcp) | 0: marco de líneas finas con las esquinas cruzadas, como Impacto (la caja de «Responder…» sigue redonda) |
 | Piezas de la plataforma, paneles, menús | 12 px (copian la app) |
 
 ## Grillas y tarjetas
 
-- **Grilla de líneas** como forma por defecto para agrupar cosas (Impacto, mosaico de Plataforma, VigIA, Seguridad de /mcp): sin fondo en las celdas, líneas de 1 px y las de afuera pasándose 12 px (`--sobra`).
+- **Grilla de líneas** para agrupar cosas (Impacto, mosaico de Plataforma, Seguridad de /mcp, el marco del chat): líneas de 1 px y las de afuera pasándose 12 px (`--sobra`). **Sin abusar:** dos secciones seguidas no la repiten; las baldosas con foto de VigIA, que van justo después del mosaico, se separan con un espacio (16 px; 12 px en el celular), sin líneas.
 - **Masonry con aire repartido:** en el mosaico, las columnas cortas reparten lo que les sobra (35 % arriba, 65 % abajo) para que las líneas queden escalonadas sin dejar aire vacío adentro de las tarjetas. En tablet, dos columnas con la misma regla; en el celular, una.
 - **Títulos alineados entre celdas vecinas** (subgrid) cuando van en fila, como las baldosas de VigIA.
-- **Sin tintes por tarjeta:** el color lo ponen las piezas de la plataforma (semáforo, mapas, gráficos), no los fondos. Hover: un tinte apenas azul, nada se mueve.
+- **Tres tonos, sin repetir entre vecinas:** en el mosaico las tarjetas usan tres tonos apagados de la misma claridad (gris azulado #eef2f8, arena #f3f0e9 y verde gris #ebf3ee; en oscuro #151b24, #1d1b16, #141d19), repartidos para que ninguna toque a otra del mismo tono (arriba, abajo o en la columna de al lado). Como los vecinos cambian con el ancho, hay un reparto por ancho en `Mosaico.css` (cuatro columnas; dos anchas y celular; dos angostas, hasta 800 px), con cada tarjeta numerada en el orden de la página (`--n0` a `--n8`). Si se agregan, quitan o reordenan tarjetas, hay que recalcular el reparto y verificarlo en varios anchos. Seis tonos por tema tapaban las líneas: se descartaron. Las líneas van en el borde fuerte y por encima de las tarjetas (`z-index`, porque la animación de entrada las pinta encima).
 - **Sin la barra del navegador** (`cloud.rindeplus.com`) cuando hay varias piezas juntas: con una se entiende; repetida, ensucia.
 - Los rótulos de las tarjetas del mosaico van en mayúsculas chicas (12 px, 0,08em).
 
@@ -66,10 +67,10 @@
 - [ ] Pasar el aire entre secciones a `--pad-seccion`.
 - [ ] «Preguntas que puedes hacer»: hoy son burbujas azules sueltas; revisar si van en la grilla de líneas (una por celda) o como lista con líneas finas.
 - [ ] «De la consulta a la carga» y «Cómo conectarla»: unificar en la grilla de líneas con las marcas de corte (Seguridad ya la usa).
-- [ ] Revisar radios: el chat y los bloques de código quedan en 12 px (son piezas); el resto, rectos o 6 px.
+- [ ] Revisar radios: el chat ya va con el marco de líneas cruzadas; los bloques de código quedan en 12 px (son piezas); el resto, rectos o 6 px.
 
 ### /tools (Herramientas)
-- [ ] Los grupos van en bandas teñidas (beige, verde, amarillo, celeste): decidir si quedan como bandas alternadas en dos tonos (como un damero de secciones) o pasan al fondo liso con líneas, como el mosaico de la home.
+- [ ] Los grupos van en bandas teñidas de cuatro colores (beige, verde, amarillo, celeste): en la home se descartaron los tonos por tema; probar un solo tono o bandas alternadas con el fondo, y sin radio.
 - [ ] Sacar la barra del navegador de las piezas, como en el mosaico.
 - [ ] Pasar el aire entre secciones a `--pad-seccion`.
 

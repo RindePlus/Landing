@@ -44,6 +44,11 @@ const COLUMNAS = [
   ],
 ];
 
+// Número de cada tarjeta en el orden de la página (0 a 8): Mosaico.css le
+// da uno de tres tonos según ese número y el ancho, para que ninguna toque
+// a otra del mismo tono.
+const PRIMERA = COLUMNAS.map((_, i) => COLUMNAS.slice(0, i).reduce((n, c) => n + c.length, 0));
+
 const MosaicoSection = () => {
   const { locale, dict } = useI18n();
   const t = dict.mosaico;
@@ -80,7 +85,7 @@ const MosaicoSection = () => {
                       <a
                         key={id}
                         href={`${HERRAMIENTAS_PATH[locale]}#${grupo}`}
-                        className={`rp-mosaico__tarjeta rp-mosaico__tarjeta--${tono} rp-reveal rp-reveal--delay-${Math.min(col + fila + 1, 4)}`}
+                        className={`rp-mosaico__tarjeta rp-mosaico__tarjeta--${tono} rp-mosaico__tarjeta--n${PRIMERA[col] + fila} rp-reveal rp-reveal--delay-${Math.min(col + fila + 1, 4)}`}
                       >
                         <h3 className="rp-mosaico__rotulo">{c.rotulo}</h3>
                         <div className="rp-mosaico__pieza">

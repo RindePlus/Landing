@@ -115,13 +115,21 @@
 
 /* Cada punto, una baldosa: la foto de campo de fondo, oscurecida con un
    velo marino (más denso abajo, donde va el texto), y el título y la línea
-   en blanco abajo. Esquinas rectas; las líneas de la grilla las separan.
+   en blanco abajo. Esquinas rectas; un espacio las separa.
    Sin hover: las celdas no son enlaces. */
 .rp-vigia__punto:has(.rp-vigia__media) {
   isolation: isolate;
   min-height: 200px;
   align-content: end;
 }
+
+/* Baldosas separadas por un espacio, sin la grilla de líneas (ya la usan
+   Impacto y el mosaico de al lado: acá sería demasiado). */
+.rp-vigia__puntos:has(.rp-vigia__media) { gap: var(--space-200); }
+.rp-vigia__puntos:has(.rp-vigia__media)::before,
+.rp-vigia__puntos:has(.rp-vigia__media)::after,
+.rp-vigia__punto:has(.rp-vigia__media)::before,
+.rp-vigia__punto:has(.rp-vigia__media)::after { content: none; }
 
 /* En fila (desde 641 px): las tres baldosas comparten las filas de la
    lista (subgrid), así los títulos y los textos quedan a la misma altura
@@ -225,7 +233,7 @@
   .rp-vigia__puntos::after,
   .rp-vigia__punto::after { content: none; }
   .rp-vigia__punto { gap: 4px; padding: var(--space-300) 0; }
-  /* Baldosas de borde a borde (sin la grilla de los costados). */
+  .rp-vigia__puntos:has(.rp-vigia__media) { gap: var(--space-100); }
   .rp-vigia__punto:has(.rp-vigia__media) { min-height: 176px; padding: var(--space-300); }
   .rp-vigia__punto-titulo { font-size: var(--text-lg); line-height: var(--leading-lg); }
   .rp-vigia__punto-texto { font-size: var(--text-sm); line-height: var(--leading-sm); }
