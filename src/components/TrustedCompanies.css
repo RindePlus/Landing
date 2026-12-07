@@ -157,7 +157,7 @@
 /* Monochrome tint (needs transparent-background sources) */
 .rp-home .company-logo img {
   filter: grayscale(1) brightness(0);
-  opacity: 0.72;
+  opacity: 0.6;
   transition: filter 0.25s ease, opacity 0.25s ease;
 }
 
@@ -168,7 +168,7 @@
 
 [data-rp-theme="dark"] .rp-home .company-logo img {
   filter: grayscale(1) brightness(0) invert(1);
-  opacity: 0.75;
+  opacity: 0.6;
 }
 
 [data-rp-theme="dark"] .rp-home .company-logo:hover img {

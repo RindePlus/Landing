@@ -118,7 +118,7 @@ export default {
   },
   mosaico: {
     titulo: 'From the planting plan to the end of the season',
-    cta: 'See all tools',
+    cta: 'All tools',
     tarjetas: {
       carryover: { rotulo: 'Herbicide carryover', texto: 'When to plant without herbicide residue risk.' },
       brecha: { rotulo: 'Potential yield and gap', texto: 'What each zone yielded against its potential.' },

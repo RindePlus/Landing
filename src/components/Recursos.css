@@ -8,7 +8,7 @@
 .rp-recursos {
   max-width: calc(var(--ancho-tarjetas) + 2 * var(--page-gutter));
   margin: 0 auto;
-  padding: var(--space-700) var(--page-gutter);
+  padding: var(--pad-seccion) var(--page-gutter);
   /* Banda blanca de borde a borde, con la línea fina arriba (ver
      Nosotros.css): pinta fuera de la caja sin generar scroll. */
   border-image: linear-gradient(var(--gh-border) 1px, var(--gh-surface) 1px) fill 0 / 0 / 0 100vw;
@@ -442,7 +442,6 @@
    abajo (sin las verticales ni lo que sobra); el enlace de tutoriales
    debajo del texto ---- */
 @media (max-width: 640px) {
-  .rp-recursos { padding-block: var(--space-600); }
   .rp-recursos__pasos { --sobra: 0px; grid-template-columns: minmax(0, 1fr); }
   .rp-recursos__pasos::after,
   .rp-recursos__paso::after { content: none; }

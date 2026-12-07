@@ -138,7 +138,7 @@ const producto = {
         ],
       },
     ],
-    verMas: 'Ver mais',
+    verMas: 'Mais detalhes',
   },
 
   // Uso de la plataforma: la sección Recursos de la home (Recursos.jsx) y
@@ -241,7 +241,7 @@ const producto = {
       },
     ],
     tipos: { nuevo: 'Novo', mejora: 'Melhoria' },
-    ver: 'Ver mais',
+    ver: 'Mais detalhes',
   },
 };
 

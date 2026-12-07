@@ -10,7 +10,7 @@
   max-width: calc(var(--ancho-tarjetas) + 2 * var(--page-gutter));
   margin: 0 auto;
   position: relative;
-  padding: var(--space-700) var(--page-gutter);
+  padding: var(--pad-seccion) var(--page-gutter);
 }
 
 /* La línea de arriba, entre los márgenes de la página. */
@@ -56,12 +56,9 @@
   transition: opacity var(--dur-fast) var(--ease-fluid);
 }
 
-/* En escritorio, arriba y subido un poco: la parte pesada del logo
-   («Vig iA») queda a la altura del título y «BioEstrés», de la bajada. El
-   arco de arriba es fino y casi no pesa. */
-@media (min-width: 1025px) {
-  .rp-vigia__logo { align-self: start; margin-top: -8px; }
-}
+/* Centrado en alto con el rótulo, el título y la bajada (la cabecera es
+   una grilla con align-items: center), y alineado a la derecha con el
+   borde de la última baldosa. */
 
 /* Al pasar el mouse sólo se aclara apenas: nada se mueve. */
 .rp-vigia__logo:hover { opacity: 0.85; }
@@ -70,7 +67,7 @@
 .rp-vigia__logo-img {
   display: block;
   width: auto;
-  height: 132px;
+  height: 96px;
 }
 
 /* Una versión del logo por tema: se ve la del tema activo. */
@@ -124,6 +121,61 @@
 .rp-vigia__punto::before { left: calc(-1 * var(--izq)); right: calc(-1 * var(--der)); top: 0; height: 1px; }
 .rp-vigia__punto::after { top: calc(-1 * var(--sobra)); bottom: calc(-1 * var(--sobra)); left: 0; width: 1px; }
 
+/* Cada punto, una baldosa: la foto de campo de fondo, oscurecida con un
+   velo marino (más denso abajo, donde va el texto), y el título y la línea
+   en blanco abajo. Esquinas rectas; las líneas de la grilla las separan.
+   Sin hover: las celdas no son enlaces. */
+.rp-vigia__punto:has(.rp-vigia__media) {
+  isolation: isolate;
+  min-height: 280px;
+  align-content: end;
+}
+
+/* En fila (desde 641 px): las tres baldosas comparten las filas de la
+   lista (subgrid), así los títulos y los textos quedan a la misma altura
+   aunque el título o el texto de una ocupe más renglones. Arriba, el aire
+   sobre la foto. */
+@media (min-width: 641px) {
+  .rp-vigia__puntos:has(.rp-vigia__media) {
+    grid-template-rows: minmax(140px, 1fr) auto auto;
+  }
+  .rp-vigia__punto:has(.rp-vigia__media) {
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: var(--space-100);
+    min-height: 0;
+  }
+  .rp-vigia__punto:has(.rp-vigia__media) .rp-vigia__punto-titulo { grid-row: 2; }
+  .rp-vigia__punto:has(.rp-vigia__media) .rp-vigia__punto-texto { grid-row: 3; }
+}
+
+.rp-vigia__media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: var(--rp-marino-bg);
+}
+
+.rp-vigia__foto {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rp-vigia__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  /* Donde va el texto (la mitad de abajo), al menos 0,72: el blanco pasa
+     AA sobre cualquier parte de la foto. */
+  background: linear-gradient(0deg, rgb(10 26 66 / 0.88) 0%, rgb(10 26 66 / 0.72) 55%, rgb(10 26 66 / 0.22) 100%);
+}
+
+.rp-vigia__punto:has(.rp-vigia__media) .rp-vigia__punto-titulo { color: #ffffff; }
+.rp-vigia__punto:has(.rp-vigia__media) .rp-vigia__punto-texto { color: rgb(255 255 255 / 0.85); }
+
 .rp-vigia__punto-titulo {
   margin: 0;
   color: var(--gh-fg);
@@ -164,20 +216,21 @@
 
 /* ---- Tablet: el logo más chico ---- */
 @media (max-width: 1024px) {
-  .rp-vigia__logo-img { height: 104px; }
+  .rp-vigia__logo-img { height: 80px; }
 }
 
 /* ---- Celular: el logo debajo del texto; una celda por renglón, sólo
    con las líneas de arriba y abajo ---- */
 @media (max-width: 640px) {
-  .rp-vigia { padding-block: var(--space-600); }
   .rp-vigia__head { grid-template-columns: minmax(0, 1fr); }
-  .rp-vigia__logo-img { height: 84px; }
+  .rp-vigia__logo-img { height: 68px; }
   .rp-vigia__texto { font-size: var(--text-base); line-height: var(--leading-base); }
   .rp-vigia__puntos { --sobra: 0px; grid-template-columns: minmax(0, 1fr); }
   .rp-vigia__puntos::after,
   .rp-vigia__punto::after { content: none; }
   .rp-vigia__punto { gap: 4px; padding: var(--space-300) 0; }
+  /* Baldosas de borde a borde (sin la grilla de los costados). */
+  .rp-vigia__punto:has(.rp-vigia__media) { min-height: 220px; padding: var(--space-300); }
   .rp-vigia__punto-titulo { font-size: var(--text-lg); line-height: var(--leading-lg); }
   .rp-vigia__punto-texto { font-size: var(--text-sm); line-height: var(--leading-sm); }
   .rp-vigia__link { margin-top: var(--space-300); }

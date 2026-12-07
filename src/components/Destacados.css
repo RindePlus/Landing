@@ -7,7 +7,7 @@
 .rp-destacados {
   max-width: calc(var(--ancho-tarjetas) + 2 * var(--page-gutter));
   margin: 0 auto;
-  padding: var(--space-800) var(--page-gutter);
+  padding: var(--pad-seccion) var(--page-gutter);
   /* Banda blanca de borde a borde, con una línea fina arriba: separa la
      sección de la anterior (gris). El border-image pinta fuera de la caja
      sin agrandar la página (no genera scroll horizontal). */
@@ -137,7 +137,6 @@
 }
 
 @media (max-width: 900px) {
-  .rp-destacados { padding-block: var(--space-600); }
   .rp-destacado--principal {
     grid-template-columns: 1fr;
     gap: var(--space-400);

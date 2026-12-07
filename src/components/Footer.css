@@ -1,8 +1,9 @@
 /* ============================================================
    Footer: banda azul marino, monocroma (logo, íconos y letras en blanco).
-   Compacto: logo a la izquierda y los contactos (redes y la oficina en
-   el mapa) a la derecha; abajo, un renglón fino con el copyright y los créditos de las
-   fotos. Las dos filas, alineadas a los mismos bordes.
+   Logo a la izquierda y los contactos (redes y la oficina en el mapa) a
+   la derecha; abajo, un renglón fino con el copyright y los créditos de
+   las fotos. Casi de borde a borde (un margen chico, proporcional a la
+   ventana), con aire arriba y abajo para cerrar el sitio.
    ============================================================ */
 
 .rp-footer {
@@ -30,9 +31,7 @@
 }
 
 .rp-footer__inner {
-  /* Los mismos bordes que el header: el logo abajo del logo y la
-     dirección bajo «Ingresar». */
-  padding: var(--space-300) clamp(12px, 1.5vw, 24px) var(--space-100);
+  padding: var(--space-600) clamp(var(--page-gutter), 4vw, 64px) var(--space-300);
 }
 
 .rp-footer a {
@@ -55,7 +54,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-200) var(--space-400);
-  padding-bottom: var(--space-200);
+  padding-bottom: var(--space-500);
 }
 
 .rp-footer__marca {
@@ -71,7 +70,7 @@
 .rp-footer__logo img {
   display: block;
   width: auto;
-  height: 32px;
+  height: 44px;
   filter: brightness(0) invert(1);
 }
 
@@ -146,17 +145,36 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: var(--space-25) var(--space-300);
-  padding-top: var(--space-75);
+  gap: var(--space-50) var(--space-300);
+  padding-top: var(--space-300);
   border-top: 1px solid var(--gh-border);
+}
+
+@media (min-width: 768px) {
+  .rp-footer__bottom { justify-content: space-between; }
 }
 
 @media (max-width: 767px) {
   .rp-footer__bottom { text-align: center; }
 }
 
-.rp-footer__copyright {
+.rp-footer__copyright,
+.rp-footer__creditos {
   color: var(--gh-fg-subtle);
   font-size: var(--text-xs);
   line-height: var(--leading-xs);
+}
+
+/* Créditos de las fotos: discretos, en un renglón. */
+.rp-footer__creditos { font-size: 0.6875rem; }
+
+.rp-footer__creditos a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* En celular, sin «vía Wikimedia Commons» (la licencia no lo pide): así
+   entra en un renglón. */
+@media (max-width: 560px) {
+  .rp-footer__creditos-via { display: none; }
 }

@@ -105,7 +105,7 @@ const paginas = {
         { titulo: 'Os ensaios de cada talhão', texto: 'As curvas de resposta usam as faixas e os ambientes que cada produtor carrega.' },
       ],
       terceros: 'Bibliografia',
-      ver: 'Ver',
+      ver: 'Fonte',
       datos: 'Dados',
       datosTexto: 'Solo de referência próprio, com GeoINTA, IDECOR e SoilGrids, ajustado com a análise de cada talhão. Clima de vários provedores meteorológicos selecionados. Imagens Sentinel-2: contém dados modificados do Copernicus Sentinel.',
     },

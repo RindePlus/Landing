@@ -10,6 +10,8 @@ import {
   formateador,
   formateadorPct,
 } from '../data/impactoDatos';
+import { FotoBanda } from './FotoCampo';
+import { FOTO_PAMPA } from '../data/fotos';
 import './ImpactSection.css';
 
 // Formato de números por idioma: 110.000 (es, pt) / 110,000 (en).
@@ -142,6 +144,9 @@ const ImpactSection = () => {
 
   return (
     <section className="rp-impacto" id="impacto" data-fondo-oscuro>
+      {/* Lotes de la pampa desde el avión, con el velo marino: muchas
+          hectáreas (una textura pareja que no compite con las cifras). */}
+      <FotoBanda foto={FOTO_PAMPA} foco="50% 50%" />
       <Reveal className="rp-impact__head">
         <h2 className="rp-impact__title rp-titulo-marca">{t.title}</h2>
         <p className="rp-impact__subtitle">{t.subtitle(d)}</p>

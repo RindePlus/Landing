@@ -108,7 +108,7 @@ const paginas = {
         { titulo: 'Los ensayos de cada lote', texto: 'Las curvas de respuesta usan las franjas y los ambientes que carga cada productor.' },
       ],
       terceros: 'Bibliografía',
-      ver: 'Ver',
+      ver: 'Fuente',
       datos: 'Datos',
       datosTexto: 'Suelo de referencia propio, con GeoINTA, IDECOR y SoilGrids, ajustado con el análisis de cada lote. Clima de varios proveedores meteorológicos seleccionados. Imágenes Sentinel-2: contiene datos modificados de Copernicus Sentinel.',
     },

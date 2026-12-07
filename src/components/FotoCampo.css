@@ -1,0 +1,38 @@
+/* ============================================================
+   Fotos de campo (FotoCampo.jsx).
+   ============================================================ */
+
+/* De fondo, a todo el ancho de la ventana aunque la sección sea más
+   angosta (centrada en ella), detrás del contenido. */
+.rp-foto-banda {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  z-index: -1;
+  overflow: hidden;
+  background: var(--rp-marino-bg);
+  pointer-events: none;
+}
+
+.rp-foto-banda img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Velo marino, un poco más denso abajo. Con 0,74 de opacidad mínima, el
+   blanco (y el blanco al 80 %) pasa AA aun sobre un cielo blanco. */
+.rp-foto-banda::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(10 26 66 / 0.74), rgb(10 26 66 / 0.82));
+}
+
+[data-rp-theme='dark'] .rp-foto-banda::after {
+  background: linear-gradient(180deg, rgb(8 16 36 / 0.84), rgb(8 16 36 / 0.9));
+}

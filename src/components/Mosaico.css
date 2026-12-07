@@ -1,12 +1,12 @@
-/* Mosaico de herramientas (Mosaico.jsx), a lo Google: cabecera centrada y
-   tarjetas sin borde con un fondo apenas teñido (cada una su tono): el
-   rótulo arriba, la pieza de la plataforma y debajo su epígrafe. Al pasar el
+/* Mosaico de herramientas (Mosaico.jsx): baldosas de esquinas rectas,
+   pegadas, en dos tonos intercalados y alineadas arriba: el rótulo, la
+   pieza de la plataforma y debajo su epígrafe. Al pasar el
    mouse solo se oscurece apenas el fondo: nada se mueve. */
 .rp-mosaico {
   /* Del ancho de las demás secciones de la home (--ancho-tarjetas). */
   width: min(100% - 2 * var(--page-gutter, 24px), var(--ancho-tarjetas));
   margin-inline: auto;
-  padding-block: var(--space-800);
+  padding-block: var(--pad-seccion);
 }
 
 /* Cabecera como la de Nosotros: alineada a la izquierda, el rótulo y el
@@ -61,51 +61,31 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: start;
-  gap: var(--space-200);
+  gap: var(--space-75);
 }
 
-.rp-mosaico__col { display: flex; flex-direction: column; gap: var(--space-200); }
-
-/* Las columnas también arrancan a distinta altura, no sólo terminan: así
-   el mosaico se lee suelto de punta a punta, no como una grilla con el
-   final desparejo. Una ola irregular (ni escalera ni alternada), con los
-   saltos más grandes en las columnas más cortas: los finales quedan
-   menos desparejos que con las cuatro arriba. Sólo con las cuatro
-   columnas; en tablet y celular se deshacen (más abajo). */
-@media (min-width: 1101px) {
-  .rp-mosaico__col:nth-child(1) { margin-top: 48px; }
-  .rp-mosaico__col:nth-child(3) { margin-top: 80px; }
-  .rp-mosaico__col:nth-child(4) { margin-top: 24px; }
-}
+.rp-mosaico__col { display: flex; flex-direction: column; gap: var(--space-75); }
 
 .rp-mosaico__tarjeta {
   display: grid;
   grid-template-rows: auto auto auto;
   gap: var(--space-75);
-  padding: var(--space-300);
-  border-radius: calc(var(--gh-radius-card) + 8px);
+  padding: var(--space-300) var(--space-200) var(--space-200);
+  /* Esquinas rectas: baldosas de un mosaico, no burbujas. */
+  border-radius: 0;
   background: var(--tono-bg);
   color: var(--gh-fg);
   text-align: left;
   transition: background var(--dur-base) var(--ease-fluid);
 }
 
-/* Tonos: apenas teñidos en claro, más oscuros en oscuro. Los del lote y la
-   marca: azul, verde campo, amarillo, celeste (agua), naranja (alerta, como
-   en el mapa del lote) y tierra (suelo). Nada de violeta ni rosa. */
-.rp-mosaico__tarjeta--azul { --tono-bg: #e8f0fe; --tono-hover: #dde8fd; }
-.rp-mosaico__tarjeta--verde { --tono-bg: #e6f4ea; --tono-hover: #dbefe1; }
-.rp-mosaico__tarjeta--naranja { --tono-bg: #fdeedf; --tono-hover: #fbe3cc; }
-.rp-mosaico__tarjeta--amarillo { --tono-bg: #fef7e0; --tono-hover: #fdf0c8; }
-.rp-mosaico__tarjeta--tierra { --tono-bg: #f3ede3; --tono-hover: #ebe3d5; }
-.rp-mosaico__tarjeta--celeste { --tono-bg: #e4f4f8; --tono-hover: #d6eef4; }
-
-[data-rp-theme='dark'] .rp-mosaico__tarjeta--azul { --tono-bg: #15233b; --tono-hover: #1a2b48; }
-[data-rp-theme='dark'] .rp-mosaico__tarjeta--verde { --tono-bg: #13291c; --tono-hover: #173222; }
-[data-rp-theme='dark'] .rp-mosaico__tarjeta--naranja { --tono-bg: #2e2015; --tono-hover: #38271a; }
-[data-rp-theme='dark'] .rp-mosaico__tarjeta--amarillo { --tono-bg: #2b2513; --tono-hover: #342d17; }
-[data-rp-theme='dark'] .rp-mosaico__tarjeta--tierra { --tono-bg: #29241c; --tono-hover: #312b21; }
-[data-rp-theme='dark'] .rp-mosaico__tarjeta--celeste { --tono-bg: #122a30; --tono-hover: #16323a; }
+/* Dos tonos intercalados, en damero: un gris neutro y un azul muy suave
+   de la marca. El color fuerte lo ponen las piezas de la plataforma
+   (semáforo, mapas, gráficos), no las tarjetas. */
+.rp-mosaico__tarjeta { --tono-bg: #edf1f5; --tono-hover: #e6ebf1; }
+.rp-mosaico__tarjeta--b { --tono-bg: #e4ebf7; --tono-hover: #dbe4f4; }
+[data-rp-theme='dark'] .rp-mosaico__tarjeta { --tono-bg: #161b22; --tono-hover: #1b2129; }
+[data-rp-theme='dark'] .rp-mosaico__tarjeta--b { --tono-bg: #16213a; --tono-hover: #1a2744; }
 
 .rp-mosaico__tarjeta:hover { background: var(--tono-hover); }
 
@@ -120,6 +100,11 @@
 /* El rótulo de la tarjeta ya nombra lo que mide cada gráfico: su pie no
    hace falta. */
 .rp-mosaico__pieza .fx-caption { display: none; }
+
+/* Sin la barra del navegador (cloud.rindeplus.com) en cada pieza: en un
+   mosaico de nueve se repetía y ensuciaba. La pieza queda como una
+   tarjeta de la plataforma. */
+.rp-mosaico__pieza .rp-ui-ventana__barra { display: none; }
 
 /* Ni el título de la tarjeta dentro de la ventana (Clima, Monitoreo…): es
    el mismo rótulo de arriba. En Herramientas sí va. */

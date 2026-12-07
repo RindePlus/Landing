@@ -121,7 +121,7 @@ export default {
   },
   mosaico: {
     titulo: 'Del plan de siembra al cierre de la campaña',
-    cta: 'Ver todas las herramientas',
+    cta: 'Todas las herramientas',
     tarjetas: {
       carryover: { rotulo: 'Carry-over de herbicidas', texto: 'Cuándo sembrar sin riesgo por residuo de herbicidas.' },
       brecha: { rotulo: 'Rinde potencial y brecha', texto: 'Cuánto rindió cada ambiente frente a su potencial.' },

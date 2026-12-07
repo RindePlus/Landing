@@ -6,8 +6,10 @@ import { Brecha, Carryover } from './Graficos';
 import { RotuloSeccion } from './RotuloSeccion';
 import './Mosaico.css';
 
-// La plataforma en la home: un mosaico chico, a lo Google, de nueve
-// tarjetas en cuatro columnas. Cada tarjeta tiene un fondo apenas teñido,
+// La plataforma en la home: un mosaico de nueve tarjetas en cuatro
+// columnas, alineadas arriba, en dos tonos intercalados como un damero
+// (gris y azul suave, --b; el `tono` de cada una queda por si se vuelve a
+// teñir). Cada tarjeta tiene
 // el rótulo arriba, la pieza de la plataforma (entera, un poco achicada) y
 // la línea que la explica debajo, como un epígrafe. A lo masonry: cada
 // tarjeta mide lo que su contenido y las columnas terminan a distinta
@@ -67,7 +69,7 @@ const MosaicoSection = () => {
                 <a
                   key={id}
                   href={`${HERRAMIENTAS_PATH[locale]}#${grupo}`}
-                  className={`rp-mosaico__tarjeta rp-mosaico__tarjeta--${tono} rp-reveal rp-reveal--delay-${Math.min(col + fila + 1, 4)}`}
+                  className={`rp-mosaico__tarjeta rp-mosaico__tarjeta--${tono}${(col + fila) % 2 ? ' rp-mosaico__tarjeta--b' : ''} rp-reveal rp-reveal--delay-${Math.min(col + fila + 1, 4)}`}
                 >
                   <h3 className="rp-mosaico__rotulo">{c.rotulo}</h3>
                   <div className="rp-mosaico__pieza">

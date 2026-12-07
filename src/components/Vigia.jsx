@@ -4,6 +4,7 @@ import vigiaLogoDark from '../assets/vigia/vigia-logo-dark.webp';
 import { urlDe } from '../data/imagen';
 import { conIdioma, useI18n } from '../i18n/I18nContext';
 import { RotuloSeccion } from './RotuloSeccion';
+import { FOTOS_VIGIA } from '../data/fotos';
 import './Vigia.css';
 
 // La landing de VigIA BioEstrés en cada idioma.
@@ -40,8 +41,23 @@ const VigiaSection = () => {
 
       {/* Del dato a la acción: el monitoreo, el nivel y qué hacer. */}
       <ul className="rp-vigia__puntos rp-reveal">
-        {t.puntos.map((p) => (
+        {t.puntos.map((p, i) => (
           <li key={p.titulo} className="rp-vigia__punto">
+            {/* Una foto de campo de fondo en cada punto, oscurecida con un
+                velo para que el texto blanco se lea encima. */}
+            {FOTOS_VIGIA[i] && (
+              <span className="rp-vigia__media" aria-hidden="true">
+                <img
+                  className="rp-vigia__foto"
+                  src={urlDe(FOTOS_VIGIA[i])}
+                  alt=""
+                  width="960"
+                  height="480"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </span>
+            )}
             <h3 className="rp-vigia__punto-titulo">{p.titulo}</h3>
             <p className="rp-vigia__punto-texto">{p.texto}</p>
           </li>

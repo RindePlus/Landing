@@ -104,7 +104,7 @@ const paginas = {
         { titulo: 'Each field’s own trials', texto: 'Response curves use the strips and zones each grower loads.' },
       ],
       terceros: 'Literature',
-      ver: 'View',
+      ver: 'Source',
       datos: 'Data',
       datosTexto: 'Our own reference soil data, with GeoINTA, IDECOR and SoilGrids, adjusted with each field’s soil test. Weather from several selected providers. Sentinel-2 imagery: contains modified Copernicus Sentinel data.',
     },

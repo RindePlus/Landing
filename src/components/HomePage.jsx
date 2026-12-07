@@ -6,6 +6,8 @@ import { CampoInstalar } from './LotesMosaic';
 import { whatsappUrl } from '../data/social';
 import { conIdioma, useI18n } from '../i18n/I18nContext';
 import { RotuloSeccion } from './RotuloSeccion';
+import { FotoBanda } from './FotoCampo';
+import { FOTO_SOJA } from '../data/fotos';
 import './HomePage.css';
 
 /* ---------------- Subcomponents ---------------- */
@@ -47,9 +49,10 @@ const FinalCta = () => {
   const t = dict.cta;
   return (
     <section className="rp-home__cta" id="contacto" data-fondo-oscuro>
-      {/* Banda azul marino a todo el ancho, como Impacto; centrados, el
-          título, la visión y el botón. data-fondo-oscuro: el header se
-          ajusta encima. */}
+      {/* Banda a todo el ancho sobre una foto de soja al atardecer con el
+          velo marino, como Impacto; centrados, el título, la visión y el
+          botón. data-fondo-oscuro: el header se ajusta encima. */}
+      <FotoBanda foto={FOTO_SOJA} foco="50% 62%" />
       <Reveal className="rp-home__cta-panel">
         <h2 className="rp-home__cta-title">{t.title}</h2>
         <p className="rp-home__cta-vision">{t.vision}</p>
@@ -97,9 +100,8 @@ const InstallAppSection = () => {
                 <ol className="rp-install__steps">
                   {t[id].steps.map((step, n) => (
                     <li key={n}>
-                      {/* El orden ya lo da la lista (<ol>): en pantalla, un
-                          punto al final de la rama que baja del ícono. */}
-                      <span className="rp-install__punto" aria-hidden="true" />
+                      {/* El orden ya lo da la lista (<ol>): en pantalla, la
+                          rama que baja del ícono dobla hacia cada paso. */}
                       <div className="rp-install__step-text">{step}</div>
                     </li>
                   ))}
