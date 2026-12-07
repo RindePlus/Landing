@@ -61,36 +61,26 @@
   paint-order: stroke fill;
 }
 
-/* Atribución de la foto, debajo de la figura, sin correr nada. */
-.rp-sat__credito {
+/* Atribución de la foto: en la esquina de abajo a la derecha de la
+   banda, como en un mapa, con un fondo propio para leerse sobre la foto. */
+.rp-sat-credito {
   position: absolute;
-  top: calc(100% + 10px);
   right: 0;
-  padding: 2px 6px;
-  background: color-mix(in srgb, var(--gh-canvas) 85%, transparent);
+  bottom: 0;
+  z-index: 2;
+  margin: 0;
+  padding: 3px 8px;
+  background: color-mix(in srgb, var(--gh-canvas) 82%, transparent);
   color: var(--gh-fg-muted);
-  font-size: var(--text-xs);
-  line-height: var(--leading-xs);
-  text-align: right;
-  white-space: nowrap;
-}
-
-@media (max-width: 1023px) {
-  .rp-sat__credito {
-    right: 50%;
-    transform: translateX(50%);
-    width: max-content;
-    max-width: calc(100vw - 2 * var(--page-gutter));
-    white-space: normal;
-    text-align: center;
-  }
+  font-size: 0.6875rem;
+  line-height: 1.4;
 }
 
 /* ---- El fondo: una banda a todo el ancho, con cortes rectos ----
    La foto entera va corrida para que su lote caiga debajo de la figura
    (script en HomeView.astro), que también fija la banda: en escritorio,
-   del header al carrusel de clientes (el texto va encima); en celular y
-   tablet, sólo alrededor del lote. Sin JS, la foto cubre el hero, recortada
+   todo el hero (el texto va encima); en celular y tablet, desde el lote.
+   En los dos, el carrusel de clientes va sobre la foto. Sin JS, la foto cubre el hero, recortada
    al centro. */
 .rp-home__hero.rp-home__hero--satelital .rp-home__bg {
   /* Sin la máscara que apaga el mosaico hacia abajo (HomePage.css). */
@@ -124,6 +114,11 @@
 /* Un píxel encima de la foto: si no, queda una rendija por el redondeo. */
 .rp-sat-fondo__espejo--izq { right: calc(100% - 1px); }
 .rp-sat-fondo__espejo--der { left: calc(100% - 1px); }
+/* Arriba y abajo (en el celular la foto no llega al pie del hero). */
+.rp-sat-fondo__espejo--arr,
+.rp-sat-fondo__espejo--aba { left: 0; transform: scaleY(-1); }
+.rp-sat-fondo__espejo--arr { top: auto; bottom: calc(100% - 1px); }
+.rp-sat-fondo__espejo--aba { top: calc(100% - 1px); }
 
 /* Alineado: el script le da left, top, width y height en px. */
 .rp-sat-fondo[data-alineado] { inset: auto; }
@@ -137,15 +132,23 @@
 
 /* ---- Velo parejo, sin degradés: el color de la página sobre toda la
    banda, menos sobre el lote (la figura muestra la foto limpia: muchas
-   hectáreas, una remarcada). En escritorio el texto va encima: con 85 % el
-   título (en sus dos colores), la bajada y el enlace pasan AA sobre
-   cualquier parte de la foto. En celular la banda sólo lleva el lote. ---- */
+   hectáreas, una remarcada). En celular y tablet la banda sólo lleva el
+   lote y los clientes: velo liviano. En escritorio el texto va encima: el
+   velo es el mínimo con el que el título, la bajada y el enlace pasan AA
+   sobre cualquier parte de la foto (medido en 1024, 1440 y 1920): 65 % en
+   claro, con la bajada en la tinta principal y el enlace en el azul de
+   hover (un punto más oscuro); 70 % en oscuro, con sus colores. ---- */
 .rp-home__hero.rp-home__hero--satelital .rp-home__bg::after {
-  background: color-mix(in srgb, var(--gh-canvas) var(--sat-velo, 55%), transparent);
+  background: color-mix(in srgb, var(--gh-canvas) var(--sat-velo, 40%), transparent);
 }
 
 @media (min-width: 1024px) {
-  .rp-home__hero.rp-home__hero--satelital .rp-home__bg::after { --sat-velo: 85%; }
+  .rp-home__hero.rp-home__hero--satelital .rp-home__bg::after { --sat-velo: 65%; }
+  [data-rp-theme='dark'] .rp-home__hero.rp-home__hero--satelital .rp-home__bg::after { --sat-velo: 70%; }
+
+  [data-rp-theme='light'] .rp-home__hero--satelital .rp-home__hero-subtitle { color: var(--gh-fg); }
+  [data-rp-theme='light'] .rp-home__hero--satelital .rp-home__hero-link { color: var(--gh-accent-hover); }
+  [data-rp-theme='light'] .rp-home__hero--satelital .rp-home__hero-link:hover { color: var(--rp-marino); }
 }
 
 /* Sin movimiento: la foto del lote quieta, sin capas (como el hero

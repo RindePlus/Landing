@@ -81,15 +81,22 @@ const Foto = ({ className, style }) => (
   />
 );
 
+// Atribución de la foto (Esri la pide como texto cerca de la imagen): en la
+// esquina de abajo a la derecha de la banda, como en un mapa. HomeView.astro
+// la pone en el hero, encima del velo.
+export const CreditoSatelital = ({ texto }) => <p className="rp-sat-credito">{texto}</p>;
+
 export const FondoSatelital = () => (
   <div className="rp-sat-fondo" data-sat-fondo>
     <Foto className="rp-sat-fondo__espejo rp-sat-fondo__espejo--izq" />
     <Foto className="rp-sat-fondo__foto" />
     <Foto className="rp-sat-fondo__espejo rp-sat-fondo__espejo--der" />
+    <Foto className="rp-sat-fondo__espejo rp-sat-fondo__espejo--arr" />
+    <Foto className="rp-sat-fondo__espejo rp-sat-fondo__espejo--aba" />
   </div>
 );
 
-export const LoteSatelital = ({ aria, avisos, ambientes, app, credito }) => (
+export const LoteSatelital = ({ aria, avisos, ambientes, app }) => (
   <figure className="rp-lote rp-sat" style={{ aspectRatio: `${CAJA.w.toFixed(2)} / ${CAJA.h.toFixed(2)}` }}>
     <div className="rp-sat__marco" style={MARCO}>
       {/* El lote remarcado: la misma foto, recortada con el alambrado. */}
@@ -187,7 +194,5 @@ export const LoteSatelital = ({ aria, avisos, ambientes, app, credito }) => (
       </div>
     )}
 
-    {/* Atribución de la imagen (Esri la pide como texto cerca de la foto). */}
-    {credito && <figcaption className="rp-sat__credito">{credito}</figcaption>}
   </figure>
 );

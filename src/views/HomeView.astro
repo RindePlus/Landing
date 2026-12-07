@@ -7,7 +7,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { Hero, CtaFinal, InstallApp } from '../components/HomePage.jsx';
 import Clientes from '../components/TrustedCompanies.jsx';
 import { CampoHero } from '../components/LotesMosaic.jsx';
-import { FondoSatelital } from '../components/HeroSatelital.jsx';
+import { CreditoSatelital, FondoSatelital } from '../components/HeroSatelital.jsx';
 import { HERO_MODO, HERO_MODOS } from '../data/hero.js';
 import ImpactSection from '../components/ImpactSection.jsx';
 import { Destacados } from '../components/Destacados.jsx';
@@ -41,6 +41,11 @@ const satelital = HERO_MODO === 'satelital';
     <div class="rp-home__hero-clientes">
       <Clientes client:visible lang={lang} />
     </div>
+    {(conmutable || satelital) && (
+      <div class="rp-home__bg-variante" data-hero-variante="satelital">
+        <CreditoSatelital texto={DICTIONARIES[lang].hero.satelital.credito} />
+      </div>
+    )}
   </section>
   <!-- Sólo con `pnpm dev`: deja el visual del hero que pide ?hero= (o el de
        HERO_MODO) y saca el otro, antes del primer paint y de los scripts
@@ -118,8 +123,7 @@ const satelital = HERO_MODO === 'satelital';
       var marco = hero && hero.querySelector('.rp-sat__marco');
       var figura = marco && marco.parentElement;
       var inner = hero && hero.querySelector('.rp-home__hero-inner');
-      var clientes = hero && hero.querySelector('.rp-home__hero-clientes');
-      if (!banda || !fondo || !marco || !inner || !clientes) return;
+      if (!banda || !fondo || !marco || !inner) return;
       var escritorio = window.matchMedia('(min-width: 1024px)');
       var arriba = function (nodo) {
         var y = 0;
@@ -131,10 +135,11 @@ const satelital = HERO_MODO === 'satelital';
         for (var el = marco; el && el !== hero; el = el.offsetParent) x += el.offsetLeft;
         var y = arriba(marco);
         // La banda: en escritorio, desde arriba de todo (pasa por debajo del
-        // header) hasta los clientes; en celular y tablet, desde un poco
-        // arriba del lote (entre el enlace y el lote) hasta los clientes.
+        // header); en celular y tablet, desde un poco arriba del lote (entre
+        // el enlace y el lote). Llega hasta el final del hero: el carrusel
+        // de clientes también va sobre la foto.
         var desde = escritorio.matches ? 0 : arriba(figura) - 24;
-        var hasta = arriba(clientes);
+        var hasta = hero.offsetHeight;
         banda.style.top = desde + 'px';
         banda.style.bottom = 'auto';
         banda.style.height = hasta - desde + 'px';

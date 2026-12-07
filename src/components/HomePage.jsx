@@ -50,7 +50,6 @@ const HeroSection = ({ modo = 'lote' }) => {
         <div className="rp-home__hero-visual rp-fade-in rp-d-3" data-hero-variante="satelital">
           <LoteSatelital
             aria={t.satelital.aria}
-            credito={t.satelital.credito}
             avisos={t.avisos}
             ambientes={t.ambientes}
             app={t.avisoApp}
