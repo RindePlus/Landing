@@ -19,16 +19,18 @@ const RecursosSection = () => {
         <h2 className="rp-recursos__titulo rp-titulo-marca" id="recursos-titulo">{t.kicker}</h2>
       </header>
 
-      {/* Primeros pasos: una secuencia real, por eso numerada. Cada uno,
-          su nombre y una línea con el dato que importa. */}
+      {/* Primeros pasos: un recorrido. Una línea une los seis puntos
+          numerados, las dos filas de izquierda a derecha: al final de la
+          primera baja por la derecha, vuelve entre las filas y entra al 4
+          por la izquierda (en el celular, baja por la izquierda). Cada
+          paso, una sola línea. */}
       <div className="rp-recursos__bloque" id="primeros-pasos">
         <h3 className="rp-sr-only">{t.pasosTitulo}</h3>
-        <ol className="rp-recursos__pasos rp-reveal">
-          {t.pasos.map((p, i) => (
-            <li key={p.titulo} className="rp-recursos__paso">
-              <span className="rp-recursos__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              <h4 className="rp-recursos__paso-titulo">{p.titulo}</h4>
-              <p className="rp-recursos__paso-texto">{p.texto}</p>
+        <ol className="rp-recorrido rp-reveal">
+          {t.pasos.map((texto, i) => (
+            <li key={texto} className="rp-recorrido__paso">
+              <span className="rp-recorrido__punto" aria-hidden="true">{i + 1}</span>
+              <p className="rp-recorrido__texto">{texto}</p>
             </li>
           ))}
         </ol>

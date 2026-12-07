@@ -153,12 +153,12 @@ const producto = {
     },
     pasosTitulo: 'Primeros pasos',
     pasos: [
-      { titulo: 'Ingresar', texto: 'Desde la computadora o el celular, como una app.' },
-      { titulo: 'Cargar campos y lotes', texto: 'Uno por uno o todos los contornos de una vez.' },
-      { titulo: 'Sumar el suelo', texto: 'Lo puede cargar el mismo laboratorio.' },
-      { titulo: 'Seguir cada lote', texto: 'Clima, agua útil, monitoreos y alertas en una pantalla.' },
-      { titulo: 'Recibir los avisos', texto: 'Por WhatsApp, de los lotes que cada uno elige.' },
-      { titulo: 'Compartir y preguntar', texto: 'Informes en PDF y consultas desde Claude, ChatGPT o Gemini.' },
+      'Ingreso desde la computadora o el celular, como una app.',
+      'Carga de campos y lotes, uno por uno o todos de una vez.',
+      'Análisis de suelo, que puede cargar el mismo laboratorio.',
+      'Clima, agua útil y alertas de cada lote en una pantalla.',
+      'Avisos por WhatsApp de los lotes que cada uno elige.',
+      'Informes en PDF y consultas desde Claude, ChatGPT o Gemini.',
     ],
     tutoriales: {
       titulo: 'Tutoriales',

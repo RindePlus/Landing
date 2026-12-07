@@ -151,12 +151,12 @@ const producto = {
     },
     pasosTitulo: 'Primeiros passos',
     pasos: [
-      { titulo: 'Entrar', texto: 'Do computador ou do celular, como um app.' },
-      { titulo: 'Cadastrar fazendas e talhões', texto: 'Um por um ou todos os contornos de uma vez.' },
-      { titulo: 'Incluir o solo', texto: 'O próprio laboratório pode cadastrar.' },
-      { titulo: 'Acompanhar cada talhão', texto: 'Clima, água disponível, monitoramentos e alertas em uma tela.' },
-      { titulo: 'Receber os avisos', texto: 'Pelo WhatsApp, dos talhões que cada um escolhe.' },
-      { titulo: 'Compartilhar e perguntar', texto: 'Relatórios em PDF e consultas pelo Claude, ChatGPT ou Gemini.' },
+      'Acesso pelo computador ou pelo celular, como um app.',
+      'Cadastro de fazendas e talhões, um por um ou todos de uma vez.',
+      'Análise de solo, que o próprio laboratório pode cadastrar.',
+      'Clima, água disponível e alertas de cada talhão em uma tela.',
+      'Avisos pelo WhatsApp dos talhões que cada um escolhe.',
+      'Relatórios em PDF e consultas pelo Claude, ChatGPT ou Gemini.',
     ],
     tutoriales: {
       titulo: 'Tutoriais',
