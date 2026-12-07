@@ -138,20 +138,28 @@
    hectáreas, una remarcada). En celular y tablet la banda sólo lleva el
    lote y los clientes: velo liviano. En escritorio el texto va encima: el
    velo es el mínimo con el que el título, la bajada y el enlace pasan AA
-   sobre cualquier parte de la foto (medido en 1024, 1440 y 1920): 65 % en
-   claro, con la bajada en la tinta principal y el enlace en el azul de
-   hover (un punto más oscuro); 70 % en oscuro, con sus colores. ---- */
+   sobre cualquier parte de la foto (medido en 1024, 1440 y 1920, con la
+   foto ajustada): 60 % en claro, con el enlace en el azul de hover (un
+   punto más oscuro); 55 % en oscuro. En los dos, la bajada va en la tinta
+   principal. En claro, el renglón azul del título queda justo en 3:1: si se
+   baja más el velo, deja de pasar. ---- */
 .rp-home__hero.rp-home__hero--satelital .rp-home__bg::after {
   background: color-mix(in srgb, var(--gh-canvas) var(--sat-velo, 40%), transparent);
 }
 
 @media (min-width: 1024px) {
-  .rp-home__hero.rp-home__hero--satelital .rp-home__bg::after { --sat-velo: 65%; }
-  [data-rp-theme='dark'] .rp-home__hero.rp-home__hero--satelital .rp-home__bg::after { --sat-velo: 70%; }
+  .rp-home__hero.rp-home__hero--satelital .rp-home__bg::after { --sat-velo: 60%; }
+  [data-rp-theme='dark'] .rp-home__hero.rp-home__hero--satelital .rp-home__bg::after { --sat-velo: 55%; }
 
-  [data-rp-theme='light'] .rp-home__hero--satelital .rp-home__hero-subtitle { color: var(--gh-fg); }
+  .rp-home__hero--satelital .rp-home__hero-subtitle { color: var(--gh-fg); }
   [data-rp-theme='light'] .rp-home__hero--satelital .rp-home__hero-link { color: var(--gh-accent-hover); }
   [data-rp-theme='light'] .rp-home__hero--satelital .rp-home__hero-link:hover { color: var(--rp-marino); }
+
+  /* Los clientes, sobre la foto: más cerca del lote (debajo quedaba aire
+     vacío) y un poco más grandes, para que no se pierdan en el campo. */
+  .rp-home__hero--satelital .rp-home__hero-clientes { margin-top: -48px; }
+  .rp-home__hero--satelital .rp-home__hero-clientes { --escala-logos: 1.15; }
+  .rp-home__hero--satelital .rp-home__hero-clientes .company-logo { height: 100px; }
 }
 
 /* ---- Instalar con la misma foto (BandaSatelital) ----
