@@ -151,6 +151,53 @@
   [data-rp-theme='light'] .rp-home__hero--satelital .rp-home__hero-link:hover { color: var(--rp-marino); }
 }
 
+/* ---- Instalar con la misma foto (BandaSatelital) ----
+   A todo el ancho de la sección, con cortes rectos y el velo del hero: el
+   rótulo y el título van directo sobre la foto, en todos los anchos. */
+.rp-sat-banda {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.rp-sat-banda img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 0% 100%;
+  /* La esquina de los pivotes, más cerca. Quieta. */
+  transform: scale(1.5);
+  transform-origin: 0% 100%;
+}
+
+.rp-sat-banda::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  /* Más denso que el del hero en claro: esta esquina de la foto es más
+     oscura y el rótulo, chico, tiene que pasar AA. */
+  background: color-mix(in srgb, var(--gh-canvas) 76%, transparent);
+}
+
+[data-rp-theme='dark'] .rp-sat-banda img { filter: brightness(0.82) saturate(0.9); }
+[data-rp-theme='dark'] .rp-sat-banda::after { background: color-mix(in srgb, var(--gh-canvas) 70%, transparent); }
+
+/* El rótulo (azul, chico) pasa AA sobre la foto con el azul de hover, como
+   el enlace del hero. */
+html:not([data-hero-modo='lote'])[data-rp-theme='light'] .rp-install:has(.rp-sat-banda) .rp-rotulo-seccion {
+  color: var(--gh-accent-hover);
+}
+
+/* Sólo con `pnpm dev` (?hero=): Instalar trae los dos fondos y el script
+   del hero marca cuál va en <html data-hero-modo>. */
+html[data-hero-modo='lote'] .rp-install [data-hero-variante='satelital'],
+html[data-hero-modo='satelital'] .rp-install [data-hero-variante='lote'] {
+  display: none;
+}
+
 /* Sin movimiento: la foto del lote quieta, sin capas (como el hero
    dibujado, LoteMap.css). */
 @media (prefers-reduced-motion: reduce) {

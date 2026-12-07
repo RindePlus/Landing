@@ -2,7 +2,7 @@ import { FaAndroid, FaApple, FaWhatsapp } from 'react-icons/fa';
 import { PiCaretDown } from 'react-icons/pi';
 import Reveal from './Reveal';
 import LoteMap from './LoteMap';
-import { LoteSatelital } from './HeroSatelital';
+import { BandaSatelital, LoteSatelital } from './HeroSatelital';
 import { CampoInstalar } from './LotesMosaic';
 import { whatsappUrl } from '../data/social';
 import { conIdioma, useI18n } from '../i18n/I18nContext';
@@ -94,11 +94,18 @@ const INSTALL_GUIDES = [
   { id: 'android', icon: <FaAndroid /> },
 ];
 
-const InstallAppSection = () => {
+// `modo`, como en el hero (HERO_MODO): con el hero satelital, Instalar
+// lleva la misma foto de fondo; con el dibujado, el mosaico de lotes.
+const InstallAppSection = ({ modo = 'lote' }) => {
   const t = useI18n().dict.install;
   return (
     <section className="rp-install" id="instalar">
-      <div className="rp-install__bg" aria-hidden="true"><CampoInstalar /></div>
+      {(modo === 'lote' || modo === 'ambos') && (
+        <div className="rp-install__bg" aria-hidden="true" data-hero-variante="lote"><CampoInstalar /></div>
+      )}
+      {(modo === 'satelital' || modo === 'ambos') && (
+        <div className="rp-home__bg-variante" data-hero-variante="satelital"><BandaSatelital /></div>
+      )}
       <div className="rp-install__inner">
         <Reveal className="rp-install__header">
           <RotuloSeccion clave="instalar" />

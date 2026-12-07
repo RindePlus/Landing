@@ -56,6 +56,9 @@ const satelital = HERO_MODO === 'satelital';
         var pedido = new URLSearchParams(location.search).get('hero');
         var modo = modos.indexOf(pedido) >= 0 ? pedido : porDefecto;
         var hero = document.querySelector('.rp-home__hero');
+        // Instalar todavía no se leyó: elige por CSS con este atributo
+        // (HeroSatelital.css).
+        document.documentElement.setAttribute('data-hero-modo', modo);
         hero.classList.toggle('rp-home__hero--satelital', modo === 'satelital');
         hero.querySelectorAll('[data-hero-variante]').forEach(function (el) {
           if (el.getAttribute('data-hero-variante') !== modo) el.remove();
@@ -182,7 +185,7 @@ const satelital = HERO_MODO === 'satelital';
   <CtaFinal lang={lang} />
   <!-- Nosotros: el equipo y los colaboradores externos. Estático. -->
   <Nosotros lang={lang} />
-  <InstallApp lang={lang} />
+  <InstallApp lang={lang} modo={heroModo} />
 </BaseLayout>
 
 <!-- Escenas del lote del hero (doc/ANIMACION_LOTE.md). -->

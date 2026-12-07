@@ -86,6 +86,25 @@ const Foto = ({ className, style }) => (
 // la pone en el hero, encima del velo.
 export const CreditoSatelital = ({ texto }) => <p className="rp-sat-credito">{texto}</p>;
 
+// La misma foto de fondo de otra sección (Instalar, que cierra la home
+// espejando al hero): una banda con cortes rectos y el mismo velo, sin
+// alinear a nada. Se muestra la esquina de los pivotes (abajo a la
+// izquierda), no el lote, que ya está en el hero.
+export const BandaSatelital = () => (
+  <div className="rp-sat-banda" aria-hidden="true">
+    <img
+      src={urlDe(satelital1920)}
+      srcSet={FOTO_SRCSET}
+      sizes="150vw"
+      width={IMAGEN.ancho}
+      height={IMAGEN.alto}
+      alt=""
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+);
+
 export const FondoSatelital = () => (
   <div className="rp-sat-fondo" data-sat-fondo>
     <Foto className="rp-sat-fondo__espejo rp-sat-fondo__espejo--izq" />
