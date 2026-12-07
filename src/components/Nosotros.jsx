@@ -105,9 +105,9 @@ const Persona = ({ m, i, junto }) => {
   const rol = <p className="rp-persona__rol">{m.rol}</p>;
   // Un «\n» en el título marca dónde cortarlo en escritorio, para que
   // ocupe dos renglones como los de al lado (en otros anchos, sigue
-  // corrido).
-  const [antes, despues] = m.profesion.split('\n');
-  const profesion = (
+  // corrido). Los colaboradores externos no llevan título: sólo el nombre.
+  const [antes, despues] = (m.profesion || '').split('\n');
+  const profesion = antes && (
     <p className="rp-persona__profesion">
       {antes}
       {despues && (
