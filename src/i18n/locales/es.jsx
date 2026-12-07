@@ -159,6 +159,12 @@ const es = {
     ),
     ctaCampaign: 'Ver la plataforma',
     mapAria: 'Lote dibujado con su mapa de vigor por ambientes, surcos de siembra y curvas de nivel',
+    // Hero con la foto satelital (HERO_MODO = 'satelital', HeroSatelital.jsx).
+    // La atribución de Esri va como texto cerca de la imagen.
+    satelital: {
+      aria: 'Imagen satelital de un lote de 89 ha en el centro de Córdoba, rodeado de otros lotes, con sus capas de ambientes, NDVI, humedad y rinde',
+      credito: 'Capas de ejemplo · Imagen: Powered by Esri · Fuente: Esri, Vantor, Earthstar Geographics',
+    },
     // Notificaciones de las escenas del lote del hero (doc/ANIMACION_LOTE.md):
     // una por momento de la campaña; Acompañar tiene una por clima. Como las
     // de la app: título y un dato concreto.

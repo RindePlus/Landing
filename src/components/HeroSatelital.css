@@ -1,0 +1,173 @@
+/* ============================================================
+   Hero con la foto satelital (HeroSatelital.jsx). Sólo se usa con
+   HERO_MODO = 'satelital' (src/data/hero.js); las escenas y las
+   notificaciones son las de LoteMap.css.
+   ============================================================ */
+
+/* ---- La figura: una ventana del tamaño del lote ---- */
+.rp-sat {
+  /* El alto sale del aspect-ratio (la caja del lote, inline). */
+  width: 100%;
+}
+
+/* La foto entera, estirada sobre la figura: todo lo de adentro (foto,
+   capas, SVG, rótulos) ocupa el cuadro completo, así se alinea solo. */
+.rp-sat__marco {
+  position: absolute;
+  pointer-events: none;
+}
+
+.rp-sat__foto,
+.rp-sat__capa,
+.rp-sat__capa img,
+.rp-sat__svg,
+.rp-sat__rotulos {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Entrada: el lote remarcado aparece con un fundido, una sola vez (como la
+   ambientación del hero dibujado). */
+.rp-sat__foto { animation: rp-lote-fill 0.8s 0.3s ease-out both; }
+
+.rp-sat__alambrado {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.rp-sat__raya { stroke-width: 3; }
+
+/* Calor: la veladura cálida (LoteMap.css) sobre la foto pide un poco más. */
+.rp-sat .rp-esc--calor .rp-esc__zona { fill-opacity: 0.3; }
+
+/* Rótulos de los ambientes: como los del hero dibujado, en tamaño fijo. */
+.rp-sat__rotulo {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  color: #1f2328;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  white-space: nowrap;
+  -webkit-text-stroke: 3px rgba(255, 255, 255, 0.85);
+  paint-order: stroke fill;
+}
+
+/* Atribución de la foto, debajo de la figura, sin correr nada. */
+.rp-sat__credito {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  padding: 2px 6px;
+  background: color-mix(in srgb, var(--gh-canvas) 85%, transparent);
+  color: var(--gh-fg-muted);
+  font-size: var(--text-xs);
+  line-height: var(--leading-xs);
+  text-align: right;
+  white-space: nowrap;
+}
+
+@media (max-width: 1023px) {
+  .rp-sat__credito {
+    right: 50%;
+    transform: translateX(50%);
+    width: max-content;
+    max-width: calc(100vw - 2 * var(--page-gutter));
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+/* ---- El fondo: la foto entera, corrida para que su lote caiga debajo de
+   la figura (script en HomeView.astro). Sin JS, recortada al centro. ---- */
+.rp-sat-fondo {
+  position: absolute;
+  inset: 0;
+  /* Los bordes de la foto se apagan hacia la página: si la ventana es más
+     ancha o más alta que la foto, no queda un corte. */
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent),
+    linear-gradient(180deg, transparent, #000 10%, #000 90%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent),
+    linear-gradient(180deg, transparent, #000 10%, #000 90%, transparent);
+  mask-composite: intersect;
+}
+
+.rp-sat-fondo__foto {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Alineado: el script le da left, top, width y height en px. */
+.rp-sat-fondo[data-alineado] { inset: auto; }
+.rp-sat-fondo[data-alineado] .rp-sat-fondo__foto { object-fit: fill; }
+
+[data-rp-theme='dark'] .rp-sat-fondo__foto,
+[data-rp-theme='dark'] .rp-sat__foto {
+  filter: brightness(0.82) saturate(0.9);
+}
+
+/* ---- Velo: el fondo de la página donde va el texto, para que el título
+   (en sus dos colores), la bajada y el enlace pasen AA sobre cualquier
+   parte de la foto. Reemplaza al del mosaico (HomePage.css). ---- */
+
+/* Celular y tablet: el texto arriba y el lote abajo. */
+.rp-home__hero.rp-home__hero--satelital .rp-home__bg::after {
+  background: linear-gradient(
+    180deg,
+    var(--gh-canvas) 0%,
+    var(--gh-canvas) 44%,
+    color-mix(in srgb, var(--gh-canvas) 20%, transparent) 60%,
+    color-mix(in srgb, var(--gh-canvas) 20%, transparent) 78%,
+    var(--gh-canvas) 94%
+  );
+}
+
+@media (min-width: 1024px) {
+  /* Escritorio: el texto a la izquierda; el velo se abre hacia el lote.
+     La columna del texto termina cerca del 51 % en todos los anchos (el
+     contenido va centrado): el velo se sostiene hasta el 53 %. Arriba, una
+     franja para el header. Abajo, la foto se apaga antes del
+     carrusel de clientes (máscara de HomePage.css). */
+  .rp-home__hero.rp-home__hero--satelital .rp-home__bg::after {
+    background:
+      linear-gradient(
+        180deg,
+        var(--gh-canvas) 0,
+        color-mix(in srgb, var(--gh-canvas) 0%, transparent) calc(var(--header-reserva) + 24px)
+      ),
+      linear-gradient(
+        90deg,
+        color-mix(in srgb, var(--gh-canvas) 93%, transparent) 0%,
+        color-mix(in srgb, var(--gh-canvas) 91%, transparent) 53%,
+        color-mix(in srgb, var(--gh-canvas) 12%, transparent) 66%,
+        color-mix(in srgb, var(--gh-canvas) 8%, transparent) 100%
+      );
+  }
+
+  .rp-home__hero.rp-home__hero--satelital .rp-home__bg {
+    mask-image: linear-gradient(180deg, #000 0%, #000 62%, transparent 90%);
+  }
+}
+
+/* Sin movimiento: la foto del lote quieta, sin capas (como el hero
+   dibujado, LoteMap.css). */
+@media (prefers-reduced-motion: reduce) {
+  .rp-sat__foto { animation: none; }
+  .rp-sat .rp-esc { display: none; }
+}
+
+/* Envolturas de cada fondo (HomeView.astro): no cuentan para el layout. */
+.rp-home__bg-variante { display: contents; }
