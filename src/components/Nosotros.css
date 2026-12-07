@@ -448,6 +448,10 @@
    puede ocupar uno o dos renglones). */
 .rp-persona__datos { display: grid; gap: 2px; min-width: 0; align-self: flex-start; padding-top: 3px; }
 
+/* Sin título (colaboradores externos): el nombre solo, centrado en la
+   cápsula. */
+.rp-persona__datos:has(> :only-child) { align-self: center; padding-top: 0; }
+
 .rp-persona--h .rp-persona__avatar { flex: none; margin: 0; }
 .rp-persona--h .rp-persona__foto { width: 60px; height: 60px; border-width: 4px; }
 .rp-persona--h .rp-persona__foto--vacia { font-size: var(--text-sm); }
