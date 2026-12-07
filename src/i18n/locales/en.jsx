@@ -155,10 +155,11 @@ const en = {
     ctaCampaign: 'See the platform',
     mapAria: 'A field drawn with its vigor map by management zone, crop rows and contour lines',
     // Hero con la foto satelital (HERO_MODO = 'satelital', HeroSatelital.jsx).
-    // La atribución de Esri va como texto cerca de la imagen.
+    // La atribución de Esri va como texto cerca de la imagen: lo mínimo que
+    // piden sus términos de mapas estáticos (Esri y sus proveedores).
     satelital: {
       aria: 'Satellite image of an 89 ha field in central Córdoba, Argentina, surrounded by other fields, with its management zone, NDVI, moisture and yield layers',
-      credito: 'Sample layers · Imagery: Powered by Esri · Source: Esri, Vantor, Earthstar Geographics',
+      credito: '© Esri, Vantor, Earthstar Geographics',
     },
     // Hero field scene notifications (doc/ANIMACION_LOTE.md).
     avisoApp: { lote: 'Field 7', ahora: 'now' },

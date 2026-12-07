@@ -155,10 +155,11 @@ const pt = {
     ctaCampaign: 'Ver a plataforma',
     mapAria: 'Talhão desenhado com seu mapa de vigor por ambiente, linhas de plantio e curvas de nível',
     // Hero con la foto satelital (HERO_MODO = 'satelital', HeroSatelital.jsx).
-    // La atribución de Esri va como texto cerca de la imagen.
+    // La atribución de Esri va como texto cerca de la imagen: lo mínimo que
+    // piden sus términos de mapas estáticos (Esri y sus proveedores).
     satelital: {
       aria: 'Imagem de satélite de um talhão de 89 ha no centro de Córdoba, Argentina, cercado por outros talhões, com suas camadas de ambientes, NDVI, umidade e produtividade',
-      credito: 'Camadas de exemplo · Imagem: Powered by Esri · Fonte: Esri, Vantor, Earthstar Geographics',
+      credito: '© Esri, Vantor, Earthstar Geographics',
     },
     // Notificações das cenas do talhão do hero (doc/ANIMACION_LOTE.md).
     avisoApp: { lote: 'Talhão 7', ahora: 'agora' },
