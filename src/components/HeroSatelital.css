@@ -62,16 +62,19 @@
 }
 
 /* Atribución de la foto: en la esquina de abajo a la derecha de la
-   banda, como en un mapa, con un fondo propio para leerse sobre la foto. */
+   banda, como en un mapa. Sin recuadro: en la tinta principal, con un halo
+   fino del color de la página para leerse sobre la foto. */
 .rp-sat-credito {
   position: absolute;
   right: 0;
   bottom: 0;
   z-index: 2;
   margin: 0;
-  padding: 3px 8px;
-  background: color-mix(in srgb, var(--gh-canvas) 82%, transparent);
-  color: var(--gh-fg-muted);
+  padding: 4px 10px;
+  color: var(--gh-fg);
+  text-shadow:
+    0 0 2px var(--gh-canvas),
+    0 0 4px var(--gh-canvas);
   font-size: 0.6875rem;
   line-height: 1.4;
 }
