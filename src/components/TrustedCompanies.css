@@ -208,9 +208,9 @@
 
 /* En el celular los logos acompañan al título, no compiten con él. */
 @media (max-width: 767px) {
-  .rp-home { --escala-logos: 0.72; }
+  .rp-home { --escala-logos: 0.86; }
   .rp-home .carousel-track { gap: 72px; }
-  .rp-home .company-logo { height: 64px; }
+  .rp-home .company-logo { height: 76px; }
 }
 
 /* Draggable: show grab cursor over the moving band */
