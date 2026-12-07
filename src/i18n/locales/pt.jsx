@@ -149,7 +149,7 @@ const pt = {
     subtitle: (
       <>
         A Rinde Plus integra o clima, o solo, os ambientes e o histórico de
-        cada talhão e transforma tudo em <strong>decisões</strong>.
+        cada talhão e transforma tudo em decisões.
       </>
     ),
     ctaCampaign: 'Ver a plataforma',

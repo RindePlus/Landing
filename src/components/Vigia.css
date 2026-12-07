@@ -1,7 +1,7 @@
 /* ============================================================
    VigIA (Vigia.jsx), sección corta de la home entre Plataforma y
-   Recursos. Sobre el fondo de la página, con una línea fina arriba que la
-   separa del mosaico, del ancho del contenido (de margen a margen). Arriba, el rótulo, el título y una línea, con el
+   Recursos. Sobre el fondo de la página, a continuación del mosaico (sin
+   línea ni aire extra entre los dos). Arriba, el rótulo, el título y una línea, con el
    logo a la derecha; debajo, tres celdas en una grilla de líneas finas
    (como los pasos de Recursos) y el enlace a la landing de VigIA.
    ============================================================ */
@@ -11,17 +11,9 @@
   margin: 0 auto;
   position: relative;
   padding: var(--pad-seccion) var(--page-gutter);
-}
-
-/* La línea de arriba, entre los márgenes de la página. */
-.rp-vigia::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: var(--page-gutter);
-  right: var(--page-gutter);
-  height: 1px;
-  background: var(--gh-border);
+  /* Pegada al mosaico de Plataforma, sin línea entre las dos: el aire de
+     abajo del mosaico alcanza como separación. */
+  padding-top: 0;
 }
 
 /* ---- Cabecera: texto a la izquierda, logo a la derecha ---- */
@@ -127,7 +119,7 @@
    Sin hover: las celdas no son enlaces. */
 .rp-vigia__punto:has(.rp-vigia__media) {
   isolation: isolate;
-  min-height: 280px;
+  min-height: 200px;
   align-content: end;
 }
 
@@ -137,7 +129,7 @@
    sobre la foto. */
 @media (min-width: 641px) {
   .rp-vigia__puntos:has(.rp-vigia__media) {
-    grid-template-rows: minmax(140px, 1fr) auto auto;
+    grid-template-rows: minmax(64px, 1fr) auto auto;
   }
   .rp-vigia__punto:has(.rp-vigia__media) {
     grid-row: span 3;
@@ -222,15 +214,19 @@
 /* ---- Celular: el logo debajo del texto; una celda por renglón, sólo
    con las líneas de arriba y abajo ---- */
 @media (max-width: 640px) {
-  .rp-vigia__head { grid-template-columns: minmax(0, 1fr); }
-  .rp-vigia__logo-img { height: 68px; }
+  /* El logo arriba de todo, como presentación de la sección. */
+  .rp-vigia__head { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-300); }
+  .rp-vigia__logo { order: -1; justify-self: start; }
+  /* Con el logo arriba, el rótulo «VIGIA» repetiría el nombre. */
+  .rp-vigia .rp-rotulo-seccion { display: none; }
+  .rp-vigia__logo-img { height: 60px; }
   .rp-vigia__texto { font-size: var(--text-base); line-height: var(--leading-base); }
   .rp-vigia__puntos { --sobra: 0px; grid-template-columns: minmax(0, 1fr); }
   .rp-vigia__puntos::after,
   .rp-vigia__punto::after { content: none; }
   .rp-vigia__punto { gap: 4px; padding: var(--space-300) 0; }
   /* Baldosas de borde a borde (sin la grilla de los costados). */
-  .rp-vigia__punto:has(.rp-vigia__media) { min-height: 220px; padding: var(--space-300); }
+  .rp-vigia__punto:has(.rp-vigia__media) { min-height: 176px; padding: var(--space-300); }
   .rp-vigia__punto-titulo { font-size: var(--text-lg); line-height: var(--leading-lg); }
   .rp-vigia__punto-texto { font-size: var(--text-sm); line-height: var(--leading-sm); }
   .rp-vigia__link { margin-top: var(--space-300); }

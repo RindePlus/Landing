@@ -149,7 +149,7 @@ const en = {
     subtitle: (
       <>
         Rinde Plus brings together the weather, soil, management zones and
-        history of every field and turns them into <strong>decisions</strong>.
+        history of every field and turns them into decisions.
       </>
     ),
     ctaCampaign: 'See the platform',

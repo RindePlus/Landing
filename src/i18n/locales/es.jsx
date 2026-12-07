@@ -154,7 +154,7 @@ const es = {
     subtitle: (
       <>
         Rinde Plus integra el clima, el suelo, los ambientes y la historia de
-        cada lote y los convierte en <strong>decisiones</strong>.
+        cada lote y los convierte en decisiones.
       </>
     ),
     ctaCampaign: 'Ver la plataforma',
