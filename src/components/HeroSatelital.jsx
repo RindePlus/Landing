@@ -4,7 +4,9 @@ import satelital2560 from '../assets/hero-satelital/satelital-2560.webp';
 import satelital3840 from '../assets/hero-satelital/satelital-3840.webp';
 import capaAmbientes from '../assets/lote-demo/capa-ambientes.png';
 import capaNdvi from '../assets/lote-demo/capa-ndvi.png';
-import capaHumedad from '../assets/lote-demo/capa-humedad.png';
+// La humedad no es la de lote-demo (seguía al relieve y no cuadraba con los
+// textos): sale del NDVI, con BAJA lo más seco. scripts/hero-satelital/.
+import capaHumedad from '../assets/hero-satelital/capa-humedad.png';
 import capaRinde from '../assets/lote-demo/capa-rinde.png';
 import avatar from '../assets/rindeplus-avatar.webp';
 import { urlDe } from '../data/imagen';
