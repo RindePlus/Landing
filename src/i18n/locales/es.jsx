@@ -76,11 +76,14 @@ const es = {
     secciones: {
       impacto: 'Impacto',
       plataforma: 'Plataforma',
+      vigia: 'VigIA',
       recursos: 'Recursos',
       instalar: 'Instalar',
       nosotros: 'Nosotros',
       contacto: 'Contacto',
     },
+    // Páginas sueltas al pie del menú (Header.jsx).
+    paginas: { titulo: 'Páginas', mcp: 'Conector MCP', educacion: 'Educación' },
     themeDark: 'Modo oscuro',
     themeLight: 'Modo claro',
     themeSwitchAria: 'Cambiar entre modo claro y oscuro',
@@ -102,7 +105,7 @@ const es = {
       {
         id: 'ia',
         pagina: 'ia',
-        titulo: 'Tus lotes, en la conversación con tu IA',
+        titulo: 'Rinde Plus también responde desde tu IA',
         texto: 'La IA de todos los días consulta las alertas, el clima y las campañas de cada lote, y carga datos con confirmación.',
         compatibles: { aria: 'Funciona con', mas: 'y más' },
         cta: 'Ver cómo funciona',
@@ -127,6 +130,22 @@ const es = {
     cierre: 'El pronóstico no trae lluvia hasta el jueves. ¿Cargo el riego del Lote 14?',
     composer: 'Responder…',
     enviar: 'Enviar',
+  },
+
+  // Sección VigIA de la home (Vigia.jsx), entre Plataforma y Recursos: el
+  // nivel de estrés y lo que pide, sin contar cómo se calcula. Solo
+  // logo, texto y el acceso a la landing de VigIA BioEstrés. Sin
+  // «inteligencia artificial», satélite ni NDVI: «VigIA» es solo la marca.
+  vigia: {
+    titulo: 'El nivel de estrés de cada lote, todos los días',
+    texto: 'VigIA combina el balance hídrico con el déficit de presión de vapor (DPV) para estimar con precisión el estrés del cultivo.',
+    puntos: [
+      { titulo: 'Monitoreo diario', texto: 'Cada ambiente del lote, actualizado todos los días con el último pronóstico del clima.' },
+      { titulo: 'Nivel de estrés', texto: 'Sin estrés, leve, moderado o alto, según el agua útil y el DPV.' },
+      { titulo: 'Recomendaciones accionables', texto: 'Aplicar un bioinsumo, regar si el lote tiene riego o monitorear enfermedades si hay riesgo fúngico.' },
+    ],
+    cta: 'Conocer VigIA BioEstrés',
+    ctaAria: 'Conocer VigIA BioEstrés (se abre en otra pestaña)',
   },
 
   hero: {
@@ -237,7 +256,7 @@ const es = {
   },
 
   install: {
-    title: 'Rinde Plus en el celular, como una app',
+    title: 'Rinde Plus en tu celular',
     ios: {
       name: 'iPhone',
       steps: [

@@ -12,6 +12,7 @@ import { Destacados } from '../components/Destacados.jsx';
 import { Mosaico } from '../components/Mosaico.jsx';
 import { Nosotros } from '../components/Nosotros.jsx';
 import { Recursos } from '../components/Recursos.jsx';
+import { Vigia } from '../components/Vigia.jsx';
 import { DICTIONARIES } from '../i18n/I18nContext.jsx';
 import { idiomaDe } from '../i18n/config';
 
@@ -81,6 +82,9 @@ const lang = idiomaDe(Astro.currentLocale) as keyof typeof DICTIONARIES;
   <!-- La plataforma: mosaico de herramientas, cada una con su pieza o su
        gráfico, del plan al cierre de la campaña. Estático. -->
   <Mosaico lang={lang} />
+  <!-- VigIA: el índice de estrés de cada ambiente y el acceso a la landing
+       de VigIA BioEstrés. Estático. -->
+  <Vigia lang={lang} />
   <!-- Recursos: el uso de la plataforma (los primeros pasos, con su
        detalle, y los tutoriales). Estático. -->
   <Recursos lang={lang} />

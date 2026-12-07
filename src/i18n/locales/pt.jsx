@@ -73,11 +73,14 @@ const pt = {
     secciones: {
       impacto: 'Impacto',
       plataforma: 'Plataforma',
+      vigia: 'VigIA',
       recursos: 'Recursos',
       instalar: 'Instalar',
       nosotros: 'Sobre nós',
       contacto: 'Contato',
     },
+    // Páginas sueltas al pie del menú (Header.jsx).
+    paginas: { titulo: 'Páginas', mcp: 'Conector MCP', educacion: 'Educação' },
     themeDark: 'Modo escuro',
     themeLight: 'Modo claro',
     themeSwitchAria: 'Alternar entre modo claro e escuro',
@@ -99,7 +102,7 @@ const pt = {
       {
         id: 'ia',
         pagina: 'ia',
-        titulo: 'Seus talhões, na conversa com a sua IA',
+        titulo: 'A Rinde Plus também responde pela sua IA',
         texto: 'A IA do dia a dia consulta os alertas, o clima e as safras de cada talhão e registra dados com confirmação.',
         compatibles: { aria: 'Funciona com', mas: 'e mais' },
         cta: 'Ver como funciona',
@@ -124,6 +127,20 @@ const pt = {
     cierre: 'A previsão não traz chuva até quinta-feira. Registro a irrigação do Talhão 14?',
     composer: 'Responder…',
     enviar: 'Enviar',
+  },
+
+  // Seção VigIA da home (Vigia.jsx), entre Plataforma e Recursos: o
+  // índice de estresse e o que ele pede, sem contar como é calculado.
+  vigia: {
+    titulo: 'O nível de estresse de cada talhão, todos os dias',
+    texto: 'O VigIA combina o balanço hídrico com o déficit de pressão de vapor (DPV) para estimar com precisão o estresse da cultura.',
+    puntos: [
+      { titulo: 'Monitoramento diário', texto: 'Cada ambiente do talhão, atualizado todos os dias com a última previsão do tempo.' },
+      { titulo: 'Nível de estresse', texto: 'Sem estresse, leve, moderado ou alto, segundo a água útil e o DPV.' },
+      { titulo: 'Recomendações acionáveis', texto: 'Aplicar um bioinsumo, irrigar se o talhão tem irrigação ou monitorar doenças se há risco fúngico.' },
+    ],
+    cta: 'Conhecer o VigIA BioEstrés',
+    ctaAria: 'Conhecer o VigIA BioEstrés (abre em outra aba)',
   },
 
   hero: {
@@ -231,7 +248,7 @@ const pt = {
   },
 
   install: {
-    title: 'A Rinde Plus no celular, como um app',
+    title: 'A Rinde Plus no seu celular',
     ios: {
       name: 'iPhone',
       steps: [

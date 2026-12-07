@@ -16,9 +16,11 @@ const MARGEN = 32;
 const altoBarra = () => {
   const header = document.querySelector('header');
   // Sin el cajón del celular (.header-nav), que va dentro del header y
-  // puede estar abierto o cerrándose cuando se toca un enlace.
+  // puede estar abierto o cerrándose cuando se toca un enlace. En
+  // escritorio el menú flota (position: absolute) y no suma al alto.
   const cajon = header?.querySelector('.header-nav');
-  const alto = header ? header.offsetHeight - (cajon?.offsetHeight ?? 0) : 64;
+  const enFlujo = cajon && getComputedStyle(cajon).position !== 'absolute';
+  const alto = header ? header.offsetHeight - (enFlujo ? cajon.offsetHeight : 0) : 64;
   const subnav = document.querySelector('.rp-subnav');
   return subnav ? alto - 4 + 12 + subnav.offsetHeight : alto;
 };

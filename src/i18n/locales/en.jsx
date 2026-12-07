@@ -73,11 +73,14 @@ const en = {
     secciones: {
       impacto: 'Impact',
       plataforma: 'Platform',
+      vigia: 'VigIA',
       recursos: 'Resources',
       instalar: 'Install',
       nosotros: 'About',
       contacto: 'Contact',
     },
+    // Páginas sueltas al pie del menú (Header.jsx).
+    paginas: { titulo: 'Pages', mcp: 'MCP connector', educacion: 'Learn' },
     themeDark: 'Dark mode',
     themeLight: 'Light mode',
     themeSwitchAria: 'Switch between light and dark mode',
@@ -99,7 +102,7 @@ const en = {
       {
         id: 'ia',
         pagina: 'ia',
-        titulo: 'Your fields, in the conversation with your AI',
+        titulo: 'Rinde Plus also answers from your AI',
         texto: 'The AI used every day checks each field’s alerts, weather and seasons, and logs data with confirmation.',
         compatibles: { aria: 'Works with', mas: 'and more' },
         cta: 'See how it works',
@@ -124,6 +127,20 @@ const en = {
     cierre: 'The forecast shows no rain until Thursday. Should I log irrigation for Field 14?',
     composer: 'Reply…',
     enviar: 'Send',
+  },
+
+  // VigIA section of the home page (Vigia.jsx), between Platform and
+  // Resources: the stress index and what it calls for, not how it works.
+  vigia: {
+    titulo: 'The stress level of every field, every day',
+    texto: 'VigIA combines the water balance with the vapor pressure deficit (VPD) to estimate crop stress accurately.',
+    puntos: [
+      { titulo: 'Daily monitoring', texto: 'Every zone of the field, updated daily with the latest weather forecast.' },
+      { titulo: 'Stress level', texto: 'No stress, mild, moderate or high, based on available water and VPD.' },
+      { titulo: 'Actionable recommendations', texto: 'Apply a biological input, irrigate if the field has irrigation, or scout for diseases when there is fungal risk.' },
+    ],
+    cta: 'Discover VigIA BioEstrés',
+    ctaAria: 'Discover VigIA BioEstrés (opens in a new tab)',
   },
 
   hero: {
@@ -231,7 +248,7 @@ const en = {
   },
 
   install: {
-    title: 'Rinde Plus on your phone, just like an app',
+    title: 'Rinde Plus on your phone',
     ios: {
       name: 'iPhone',
       steps: [
