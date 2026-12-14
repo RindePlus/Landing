@@ -8,6 +8,7 @@ import fotoLuque from '../assets/equipo/sergio-luque.webp';
 import fotoFerace from '../assets/equipo/emiliano-ferace.webp';
 import fotoDallorso from '../assets/equipo/juan-dallorso.webp';
 import fotoAndreoni from '../assets/equipo/lucas-andreoni.webp';
+import fotoTomas from '../assets/equipo/tomas-abrate.webp';
 import { RotuloSeccion } from './RotuloSeccion';
 import logoFcaUnc from '../assets/colaboradores/fca-unc.webp';
 import logoAaas from '../assets/soporte/aaas.webp';
@@ -32,6 +33,7 @@ const FOTOS = {
   'Emiliano Ferace': fotoFerace,
   "Juan Dall'Orso": fotoDallorso,
   'Lucas Andreoni': fotoAndreoni,
+  'Tomás Abrate': fotoTomas,
 };
 
 // Institución o empresa de cada colaborador externo: su logo va al pie de
