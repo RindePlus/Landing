@@ -234,12 +234,12 @@ const es = {
     // Pestañas (un grupo a la vez): la del equipo; la otra usa colaboradores.titulo.
     pestana: 'Equipo',
     miembros: [
-      { nombre: 'Marcos Flesia', rol: 'Dirección general', profesion: 'Ing. agrónomo, MSc en Ciencia de Datos', area: 'agro' },
-      { nombre: 'Diego Chiaraviglio', rol: 'Validación de producto', profesion: 'Ing. agrónomo, Esp. en Ciencia del Suelo', area: 'agro' },
-      { nombre: 'Santiago Quesada', rol: 'Dirección técnica', profesion: 'Ing. en sistemas de información', area: 'sis' },
-      { nombre: 'Manuel Frías', rol: 'Integración de IA', profesion: 'Ing. en sistemas de información', area: 'sis' },
-      { nombre: 'Ángeles Sanz', rol: 'Ensayos a campo', profesion: 'Ingeniera\nagrónoma', area: 'agro' },
-      { nombre: 'Tomás Abrate', rol: 'Mejora de producto', profesion: 'Ing. en sistemas de información', area: 'sis' },
+      { nombre: 'Marcos Flesia', rol: 'Cofundador y CEO', profesion: 'Ing. agrónomo, MSc en Ciencia de Datos', area: 'agro' },
+      { nombre: 'Diego Chiaraviglio', rol: 'Cofundador y director científico', profesion: 'Ing. agrónomo, Esp. en Ciencia del Suelo', area: 'agro' },
+      { nombre: 'Santiago Quesada', rol: 'Socio y CTO', profesion: 'Ing. en sistemas de información', area: 'sis' },
+      { nombre: 'Manuel Frías', rol: 'Desarrollo de software', profesion: 'Ing. en sistemas de información', area: 'sis' },
+      { nombre: 'Ángeles Sanz', rol: 'Responsable de producto y clientes', profesion: 'Ingeniera\nagrónoma', area: 'agro' },
+      { nombre: 'Tomás Abrate', rol: 'Desarrollo de software', profesion: 'Ing. en sistemas de información', area: 'sis' },
     ],
     colaboradores: {
       titulo: 'Colaboradores externos',

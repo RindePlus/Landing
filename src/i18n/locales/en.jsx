@@ -226,12 +226,12 @@ const en = {
     // Pestañas (un grupo a la vez): la del equipo; la otra usa colaboradores.titulo.
     pestana: 'Team',
     miembros: [
-      { nombre: 'Marcos Flesia', rol: 'General management', profesion: 'Agronomist, MSc in Data Science', area: 'agro' },
-      { nombre: 'Diego Chiaraviglio', rol: 'Product validation', profesion: 'Agronomist, specialist in Soil Science', area: 'agro' },
-      { nombre: 'Santiago Quesada', rol: 'Technical direction', profesion: 'Information systems engineer', area: 'sis' },
-      { nombre: 'Manuel Frías', rol: 'AI integration', profesion: 'Information systems engineer', area: 'sis' },
-      { nombre: 'Ángeles Sanz', rol: 'Field trials', profesion: 'Agronomist', area: 'agro' },
-      { nombre: 'Tomás Abrate', rol: 'Product improvement', profesion: 'Information systems engineer', area: 'sis' },
+      { nombre: 'Marcos Flesia', rol: 'Co-founder & CEO', profesion: 'Agronomist, MSc in Data Science', area: 'agro' },
+      { nombre: 'Diego Chiaraviglio', rol: 'Co-founder & Chief Science Officer', profesion: 'Agronomist, specialist in Soil Science', area: 'agro' },
+      { nombre: 'Santiago Quesada', rol: 'Partner & CTO', profesion: 'Information systems engineer', area: 'sis' },
+      { nombre: 'Manuel Frías', rol: 'Software development', profesion: 'Information systems engineer', area: 'sis' },
+      { nombre: 'Ángeles Sanz', rol: 'Product & customer lead', profesion: 'Agronomist', area: 'agro' },
+      { nombre: 'Tomás Abrate', rol: 'Software development', profesion: 'Information systems engineer', area: 'sis' },
     ],
     colaboradores: {
       titulo: 'External collaborators',

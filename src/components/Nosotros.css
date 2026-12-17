@@ -214,6 +214,10 @@
   .rp-equipo__grupo .rp-persona { padding-inline: var(--space-50); }
 }
 
+/* Los roles comparten fila (subgrid): cuando uno ocupa dos renglones, los
+   de un renglón quedan centrados en esa fila, sin un hueco debajo. */
+.rp-equipo__grupo .rp-persona__rol { align-self: center; }
+
 /* Los colaboradores externos: la misma tarjeta y la misma grilla que el
    equipo (tres por fila en tablet; en escritorio, los cinco en una fila;
    en celular, una fila que se desliza). Sin marca de disciplina. */
